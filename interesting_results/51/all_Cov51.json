@@ -1,0 +1,29 @@
+{
+ "runs": [
+  {
+   "run": "results/phase_5_1/runs/confirm/Cov51_s0",
+   "arm": "Cov51",
+   "seed": 0,
+   "transitions": 153,
+   "charged": 8020
+  },
+  {
+   "run": "results/phase_5_1/runs/confirm/Cov51_s1",
+   "arm": "Cov51",
+   "seed": 1,
+   "transitions": 164,
+   "charged": 8077
+  },
+  {
+   "run": "results/phase_5_1/runs/confirm/Cov51_s2",
+   "arm": "Cov51",
+   "seed": 2,
+   "transitions": 172,
+   "charged": 8012
+  }
+ ],
+ "speed": 8.0,
+ "frames": 13540,
+ "seconds": 451.3333333333333,
+ "wall_s": 226.70420050621033
+}

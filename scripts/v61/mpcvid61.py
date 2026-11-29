@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, "scripts/v61")
 from datavid61 import FONT, SB, SEP, VH, VW, FPS, color_box, wrap
 
-SPEED = 6; STRIDE = 2; OUT = Path("results/phase_6_1/videos/mpc"); SUITE = dict(in_domain="in-domain", unseen_combination="unseen tool-object pair", ood_tool="unseen tool", ood_object="unseen object", heldout_physics="held-out physics")
+SPEED = 6; STRIDE = 2; OUT = Path("results/phase_6_1/videos/mpc"); SUITE = dict(in_domain="in-domain", unseen_combination="unseen tool-object combination", ood_tool="out-of-domain tool", ood_object="out-of-domain object", heldout_physics="out-of-domain physics")
 
 
 def trials(checks):
@@ -30,6 +30,28 @@ def trials(checks):
             if r.get("status") == "DONE" and r.get("log") and (Path(f).parent / r["log"]).exists():
                 T.append((ck, f))
     random.Random(61).shuffle(T); return T
+
+
+def est_frames(f):
+    """Frames render_trial writes for trial f (same cut rule: success -> 3 ticks after the hold starts), without rendering."""
+    p = Path(f); r = json.loads(p.read_text()); ph = np.asarray(np.load(p.parent / r["log"], allow_pickle=True)["phase"]).astype(str); n_end = len(ph)
+    hold = np.where(ph == "HOLD")[0]
+    if len(hold) and r.get("success"):
+        n_end = int(hold[0]) + 3
+    return len(set(range(0, n_end, STRIDE)) | {n_end - 1}) - 1 + 15 + SEP
+
+
+def assign(T, n=9):
+    """Balanced panels (no blank panel, CLAUDE.md): longest trials first, each to the currently shortest panel; within a panel the seeded random
+    order of trials() is kept. Cached in OUT/assign.json so relaunched panels render the same trials."""
+    fo = OUT / "assign.json"
+    if fo.exists():
+        return [[tuple(x) for x in P] for P in json.loads(fo.read_text())]
+    rank = {t: i for i, t in enumerate(T)}; L = sorted(T, key=lambda t: -est_frames(t[1])); P = [[] for _ in range(n)]; tot = [0] * n
+    for t in L:
+        k = min(range(n), key=lambda j: tot[j]); P[k].append(t); tot[k] += est_frames(t[1])
+    P = [sorted(x, key=lambda t: rank[t]) for x in P]; OUT.mkdir(parents=True, exist_ok=True); tmp = fo.with_suffix(".tmp"); tmp.write_text(json.dumps(P)); os.replace(tmp, fo)
+    print("panel frames", tot, flush=True); return P
 
 
 def render_trial(ck, f, fonts, writer):
@@ -62,7 +84,7 @@ def render_trial(ck, f, fonts, writer):
             u.tool.set_pose(Pose.create_from_pq(torch.as_tensor(np.asarray(L["tool_p"][i], np.float32))[None], torch.as_tensor(np.asarray(L["tool_q"][i], np.float32))[None]))
             im = env.render(); im = im[0].cpu().numpy() if torch.is_tensor(im) else np.asarray(im); can = Image.new("RGB", (VW + SB, VH), (250, 250, 250)); can.paste(Image.fromarray(np.asarray(im)[..., :3].astype(np.uint8)), (0, 0))
             d = ImageDraw.Draw(can); x0 = VW + 8; W = SB - 14; y = 6
-            y = wrap(d, "Learned outcome DiT + PointNet, MPC", x0, y, f1, (20, 60, 120), W, 20); y = wrap(d, f"{SPEED}x real time (accelerated)", x0, y, f2, (170, 40, 40), W)
+            y = wrap(d, "Ours: skill-level world model (DiT + PointNet) + MPC", x0, y, f1, (20, 60, 120), W, 20); y = wrap(d, f"{SPEED}x real time (accelerated)", x0, y, f2, (170, 40, 40), W)
             can.paste(gim, (x0, y + 2)); can.paste(color_box(wxyz_to_R(L["cube_q"][i]).as_matrix(), ext, 120, "current"), (x0 + 140, y + 2)); y += 128
             last = i >= n_end - 1
             for s, col in ((f"test: {SUITE.get(suite, suite)}", (150, 60, 0)), (f"tool: {tool_nm} ({grasp.get('family', '')})", (30, 30, 30)), (f"object: {obj_nm}", (30, 30, 30)), (f"fixture: {v['fixture']['kind']}", (60, 60, 60)),
@@ -80,7 +102,7 @@ def render_trial(ck, f, fonts, writer):
 def panel(a):
     import imageio
     import mpc61 as X
-    X.inject_grasps(); T = trials(a.checks.split(","))[a.p::9]; fonts = (ImageFont.truetype(FONT, 16), ImageFont.truetype(FONT, 12)); OUT.mkdir(parents=True, exist_ok=True)
+    X.inject_grasps(); T = assign(trials(a.checks.split(",")))[a.p]; fonts = (ImageFont.truetype(FONT, 16), ImageFont.truetype(FONT, 12)); OUT.mkdir(parents=True, exist_ok=True)
     out = OUT / f"panel{a.p}.mp4"; tmp = str(out) + ".tmp.mp4"; w = imageio.get_writer(tmp, fps=FPS, codec="libx264", quality=8, macro_block_size=2, pixelformat="yuv420p")
     for ck, f in T:
         try:
@@ -92,7 +114,7 @@ def panel(a):
 
 def stack(a):
     ins = sum([["-i", str(OUT / f"panel{p}.mp4")] for p in range(9)], []); lay = "|".join(f"{['0', 'w0', 'w0+w1'][p % 3]}_{['0', 'h0', 'h0+h3'][p // 3]}" for p in range(9)); out = Path("results/phase_6_1/videos/mpc_routes.mp4")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + ins + ["-filter_complex", f"xstack=inputs=9:layout={lay}:fill=white", "-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-threads", "4", str(out) + ".tmp.mp4"], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + ins + ["-filter_complex", f"xstack=inputs=9:layout={lay}:fill=white:shortest=1", "-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-threads", "4", str(out) + ".tmp.mp4"], check=True)
     os.replace(str(out) + ".tmp.mp4", out); print(out)
 
 

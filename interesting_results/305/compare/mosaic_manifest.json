@@ -1,0 +1,720 @@
+{
+ "name": "compare",
+ "title": "compare",
+ "rule": "same core tasks per row; columns baseline / final / final+TG; tasks where the final succeeds and the baseline fails first, then the reverse, then the rest",
+ "n_slots": 12,
+ "slot_ticks": [
+  601,
+  601,
+  84,
+  601,
+  601,
+  158,
+  601,
+  351,
+  601,
+  408,
+  601,
+  601
+ ],
+ "encoded_s": 585.7,
+ "playback": "1.0x (original simulation speed)",
+ "separator_s": 0.4,
+ "blanks": 0,
+ "episodes": 108,
+ "panels": [
+  {
+   "title": "legacy baseline (a1f) \u00b7 task row 1",
+   "episodes": [
+    {
+     "set": "core",
+     "ctrl": "a1f",
+     "id": "o_tete_none_pose_04",
+     "label": "legacy: scissors :g0 \u00b7 none \u00b7 repose yaw \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "a1f",
+     "id": "o_trtr_ood_pose_25",
+     "label": "legacy: sugar box :g0 \u00b7 step \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "a1f",
+     "id": "o_tete_id_pos_10",
+     "label": "legacy: scissors :g0 \u00b7 step \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a1f",
+     "id": "o_tete_id_pos_28",
+     "label": "legacy: large clamp :g0 \u00b7 wall \u00b7 reposi pos \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "a1f",
+     "id": "o_tete_id_pose_27",
+     "label": "legacy: baseball :g0 \u00b7 wall \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "a1f",
+     "id": "o_tete_none_pos_06",
+     "label": "legacy: b toy airplane :g0 \u00b7 none \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a1f",
+     "id": "o_tete_none_pose_14",
+     "label": "legacy: scissors :g0 \u00b7 none \u00b7 repose yaw \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a1f",
+     "id": "o_tete_none_rot_25",
+     "label": "legacy: knife :g0 \u00b7 none \u00b7 reorie face \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "a1f",
+     "id": "o_tete_ood_pose_13",
+     "label": "legacy: knife :g0 \u00b7 wall \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "a1f",
+     "id": "o_tete_ood_rot_25",
+     "label": "legacy: knife :g0 \u00b7 step \u00b7 reorie face \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "a1f",
+     "id": "o_tetr_id_pos_17",
+     "label": "legacy: sugar box :g0 \u00b7 wall \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a1f",
+     "id": "o_tetr_id_rot_11",
+     "label": "legacy: medium clamp :g0 \u00b7 block \u00b7 reorie face \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "final (t35) \u00b7 task row 1",
+   "episodes": [
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tete_none_pose_04",
+     "label": "final: scissors :g0 \u00b7 none \u00b7 repose yaw \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_trtr_ood_pose_25",
+     "label": "final: sugar box :g0 \u00b7 step \u00b7 repose face \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tete_id_pos_10",
+     "label": "final: scissors :g0 \u00b7 step \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tete_id_pos_28",
+     "label": "final: large clamp :g0 \u00b7 wall \u00b7 reposi pos \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tete_id_pose_27",
+     "label": "final: baseball :g0 \u00b7 wall \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tete_none_pos_06",
+     "label": "final: b toy airplane :g0 \u00b7 none \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tete_none_pose_14",
+     "label": "final: scissors :g0 \u00b7 none \u00b7 repose yaw \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tete_none_rot_25",
+     "label": "final: knife :g0 \u00b7 none \u00b7 reorie face \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tete_ood_pose_13",
+     "label": "final: knife :g0 \u00b7 wall \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tete_ood_rot_25",
+     "label": "final: knife :g0 \u00b7 step \u00b7 reorie face \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tetr_id_pos_17",
+     "label": "final: sugar box :g0 \u00b7 wall \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tetr_id_rot_11",
+     "label": "final: medium clamp :g0 \u00b7 block \u00b7 reorie face \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "final + learned TG selection \u00b7 task row 1",
+   "episodes": [
+    {
+     "set": "selection",
+     "ctrl": "t35",
+     "id": "o_tete_none_pose_04__032_knife-g3",
+     "label": "final+TG: knife :g3 \u00b7 none \u00b7 repose yaw \u00b7 failure"
+    },
+    {
+     "set": "selection",
+     "ctrl": "t35",
+     "id": "o_trtr_ood_pose_25__040_large_marker-g1",
+     "label": "final+TG: large marker :g1 \u00b7 step \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "selection",
+     "ctrl": "t35",
+     "id": "o_tete_id_pos_10__007_tuna_fish_can-g3",
+     "label": "final+TG: tuna fish can :g3 \u00b7 step \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "selection",
+     "ctrl": "t35",
+     "id": "o_tete_id_pos_28__032_knife-g3",
+     "label": "final+TG: knife :g3 \u00b7 wall \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "selection",
+     "ctrl": "t35",
+     "id": "o_tete_id_pose_27__007_tuna_fish_can-g3",
+     "label": "final+TG: tuna fish can :g3 \u00b7 wall \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "selection",
+     "ctrl": "t35",
+     "id": "o_tete_none_pos_06__030_fork-g3",
+     "label": "final+TG: fork :g3 \u00b7 none \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "selection",
+     "ctrl": "t35",
+     "id": "o_tete_none_pose_14__042_adjustable_wrench-g3",
+     "label": "final+TG: adjustable wrench :g3 \u00b7 none \u00b7 repose yaw \u00b7 failure"
+    },
+    {
+     "set": "selection",
+     "ctrl": "t35",
+     "id": "o_tete_none_rot_25__030_fork-g3",
+     "label": "final+TG: fork :g3 \u00b7 none \u00b7 reorie face \u00b7 failure"
+    },
+    {
+     "set": "selection",
+     "ctrl": "t35",
+     "id": "o_tete_ood_pose_13__040_large_marker-g1",
+     "label": "final+TG: large marker :g1 \u00b7 wall \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "selection",
+     "ctrl": "t35",
+     "id": "o_tete_ood_rot_25__032_knife-g3",
+     "label": "final+TG: knife :g3 \u00b7 step \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "selection",
+     "ctrl": "t35",
+     "id": "o_tetr_id_pos_17__033_spatula-g2",
+     "label": "final+TG: spatula :g2 \u00b7 wall \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "selection",
+     "ctrl": "t35",
+     "id": "o_tetr_id_rot_11__038_padlock-g1",
+     "label": "final+TG: padlock :g1 \u00b7 block \u00b7 reorie face \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "legacy baseline (a1f) \u00b7 task row 2",
+   "episodes": [
+    {
+     "set": "core",
+     "ctrl": "a1f",
+     "id": "o_trte_id_pose_03",
+     "label": "legacy: scissors :g0 \u00b7 block \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "a1f",
+     "id": "o_tetr_ood_pose_05",
+     "label": "legacy: sponge :g0 \u00b7 block \u00b7 repose face \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a1f",
+     "id": "o_tete_id_pos_23",
+     "label": "legacy: large clamp :g0 \u00b7 block \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a1f",
+     "id": "o_tete_id_pose_09",
+     "label": "legacy: large clamp :g0 \u00b7 step \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "a1f",
+     "id": "o_tete_id_pose_29",
+     "label": "legacy: b toy airplane :g0 \u00b7 wall \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "a1f",
+     "id": "o_tete_none_pos_17",
+     "label": "legacy: knife :g0 \u00b7 none \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a1f",
+     "id": "o_tete_none_pose_27",
+     "label": "legacy: b toy airplane :g0 \u00b7 none \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "a1f",
+     "id": "o_tete_ood_pos_05",
+     "label": "legacy: scissors :g0 \u00b7 step \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a1f",
+     "id": "o_tete_ood_rot_00",
+     "label": "legacy: baseball :g0 \u00b7 rail \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a1f",
+     "id": "o_tete_ood_rot_26",
+     "label": "legacy: scissors :g0 \u00b7 block \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a1f",
+     "id": "o_tetr_id_pos_26",
+     "label": "legacy: adjustable wrench :g0 \u00b7 block \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a1f",
+     "id": "o_tetr_none_pos_00",
+     "label": "legacy: spoon :g0 \u00b7 none \u00b7 reposi pos \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "final (t35) \u00b7 task row 2",
+   "episodes": [
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_trte_id_pose_03",
+     "label": "final: scissors :g0 \u00b7 block \u00b7 repose face \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tetr_ood_pose_05",
+     "label": "final: sponge :g0 \u00b7 block \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tete_id_pos_23",
+     "label": "final: large clamp :g0 \u00b7 block \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tete_id_pose_09",
+     "label": "final: large clamp :g0 \u00b7 step \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tete_id_pose_29",
+     "label": "final: b toy airplane :g0 \u00b7 wall \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tete_none_pos_17",
+     "label": "final: knife :g0 \u00b7 none \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tete_none_pose_27",
+     "label": "final: b toy airplane :g0 \u00b7 none \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tete_ood_pos_05",
+     "label": "final: scissors :g0 \u00b7 step \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tete_ood_rot_00",
+     "label": "final: baseball :g0 \u00b7 rail \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tete_ood_rot_26",
+     "label": "final: scissors :g0 \u00b7 block \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tetr_id_pos_26",
+     "label": "final: adjustable wrench :g0 \u00b7 block \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tetr_none_pos_00",
+     "label": "final: spoon :g0 \u00b7 none \u00b7 reposi pos \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "final + learned TG selection \u00b7 task row 2",
+   "episodes": [
+    {
+     "set": "selection",
+     "ctrl": "t35",
+     "id": "o_trte_id_pose_03__072-c_toy_airplane-g1",
+     "label": "final+TG: c toy airplane :g1 \u00b7 block \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "selection",
+     "ctrl": "t35",
+     "id": "o_tetr_ood_pose_05__012_strawberry-g1",
+     "label": "final+TG: strawberry :g1 \u00b7 block \u00b7 repose face \u00b7 success"
+    },
+    {
+     "set": "selection",
+     "ctrl": "t35",
+     "id": "o_tete_id_pos_23__033_spatula-g2",
+     "label": "final+TG: spatula :g2 \u00b7 block \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "selection",
+     "ctrl": "t35",
+     "id": "o_tete_id_pose_09__032_knife-g3",
+     "label": "final+TG: knife :g3 \u00b7 step \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "selection",
+     "ctrl": "t35",
+     "id": "o_tete_id_pose_29__032_knife-g3",
+     "label": "final+TG: knife :g3 \u00b7 wall \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "selection",
+     "ctrl": "t35",
+     "id": "o_tete_none_pos_17__032_knife-g3",
+     "label": "final+TG: knife :g3 \u00b7 none \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "selection",
+     "ctrl": "t35",
+     "id": "o_tete_none_pose_27__032_knife-g3",
+     "label": "final+TG: knife :g3 \u00b7 none \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "selection",
+     "ctrl": "t35",
+     "id": "o_tete_ood_pos_05__007_tuna_fish_can-g3",
+     "label": "final+TG: tuna fish can :g3 \u00b7 step \u00b7 reposi pos \u00b7 failure"
+    },
+    {
+     "set": "selection",
+     "ctrl": "t35",
+     "id": "o_tete_ood_rot_00__030_fork-g3",
+     "label": "final+TG: fork :g3 \u00b7 rail \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "selection",
+     "ctrl": "t35",
+     "id": "o_tete_ood_rot_26__032_knife-g3",
+     "label": "final+TG: knife :g3 \u00b7 block \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "selection",
+     "ctrl": "t35",
+     "id": "o_tetr_id_pos_26__040_large_marker-g3",
+     "label": "final+TG: large marker :g3 \u00b7 block \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "selection",
+     "ctrl": "t35",
+     "id": "o_tetr_none_pos_00__030_fork-g3",
+     "label": "final+TG: fork :g3 \u00b7 none \u00b7 reposi pos \u00b7 success"
+    }
+   ]
+  },
+  {
+   "title": "legacy baseline (a1f) \u00b7 task row 3",
+   "episodes": [
+    {
+     "set": "core",
+     "ctrl": "a1f",
+     "id": "o_trtr_id_rot_20",
+     "label": "legacy: adjustable wrench :g0 \u00b7 wall \u00b7 reorie yaw \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "a1f",
+     "id": "o_trtr_ood_rot_13",
+     "label": "legacy: screwdriver :g0 \u00b7 step \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a1f",
+     "id": "o_tete_id_pos_27",
+     "label": "legacy: scissors :g0 \u00b7 step \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a1f",
+     "id": "o_tete_id_pose_26",
+     "label": "legacy: large clamp :g0 \u00b7 step \u00b7 repose yaw \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "a1f",
+     "id": "o_tete_id_rot_26",
+     "label": "legacy: baseball :g0 \u00b7 wall \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a1f",
+     "id": "o_tete_none_pos_18",
+     "label": "legacy: b toy airplane :g0 \u00b7 none \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a1f",
+     "id": "o_tete_none_rot_07",
+     "label": "legacy: scissors :g0 \u00b7 none \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a1f",
+     "id": "o_tete_ood_pos_24",
+     "label": "legacy: knife :g0 \u00b7 step \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a1f",
+     "id": "o_tete_ood_rot_05",
+     "label": "legacy: baseball :g0 \u00b7 rail \u00b7 reorie face \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "a1f",
+     "id": "o_tetr_id_pos_03",
+     "label": "legacy: flat screwdriver :g0 \u00b7 wall \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a1f",
+     "id": "o_tetr_id_pose_27",
+     "label": "legacy: fork :g0 \u00b7 wall \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "a1f",
+     "id": "o_tetr_none_pos_11",
+     "label": "legacy: large marker :g0 \u00b7 none \u00b7 reposi pos \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "final (t35) \u00b7 task row 3",
+   "episodes": [
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_trtr_id_rot_20",
+     "label": "final: adjustable wrench :g0 \u00b7 wall \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_trtr_ood_rot_13",
+     "label": "final: screwdriver :g0 \u00b7 step \u00b7 reorie face \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tete_id_pos_27",
+     "label": "final: scissors :g0 \u00b7 step \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tete_id_pose_26",
+     "label": "final: large clamp :g0 \u00b7 step \u00b7 repose yaw \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tete_id_rot_26",
+     "label": "final: baseball :g0 \u00b7 wall \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tete_none_pos_18",
+     "label": "final: b toy airplane :g0 \u00b7 none \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tete_none_rot_07",
+     "label": "final: scissors :g0 \u00b7 none \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tete_ood_pos_24",
+     "label": "final: knife :g0 \u00b7 step \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tete_ood_rot_05",
+     "label": "final: baseball :g0 \u00b7 rail \u00b7 reorie face \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tetr_id_pos_03",
+     "label": "final: flat screwdriver :g0 \u00b7 wall \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tetr_id_pose_27",
+     "label": "final: fork :g0 \u00b7 wall \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tetr_none_pos_11",
+     "label": "final: large marker :g0 \u00b7 none \u00b7 reposi pos \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "final + learned TG selection \u00b7 task row 3",
+   "episodes": [
+    {
+     "set": "selection",
+     "ctrl": "t35",
+     "id": "o_trtr_id_rot_20__007_tuna_fish_can-g3",
+     "label": "final+TG: tuna fish can :g3 \u00b7 wall \u00b7 reorie yaw \u00b7 failure"
+    },
+    {
+     "set": "selection",
+     "ctrl": "t35",
+     "id": "o_trtr_ood_rot_13__007_tuna_fish_can-g3",
+     "label": "final+TG: tuna fish can :g3 \u00b7 step \u00b7 reorie face \u00b7 failure"
+    },
+    {
+     "set": "selection",
+     "ctrl": "t35",
+     "id": "o_tete_id_pos_27__030_fork-g3",
+     "label": "final+TG: fork :g3 \u00b7 step \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "selection",
+     "ctrl": "t35",
+     "id": "o_tete_id_pose_26__032_knife-g3",
+     "label": "final+TG: knife :g3 \u00b7 step \u00b7 repose yaw \u00b7 failure"
+    },
+    {
+     "set": "selection",
+     "ctrl": "t35",
+     "id": "o_tete_id_rot_26__032_knife-g3",
+     "label": "final+TG: knife :g3 \u00b7 wall \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "selection",
+     "ctrl": "t35",
+     "id": "o_tete_none_pos_18__033_spatula-g2",
+     "label": "final+TG: spatula :g2 \u00b7 none \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "selection",
+     "ctrl": "t35",
+     "id": "o_tete_none_rot_07__038_padlock-g1",
+     "label": "final+TG: padlock :g1 \u00b7 none \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "selection",
+     "ctrl": "t35",
+     "id": "o_tete_ood_pos_24__032_knife-g3",
+     "label": "final+TG: knife :g3 \u00b7 step \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "selection",
+     "ctrl": "t35",
+     "id": "o_tete_ood_rot_05__032_knife-g3",
+     "label": "final+TG: knife :g3 \u00b7 rail \u00b7 reorie face \u00b7 failure"
+    },
+    {
+     "set": "selection",
+     "ctrl": "t35",
+     "id": "o_tetr_id_pos_03__033_spatula-g2",
+     "label": "final+TG: spatula :g2 \u00b7 wall \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "selection",
+     "ctrl": "t35",
+     "id": "o_tetr_id_pose_27__058_golf_ball-g1",
+     "label": "final+TG: golf ball :g1 \u00b7 wall \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "selection",
+     "ctrl": "t35",
+     "id": "o_tetr_none_pos_11__007_tuna_fish_can-g3",
+     "label": "final+TG: tuna fish can :g3 \u00b7 none \u00b7 reposi pos \u00b7 failure"
+    }
+   ]
+  }
+ ]
+}

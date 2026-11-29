@@ -1,6 +1,6 @@
 # Phase 6.1 collection v2: low fixtures, more fixture flips, more large-object edge flips, fewer objects off the table
 
-Written 2026-11-28 11:15 on the workstation (yif-aloe), DECISIONS_61 D25; updated 11:35. **Status: implemented (commit 01c15584) and running
+Written 2026-11-28 11:15 on the workstation (yif-aloe), DECISIONS_61 DW1; updated 11:35. **Status: implemented (commit 01c15584) and running
 on the workstation since 11:31** (roots issued after that time; roots of workers already running finish as v1). **The laptop still collects
 v1** until it pulls and restarts (§5). Records carry `phase61.variant.collection_version = "v2"` (absent = v1).
 
@@ -130,7 +130,7 @@ If a criterion is not met, the shortfall is reported; the realised composition i
 4 sources: fixture heights, size classes, small objects never edge source and >= 6 cm from the edge, edge-mode distances, determinism,
 version; passed); smoke tests of 7 roots (results/phase_6_1/smoke_v2*, in the worktree ../om_v2): all completed, no loss, v2 fields
 recorded, `hpivot` prepared when seated (3 / 4), `to_edge` prepared in some states. Control: sources teacher 0.15 / fixture 0.30 /
-edge 0.30 / coverage 0.25. Orchestrator restarted with `P61_MAX_LAYER=3000` (D26).
+edge 0.30 / coverage 0.25. Orchestrator restarted with `P61_MAX_LAYER=3000` (DW2).
 
 **Laptop (to do):** stop the orchestrator, `git pull`, set the same `sources` in results/phase_6_1/control.json, restart with its own
 root base (`P61_ROOT_BASE=10000 P61_MAX_LAYER=<its cap> bash scripts/v61/orch61.sh start`).
@@ -146,7 +146,7 @@ Original plan:
    code: stop the orchestrator, let running workers finish, then restart. Finished roots are never re-run, because their root file exists.
 5. v1 data are kept unchanged and labelled by `collection_version` (absent = v1). Default for training: use both and report a v2-only
    ablation. Whether v1 transitions with fixtures taller than 1.5 cm stay in the training set is an open decision for the user.
-6. Record the switch time and commit in DECISIONS_61 (D25), RUN_LOG_61 and the handoff; re-measure §4 after 20 000 v2 transitions.
+6. Record the switch time and commit in DECISIONS_61 (DW1), RUN_LOG_61 and the handoff; re-measure §4 after 20 000 v2 transitions.
 
 ## 6. Open points
 

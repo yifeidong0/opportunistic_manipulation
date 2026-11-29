@@ -63,11 +63,12 @@ Test (8; SPLIT_V3 test objects, diverse): Crayola crayon box, school bus, Epson 
 Turtles figure, D16) (irregular); Granimals blocks wagon (elongated); dollhouse sink (cylinder).
 Collision: convex decomposition (user standard); rendering: textured scan.
 
-### 2.4 Fixtures (0 or 1 per scene, user standard)
+### 2.4 Fixtures (0 or 1 per scene, user standard; low fixtures only from 11-28 11:13, D26)
 
-Four geometries (30 cm long): rail 10 x 10 mm, rail 20 x 20 mm, step 60 mm wide x 8 mm, wall 10 mm wide x 40 mm tall; plus **no fixture** in
-5 % of roots. Pose per root: yaw uniform, centre sampled 9-20 cm from the object's start COM, footprint at least 2 cm from the object's start
-footprint and inside the table; drawn from the root's own random stream (recorded).
+Only low fixtures, at most 1.5 cm tall (user, 11-28): rail 10 x 10 mm, rail 15 x 15 mm, step 60 mm wide x 8 mm, ledge 40 mm wide x 12 mm (all
+30 cm long), each about 24 %, plus **no fixture** in 5 % of roots. Pose per root: yaw uniform (long side facing the object +- 30 deg), centre at
+a gap of 2-10 cm from the object's footprint circle (fixture source: 1-3 cm), whole box on the table. Data collected before 11-28 11:13 also
+contain rail 20 x 20 mm and wall 10 mm x 40 mm roots (about half of those roots); they are kept and labelled by fixture kind.
 
 ### 2.5 Physics (randomised per root, recorded per transition)
 
@@ -91,11 +92,19 @@ friction > 0.80 and density > 700 kg/m3 together; training draws falling there a
 
 ## 4. Collection sources and composition
 
-| Source | Share of roots (initial) | What it is |
-|---|---|---|
-| Teacher / on-policy | 50 % | privileged teacher, random task (reorientation / repositioning / repose), ordinary random starts |
-| Targeted rare transitions | 30 % | face-change goals; starts near the table edge (edge flip), near the fixture (fixture pivot / second tip); post-failure recovery states |
-| Coverage augmentation | 20 % | start pose drawn from the least-visited (start face x yaw x fixture-relative position) bin of the cell |
+Object size class (geometry only, D26): **large** = longest hull extent >= 14 cm and middle extent >= 8 cm (training: wood block, fish
+toothbrush holder, 3DS box; tests: Epson cartridge, letter holder, VTech turtle); all other objects are **small**.
+
+| Source | What it is | Candidate pool per decision (x2) | Large objects | Small objects |
+|---|---|---|---|---|
+| Teacher / on-policy | privileged teacher, random task, ordinary random start | table pivots 9, edge flips 5, fixture routes 3 | 20 % | 30 % |
+| Fixture flips | fixture placed 1-3 cm from the object; 60 % of reorientation / repose roots have face-change goals | fixture routes 6, table pivots 6, edge flips 2 | 35 % | 50 % |
+| Edge flips (large objects only) | object starts 1-4 cm from the table edge: push to the edge, expose a corner, lift / flip there | edge flips 8, table pivots 6, routes 2 | 35 % | 0 % |
+| Coverage | least-visited (rest pose, yaw) start of the cell | as teacher | 10 % | 20 % |
+
+Loss avoidance (user: objects must not be pushed off the table): small objects start >= 6 cm (plus footprint radius) from the table edge,
+are never used in the edge source and get at most one edge-flip candidate per decision. Object losses remain labelled data (the teacher
+avoids them through its loss penalty) and their share is reported per size class.
 
 Target transition composition (by measured outcome class; user): 50 % push / slide / contact approach, 25 % yaw / reposition / post-flip
 refinement, 25 % face change / table, fixture or edge pivot / second tip / recovery. The orchestrator measures the composition per cell and
@@ -150,7 +159,7 @@ Reported: success per suite and task, losses, invalid goals, latency; curve of s
 - **No idle time**: orchestrator restarts itself; an agent watchdog runs every 30 min (fix, relaunch, update HANDOFF_61.md).
 - **Disk**: about 10 KB per transition per tick-step stored compressed; budget checked hourly (stop below 30 GB free).
 
-## 9. Videos (after about 10 h of collection)
+## 9. Videos (at the layer-300 milestone; user update 11-28, D24)
 
 1. Data overview (about 30 min, accelerated): hundreds of tool-object-grasp-fixture combinations from the collected data.
 2. MPC routes (accelerated): many test-route trials in different scenes.

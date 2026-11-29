@@ -1,0 +1,30 @@
+{
+ "video": "pair_A-1-i_s1_sc0.mp4",
+ "ctx": "A-1-i",
+ "seed": 1,
+ "scene": 0,
+ "arms": {
+  "U": {
+   "branches": 47,
+   "ticks": 1825,
+   "tool_tips": 1
+  },
+  "S": {
+   "branches": 48,
+   "ticks": 3027,
+   "tool_tips": 0
+  },
+  "G0": {
+   "branches": 48,
+   "ticks": 2207,
+   "tool_tips": 0
+  },
+  "G1": {
+   "branches": 48,
+   "ticks": 2207,
+   "tool_tips": 0
+  }
+ },
+ "playback": "4x (2 ticks per frame at 20 fps)",
+ "note": "identical scene for every arm; every labelled branch replayed in charged order, counterfactual branches included"
+}

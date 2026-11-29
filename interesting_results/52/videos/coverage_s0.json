@@ -1,0 +1,12 @@
+{
+ "seed": 0,
+ "ticks_per_s": 1000.0,
+ "frames": 401,
+ "seconds": 40.1,
+ "arms": [
+  "U52",
+  "G3R52",
+  "Cov51R52",
+  "Ours52"
+ ]
+}

@@ -1,0 +1,411 @@
+{
+ "video": "microscope_G1_s1_A-1-i.mp4",
+ "arm": "G1",
+ "seed": 1,
+ "ctx": "A-1-i",
+ "n_eligible": 224,
+ "n_shown": 20,
+ "rule": "stratified deterministic sample (seed 213): face changes, fixture, pivot, slide, none, then any",
+ "edges": [
+  {
+   "k": 1,
+   "eid": "A-1-i:00079",
+   "scene": 1,
+   "tick_key": 31,
+   "src": "+c2|touch|0",
+   "dst": "+c1|near|0",
+   "mode": "tip",
+   "labels": {
+    "contact": true,
+    "env": false,
+    "tip_onset": true,
+    "face_change": true,
+    "cell_change": true,
+    "reason": null
+   },
+   "seq": "RT>T>RT>T",
+   "ticks": 101,
+   "force": 47.3
+  },
+  {
+   "k": 2,
+   "eid": "A-1-i:00080",
+   "scene": 1,
+   "tick_key": 32,
+   "src": "+c1|near|0",
+   "dst": "+c1|touch|0",
+   "mode": "fixture",
+   "labels": {
+    "contact": true,
+    "env": true,
+    "tip_onset": false,
+    "face_change": false,
+    "cell_change": false,
+    "reason": null
+   },
+   "seq": "T>RT>FRT>FT",
+   "ticks": 8,
+   "force": 70.1
+  },
+  {
+   "k": 3,
+   "eid": "A-1-i:00183",
+   "scene": 3,
+   "tick_key": 39,
+   "src": "-c2|touch|2",
+   "dst": "-c2|touch|0",
+   "mode": "fixture",
+   "labels": {
+    "contact": true,
+    "env": true,
+    "tip_onset": false,
+    "face_change": false,
+    "cell_change": false,
+    "reason": null
+   },
+   "seq": "T>FRT>FT>FRT>T>FRT>FR>FRT>FT>FRT>FT>FRT>FT>FRT>FR>FT>FRT>FR>FT>FRT>FR>FT>FRT>FR>",
+   "ticks": 101,
+   "force": 177.3
+  },
+  {
+   "k": 4,
+   "eid": "A-1-i:00220",
+   "scene": 4,
+   "tick_key": 33,
+   "src": "-c1|near|1",
+   "dst": "-c1|touch|1",
+   "mode": "fixture",
+   "labels": {
+    "contact": true,
+    "env": true,
+    "tip_onset": false,
+    "face_change": false,
+    "cell_change": false,
+    "reason": null
+   },
+   "seq": "T>RT>FRT>T>FRT>T",
+   "ticks": 23,
+   "force": 97.1
+  },
+  {
+   "k": 5,
+   "eid": "A-1-i:00228",
+   "scene": 4,
+   "tick_key": 41,
+   "src": "-c1|near|2",
+   "dst": "-c1|touch|2",
+   "mode": "fixture",
+   "labels": {
+    "contact": true,
+    "env": true,
+    "tip_onset": false,
+    "face_change": false,
+    "cell_change": false,
+    "reason": null
+   },
+   "seq": "T>RT>FRT>FR>T",
+   "ticks": 29,
+   "force": 23.1
+  },
+  {
+   "k": 6,
+   "eid": "A-1-i:00233",
+   "scene": 4,
+   "tick_key": 46,
+   "src": "-c1|near|2",
+   "dst": "-c1|touch|1",
+   "mode": "fixture",
+   "labels": {
+    "contact": true,
+    "env": true,
+    "tip_onset": false,
+    "face_change": false,
+    "cell_change": false,
+    "reason": null
+   },
+   "seq": "T>RT>T>FRT>FT>FRT>FT",
+   "ticks": 23,
+   "force": 61.5
+  },
+  {
+   "k": 7,
+   "eid": "A-1-i:00014",
+   "scene": 0,
+   "tick_key": 14,
+   "src": "-c2|far|0",
+   "dst": "-c2|far|0",
+   "mode": "slide",
+   "labels": {
+    "contact": true,
+    "env": false,
+    "tip_onset": false,
+    "face_change": false,
+    "cell_change": false,
+    "reason": null
+   },
+   "seq": "T>RT>T>RT>T>RT>T",
+   "ticks": 29,
+   "force": 7.4
+  },
+  {
+   "k": 8,
+   "eid": "A-1-i:00047",
+   "scene": 0,
+   "tick_key": 47,
+   "src": "-c2|near|2",
+   "dst": "-c2|near|0",
+   "mode": "slide",
+   "labels": {
+    "contact": true,
+    "env": false,
+    "tip_onset": false,
+    "face_change": false,
+    "cell_change": false,
+    "reason": null
+   },
+   "seq": "RT>T",
+   "ticks": 23,
+   "force": 3.0
+  },
+  {
+   "k": 9,
+   "eid": "A-1-i:00082",
+   "scene": 1,
+   "tick_key": 34,
+   "src": "+c1|near|0",
+   "dst": "+c1|near|0",
+   "mode": "slide",
+   "labels": {
+    "contact": true,
+    "env": false,
+    "tip_onset": false,
+    "face_change": false,
+    "cell_change": false,
+    "reason": null
+   },
+   "seq": "RT>T>RT>->T>RT>T",
+   "ticks": 25,
+   "force": 3.4
+  },
+  {
+   "k": 10,
+   "eid": "A-1-i:00193",
+   "scene": 4,
+   "tick_key": 6,
+   "src": "-c1|near|2",
+   "dst": "-c1|near|1",
+   "mode": "slide",
+   "labels": {
+    "contact": true,
+    "env": false,
+    "tip_onset": false,
+    "face_change": false,
+    "cell_change": false,
+    "reason": null
+   },
+   "seq": "T>RT>T",
+   "ticks": 17,
+   "force": 3.1
+  },
+  {
+   "k": 11,
+   "eid": "A-1-i:00219",
+   "scene": 4,
+   "tick_key": 32,
+   "src": "-c1|near|1",
+   "dst": "-c1|far|2",
+   "mode": "slide",
+   "labels": {
+    "contact": true,
+    "env": false,
+    "tip_onset": false,
+    "face_change": false,
+    "cell_change": false,
+    "reason": null
+   },
+   "seq": "T>RT>T>RT>T",
+   "ticks": 31,
+   "force": 3.2
+  },
+  {
+   "k": 12,
+   "eid": "A-1-i:00066",
+   "scene": 1,
+   "tick_key": 18,
+   "src": "+c2|touch|0",
+   "dst": "+c2|touch|0",
+   "mode": "none",
+   "labels": {
+    "contact": true,
+    "env": true,
+    "tip_onset": false,
+    "face_change": false,
+    "cell_change": false,
+    "reason": null
+   },
+   "seq": "T>RT>FRT>T>FRT>T>FRT>T>FRT>T>FRT>T>FRT>T>FRT>T>FRT>T>FRT>T>FT>FRT>T>FRT>RT>FRT>T",
+   "ticks": 90,
+   "force": 211.1
+  },
+  {
+   "k": 13,
+   "eid": "A-1-i:00213",
+   "scene": 4,
+   "tick_key": 26,
+   "src": "-c1|near|0",
+   "dst": "-c1|touch|0",
+   "mode": "none",
+   "labels": {
+    "contact": true,
+    "env": true,
+    "tip_onset": false,
+    "face_change": false,
+    "cell_change": false,
+    "reason": null
+   },
+   "seq": "RT>FRT>T>FRT>T>FRT>T",
+   "ticks": 34,
+   "force": 70.3
+  },
+  {
+   "k": 14,
+   "eid": "A-1-i:00007",
+   "scene": 0,
+   "tick_key": 7,
+   "src": "-c2|near|0",
+   "dst": "-c2|far|0",
+   "mode": "slide",
+   "labels": {
+    "contact": true,
+    "env": false,
+    "tip_onset": false,
+    "face_change": false,
+    "cell_change": false,
+    "reason": null
+   },
+   "seq": "T>RT>T>RT>T>RT>T>RT>T",
+   "ticks": 29,
+   "force": 3.7
+  },
+  {
+   "k": 15,
+   "eid": "A-1-i:00011",
+   "scene": 0,
+   "tick_key": 11,
+   "src": "-c2|far|0",
+   "dst": "-c2|touch|1",
+   "mode": "slide",
+   "labels": {
+    "contact": true,
+    "env": false,
+    "tip_onset": false,
+    "face_change": false,
+    "cell_change": false,
+    "reason": null
+   },
+   "seq": "RT>T",
+   "ticks": 35,
+   "force": 3.5
+  },
+  {
+   "k": 16,
+   "eid": "A-1-i:00051",
+   "scene": 1,
+   "tick_key": 3,
+   "src": "+c2|near|2",
+   "dst": "+c2|touch|2",
+   "mode": "none",
+   "labels": {
+    "contact": true,
+    "env": true,
+    "tip_onset": false,
+    "face_change": false,
+    "cell_change": false,
+    "reason": null
+   },
+   "seq": "T>RT>T>RT>T>RT>T>RT>FT>FRT>FT>FRT>T>FRT>T>FRT>FT>FRT>T>FRT>T>FRT>T>FRT>T",
+   "ticks": 63,
+   "force": 164.5
+  },
+  {
+   "k": 17,
+   "eid": "A-1-i:00058",
+   "scene": 1,
+   "tick_key": 10,
+   "src": "+c2|touch|1",
+   "dst": "+c2|touch|0",
+   "mode": "fixture",
+   "labels": {
+    "contact": true,
+    "env": true,
+    "tip_onset": false,
+    "face_change": false,
+    "cell_change": false,
+    "reason": null
+   },
+   "seq": "T>FRT>T>FRT>T>FRT>FT>FRT>T>FRT>FT>FRT>T>FRT>T>FRT>T>FRT>T>FRT>T>FRT>T>FRT>T>FRT>",
+   "ticks": 90,
+   "force": 721.0
+  },
+  {
+   "k": 18,
+   "eid": "A-1-i:00063",
+   "scene": 1,
+   "tick_key": 15,
+   "src": "+c2|touch|1",
+   "dst": "+c2|touch|1",
+   "mode": "none",
+   "labels": {
+    "contact": true,
+    "env": true,
+    "tip_onset": false,
+    "face_change": false,
+    "cell_change": false,
+    "reason": null
+   },
+   "seq": "T>FRT>T>FRT>T>FRT>T>FRT>T>FRT>T>FRT>T>FRT>T>FRT>T>FRT>T>FRT>T>FRT>T>FRT>T>FRT>T>",
+   "ticks": 90,
+   "force": 349.6
+  },
+  {
+   "k": 19,
+   "eid": "A-1-i:00085",
+   "scene": 1,
+   "tick_key": 37,
+   "src": "+c1|near|0",
+   "dst": "+c1|near|1",
+   "mode": "slide",
+   "labels": {
+    "contact": true,
+    "env": false,
+    "tip_onset": false,
+    "face_change": false,
+    "cell_change": false,
+    "reason": null
+   },
+   "seq": "RT>T>RT>T>RT>T>RT>T",
+   "ticks": 27,
+   "force": 3.4
+  },
+  {
+   "k": 20,
+   "eid": "A-1-i:00156",
+   "scene": 3,
+   "tick_key": 12,
+   "src": "-c2|touch|2",
+   "dst": "-c2|touch|0",
+   "mode": "fixture",
+   "labels": {
+    "contact": true,
+    "env": true,
+    "tip_onset": false,
+    "face_change": false,
+    "cell_change": false,
+    "reason": null
+   },
+   "seq": "T>RT>FRT>T>RT>FRT>RT>FRT>RT>FRT>RT>FRT>RT>T",
+   "ticks": 35,
+   "force": 6.4
+  }
+ ]
+}

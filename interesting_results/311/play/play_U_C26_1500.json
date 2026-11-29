@@ -1,0 +1,23 @@
+{
+ "ctx": "C26-015_peach-071_nine_h-wall",
+ "arm": "U",
+ "tool": "ycb:015_peach",
+ "asset": "071_nine_hole_peg_test",
+ "fixture": "wall",
+ "frames": 6279,
+ "seconds": 209.3,
+ "played_ticks": 1511,
+ "total_ticks": 8635,
+ "counts": {
+  "face": 14,
+  "handoffs": 0,
+  "nodes": 32,
+  "edges": 30,
+  "resets": 27,
+  "roots": 4
+ },
+ "ghosts": 22,
+ "fps": 30,
+ "hold": 3,
+ "speed": "1.0x (10 ticks per second)"
+}

@@ -1,0 +1,29 @@
+{
+ "runs": [
+  {
+   "run": "results/phase_5_1/runs/confirm/G0c51_s0",
+   "arm": "G0c51",
+   "seed": 0,
+   "transitions": 127,
+   "charged": 8022
+  },
+  {
+   "run": "results/phase_5_1/runs/confirm/G0c51_s1",
+   "arm": "G0c51",
+   "seed": 1,
+   "transitions": 142,
+   "charged": 8018
+  },
+  {
+   "run": "results/phase_5_1/runs/confirm/G0c51_s2",
+   "arm": "G0c51",
+   "seed": 2,
+   "transitions": 119,
+   "charged": 8218
+  }
+ ],
+ "speed": 8.0,
+ "frames": 12345,
+ "seconds": 411.5,
+ "wall_s": 229.56698870658875
+}

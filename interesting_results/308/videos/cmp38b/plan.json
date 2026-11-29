@@ -1,0 +1,303 @@
+{
+ "name": "cmp38b",
+ "out": "results/phase_3_8/videos/cmp38b",
+ "title": "compare",
+ "style": "slimforce",
+ "cols": 3,
+ "columns": [
+  {
+   "title": "Reference \u2014 frozen Phase 3.6 controller (W36-G + MPC36)",
+   "set": "dev38",
+   "ctrl": "ours36"
+  },
+  {
+   "title": "Ours (Phase 3.8) \u2014 Phase 3.6 local MPC anchor + uncertainty-gated macro-model contact routes (hyb38)",
+   "set": "dev38",
+   "ctrl": "hyb38"
+  },
+  {
+   "title": "Ours38b \u2014 the Phase 3.8 hybrid with wm38b (fixture-leaning play only)",
+   "set": "dev38",
+   "ctrl": "ours38b_s"
+  }
+ ],
+ "rows": [
+  [
+   {
+    "set": "dev38",
+    "ctrl": "ours36",
+    "id": "c38_trte_id_rot_07",
+    "rec": "results/phase_3_8/eval/dev/ours36/c38_trte_id_rot_07.json",
+    "label": "Reference: knife :g0 \u00b7 low step 10 mm \u00b7 reorie face \u00b7 failure"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_trte_id_rot_07",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_trte_id_rot_07.json",
+    "label": "Ours: knife :g0 \u00b7 low step 10 mm \u00b7 reorie face \u00b7 success"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "ours38b_s",
+    "id": "c38_trte_id_rot_07",
+    "rec": "results/phase_3_8/eval/dev/ours38b_s/c38_trte_id_rot_07.json",
+    "label": "Ours38b: knife :g0 \u00b7 low step 10 mm \u00b7 reorie face \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev38",
+    "ctrl": "ours36",
+    "id": "c38_trte_id_pose_17",
+    "rec": "results/phase_3_8/eval/dev/ours36/c38_trte_id_pose_17.json",
+    "label": "Reference: large clamp :g0 \u00b7 low step 5 mm \u00b7 repose face \u00b7 failure"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_trte_id_pose_17",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_trte_id_pose_17.json",
+    "label": "Ours: large clamp :g0 \u00b7 low step 5 mm \u00b7 repose face \u00b7 failure"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "ours38b_s",
+    "id": "c38_trte_id_pose_17",
+    "rec": "results/phase_3_8/eval/dev/ours38b_s/c38_trte_id_pose_17.json",
+    "label": "Ours38b: large clamp :g0 \u00b7 low step 5 mm \u00b7 repose face \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev38",
+    "ctrl": "ours36",
+    "id": "c38_tetr_none_pose_04",
+    "rec": "results/phase_3_8/eval/dev/ours36/c38_tetr_none_pose_04.json",
+    "label": "Reference: sugar box :g0 \u00b7 no fixture \u00b7 repose yaw \u00b7 failure"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_tetr_none_pose_04",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_tetr_none_pose_04.json",
+    "label": "Ours: sugar box :g0 \u00b7 no fixture \u00b7 repose yaw \u00b7 failure"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "ours38b_s",
+    "id": "c38_tetr_none_pose_04",
+    "rec": "results/phase_3_8/eval/dev/ours38b_s/c38_tetr_none_pose_04.json",
+    "label": "Ours38b: sugar box :g0 \u00b7 no fixture \u00b7 repose yaw \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev38",
+    "ctrl": "ours36",
+    "id": "c38_trtr_id_pose_08",
+    "rec": "results/phase_3_8/eval/dev/ours36/c38_trtr_id_pose_08.json",
+    "label": "Reference: sugar box :g0 \u00b7 low wall 2 mm \u00b7 repose yaw \u00b7 failure"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_trtr_id_pose_08",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_id_pose_08.json",
+    "label": "Ours: sugar box :g0 \u00b7 low wall 2 mm \u00b7 repose yaw \u00b7 success"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "ours38b_s",
+    "id": "c38_trtr_id_pose_08",
+    "rec": "results/phase_3_8/eval/dev/ours38b_s/c38_trtr_id_pose_08.json",
+    "label": "Ours38b: sugar box :g0 \u00b7 low wall 2 mm \u00b7 repose yaw \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev38",
+    "ctrl": "ours36",
+    "id": "c38_tetr_ood_rot_16",
+    "rec": "results/phase_3_8/eval/dev/ours36/c38_tetr_ood_rot_16.json",
+    "label": "Reference: fork :g0 \u00b7 low block 2 mm \u00b7 reorie yaw \u00b7 failure"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_tetr_ood_rot_16",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_tetr_ood_rot_16.json",
+    "label": "Ours: fork :g0 \u00b7 low block 2 mm \u00b7 reorie yaw \u00b7 failure"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "ours38b_s",
+    "id": "c38_tetr_ood_rot_16",
+    "rec": "results/phase_3_8/eval/dev/ours38b_s/c38_tetr_ood_rot_16.json",
+    "label": "Ours38b: fork :g0 \u00b7 low block 2 mm \u00b7 reorie yaw \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev38",
+    "ctrl": "ours36",
+    "id": "c38_tetr_ood_pose_27",
+    "rec": "results/phase_3_8/eval/dev/ours36/c38_tetr_ood_pose_27.json",
+    "label": "Reference: spoon :g0 \u00b7 low wall 10 mm \u00b7 repose face \u00b7 success"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_tetr_ood_pose_27",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_tetr_ood_pose_27.json",
+    "label": "Ours: spoon :g0 \u00b7 low wall 10 mm \u00b7 repose face \u00b7 failure"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "ours38b_s",
+    "id": "c38_tetr_ood_pose_27",
+    "rec": "results/phase_3_8/eval/dev/ours38b_s/c38_tetr_ood_pose_27.json",
+    "label": "Ours38b: spoon :g0 \u00b7 low wall 10 mm \u00b7 repose face \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "set": "dev38",
+    "ctrl": "ours36",
+    "id": "c38_tete_ood_rot_29",
+    "rec": "results/phase_3_8/eval/dev/ours36/c38_tete_ood_rot_29.json",
+    "label": "Reference: knife :g0 \u00b7 low block 5 mm \u00b7 reorie face \u00b7 success"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_tete_ood_rot_29",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_tete_ood_rot_29.json",
+    "label": "Ours: knife :g0 \u00b7 low block 5 mm \u00b7 reorie face \u00b7 success"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "ours38b_s",
+    "id": "c38_tete_ood_rot_29",
+    "rec": "results/phase_3_8/eval/dev/ours38b_s/c38_tete_ood_rot_29.json",
+    "label": "Ours38b: knife :g0 \u00b7 low block 5 mm \u00b7 reorie face \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "set": "dev38",
+    "ctrl": "ours36",
+    "id": "c38_trtr_id_pose_14",
+    "rec": "results/phase_3_8/eval/dev/ours36/c38_trtr_id_pose_14.json",
+    "label": "Reference: flat screwdriver :g0 \u00b7 low wall 8 mm \u00b7 repose yaw \u00b7 success"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_trtr_id_pose_14",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_id_pose_14.json",
+    "label": "Ours: flat screwdriver :g0 \u00b7 low wall 8 mm \u00b7 repose yaw \u00b7 success"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "ours38b_s",
+    "id": "c38_trtr_id_pose_14",
+    "rec": "results/phase_3_8/eval/dev/ours38b_s/c38_trtr_id_pose_14.json",
+    "label": "Ours38b: flat screwdriver :g0 \u00b7 low wall 8 mm \u00b7 repose yaw \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "set": "dev38",
+    "ctrl": "ours36",
+    "id": "c38_trte_id_rot_25",
+    "rec": "results/phase_3_8/eval/dev/ours36/c38_trte_id_rot_25.json",
+    "label": "Reference: scissors :g0 \u00b7 low wall 5 mm \u00b7 reorie face \u00b7 success"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_trte_id_rot_25",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_trte_id_rot_25.json",
+    "label": "Ours: scissors :g0 \u00b7 low wall 5 mm \u00b7 reorie face \u00b7 success"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "ours38b_s",
+    "id": "c38_trte_id_rot_25",
+    "rec": "results/phase_3_8/eval/dev/ours38b_s/c38_trte_id_rot_25.json",
+    "label": "Ours38b: scissors :g0 \u00b7 low wall 5 mm \u00b7 reorie face \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "set": "dev38",
+    "ctrl": "ours36",
+    "id": "c38_trte_id_pose_16",
+    "rec": "results/phase_3_8/eval/dev/ours36/c38_trte_id_pose_16.json",
+    "label": "Reference: baseball :g0 \u00b7 low block 2 mm \u00b7 repose yaw \u00b7 success"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_trte_id_pose_16",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_trte_id_pose_16.json",
+    "label": "Ours: baseball :g0 \u00b7 low block 2 mm \u00b7 repose yaw \u00b7 success"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "ours38b_s",
+    "id": "c38_trte_id_pose_16",
+    "rec": "results/phase_3_8/eval/dev/ours38b_s/c38_trte_id_pose_16.json",
+    "label": "Ours38b: baseball :g0 \u00b7 low block 2 mm \u00b7 repose yaw \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev38",
+    "ctrl": "ours36",
+    "id": "c38_tete_ood_rot_09",
+    "rec": "results/phase_3_8/eval/dev/ours36/c38_tete_ood_rot_09.json",
+    "label": "Reference: scissors :g0 \u00b7 low wall 5 mm \u00b7 reorie face \u00b7 failure"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_tete_ood_rot_09",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_tete_ood_rot_09.json",
+    "label": "Ours: scissors :g0 \u00b7 low wall 5 mm \u00b7 reorie face \u00b7 failure"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "ours38b_s",
+    "id": "c38_tete_ood_rot_09",
+    "rec": "results/phase_3_8/eval/dev/ours38b_s/c38_tete_ood_rot_09.json",
+    "label": "Ours38b: scissors :g0 \u00b7 low wall 5 mm \u00b7 reorie face \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "set": "dev38",
+    "ctrl": "ours36",
+    "id": "c38_trtr_ood_pose_12",
+    "rec": "results/phase_3_8/eval/dev/ours36/c38_trtr_ood_pose_12.json",
+    "label": "Reference: apple :g0 \u00b7 low block 2 mm \u00b7 repose yaw \u00b7 success"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_trtr_ood_pose_12",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_ood_pose_12.json",
+    "label": "Ours: apple :g0 \u00b7 low block 2 mm \u00b7 repose yaw \u00b7 success"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "ours38b_s",
+    "id": "c38_trtr_ood_pose_12",
+    "rec": "results/phase_3_8/eval/dev/ours38b_s/c38_trtr_ood_pose_12.json",
+    "label": "Ours38b: apple :g0 \u00b7 low block 2 mm \u00b7 repose yaw \u00b7 success"
+   }
+  ]
+ ],
+ "rule": "same SMOKE38_DEV trial per row under ours36 / hyb38 / ours38b_s; rows where ours38b_s succeeds and ours36 fails first, then the reverse, then the rest (hash order inside groups); 72 common valid trials, 12 shown"
+}

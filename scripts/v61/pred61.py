@@ -16,7 +16,7 @@ import pred58 as P58
 import train61 as T61
 from opportunistic_play.phase54 import model54 as W
 
-FIX = dict(rail10=[0.15, 0.005, 0.005], rail20=[0.15, 0.010, 0.010], step8=[0.15, 0.030, 0.004], wall40=[0.15, 0.005, 0.020], rail15=[0.15, 0.0075, 0.0075], ledge15=[0.15, 0.015, 0.0075])   # v1 + v2 kinds (mpc61.FIXTURES61_V1 | FIXTURES61, D25)
+FIX = dict(rail10=[0.15, 0.005, 0.005], rail20=[0.15, 0.010, 0.010], step8=[0.15, 0.030, 0.004], wall40=[0.15, 0.005, 0.020], rail15=[0.15, 0.0075, 0.0075], ledge15=[0.15, 0.015, 0.0075], ledge12=[0.15, 0.020, 0.006])   # every kind ever drawn: v1 + v2 (DW1) + the laptop rule (its D26)
 
 
 class G61Pred:

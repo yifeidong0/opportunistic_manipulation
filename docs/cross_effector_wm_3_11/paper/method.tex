@@ -1,0 +1,104 @@
+\section{Method}
+The proposed pipeline uses one primitive interface across collection, prediction and control. Geometry defines feasible grasps, patches and contact parameters. Two graphs select informative physical interactions. A model at each timescale learns the resulting transitions. Hierarchical MPC then selects and executes a bounded portion of a route before observing the scene again. This interface is intended to prevent a macro model from predicting an idealized action different from the one the robot executes.
+
+Table~\ref{tab:interfaces} distinguishes the two graphs from the two predictors. Graphs retain evidence and allocate exploration; models predict what will happen under a proposed action. Neither a stored graph connection nor a discrete mode label substitutes for a continuous physical prediction.
+
+\begin{table}[t]
+\caption{The two timescales share physical transition records but serve different roles in collection and prediction. Macro records retain their underlying tick trajectories and measured duration.}
+\label{tab:interfaces}
+\centering
+\begin{tabular}{p{0.12\columnwidth}p{0.36\columnwidth}p{0.36\columnwidth}}
+\toprule
+Scale & Collection structure & Learned prediction \\
+\midrule
+Tick & Restorable states and executed short edges & Next physical state under a control command \\
+Macro & Support/contact regimes and primitive transitions & Endpoint, duration and path events under the feedback executor \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Geometry, Grasps and Manipulation Patches}
+Tool and target point sets are encoded in object-local coordinates, together with relative transforms, metric scale and gravity. Local descriptors emphasize the tool patch, target surface and prospective support contact. The entire tool geometry remains available for collision checking. Fixture absence is represented explicitly, but does not remove tabletop geometry or the signed distance to a physical edge. When non-convex geometry matters, collision decomposition must preserve access to hollows and thin insertion regions; collision-aware decomposition provides one relevant approach~\cite{wei2022coacd}.
+
+Grasp candidates sample approach direction and wrist roll throughout $\SO$. A feasibility filter checks gripper clearance, aperture, contact quality under stated assumptions and arm reachability. Diversity-aware selection retains distinct valid transforms rather than multiple nearly identical high-scoring grasps. The main manipulation model uses rigid attachment after selection; grasp quality estimates are not treated as guarantees of physical grasp stability.
+
+The remaining exposed tool surface is partitioned into candidate contact patches. Disconnected patches are retained, allowing both ends of a held object to be useful. Patch features include local normals, thickness and geometry relative to the gripper. Candidate generation chooses a patch jointly with a primitive and its parameters. No rule branches on a tool name. A grasp that provides favorable leverage at one end may obstruct the other; full-tool swept collision checks resolve this tradeoff before model ranking.
+
+\subsection{A Shared Feedback-Executable Repertoire}
+% [original paragraph, revised 2026-11-17 for the implemented Phase 3.11 repertoire]
+% The repertoire contains repositioning, yaw adjustment, tabletop pivoting, low-fixture pivoting and table-edge flipping. Families specify contact mechanisms, not object categories. A table pivot can push an upper edge or acquire a lower surface with a thin patch. A fixture pivot first establishes a target--fixture contact, then applies a moment while monitoring whether the intended pivot persists. Parameters include contact location, approach direction, force target, rotational lead and termination bounds.
+The repertoire contains repositioning, yaw adjustment, tabletop pivoting, low-fixture pivoting, transport toward a reachable edge and table-edge flipping. Families specify contact mechanisms, not object categories. A table pivot can push an upper edge or acquire a lower surface with a thin patch. A fixture pivot first establishes a target--fixture contact, then applies a moment while monitoring whether the intended pivot persists. Yaw adjustment is also contact-closed: the commanded contact follows the measured rotation about the vertical through the center of mass and releases at a target angle, because a single open-loop push rarely removes a large residual yaw after a tip. Parameters include contact location, approach direction, force target, rotational lead and termination bounds.
+
+Each executor separates navigation, contact acquisition, manipulation, release and settling. After contact, progress follows measured object rotation rather than elapsed reference-trajectory time. Stalls pause advancement; contact loss triggers bounded reacquisition; excessive force or support slip triggers retreat or termination. Navigation consumes a shared budget that is not reset by switching candidates. These rules provide consistent physical semantics for both play labels and execution-time prediction.
+
+% [original paragraph, revised 2026-11-17 for the implemented Phase 3.11 repertoire]
+% Table-edge flipping is a sequence rather than an instantaneous rotation. The planner aligns the target with a reachable edge, transports it until a controlled portion overhangs, retracts the tool to clear the table, acquires contact from below, and rotates the target inward onto a new support face. It then releases, verifies settling and considers inward repositioning. Eligibility depends on target extent across the edge, height-to-footprint ratio, accessible overhang and tool clearance. A center-of-mass margin during transport is useful but insufficient to certify dynamic safety during the subsequent lift.
+Table-edge flipping is a sequence rather than an instantaneous rotation. The planner aligns the target with a reachable edge, transports it until a controlled portion overhangs, retracts the tool to clear the table, acquires contact from below, and rotates the target inward onto a new support face. Because the face that initially faces the table becomes the support after a quarter turn, the alignment step selects which face ends down; a flat target may continue to the opposite face. Alignment near the edge must not push toward it. The executor then releases, verifies settling and considers inward repositioning. Eligibility depends on target extent across the edge, height-to-footprint ratio, accessible overhang and tool clearance. A center-of-mass margin during transport is useful but insufficient to certify dynamic safety during the subsequent lift.
+
+After any tip, support and tool contact candidates are recomputed from the measured intermediate state. A second tip is not obtained by replaying the first action in the original frame. The planner may need another patch, a different pivot axis or renewed transport. Geometric support-face adjacency provides candidate intermediate orientations; physical execution determines whether an edge in that adjacency is attainable. An orientation difference of $180^\circ$ alone does not determine a feasible two-tip route.
+
+\subsection{Dual-Graph Play Collection}
+The physical-state graph $\mathcal G_s=(V_s,E_s)$ stores restorable states and executed short transitions. Each node retains its geometric context, root lineage and reset provenance. The primitive graph $\mathcal G_m$ aggregates transitions between support/contact regimes, with edges conditioned on primitive parameters and continuous geometric context. Contact labels can be obtained from simulation; empirical transition models are learned from executed edges. Discrete labels are not themselves a learned representation of all contact physics.
+
+Collection alternates short branches and temporally extended primitive executions. A global reset distribution mixes uniform archive sampling with state novelty, under-visited transitions and calibrated uncertainty:
+\begin{equation}
+ p(v)=\epsilon p_{\rm unif}(v)+(1-\epsilon)
+ \frac{\exp(q(v)/T)}{\sum_{u\in V_s}\exp(q(u)/T)}.
+\end{equation}
+Here $q$ combines normalized coverage and uncertainty priorities, $T$ controls concentration and $\epsilon>0$ preserves broad support. Priorities are bounded so that an irrecoverable or noisy state cannot absorb the budget. Macro-transition scarcity can favor a node whose immediate neighborhood is familiar but whose continuation to another support regime remains poorly observed.
+
+The archive retains all children, not just a locally best child. Roots include ordinary stable poses and validated fixture- or edge-proximal poses. Synthesized intermediate states, such as an edge-standing object, are labeled as privileged resets until an executed path connects them to ordinary starts. Their descendants remain in the same data split. Reset diversity provides access to informative boundaries but does not demonstrate that a deployed controller can reach them.
+
+An archive node is not merged solely because its contact label matches another node. Distances also consider pose, velocity, active patch and support geometry, with separate identities for different physical contexts. The macro graph can pool evidence across geometrically similar transitions while retaining links to their original continuous states. Its transition estimates may be obtained by marginalizing the macro model's contact predictions; a separate task-success model is unnecessary. Initially, observed transition counts provide a conservative proposal prior. As the physical model improves, uncertainty in its conditional transition estimates can guide further branching without turning an unobserved edge into an assumed capability.
+
+Successful transitions seed matched perturbations in contact position, loading and object pose. These perturbations expose the boundaries between sticking and sliding, contact acquisition and loss, or stable release and falling. Failures and non-motion are retained alongside successful rotations. Development-controller states add on-policy coverage, but test states and test goals never enter collection. Sampling targets physical transitions, not an evaluation-task success signal.
+
+Uniform and primitive-guided play are meaningful alternatives to graph guidance. All can share the same executors, parameter ranges and root opportunities. Uniform play samples within this declared action space; scripted play balances and sequences primitive families with parameter variation and random interactions. Graph guidance is useful only if its allocation of a fixed interaction budget adds information beyond these priors. Simulator steps spent on aborted branches and replay validation belong to that budget.
+
+\subsection{Geometry-Conditioned Dynamics at Two Timescales}
+An encoder $e(c,s_t)$ combines global shape with local tool--target--support geometry. A short history $h_t$ includes recent commands and contacts. The tick-level model predicts
+\begin{equation}
+ p_1(s_{t+1}\mid s_t,h_t,a_t,e(c,s_t)),
+\end{equation}
+while the macro model predicts
+\begin{equation}
+ p_2(s_{t+\tau},\tau,\chi\mid s_t,h_t,z,b_t,e(c,s_t)).
+\end{equation}
+Both are physical dynamics models. Neither consumes a task identifier or predicts task success. Macro conditioning includes executor semantics and stage; a change in those semantics requires compatible training data or a new model version.
+
+Training segments link every macro endpoint to its underlying tick trajectory. Supervision includes position, valid rotation, velocity, contacts, duration and termination. Intermediate descriptors include minimum support margin, contact losses and peak loading, so a safe-looking endpoint cannot hide an unsafe path. Interrupted primitives retain their actual endpoint and interruption label rather than being assigned the endpoint of a hypothetical complete action.
+
+A bootstrap ensemble represents model disagreement. Whole root lineages, rather than adjacent ticks, are the bootstrap and validation units. Calibration separates disagreement from variability observed under repeated physical execution. Where a contact boundary produces multiple possible support faces, a contact-conditioned mixture can represent separate endpoints; their Euclidean average would often be physically meaningless. The initial implementation should establish these semantics before increasing architecture complexity.
+
+Geometry alone does not determine contact dynamics. Mass distribution, friction and compliance must either be supplied as declared physical context, held fixed within a stated domain, or inferred imperfectly from interaction history. Randomizing these properties without representing their uncertainty would make identical geometric inputs support incompatible labels. Likewise, rotating an entire scene is a valid data augmentation only when gravity and support frames transform consistently; arbitrary rotation of point sets is not a physical invariance of tabletop manipulation.
+
+Physical losses are combined with contact and duration terms, with scales fixed on development data. Balanced transition batches prevent rare pivots from disappearing, while a replay mixture retains ordinary translation, yaw and stillness. A consistency diagnostic compares L2 endpoints with L1 predictions over the same executed command sequences. It is not a requirement that L2 imitate an inaccurate long L1 rollout: measured physical outcomes remain the target.
+
+Ranking can be trained only after the candidate set includes useful transitions. Same-root candidate executions provide matched labels for a separate ranking auxiliary, optionally using hindsight training goals. Such an auxiliary must be identified as goal-conditioned supervision; the base model remains goal-independent. A ranking gain on training candidates does not establish improved unseen-state dynamics or control.
+
+\subsection{Hierarchical Planning with a Local Baseline}
+At each decision, geometry and the primitive graph propose route families and continuous parameters. Waypoint inverse kinematics, workspace checks and full-tool swept collision reject infeasible actions. The shortlist preserves route-family diversity and a reserved set of strong local-controller proposals. This baseline anchor reduces the chance that a miscalibrated macro model removes every useful local action, but it does not ensure performance monotonicity.
+
+Macro search rolls out a bounded sequence of L2 transitions. Predicted duration is accumulated explicitly, and route endpoints become intermediate physical targets for local refinement. L1 checks near-term motion and contact risk rather than recursively simulating every tick of a long route. Search may retain preparation actions that temporarily increase final-goal error when the subsequent predicted contact transition justifies them.
+
+Each search branch carries a small set of physical-state hypotheses rather than a single averaged pose when the model predicts alternative contacts. Candidate entry conditions are checked for those hypotheses, and branch expansion stops when remaining time cannot cover acquisition, manipulation and settling. States with high uncertainty can retain a short, informative local action instead of committing to an uncertain long route. This bounded search is an approximation, not a completeness guarantee; its depth and candidate budget are part of the algorithm specification.
+
+For a route $\zeta$ with $K$ primitives, the planner minimizes a common physical objective,
+\begin{align}
+ J(\zeta;g)={}&\mathbb E\!\left[d_g(s_K)+
+ \sum_{j=0}^{K-1}\bigl(\lambda_t\tau_j+\lambda_r r_j\bigr)\right]
+ \nonumber\\
+ &+\lambda_u U(\zeta)+\lambda_c C(\zeta),
+\end{align}
+where $d_g$ is pose error, $r_j$ is path risk, $U$ represents calibrated predictive uncertainty and $C$ penalizes poorly supported continuations. Hard collision and force limits remain separate from soft costs. Continuation feasibility is recomputed geometrically at predicted intermediate states; a graph edge alone is insufficient. Uncertainty penalties must not automatically reject every unfamiliar pivot, which would defeat the expanded repertoire.
+
+For joint pose goals, planning first emphasizes orientation and support face, then refines yaw and position while preserving orientation. Hysteresis prevents rapid stage switching. Only the first bounded part of the selected route is executed. Measured contact, rotation and settling then update the state, and the planner regenerates candidates. Macro prediction therefore supports lookahead without committing the robot to an unobserved long open-loop motion.
+
+Episode limits are determined from initial task geometry and a common complexity rule. Repositioning can receive a shorter cap than a task requiring several support transitions. All compared controllers receive the same cap for a given scene, and navigation, recovery and settling consume it. A controller cannot extend its own deadline after failure. This separates the benefit of longer physical opportunity from the benefit of better planning.
+
+\subsection{Tool and Grasp Selection}
+When the held tool and grasp are fixed, the planner optimizes only executable contacts and actions. When selection is allowed, the same predicted physical cost can rank a finite feasible set of tool geometries, grasps and patches. Fixture choices can be included as an explicit additional decision. The candidate sets and selection budget must be declared, since searching more configurations can improve outcomes without improving the model.
+
+A category-specific selector may use development experience for a known target category; a general selector instead conditions on geometry and state. Neither may choose configurations from final-test outcomes. This distinction preserves the opportunistic setting while making deliberate tool selection a downstream use of the same dynamics, rather than a second task-specific success model.
+
+Selection is an outer optimization over available configurations, followed by receding-horizon control with the chosen configuration fixed. It must account for initialization and feasibility costs if those differ between candidates. In the already-held setting, unavailable grasps and tools are simply excluded rather than being treated as actions the robot can take without releasing the object. A single learned model can serve both settings, but their permissible decisions and practical costs remain different.

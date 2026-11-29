@@ -1,0 +1,270 @@
+{
+ "name": "modes",
+ "out": "results/phase_3_5/videos/modes",
+ "title": "modes",
+ "rule": "skill-event classes from the records' mode logs; successes first inside each class",
+ "style": "slimforce",
+ "panels": [
+  {
+   "title": "complete support \u2192 rotate \u2192 release \u2192 settle (no recovery)",
+   "episodes": [
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tete_id_rot_01",
+     "label": "complete: knife :g0 \u00b7 wall \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tetr_none_pose_13",
+     "label": "complete: adjustable wrench :g0 \u00b7 none \u00b7 repose face \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tetr_ood_rot_29",
+     "label": "complete: banana :g0 \u00b7 block \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_trte_ood_pose_28",
+     "label": "complete: scissors :g0 \u00b7 step \u00b7 repose yaw \u00b7 success"
+    }
+   ]
+  },
+  {
+   "title": "complete support \u2192 rotate \u2192 release \u2192 settle (no recovery)",
+   "episodes": [
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tete_none_rot_05",
+     "label": "complete: b toy airplane :g0 \u00b7 none \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tetr_none_rot_19",
+     "label": "complete: sugar box :g0 \u00b7 none \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_trte_id_pose_03",
+     "label": "complete: scissors :g0 \u00b7 block \u00b7 repose face \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_trte_ood_rot_23",
+     "label": "complete: large clamp :g0 \u00b7 step \u00b7 reorie face \u00b7 success"
+    }
+   ]
+  },
+  {
+   "title": "complete support \u2192 rotate \u2192 release \u2192 settle (no recovery)",
+   "episodes": [
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tete_ood_rot_19",
+     "label": "complete: b toy airplane :g0 \u00b7 rail \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tetr_ood_rot_21",
+     "label": "complete: flat screwdriver :g0 \u00b7 wall \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_trte_id_rot_05",
+     "label": "complete: scissors :g0 \u00b7 step \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_trtr_none_rot_01",
+     "label": "complete: flat screwdriver :g0 \u00b7 none \u00b7 reorie face \u00b7 success"
+    }
+   ]
+  },
+  {
+   "title": "contact lost \u2192 recovered \u2192 release",
+   "episodes": [
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tetr_none_pose_18",
+     "label": "recovered: sugar box :g0 \u00b7 none \u00b7 repose yaw \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tete_id_pose_24",
+     "label": "recovered: b toy airplane :g0 \u00b7 step \u00b7 repose yaw \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tetr_id_pose_12",
+     "label": "recovered: tennis ball :g0 \u00b7 block \u00b7 repose yaw \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_trte_id_rot_04",
+     "label": "recovered: knife :g0 \u00b7 wall \u00b7 reorie yaw \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "contact lost \u2192 recovered \u2192 release",
+   "episodes": [
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tetr_none_rot_00",
+     "label": "recovered: tennis ball :g0 \u00b7 none \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tete_none_pose_08",
+     "label": "recovered: large clamp :g0 \u00b7 none \u00b7 repose yaw \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tetr_id_rot_17",
+     "label": "recovered: fork :g0 \u00b7 wall \u00b7 reorie face \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_trte_none_rot_01",
+     "label": "recovered: large clamp :g0 \u00b7 none \u00b7 reorie face \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "contact lost \u2192 recovered \u2192 release",
+   "episodes": [
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tetr_none_rot_25",
+     "label": "recovered: flat screwdriver :g0 \u00b7 none \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tetr_id_pose_07",
+     "label": "recovered: tuna fish can :g0 \u00b7 step \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_trte_id_pose_27",
+     "label": "recovered: large clamp :g0 \u00b7 step \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_trte_none_rot_10",
+     "label": "recovered: knife :g0 \u00b7 none \u00b7 reorie yaw \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "pivot slip / fall-back / abort (matched failure)",
+   "episodes": [
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tete_id_rot_15",
+     "label": "failed: large clamp :g0 \u00b7 wall \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tete_none_rot_07",
+     "label": "failed: scissors :g0 \u00b7 none \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tete_ood_rot_11",
+     "label": "failed: large clamp :g0 \u00b7 block \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tetr_id_rot_08",
+     "label": "failed: flat screwdriver :g0 \u00b7 step \u00b7 reorie yaw \u00b7 success"
+    }
+   ]
+  },
+  {
+   "title": "pivot slip / fall-back / abort (matched failure)",
+   "episodes": [
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tete_none_pose_01",
+     "label": "failed: baseball :g0 \u00b7 none \u00b7 repose face \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tete_none_rot_14",
+     "label": "failed: large clamp :g0 \u00b7 none \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tete_ood_rot_14",
+     "label": "failed: scissors :g0 \u00b7 wall \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tetr_id_rot_10",
+     "label": "failed: adjustable wrench :g0 \u00b7 block \u00b7 reorie yaw \u00b7 success"
+    }
+   ]
+  },
+  {
+   "title": "pivot slip / fall-back / abort (matched failure)",
+   "episodes": [
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tete_none_pose_04",
+     "label": "failed: scissors :g0 \u00b7 none \u00b7 repose yaw \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tete_ood_pose_00",
+     "label": "failed: baseball :g0 \u00b7 wall \u00b7 repose yaw \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tete_ood_rot_18",
+     "label": "failed: large clamp :g0 \u00b7 block \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "t35",
+     "id": "o_tetr_id_rot_14",
+     "label": "failed: sponge :g0 \u00b7 step \u00b7 reorie yaw \u00b7 success"
+    }
+   ]
+  }
+ ]
+}

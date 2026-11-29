@@ -1,0 +1,354 @@
+{
+ "name": "ov38hyb",
+ "mode": "compare",
+ "title": "overview 2x3",
+ "rule": "Ours (Phase 3.8) \u2014 Phase 3.6 local MPC anchor + uncertainty-gated macro-model contact routes (hyb38) (hyb38); 2 x 3 overview: columns reorientation / reposition / repose; top row clean, bottom row the same episode with simulated effector and fixture force readouts; per column 4 successes then 2 failures in sha256(id:38ov) order dealt round robin over fixture type; curated, never a rate",
+ "n_slots": 6,
+ "per_slot": 6,
+ "cols": 3,
+ "slot_ticks": [
+  366,
+  435,
+  281,
+  253,
+  601,
+  601
+ ],
+ "encoded_s": 256.1,
+ "playback": "1.0x (original simulation speed)",
+ "separator_s": 0.4,
+ "columns": [
+  {
+   "title": "reorientation \u2014 clean",
+   "set": "dev38",
+   "ctrl": "hyb38"
+  },
+  {
+   "title": "reposition \u2014 clean",
+   "set": "dev38",
+   "ctrl": "hyb38"
+  },
+  {
+   "title": "repose \u2014 clean",
+   "set": "dev38",
+   "ctrl": "hyb38"
+  },
+  {
+   "title": "reorientation \u2014 contact-annotated",
+   "set": "dev38",
+   "ctrl": "hyb38"
+  },
+  {
+   "title": "reposition \u2014 contact-annotated",
+   "set": "dev38",
+   "ctrl": "hyb38"
+  },
+  {
+   "title": "repose \u2014 contact-annotated",
+   "set": "dev38",
+   "ctrl": "hyb38"
+  }
+ ],
+ "rows": [
+  [
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_tetr_ood_rot_08",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_tetr_ood_rot_08.json",
+    "style": "clean",
+    "label": "clean: spoon :g0 \u00b7 low block 2 mm \u00b7 reorie yaw \u00b7 success"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_trte_ood_pos_06",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_trte_ood_pos_06.json",
+    "style": "clean",
+    "label": "clean: baseball :g0 \u00b7 low block 8 mm \u00b7 reposi pos \u00b7 success"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_tete_ood_pose_26",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_tete_ood_pose_26.json",
+    "style": "clean",
+    "label": "clean: toy airplane :g0 \u00b7 low block 8 mm \u00b7 repose yaw \u00b7 success"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_tetr_ood_rot_08",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_tetr_ood_rot_08.json",
+    "style": "slimforce",
+    "label": "contact forces: spoon :g0 \u00b7 low block 2 mm \u00b7 reorie yaw \u00b7 success"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_trte_ood_pos_06",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_trte_ood_pos_06.json",
+    "style": "slimforce",
+    "label": "contact forces: baseball :g0 \u00b7 low block 8 mm \u00b7 reposi pos \u00b7 success"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_tete_ood_pose_26",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_tete_ood_pose_26.json",
+    "style": "slimforce",
+    "label": "contact forces: toy airplane :g0 \u00b7 low block 8 mm \u00b7 repose yaw \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_trtr_id_rot_02",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_id_rot_02.json",
+    "style": "clean",
+    "label": "clean: adjustable wrench :g0 \u00b7 low rail 8 mm \u00b7 reorie yaw \u00b7 success"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_tete_id_pos_26",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_tete_id_pos_26.json",
+    "style": "clean",
+    "label": "clean: knife :g0 \u00b7 low rail 8 mm \u00b7 reposi pos \u00b7 success"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_trtr_ood_pose_00",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_ood_pose_00.json",
+    "style": "clean",
+    "label": "clean: tennis ball :g0 \u00b7 low rail 2 mm \u00b7 repose yaw \u00b7 success"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_trtr_id_rot_02",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_id_rot_02.json",
+    "style": "slimforce",
+    "label": "contact forces: adjustable wrench :g0 \u00b7 low rail 8 mm \u00b7 reorie yaw \u00b7 success"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_tete_id_pos_26",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_tete_id_pos_26.json",
+    "style": "slimforce",
+    "label": "contact forces: knife :g0 \u00b7 low rail 8 mm \u00b7 reposi pos \u00b7 success"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_trtr_ood_pose_00",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_ood_pose_00.json",
+    "style": "slimforce",
+    "label": "contact forces: tennis ball :g0 \u00b7 low rail 2 mm \u00b7 repose yaw \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_trte_id_rot_23",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_trte_id_rot_23.json",
+    "style": "clean",
+    "label": "clean: large clamp :g0 \u00b7 low step 10 mm \u00b7 reorie face \u00b7 success"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_trte_id_pos_16",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_trte_id_pos_16.json",
+    "style": "clean",
+    "label": "clean: toy airplane :g0 \u00b7 low step 2 mm \u00b7 reposi pos \u00b7 success"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_tete_ood_pose_06",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_tete_ood_pose_06.json",
+    "style": "clean",
+    "label": "clean: knife :g0 \u00b7 low step 8 mm \u00b7 repose yaw \u00b7 success"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_trte_id_rot_23",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_trte_id_rot_23.json",
+    "style": "slimforce",
+    "label": "contact forces: large clamp :g0 \u00b7 low step 10 mm \u00b7 reorie face \u00b7 success"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_trte_id_pos_16",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_trte_id_pos_16.json",
+    "style": "slimforce",
+    "label": "contact forces: toy airplane :g0 \u00b7 low step 2 mm \u00b7 reposi pos \u00b7 success"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_tete_ood_pose_06",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_tete_ood_pose_06.json",
+    "style": "slimforce",
+    "label": "contact forces: knife :g0 \u00b7 low step 8 mm \u00b7 repose yaw \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_tete_id_rot_01",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_tete_id_rot_01.json",
+    "style": "clean",
+    "label": "clean: scissors :g0 \u00b7 low wall 5 mm \u00b7 reorie face \u00b7 success"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_trte_id_pos_27",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_trte_id_pos_27.json",
+    "style": "clean",
+    "label": "clean: scissors :g0 \u00b7 low wall 10 mm \u00b7 reposi pos \u00b7 success"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_trtr_id_pose_08",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_id_pose_08.json",
+    "style": "clean",
+    "label": "clean: sugar box :g0 \u00b7 low wall 2 mm \u00b7 repose yaw \u00b7 success"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_tete_id_rot_01",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_tete_id_rot_01.json",
+    "style": "slimforce",
+    "label": "contact forces: scissors :g0 \u00b7 low wall 5 mm \u00b7 reorie face \u00b7 success"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_trte_id_pos_27",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_trte_id_pos_27.json",
+    "style": "slimforce",
+    "label": "contact forces: scissors :g0 \u00b7 low wall 10 mm \u00b7 reposi pos \u00b7 success"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_trtr_id_pose_08",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_id_pose_08.json",
+    "style": "slimforce",
+    "label": "contact forces: sugar box :g0 \u00b7 low wall 2 mm \u00b7 repose yaw \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_tetr_id_rot_29",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_tetr_id_rot_29.json",
+    "style": "clean",
+    "label": "clean: sponge :g0 \u00b7 low block 5 mm \u00b7 reorie face \u00b7 failure"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_trtr_ood_pos_10",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_ood_pos_10.json",
+    "style": "clean",
+    "label": "clean: tomato soup can :g0 \u00b7 low step 8 mm \u00b7 reposi pos \u00b7 failure"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_tetr_ood_pose_16",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_tetr_ood_pose_16.json",
+    "style": "clean",
+    "label": "clean: fork :g0 \u00b7 low block 2 mm \u00b7 repose yaw \u00b7 failure"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_tetr_id_rot_29",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_tetr_id_rot_29.json",
+    "style": "slimforce",
+    "label": "contact forces: sponge :g0 \u00b7 low block 5 mm \u00b7 reorie face \u00b7 failure"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_trtr_ood_pos_10",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_ood_pos_10.json",
+    "style": "slimforce",
+    "label": "contact forces: tomato soup can :g0 \u00b7 low step 8 mm \u00b7 reposi pos \u00b7 failure"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_tetr_ood_pose_16",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_tetr_ood_pose_16.json",
+    "style": "slimforce",
+    "label": "contact forces: fork :g0 \u00b7 low block 2 mm \u00b7 repose yaw \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_tetr_ood_rot_03",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_tetr_ood_rot_03.json",
+    "style": "clean",
+    "label": "clean: tennis ball :g0 \u00b7 low rail 10 mm \u00b7 reorie face \u00b7 failure"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_tetr_id_pos_11",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_tetr_id_pos_11.json",
+    "style": "clean",
+    "label": "clean: tomato soup can :g0 \u00b7 low wall 10 mm \u00b7 reposi pos \u00b7 failure"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_tetr_ood_pose_01",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_tetr_ood_pose_01.json",
+    "style": "clean",
+    "label": "clean: flat screwdriver :g0 \u00b7 low rail 5 mm \u00b7 repose face \u00b7 failure"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_tetr_ood_rot_03",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_tetr_ood_rot_03.json",
+    "style": "slimforce",
+    "label": "contact forces: tennis ball :g0 \u00b7 low rail 10 mm \u00b7 reorie face \u00b7 failure"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_tetr_id_pos_11",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_tetr_id_pos_11.json",
+    "style": "slimforce",
+    "label": "contact forces: tomato soup can :g0 \u00b7 low wall 10 mm \u00b7 reposi pos \u00b7 failure"
+   },
+   {
+    "set": "dev38",
+    "ctrl": "hyb38",
+    "id": "c38_tetr_ood_pose_01",
+    "rec": "results/phase_3_8/eval/dev/hyb38/c38_tetr_ood_pose_01.json",
+    "style": "slimforce",
+    "label": "contact forces: flat screwdriver :g0 \u00b7 low rail 5 mm \u00b7 repose face \u00b7 failure"
+   }
+  ]
+ ]
+}

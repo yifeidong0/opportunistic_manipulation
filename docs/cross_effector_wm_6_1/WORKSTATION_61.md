@@ -12,7 +12,7 @@ merged at the end.
 |---|---|---|
 | Cells | all 603 training cells | all 603 training cells |
 | Root ids | from 10000 | from **50000** (disjoint: a root's scene, start, fixture, physics and seeds are a pure function of (cell, task, root), so equal ids would duplicate data) |
-| Target per cell | 500 | **3 000** (D26; was 1 500) |
+| Target per cell | 500 | **3 000** (DW2; was 1 500) |
 | Workers | 18 | **25** |
 | Model checks (training + MPC test) | yes (GPU loop) | **no** -- collection only |
 
@@ -36,6 +36,18 @@ loop `bdex-p61_stats`. Object decompositions are in the branch (results/object_d
 **Known issue (yif-aloe, 2026-11-28):** the smoke test segfaulted in `sapien.Device("cpu")` because the Vulkan loader enumerated every
 installed ICD (Intel/Radeon/lavapipe plus NVIDIA) and one of them crashed. Fix, scoped to the env (workers run `conda activate opman`):
 `conda env config vars set -n opman VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json`, then rerun the setup script.
+
+## Updating to a newer collection policy (both machines)
+
+After the 11-29 merge the collection policy is v3 (DECISIONS_61 DW1 + DW4; COLLECTION_V2_61.md, COLLECTION_V3_61.md): low fixtures (rail10,
+rail15, step8, ledge15), size classes from the smallest planar width, `--contact3` in the teacher (collect61 TEACH). The laptop's own D26
+size-aware source fields in control.json (`sources_large`, `sources_small`, `p_face_fixture`) are no longer read. To update a running machine:
+```bash
+git pull
+python3 -c "import json,os;p='results/phase_6_1/control.json';c=json.load(open(p));c['sources']=dict(teacher=0.15,fixture=0.30,edge=0.30,coverage=0.25);json.dump(c,open(p+'.tmp','w'),indent=1);os.replace(p+'.tmp',p)"
+bash scripts/v61/orch61.sh stop; P61_ROOT_BASE=<its base> P61_MAX_LAYER=<its cap> bash scripts/v61/orch61.sh start
+```
+New workers use the new code; running ones finish with the old code (roots are labelled by phase61.variant.collection_version).
 
 ## Monitoring (Claude Code on this machine: run this checklist every 30 min; no questions to the user, fix and relaunch)
 
@@ -158,7 +170,7 @@ valid goal of each group are scored), 48-decision budget, plus the privileged si
 routes use 4 units with 25 collection workers; collection returns to 29 at the end.
 Resume: `bash scripts/guard/launch.sh p61_run4 1G --env opman -- bash scripts/v61/run4_61.sh` (skips finished models and trials).
 
-## Collection v3 (2026-11-29 11:15; DECISIONS_61 D28, COLLECTION_V3_61.md)
+## Collection v3 (2026-11-29 11:15; DECISIONS_61 DW4, COLLECTION_V3_61.md)
 
 Workstation collection switched to the v3 candidate generator at 11:15 (collect61 TEACH `--contact3`; orchestrator restarted, 603 cells:
 the 30 low-yield cells re-enabled, previous list in results/phase_6_1/inactive_v2.json). The four-model comparison continues with the v2

@@ -1,0 +1,153 @@
+{
+ "cols": 3,
+ "cap": 600,
+ "slot_caps": [
+  900,
+  450,
+  900,
+  450,
+  1500,
+  600
+ ],
+ "speed": 1.0,
+ "slots": [
+  [
+   {
+    "rec": "results/phase_3_11b/eval/ours_x0p01/f311_id_id_rot_05.json",
+    "manifest": "p36",
+    "style": "slimforce",
+    "cap": 900,
+    "label": "WM data ×0.01 (874 ticks) · 008_pudding_box · single transition · in-domain tool and object · success"
+   },
+   {
+    "rec": "results/phase_3_11b/eval/ours_x1/f311_id_id_rot_05.json",
+    "manifest": "p36",
+    "style": "slimforce",
+    "cap": 900,
+    "label": "WM data ×1 (69.6k ticks) · 008_pudding_box · single transition · in-domain tool and object · success"
+   },
+   {
+    "rec": "results/phase_3_11b/eval/ours_x100/f311_id_id_rot_05.json",
+    "manifest": "p36",
+    "style": "slimforce",
+    "cap": 900,
+    "label": "WM data ×100 (7.18 M ticks) · 008_pudding_box · single transition · in-domain tool and object · success"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_3_11b/eval/ours_x0p01/f311_id_id_rot_16.json",
+    "manifest": "p36",
+    "style": "slimforce",
+    "cap": 450,
+    "label": "WM data ×0.01 (874 ticks) · 009_gelatin_box · yaw only · in-domain tool and object · success"
+   },
+   {
+    "rec": "results/phase_3_11b/eval/ours_x1/f311_id_id_rot_16.json",
+    "manifest": "p36",
+    "style": "slimforce",
+    "cap": 450,
+    "label": "WM data ×1 (69.6k ticks) · 009_gelatin_box · yaw only · in-domain tool and object · success"
+   },
+   {
+    "rec": "results/phase_3_11b/eval/ours_x100/f311_id_id_rot_16.json",
+    "manifest": "p36",
+    "style": "slimforce",
+    "cap": 450,
+    "label": "WM data ×100 (7.18 M ticks) · 009_gelatin_box · yaw only · in-domain tool and object · success"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_3_11b/eval/ours_x0p01/f311_inst_target_id_rot_09.json",
+    "manifest": "p36",
+    "style": "slimforce",
+    "cap": 900,
+    "label": "WM data ×0.01 (874 ticks) · Whey_Protein_Chocolate · single transition · unseen instance · success"
+   },
+   {
+    "rec": "results/phase_3_11b/eval/ours_x1/f311_inst_target_id_rot_09.json",
+    "manifest": "p36",
+    "style": "slimforce",
+    "cap": 900,
+    "label": "WM data ×1 (69.6k ticks) · Whey_Protein_Chocolate · single transition · unseen instance · success"
+   },
+   {
+    "rec": "results/phase_3_11b/eval/ours_x100/f311_inst_target_id_rot_09.json",
+    "manifest": "p36",
+    "style": "slimforce",
+    "cap": 900,
+    "label": "WM data ×100 (7.18 M ticks) · Whey_Protein_Chocolate · single transition · unseen instance · failure"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_3_11b/eval/ours_x0p01/f311_inst_both_none_rot_00.json",
+    "manifest": "p36",
+    "style": "slimforce",
+    "cap": 450,
+    "label": "WM data ×0.01 (874 ticks) · Markings_Letter_Holder · yaw only · unseen instance · success"
+   },
+   {
+    "rec": "results/phase_3_11b/eval/ours_x1/f311_inst_both_none_rot_00.json",
+    "manifest": "p36",
+    "style": "slimforce",
+    "cap": 450,
+    "label": "WM data ×1 (69.6k ticks) · Markings_Letter_Holder · yaw only · unseen instance · success"
+   },
+   {
+    "rec": "results/phase_3_11b/eval/ours_x100/f311_inst_both_none_rot_00.json",
+    "manifest": "p36",
+    "style": "slimforce",
+    "cap": 450,
+    "label": "WM data ×100 (7.18 M ticks) · Markings_Letter_Holder · yaw only · unseen instance · success"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_3_11b/eval/ours_x0p01/f311_cat_target_id_rot_01.json",
+    "manifest": "p36",
+    "style": "slimforce",
+    "cap": 1500,
+    "label": "WM data ×0.01 (874 ticks) · 3D_Dollhouse_Swing · multi transition · unseen category · failure"
+   },
+   {
+    "rec": "results/phase_3_11b/eval/ours_x1/f311_cat_target_id_rot_01.json",
+    "manifest": "p36",
+    "style": "slimforce",
+    "cap": 1500,
+    "label": "WM data ×1 (69.6k ticks) · 3D_Dollhouse_Swing · multi transition · unseen category · failure"
+   },
+   {
+    "rec": "results/phase_3_11b/eval/ours_x100/f311_cat_target_id_rot_01.json",
+    "manifest": "p36",
+    "style": "slimforce",
+    "cap": 1500,
+    "label": "WM data ×100 (7.18 M ticks) · 3D_Dollhouse_Swing · multi transition · unseen category · failure"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_3_11b/eval/ours_x0p01/f311_cat_both_id_pose_00.json",
+    "manifest": "p36",
+    "style": "slimforce",
+    "cap": 600,
+    "label": "WM data ×0.01 (874 ticks) · Granimals_20_Wooden_AB · repose yaw · unseen category · success"
+   },
+   {
+    "rec": "results/phase_3_11b/eval/ours_x1/f311_cat_both_id_pose_00.json",
+    "manifest": "p36",
+    "style": "slimforce",
+    "cap": 600,
+    "label": "WM data ×1 (69.6k ticks) · Granimals_20_Wooden_AB · repose yaw · unseen category · success"
+   },
+   {
+    "rec": "results/phase_3_11b/eval/ours_x100/f311_cat_both_id_pose_00.json",
+    "manifest": "p36",
+    "style": "slimforce",
+    "cap": 600,
+    "label": "WM data ×100 (7.18 M ticks) · Granimals_20_Wooden_AB · repose yaw · unseen category · success"
+   }
+  ]
+ ]
+}

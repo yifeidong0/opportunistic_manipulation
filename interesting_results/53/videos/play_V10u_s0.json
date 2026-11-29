@@ -1,0 +1,4741 @@
+{
+ "speed": 16.0,
+ "runs": [
+  {
+   "run": "results/phase_5_3/runs/confirm/V10u_s0",
+   "arm": "V10u",
+   "seed": 0,
+   "transitions": 675
+  }
+ ],
+ "segments": [
+  {
+   "transition": "tOurs52s0-000000",
+   "video_s": 0.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000001",
+   "video_s": 0.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000002",
+   "video_s": 0.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000003",
+   "video_s": 1.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000005",
+   "video_s": 1.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000006",
+   "video_s": 2.4,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:tcp_out_of_workspace"
+  },
+  {
+   "transition": "tOurs52s0-000007",
+   "video_s": 2.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000008",
+   "video_s": 3.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000009",
+   "video_s": 3.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000010",
+   "video_s": 4.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000011",
+   "video_s": 4.5,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:push_no_contact"
+  },
+  {
+   "transition": "tOurs52s0-000012",
+   "video_s": 5.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000013",
+   "video_s": 6.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000014",
+   "video_s": 6.6,
+   "route": null,
+   "stage": null,
+   "outcome": "handoff:seated"
+  },
+  {
+   "transition": "tOurs52s0-000015",
+   "video_s": 7.0,
+   "route": null,
+   "stage": null,
+   "outcome": "handoff:seated"
+  },
+  {
+   "transition": "tOurs52s0-000016",
+   "video_s": 7.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000017",
+   "video_s": 8.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000018",
+   "video_s": 10.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000021",
+   "video_s": 10.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000022",
+   "video_s": 11.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000023",
+   "video_s": 11.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000024",
+   "video_s": 11.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000026",
+   "video_s": 12.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000027",
+   "video_s": 12.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000028",
+   "video_s": 13.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000029",
+   "video_s": 13.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000030",
+   "video_s": 13.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000031",
+   "video_s": 15.2,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:align_no_pose"
+  },
+  {
+   "transition": "tOurs52s0-000032",
+   "video_s": 15.9,
+   "route": null,
+   "stage": null,
+   "outcome": "handoff:seat_no_support"
+  },
+  {
+   "transition": "tOurs52s0-000033",
+   "video_s": 16.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000035",
+   "video_s": 16.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000036",
+   "video_s": 17.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000037",
+   "video_s": 18.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000038",
+   "video_s": 19.4,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:align_no_contact"
+  },
+  {
+   "transition": "tOurs52s0-000039",
+   "video_s": 20.2,
+   "route": null,
+   "stage": null,
+   "outcome": "handoff:seat_no_support"
+  },
+  {
+   "transition": "tOurs52s0-000040",
+   "video_s": 20.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000041",
+   "video_s": 21.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000042",
+   "video_s": 23.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000043",
+   "video_s": 23.7,
+   "route": null,
+   "stage": null,
+   "outcome": "handoff:seated"
+  },
+  {
+   "transition": "tOurs52s0-000044",
+   "video_s": 24.1,
+   "route": null,
+   "stage": null,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000045",
+   "video_s": 24.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000046",
+   "video_s": 25.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000047",
+   "video_s": 25.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000048",
+   "video_s": 26.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000049",
+   "video_s": 26.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000050",
+   "video_s": 27.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000051",
+   "video_s": 28.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000052",
+   "video_s": 28.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000053",
+   "video_s": 29.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000054",
+   "video_s": 29.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000056",
+   "video_s": 30.1,
+   "route": null,
+   "stage": null,
+   "outcome": "handoff:seated"
+  },
+  {
+   "transition": "tOurs52s0-000057",
+   "video_s": 30.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000059",
+   "video_s": 31.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000060",
+   "video_s": 31.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000061",
+   "video_s": 32.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000062",
+   "video_s": 32.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000063",
+   "video_s": 33.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000064",
+   "video_s": 33.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000065",
+   "video_s": 34.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000066",
+   "video_s": 35.0,
+   "route": null,
+   "stage": null,
+   "outcome": "lost:lost_contact"
+  },
+  {
+   "transition": "tOurs52s0-000072",
+   "video_s": 35.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000073",
+   "video_s": 36.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000074",
+   "video_s": 36.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "aborted:nav_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000075",
+   "video_s": 37.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000076",
+   "video_s": 37.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000077",
+   "video_s": 38.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000079",
+   "video_s": 38.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000080",
+   "video_s": 39.1,
+   "route": null,
+   "stage": null,
+   "outcome": "handoff:seat_no_support"
+  },
+  {
+   "transition": "tOurs52s0-000081",
+   "video_s": 39.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000082",
+   "video_s": 40.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000084",
+   "video_s": 40.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000085",
+   "video_s": 41.3,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000086",
+   "video_s": 41.9,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000091",
+   "video_s": 42.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000092",
+   "video_s": 43.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000093",
+   "video_s": 43.5,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:align_aborted"
+  },
+  {
+   "transition": "tOurs52s0-000094",
+   "video_s": 44.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000095",
+   "video_s": 44.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000096",
+   "video_s": 45.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000097",
+   "video_s": 45.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000099",
+   "video_s": 46.1,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000100",
+   "video_s": 47.1,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000101",
+   "video_s": 48.2,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000104",
+   "video_s": 48.9,
+   "route": "table",
+   "stage": 1,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000105",
+   "video_s": 49.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000106",
+   "video_s": 49.9,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000110",
+   "video_s": 50.3,
+   "route": null,
+   "stage": null,
+   "outcome": "handoff:seated"
+  },
+  {
+   "transition": "tOurs52s0-000111",
+   "video_s": 50.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000112",
+   "video_s": 51.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000113",
+   "video_s": 52.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000114",
+   "video_s": 53.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000115",
+   "video_s": 53.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000116",
+   "video_s": 54.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000117",
+   "video_s": 54.7,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:after_align:too_small_for_overhang"
+  },
+  {
+   "transition": "tOurs52s0-000118",
+   "video_s": 56.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000119",
+   "video_s": 56.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000120",
+   "video_s": 56.9,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000121",
+   "video_s": 57.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000122",
+   "video_s": 57.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000123",
+   "video_s": 58.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000124",
+   "video_s": 58.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000125",
+   "video_s": 59.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000126",
+   "video_s": 59.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000127",
+   "video_s": 60.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000128",
+   "video_s": 60.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000129",
+   "video_s": 61.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000131",
+   "video_s": 61.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000132",
+   "video_s": 62.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000133",
+   "video_s": 62.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000135",
+   "video_s": 63.3,
+   "route": "table",
+   "stage": 1,
+   "outcome": "aborted:nav_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000136",
+   "video_s": 63.8,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000137",
+   "video_s": 64.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000139",
+   "video_s": 65.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000140",
+   "video_s": 65.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000141",
+   "video_s": 66.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000142",
+   "video_s": 66.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000143",
+   "video_s": 66.9,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000144",
+   "video_s": 67.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000145",
+   "video_s": 68.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000146",
+   "video_s": 68.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000147",
+   "video_s": 69.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000148",
+   "video_s": 69.4,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:tcp_out_of_workspace"
+  },
+  {
+   "transition": "tOurs52s0-000149",
+   "video_s": 69.8,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000150",
+   "video_s": 70.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000151",
+   "video_s": 70.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000152",
+   "video_s": 71.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000153",
+   "video_s": 71.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000154",
+   "video_s": 72.0,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:push_aborted"
+  },
+  {
+   "transition": "tOurs52s0-000155",
+   "video_s": 73.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000156",
+   "video_s": 73.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000157",
+   "video_s": 74.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000158",
+   "video_s": 74.8,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000159",
+   "video_s": 75.2,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000160",
+   "video_s": 75.7,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000161",
+   "video_s": 76.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "timeout:settle_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000162",
+   "video_s": 76.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000163",
+   "video_s": 77.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000164",
+   "video_s": 77.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000165",
+   "video_s": 79.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000166",
+   "video_s": 80.0,
+   "route": null,
+   "stage": null,
+   "outcome": "handoff:seated"
+  },
+  {
+   "transition": "tOurs52s0-000167",
+   "video_s": 80.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000168",
+   "video_s": 81.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000169",
+   "video_s": 81.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000170",
+   "video_s": 82.0,
+   "route": null,
+   "stage": null,
+   "outcome": "timeout:max_ticks"
+  },
+  {
+   "transition": "tOurs52s0-000171",
+   "video_s": 85.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000172",
+   "video_s": 85.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000173",
+   "video_s": 86.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000174",
+   "video_s": 86.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000175",
+   "video_s": 87.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000176",
+   "video_s": 87.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "timeout:settle_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000177",
+   "video_s": 88.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000178",
+   "video_s": 88.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000179",
+   "video_s": 89.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000180",
+   "video_s": 90.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000181",
+   "video_s": 90.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000182",
+   "video_s": 90.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000183",
+   "video_s": 91.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000184",
+   "video_s": 92.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000185",
+   "video_s": 92.6,
+   "route": null,
+   "stage": null,
+   "outcome": "handoff:seated"
+  },
+  {
+   "transition": "tOurs52s0-000186",
+   "video_s": 93.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000187",
+   "video_s": 93.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000188",
+   "video_s": 94.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000189",
+   "video_s": 94.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000190",
+   "video_s": 95.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000191",
+   "video_s": 95.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000192",
+   "video_s": 96.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000193",
+   "video_s": 96.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000194",
+   "video_s": 97.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000195",
+   "video_s": 97.6,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:nav_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000196",
+   "video_s": 98.1,
+   "route": null,
+   "stage": null,
+   "outcome": "handoff:seat_no_support"
+  },
+  {
+   "transition": "tOurs52s0-000197",
+   "video_s": 98.7,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:push_no_contact"
+  },
+  {
+   "transition": "tOurs52s0-000198",
+   "video_s": 100.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000199",
+   "video_s": 100.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000200",
+   "video_s": 101.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000201",
+   "video_s": 101.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000202",
+   "video_s": 102.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000203",
+   "video_s": 104.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000204",
+   "video_s": 104.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000205",
+   "video_s": 106.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000206",
+   "video_s": 106.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000207",
+   "video_s": 107.3,
+   "route": "table",
+   "stage": 1,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000208",
+   "video_s": 107.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000209",
+   "video_s": 108.4,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:nav_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000210",
+   "video_s": 108.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000211",
+   "video_s": 109.4,
+   "route": null,
+   "stage": null,
+   "outcome": "handoff:seated"
+  },
+  {
+   "transition": "tOurs52s0-000212",
+   "video_s": 110.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000213",
+   "video_s": 110.5,
+   "route": null,
+   "stage": null,
+   "outcome": "handoff:seat_no_support"
+  },
+  {
+   "transition": "tOurs52s0-000214",
+   "video_s": 111.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000215",
+   "video_s": 111.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000216",
+   "video_s": 111.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000217",
+   "video_s": 112.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000218",
+   "video_s": 113.0,
+   "route": null,
+   "stage": null,
+   "outcome": "handoff:seated"
+  },
+  {
+   "transition": "tOurs52s0-000219",
+   "video_s": 113.3,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000220",
+   "video_s": 113.8,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000221",
+   "video_s": 114.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000222",
+   "video_s": 115.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000223",
+   "video_s": 115.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000224",
+   "video_s": 116.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000225",
+   "video_s": 116.8,
+   "route": null,
+   "stage": null,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000226",
+   "video_s": 117.3,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tOurs52s0-000227",
+   "video_s": 118.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000228",
+   "video_s": 118.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000229",
+   "video_s": 119.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000230",
+   "video_s": 119.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000231",
+   "video_s": 120.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000232",
+   "video_s": 120.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000233",
+   "video_s": 121.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000234",
+   "video_s": 121.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000235",
+   "video_s": 122.1,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:align_aborted"
+  },
+  {
+   "transition": "tOurs52s0-000236",
+   "video_s": 122.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000237",
+   "video_s": 123.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000238",
+   "video_s": 123.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000239",
+   "video_s": 124.3,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000240",
+   "video_s": 124.8,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000241",
+   "video_s": 125.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000242",
+   "video_s": 125.9,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000243",
+   "video_s": 126.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000244",
+   "video_s": 127.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000245",
+   "video_s": 127.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000246",
+   "video_s": 128.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000247",
+   "video_s": 128.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000248",
+   "video_s": 129.2,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000249",
+   "video_s": 129.7,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000250",
+   "video_s": 130.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000251",
+   "video_s": 130.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000252",
+   "video_s": 131.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "aborted:nav_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000253",
+   "video_s": 131.8,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000254",
+   "video_s": 132.3,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000255",
+   "video_s": 132.8,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000256",
+   "video_s": 133.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000257",
+   "video_s": 133.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000258",
+   "video_s": 134.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000259",
+   "video_s": 134.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000260",
+   "video_s": 135.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000261",
+   "video_s": 136.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000262",
+   "video_s": 137.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000263",
+   "video_s": 137.9,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000264",
+   "video_s": 138.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "timeout:settle_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000265",
+   "video_s": 139.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000266",
+   "video_s": 139.7,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000267",
+   "video_s": 140.4,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000268",
+   "video_s": 140.9,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000269",
+   "video_s": 141.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000270",
+   "video_s": 141.9,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000271",
+   "video_s": 142.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000272",
+   "video_s": 143.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000273",
+   "video_s": 143.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000274",
+   "video_s": 144.0,
+   "route": null,
+   "stage": null,
+   "outcome": "handoff:seat_no_support"
+  },
+  {
+   "transition": "tOurs52s0-000275",
+   "video_s": 144.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000276",
+   "video_s": 145.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000277",
+   "video_s": 145.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000278",
+   "video_s": 146.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000279",
+   "video_s": 147.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000280",
+   "video_s": 147.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000281",
+   "video_s": 148.0,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000282",
+   "video_s": 148.5,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000283",
+   "video_s": 148.9,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000284",
+   "video_s": 149.5,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000285",
+   "video_s": 150.0,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000286",
+   "video_s": 150.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000287",
+   "video_s": 151.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000288",
+   "video_s": 151.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000289",
+   "video_s": 152.0,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:edge_risk"
+  },
+  {
+   "transition": "tOurs52s0-000290",
+   "video_s": 152.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000291",
+   "video_s": 153.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000292",
+   "video_s": 154.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000293",
+   "video_s": 154.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000294",
+   "video_s": 155.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000295",
+   "video_s": 155.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000296",
+   "video_s": 156.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000297",
+   "video_s": 157.0,
+   "route": null,
+   "stage": null,
+   "outcome": "handoff:seat_no_support"
+  },
+  {
+   "transition": "tOurs52s0-000298",
+   "video_s": 157.4,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tOurs52s0-000299",
+   "video_s": 157.7,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tOurs52s0-000300",
+   "video_s": 158.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000301",
+   "video_s": 158.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000302",
+   "video_s": 159.0,
+   "route": null,
+   "stage": null,
+   "outcome": "handoff:seat_no_support"
+  },
+  {
+   "transition": "tOurs52s0-000303",
+   "video_s": 159.6,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:push_no_contact"
+  },
+  {
+   "transition": "tOurs52s0-000305",
+   "video_s": 160.9,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000306",
+   "video_s": 161.3,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000307",
+   "video_s": 161.8,
+   "route": "table",
+   "stage": 1,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000308",
+   "video_s": 162.3,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000309",
+   "video_s": 162.8,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000310",
+   "video_s": 163.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000311",
+   "video_s": 163.9,
+   "route": "table",
+   "stage": 1,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000312",
+   "video_s": 164.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000313",
+   "video_s": 164.9,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000314",
+   "video_s": 165.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000315",
+   "video_s": 165.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000316",
+   "video_s": 166.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000317",
+   "video_s": 167.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000318",
+   "video_s": 168.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000319",
+   "video_s": 168.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000320",
+   "video_s": 169.3,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000321",
+   "video_s": 169.8,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000322",
+   "video_s": 170.3,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000323",
+   "video_s": 170.8,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000324",
+   "video_s": 171.3,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:push_no_contact"
+  },
+  {
+   "transition": "tOurs52s0-000325",
+   "video_s": 173.3,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tOurs52s0-000326",
+   "video_s": 173.7,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tOurs52s0-000327",
+   "video_s": 174.1,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tOurs52s0-000328",
+   "video_s": 174.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tOurs52s0-000329",
+   "video_s": 175.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000330",
+   "video_s": 175.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000331",
+   "video_s": 176.0,
+   "route": null,
+   "stage": null,
+   "outcome": "handoff:seat_no_support"
+  },
+  {
+   "transition": "tOurs52s0-000332",
+   "video_s": 176.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000333",
+   "video_s": 178.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000334",
+   "video_s": 180.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000335",
+   "video_s": 180.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000336",
+   "video_s": 181.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000337",
+   "video_s": 181.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "timeout:settle_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000338",
+   "video_s": 182.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000339",
+   "video_s": 182.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000340",
+   "video_s": 183.3,
+   "route": null,
+   "stage": null,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000341",
+   "video_s": 183.8,
+   "route": null,
+   "stage": null,
+   "outcome": "lost:lost_contact"
+  },
+  {
+   "transition": "tOurs52s0-000342",
+   "video_s": 184.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000343",
+   "video_s": 184.8,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000344",
+   "video_s": 185.4,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000345",
+   "video_s": 186.0,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "timeout:settle_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000346",
+   "video_s": 186.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000347",
+   "video_s": 187.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000348",
+   "video_s": 187.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000349",
+   "video_s": 188.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000350",
+   "video_s": 188.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000351",
+   "video_s": 189.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000352",
+   "video_s": 189.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000353",
+   "video_s": 190.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000354",
+   "video_s": 190.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "timeout:settle_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000355",
+   "video_s": 191.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000356",
+   "video_s": 191.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000357",
+   "video_s": 192.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000358",
+   "video_s": 193.0,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:nav_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000359",
+   "video_s": 193.5,
+   "route": null,
+   "stage": null,
+   "outcome": "handoff:seat_no_support"
+  },
+  {
+   "transition": "tOurs52s0-000360",
+   "video_s": 194.0,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:push_no_contact"
+  },
+  {
+   "transition": "tOurs52s0-000361",
+   "video_s": 195.1,
+   "route": null,
+   "stage": null,
+   "outcome": "handoff:seat_no_support"
+  },
+  {
+   "transition": "tOurs52s0-000362",
+   "video_s": 195.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000363",
+   "video_s": 196.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000364",
+   "video_s": 196.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000365",
+   "video_s": 197.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000366",
+   "video_s": 197.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000367",
+   "video_s": 198.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000368",
+   "video_s": 198.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000369",
+   "video_s": 199.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000370",
+   "video_s": 200.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000371",
+   "video_s": 200.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000372",
+   "video_s": 201.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000373",
+   "video_s": 201.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "timeout:settle_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000374",
+   "video_s": 202.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000375",
+   "video_s": 202.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000376",
+   "video_s": 203.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000377",
+   "video_s": 203.6,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:lift_ik:opts=7,ws=4,ik=3"
+  },
+  {
+   "transition": "tOurs52s0-000378",
+   "video_s": 205.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000379",
+   "video_s": 205.8,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000380",
+   "video_s": 206.2,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000381",
+   "video_s": 206.6,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000382",
+   "video_s": 207.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000383",
+   "video_s": 207.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000384",
+   "video_s": 207.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000385",
+   "video_s": 208.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000386",
+   "video_s": 208.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000387",
+   "video_s": 209.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000388",
+   "video_s": 209.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000389",
+   "video_s": 210.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000390",
+   "video_s": 210.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000391",
+   "video_s": 211.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000392",
+   "video_s": 211.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000393",
+   "video_s": 211.9,
+   "route": "table",
+   "stage": 1,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tOurs52s0-000394",
+   "video_s": 212.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000395",
+   "video_s": 213.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000396",
+   "video_s": 213.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000397",
+   "video_s": 214.1,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:align_no_contact"
+  },
+  {
+   "transition": "tOurs52s0-000398",
+   "video_s": 214.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000399",
+   "video_s": 216.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000400",
+   "video_s": 216.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000401",
+   "video_s": 217.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000402",
+   "video_s": 218.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000403",
+   "video_s": 218.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000404",
+   "video_s": 219.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000405",
+   "video_s": 219.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000406",
+   "video_s": 220.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000407",
+   "video_s": 220.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000408",
+   "video_s": 221.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000409",
+   "video_s": 221.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000410",
+   "video_s": 222.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000411",
+   "video_s": 222.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000412",
+   "video_s": 223.1,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:push_no_contact"
+  },
+  {
+   "transition": "tOurs52s0-000413",
+   "video_s": 224.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000414",
+   "video_s": 225.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000415",
+   "video_s": 225.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000416",
+   "video_s": 226.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "aborted:nav_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000417",
+   "video_s": 226.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000418",
+   "video_s": 227.1,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000419",
+   "video_s": 227.9,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000420",
+   "video_s": 228.4,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000421",
+   "video_s": 228.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000422",
+   "video_s": 229.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000423",
+   "video_s": 230.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000424",
+   "video_s": 230.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000425",
+   "video_s": 231.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000426",
+   "video_s": 231.6,
+   "route": null,
+   "stage": null,
+   "outcome": "lost:lost_contact"
+  },
+  {
+   "transition": "tOurs52s0-000427",
+   "video_s": 232.1,
+   "route": null,
+   "stage": null,
+   "outcome": "timeout:max_ticks"
+  },
+  {
+   "transition": "tOurs52s0-000428",
+   "video_s": 235.2,
+   "route": null,
+   "stage": null,
+   "outcome": "lost:lost_contact"
+  },
+  {
+   "transition": "tOurs52s0-000429",
+   "video_s": 235.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000430",
+   "video_s": 236.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000431",
+   "video_s": 236.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000432",
+   "video_s": 237.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000433",
+   "video_s": 237.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000434",
+   "video_s": 238.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000435",
+   "video_s": 238.7,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:nav_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000436",
+   "video_s": 239.2,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tOurs52s0-000437",
+   "video_s": 239.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000438",
+   "video_s": 240.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000439",
+   "video_s": 240.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tOurs52s0-000440",
+   "video_s": 241.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000441",
+   "video_s": 242.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000442",
+   "video_s": 242.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000443",
+   "video_s": 243.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000444",
+   "video_s": 243.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000445",
+   "video_s": 244.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000446",
+   "video_s": 244.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000447",
+   "video_s": 245.2,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tOurs52s0-000448",
+   "video_s": 246.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000449",
+   "video_s": 246.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000450",
+   "video_s": 247.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000451",
+   "video_s": 247.6,
+   "route": null,
+   "stage": null,
+   "outcome": "handoff:seated"
+  },
+  {
+   "transition": "tOurs52s0-000452",
+   "video_s": 248.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000453",
+   "video_s": 248.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000454",
+   "video_s": 249.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000455",
+   "video_s": 249.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000456",
+   "video_s": 250.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000457",
+   "video_s": 250.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000458",
+   "video_s": 250.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000459",
+   "video_s": 251.3,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000460",
+   "video_s": 251.8,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000461",
+   "video_s": 252.3,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000462",
+   "video_s": 252.8,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000463",
+   "video_s": 253.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000464",
+   "video_s": 254.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000465",
+   "video_s": 254.6,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000466",
+   "video_s": 255.0,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000467",
+   "video_s": 255.4,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "aborted:nav_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000468",
+   "video_s": 256.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000469",
+   "video_s": 256.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000470",
+   "video_s": 257.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000471",
+   "video_s": 258.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000472",
+   "video_s": 259.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000473",
+   "video_s": 259.6,
+   "route": null,
+   "stage": null,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000474",
+   "video_s": 260.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000475",
+   "video_s": 260.7,
+   "route": null,
+   "stage": null,
+   "outcome": "handoff:seated"
+  },
+  {
+   "transition": "tOurs52s0-000476",
+   "video_s": 261.2,
+   "route": null,
+   "stage": null,
+   "outcome": "handoff:seated"
+  },
+  {
+   "transition": "tOurs52s0-000477",
+   "video_s": 261.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000478",
+   "video_s": 262.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "timeout:settle_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000479",
+   "video_s": 262.9,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000480",
+   "video_s": 263.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000481",
+   "video_s": 263.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000482",
+   "video_s": 264.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000483",
+   "video_s": 265.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000484",
+   "video_s": 265.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000485",
+   "video_s": 266.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000486",
+   "video_s": 266.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000487",
+   "video_s": 267.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000488",
+   "video_s": 267.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000489",
+   "video_s": 268.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000490",
+   "video_s": 268.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000491",
+   "video_s": 269.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000492",
+   "video_s": 270.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000493",
+   "video_s": 270.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000494",
+   "video_s": 271.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000495",
+   "video_s": 271.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000496",
+   "video_s": 272.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000497",
+   "video_s": 272.8,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000498",
+   "video_s": 273.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000499",
+   "video_s": 273.9,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000500",
+   "video_s": 274.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000501",
+   "video_s": 274.9,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000502",
+   "video_s": 275.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000503",
+   "video_s": 275.8,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000504",
+   "video_s": 276.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000505",
+   "video_s": 276.9,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000506",
+   "video_s": 277.3,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000507",
+   "video_s": 277.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000508",
+   "video_s": 278.3,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000509",
+   "video_s": 278.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000510",
+   "video_s": 279.3,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000511",
+   "video_s": 279.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000512",
+   "video_s": 280.9,
+   "route": null,
+   "stage": null,
+   "outcome": "handoff:seated"
+  },
+  {
+   "transition": "tOurs52s0-000513",
+   "video_s": 281.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000514",
+   "video_s": 281.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000515",
+   "video_s": 282.4,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:lift_ik:opts=7,ws=3,ik=4"
+  },
+  {
+   "transition": "tOurs52s0-000516",
+   "video_s": 284.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000517",
+   "video_s": 284.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000518",
+   "video_s": 285.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000519",
+   "video_s": 285.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000520",
+   "video_s": 286.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000521",
+   "video_s": 286.5,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000522",
+   "video_s": 287.0,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "aborted:nav_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000523",
+   "video_s": 287.5,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000524",
+   "video_s": 288.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000525",
+   "video_s": 288.5,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:tcp_out_of_workspace"
+  },
+  {
+   "transition": "tOurs52s0-000526",
+   "video_s": 289.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000527",
+   "video_s": 291.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000528",
+   "video_s": 292.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000529",
+   "video_s": 292.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000530",
+   "video_s": 293.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000531",
+   "video_s": 293.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000532",
+   "video_s": 294.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000533",
+   "video_s": 294.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000534",
+   "video_s": 295.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000535",
+   "video_s": 295.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000536",
+   "video_s": 296.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000537",
+   "video_s": 296.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000538",
+   "video_s": 296.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000539",
+   "video_s": 297.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000540",
+   "video_s": 297.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000541",
+   "video_s": 298.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000542",
+   "video_s": 299.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000543",
+   "video_s": 299.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000544",
+   "video_s": 300.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000545",
+   "video_s": 300.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000546",
+   "video_s": 302.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "timeout:settle_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000547",
+   "video_s": 303.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000548",
+   "video_s": 303.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000549",
+   "video_s": 304.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000550",
+   "video_s": 304.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000551",
+   "video_s": 305.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000552",
+   "video_s": 305.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000553",
+   "video_s": 306.2,
+   "route": null,
+   "stage": null,
+   "outcome": "handoff:seated"
+  },
+  {
+   "transition": "tOurs52s0-000554",
+   "video_s": 306.8,
+   "route": null,
+   "stage": null,
+   "outcome": "handoff:seat_no_support"
+  },
+  {
+   "transition": "tOurs52s0-000555",
+   "video_s": 307.2,
+   "route": null,
+   "stage": null,
+   "outcome": "timeout:settle_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000556",
+   "video_s": 307.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000557",
+   "video_s": 308.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000558",
+   "video_s": 308.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000559",
+   "video_s": 311.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000560",
+   "video_s": 311.6,
+   "route": null,
+   "stage": null,
+   "outcome": "handoff:seated"
+  },
+  {
+   "transition": "tOurs52s0-000561",
+   "video_s": 312.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000562",
+   "video_s": 312.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000563",
+   "video_s": 313.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000564",
+   "video_s": 313.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000565",
+   "video_s": 314.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000566",
+   "video_s": 314.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000567",
+   "video_s": 315.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tOurs52s0-000568",
+   "video_s": 315.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000569",
+   "video_s": 316.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000570",
+   "video_s": 316.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000571",
+   "video_s": 317.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000572",
+   "video_s": 317.6,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tOurs52s0-000573",
+   "video_s": 317.9,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tOurs52s0-000574",
+   "video_s": 318.2,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tOurs52s0-000575",
+   "video_s": 318.5,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:nav_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000576",
+   "video_s": 319.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000577",
+   "video_s": 319.6,
+   "route": null,
+   "stage": null,
+   "outcome": "handoff:seated"
+  },
+  {
+   "transition": "tOurs52s0-000578",
+   "video_s": 320.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000579",
+   "video_s": 321.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000580",
+   "video_s": 322.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000581",
+   "video_s": 322.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000582",
+   "video_s": 323.2,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:push_no_contact"
+  },
+  {
+   "transition": "tOurs52s0-000583",
+   "video_s": 323.8,
+   "route": null,
+   "stage": null,
+   "outcome": "handoff:seated"
+  },
+  {
+   "transition": "tOurs52s0-000584",
+   "video_s": 324.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000585",
+   "video_s": 325.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000586",
+   "video_s": 325.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000587",
+   "video_s": 325.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000588",
+   "video_s": 326.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000589",
+   "video_s": 327.1,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:edge_risk"
+  },
+  {
+   "transition": "tOurs52s0-000590",
+   "video_s": 329.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000591",
+   "video_s": 330.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000592",
+   "video_s": 330.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000593",
+   "video_s": 331.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000594",
+   "video_s": 331.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000595",
+   "video_s": 332.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000596",
+   "video_s": 333.8,
+   "route": null,
+   "stage": null,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000597",
+   "video_s": 334.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000598",
+   "video_s": 334.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000599",
+   "video_s": 335.3,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000600",
+   "video_s": 335.9,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000601",
+   "video_s": 336.3,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000602",
+   "video_s": 336.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000603",
+   "video_s": 339.9,
+   "route": null,
+   "stage": null,
+   "outcome": "handoff:seat_no_support"
+  },
+  {
+   "transition": "tOurs52s0-000604",
+   "video_s": 340.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000605",
+   "video_s": 340.9,
+   "route": null,
+   "stage": null,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000606",
+   "video_s": 341.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000607",
+   "video_s": 342.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000608",
+   "video_s": 342.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000609",
+   "video_s": 343.3,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000610",
+   "video_s": 343.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000611",
+   "video_s": 344.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000612",
+   "video_s": 344.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000613",
+   "video_s": 345.1,
+   "route": null,
+   "stage": null,
+   "outcome": "handoff:seat_no_support"
+  },
+  {
+   "transition": "tOurs52s0-000614",
+   "video_s": 345.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000615",
+   "video_s": 346.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000616",
+   "video_s": 346.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000617",
+   "video_s": 347.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000618",
+   "video_s": 347.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000619",
+   "video_s": 348.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000620",
+   "video_s": 348.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000621",
+   "video_s": 349.1,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:lift_ik:opts=6,ws=3,ik=3"
+  },
+  {
+   "transition": "tOurs52s0-000622",
+   "video_s": 352.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000623",
+   "video_s": 352.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000624",
+   "video_s": 353.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000625",
+   "video_s": 353.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000626",
+   "video_s": 354.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000627",
+   "video_s": 354.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000628",
+   "video_s": 355.1,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:lift_ik:opts=9,ws=6,ik=3"
+  },
+  {
+   "transition": "tOurs52s0-000629",
+   "video_s": 356.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000630",
+   "video_s": 357.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000631",
+   "video_s": 357.6,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:nav_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000632",
+   "video_s": 358.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000633",
+   "video_s": 358.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000634",
+   "video_s": 359.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000635",
+   "video_s": 359.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000636",
+   "video_s": 360.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000637",
+   "video_s": 360.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000638",
+   "video_s": 361.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000639",
+   "video_s": 361.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000640",
+   "video_s": 362.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000641",
+   "video_s": 362.8,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000642",
+   "video_s": 363.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000643",
+   "video_s": 363.9,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000644",
+   "video_s": 364.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000645",
+   "video_s": 365.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000646",
+   "video_s": 365.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000647",
+   "video_s": 366.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000648",
+   "video_s": 366.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000649",
+   "video_s": 367.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000650",
+   "video_s": 367.6,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tOurs52s0-000651",
+   "video_s": 368.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000652",
+   "video_s": 368.5,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tOurs52s0-000653",
+   "video_s": 368.9,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tOurs52s0-000654",
+   "video_s": 369.3,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000655",
+   "video_s": 369.9,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000656",
+   "video_s": 370.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000657",
+   "video_s": 370.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000658",
+   "video_s": 373.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000659",
+   "video_s": 373.7,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:edge_risk"
+  },
+  {
+   "transition": "tOurs52s0-000660",
+   "video_s": 375.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000661",
+   "video_s": 377.2,
+   "route": null,
+   "stage": null,
+   "outcome": "lost:ws_limit"
+  },
+  {
+   "transition": "tOurs52s0-000662",
+   "video_s": 377.8,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000663",
+   "video_s": 378.3,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000664",
+   "video_s": 378.8,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000665",
+   "video_s": 379.4,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tOurs52s0-000666",
+   "video_s": 379.9,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000667",
+   "video_s": 380.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000668",
+   "video_s": 381.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000669",
+   "video_s": 381.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000670",
+   "video_s": 383.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000671",
+   "video_s": 384.5,
+   "route": null,
+   "stage": null,
+   "outcome": "handoff:seated"
+  },
+  {
+   "transition": "tOurs52s0-000672",
+   "video_s": 384.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000673",
+   "video_s": 385.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000674",
+   "video_s": 386.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000675",
+   "video_s": 386.5,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:lift_ik:opts=7,ws=3,ik=4"
+  },
+  {
+   "transition": "tOurs52s0-000676",
+   "video_s": 387.9,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000677",
+   "video_s": 388.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000678",
+   "video_s": 389.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000679",
+   "video_s": 389.6,
+   "route": null,
+   "stage": null,
+   "outcome": "handoff:seat_no_support"
+  },
+  {
+   "transition": "tOurs52s0-000680",
+   "video_s": 390.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000681",
+   "video_s": 390.6,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:nav_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000682",
+   "video_s": 391.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000683",
+   "video_s": 391.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tOurs52s0-000684",
+   "video_s": 392.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tOurs52s0-000685",
+   "video_s": 392.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tOurs52s0-000686",
+   "video_s": 392.8,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000687",
+   "video_s": 393.3,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000688",
+   "video_s": 393.9,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000689",
+   "video_s": 394.4,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:push_no_contact"
+  },
+  {
+   "transition": "tOurs52s0-000690",
+   "video_s": 396.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000691",
+   "video_s": 396.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000692",
+   "video_s": 397.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000693",
+   "video_s": 397.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000694",
+   "video_s": 398.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000695",
+   "video_s": 398.6,
+   "route": null,
+   "stage": null,
+   "outcome": "handoff:seat_no_support"
+  },
+  {
+   "transition": "tOurs52s0-000696",
+   "video_s": 399.1,
+   "route": null,
+   "stage": null,
+   "outcome": "handoff:seat_no_support"
+  },
+  {
+   "transition": "tOurs52s0-000697",
+   "video_s": 399.7,
+   "route": null,
+   "stage": null,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tOurs52s0-000698",
+   "video_s": 400.3,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tOurs52s0-000699",
+   "video_s": 400.8,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000700",
+   "video_s": 401.1,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000701",
+   "video_s": 401.5,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tOurs52s0-000702",
+   "video_s": 401.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  }
+ ],
+ "frames": 12113,
+ "seconds": 403.76666666666665,
+ "wall_s": 180.92776370048523
+}

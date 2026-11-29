@@ -1,0 +1,126 @@
+{
+ "segments": [
+  {
+   "ctx": "C04-014_lemon-008_puddin-rail",
+   "scene": 4,
+   "traj": 3,
+   "family": "eflip5",
+   "rot_true": 177.38160915004607,
+   "err_l1": 177.9485065098275,
+   "err_l2": 176.08579894303497,
+   "ticks": 190,
+   "l1_ticks": 128,
+   "ik_fail": 0
+  },
+  {
+   "ctx": "C33-017_orange-073-e_lego-step",
+   "scene": 4,
+   "traj": 16,
+   "family": "eflip5",
+   "rot_true": 119.56187737652873,
+   "err_l1": 82.54225739136423,
+   "err_l2": 116.82878532054261,
+   "ticks": 88,
+   "l1_ticks": 59,
+   "ik_fail": 0
+  },
+  {
+   "ctx": "C15-012_strawb-073-c_lego-rail",
+   "scene": 8,
+   "traj": 20,
+   "family": "yawarc",
+   "rot_true": 89.44004853846674,
+   "err_l1": 9.682747746636919,
+   "err_l2": 105.13073352625533,
+   "ticks": 43,
+   "l1_ticks": 48,
+   "ik_fail": 0
+  },
+  {
+   "ctx": "C17-033_spatul-BlackBlack-none",
+   "scene": 1,
+   "traj": 11,
+   "family": "yawarc",
+   "rot_true": 61.511030689720116,
+   "err_l1": 84.02245571692065,
+   "err_l2": 51.478445457566494,
+   "ticks": 35,
+   "l1_ticks": 45,
+   "ik_fail": 0
+  },
+  {
+   "ctx": "C02-037_scisso-038_padloc-none",
+   "scene": 4,
+   "traj": 27,
+   "family": "tpivot",
+   "rot_true": 34.40686833329348,
+   "err_l1": 3.645309288392802,
+   "err_l2": 44.52116717065317,
+   "ticks": 51,
+   "l1_ticks": 52,
+   "ik_fail": 0
+  },
+  {
+   "ctx": "C05-007_tuna_f-036_wood_b-none",
+   "scene": 1,
+   "traj": 12,
+   "family": "tpivot",
+   "rot_true": 90.47429580777761,
+   "err_l1": 36.01453594412652,
+   "err_l2": 78.72752754904587,
+   "ticks": 47,
+   "l1_ticks": 87,
+   "ik_fail": 0
+  },
+  {
+   "ctx": "C19-013_apple-009_gelati-rail",
+   "scene": 42,
+   "traj": 3,
+   "family": "hpivot",
+   "rot_true": 93.45717336783677,
+   "err_l1": 1.2235573659581993,
+   "err_l2": 60.70585772473557,
+   "ticks": 44,
+   "l1_ticks": 58,
+   "ik_fail": 0
+  },
+  {
+   "ctx": "C21-052_extra_-BlackBlack-step",
+   "scene": 2,
+   "traj": 8,
+   "family": "hpivot",
+   "rot_true": 100.90934464969273,
+   "err_l1": 33.09638339847253,
+   "err_l2": 66.72180914734327,
+   "ticks": 62,
+   "l1_ticks": 102,
+   "ik_fail": 0
+  },
+  {
+   "ctx": "C09-043_philli-Great_Dino-none",
+   "scene": 0,
+   "traj": 7,
+   "family": "poke",
+   "rot_true": 16.65989113328219,
+   "err_l1": null,
+   "err_l2": 13.067898887764061,
+   "ticks": 38,
+   "l1_ticks": 0,
+   "ik_fail": 0
+  },
+  {
+   "ctx": "C19-013_apple-009_gelati-rail",
+   "scene": 58,
+   "traj": 2,
+   "family": "slide",
+   "rot_true": 90.17805317153473,
+   "err_l1": 93.13955998289764,
+   "err_l2": 73.87496947336912,
+   "ticks": 36,
+   "l1_ticks": 54,
+   "ik_fail": 0
+  }
+ ],
+ "frames": 2646,
+ "seconds": 88.2
+}

@@ -1,0 +1,13 @@
+\section{Related Work}
+\textbf{Extrinsic Dexterity.}
+External contacts can replace some contacts otherwise supplied by an articulated hand. Early extrinsic-dexterity work exploited gravity and environmental forces for regrasps~\cite{chavandafle2014extrinsic}; shared-grasping formulations explicitly allocate contact between a robot and the environment~\cite{hou2020shared}; learned policies have used walls and tables to grasp otherwise ungraspable objects~\cite{zhou2022ungraspable}. Oller et al.~\cite{oller2024tactile} control an object held by a gripper while it manipulates another object under tactile contact constraints. These works establish that environmental contact and held-object manipulation are not new by themselves. Our focus is cross-category physical prediction over the held object's geometry and grasp, coupled to selection and graph-guided play.
+
+\textbf{Creative Tool Use.}
+Tool-use methods select objects by geometric or semantic affordance, plan stable modes, or generate task-specific programs. Visual-foresight approaches have used learned video dynamics to improvise with novel objects~\cite{xie2019improvisation}, while RoboTool uses language models to propose creative physical solutions~\cite{xu2023robotool}. Such work most directly motivates UC2. We additionally isolate UC1, where the tool and grasp are already fixed, and ask whether the same physical model can serve both settings without a tool-specific success classifier.
+
+\textbf{Play and World Models.}
+World models support goal-directed planning from offline interaction without requiring a task-specific policy. DINO-WM plans in learned visual features~\cite{zhou2024dinowm}, and PlayPolicy connects play collection, action proposals, and multi-step prediction~\cite{he2026playpolicy}. Our collector similarly treats failures as useful physical evidence, but uses simulator-restorable graphs and geometry-parameterized contact actions rather than human play. The target is structured object/contact state, enabling explicit analysis of support transitions and loss risk.
+
+\textbf{Generative Embodiment Models.}
+Transformer Transformer jointly tokenizes robot embodiments, states, and actions, and trains one diffusion Transformer under different conditioning patterns for robot co-design and cross-embodiment control~\cite{ha2026transformer}. This provides the closest architectural inspiration for our unified masks. Its objective is permanent articulated-robot design for trajectory tracking, trained at substantially larger scale. We instead model a temporarily reconfigured end-effector and discontinuous external contact. We therefore retain contact-feedback execution and test whether generation alone or model-predictive selection is more reliable.
+

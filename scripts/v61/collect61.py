@@ -138,11 +138,11 @@ def main():
         launched = 0
         if not C["pause"] and fr > 30 and a < float(C["anon_launch_gb"]):
             need = sorted([c for c in active if cnt[c] < L and c not in busy], key=lambda c: (cnt[c], rng.random()))
-            if len(need) < int(C["workers"]) - len(run):                                                # D27: layer tail -> also serve the next layer (cells differ by <= 2 layers; no idle workers)
+            if len(need) < int(C["workers"]) - len(run):                                                # DW3: layer tail -> also serve the next layer (cells differ by <= 2 layers; no idle workers)
                 L2 = next((m for m in MILESTONES if m > L), L); need += sorted([c for c in active if L <= cnt[c] < L2 and c not in busy], key=lambda c: (cnt[c], rng.random()))
             while len(run) + launched < int(C["workers"]) and need and launched < 6:
                 c = need.pop(0); cd = active[c]; tc = {t: sum(1 for (tt, _) in done[c] if tt == t) for t in TASKS}; tw = C.get("task_w", {}); task = min(TASKS, key=lambda t: (tc[t] / float(tw.get(t, 1.0)), rng.random()))
-                src = rng.choices(list(C["sources"]), weights=list(C["sources"].values()))[0]; r0 = issued.get(c, ROOT_BASE - 1) + 1
+                src = rng.choices(list(C["sources"]), weights=list(C["sources"].values()))[0]; r0 = issued.get(c, ROOT_BASE - 1) + 1   # sources: DW1 (v2; size rules in mpc61.draw_variant)
                 face = task != "reposition" and rng.random() < float(C.get("p_face", 0.7))
                 roots = [r0 + (r0 % 2 == 0) + 2 * k for k in range(ROOTS_PER_JOB)] if face else list(range(r0, r0 + ROOTS_PER_JOB)); issued[c] = roots[-1]
                 jid = f"{int(time.time() * 10) % 10 ** 9}"; jdir = DATA / "br" / c / task / f"j{jid}"; unit = f"p61_w_{c}_{jid}"
@@ -158,7 +158,7 @@ def main():
                     fh.write(json.dumps(j) + "\n")
                 launched += 1; busy.add(c); rd[c] = rd.get(c, 0) + len(roots)
         now = time.time(); rate = sum(n for t, n in hist if now - t < 3600)
-        atomic(STATE, dict(time=time.strftime("%Y-%m-%d %H:%M:%S"), layer=L, cells=len(active), total=sum(cnt.values()), min_cell=min(cnt.values()), cells_at_layer=sum(cnt[c] >= L for c in active),
+        atomic(STATE, dict(time=time.strftime("%Y-%m-%d %H:%M:%S"), layer=L, cells=len(active), total=sum(cnt.values()), min_cell=min((cnt[c] for c in active), default=0), cells_at_layer=sum(cnt[c] >= L for c in active),
                            transitions_last_hour=rate, running=len(run), failed_last20=int(sum(fails)), anon_gb=round(a, 2), free_gb=round(fr, 1), pause=C["pause"], workers_target=C["workers"], sources=C["sources"], counts=cnt))
         time.sleep(10 if launched else 20)
 

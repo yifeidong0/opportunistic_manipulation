@@ -1,0 +1,16 @@
+mpc5_B_random_b|--arm random --roots 16-31 --out results/phase_5/5.29/B
+mpc5_B_ens5_b|--arm ens5 --roots 16-31 --out results/phase_5/5.29/B
+mpc5_Bg_sim|--arm sim --roots 0-15 --out results/phase_5/5.29/B_goal --proposals goal
+mpc5_Bg_dit5|--arm dit5 --roots 0-15 --out results/phase_5/5.29/B_goal --proposals goal
+mpc5_Bg_ens5|--arm ens5 --roots 0-15 --out results/phase_5/5.29/B_goal --proposals goal
+mpc5_Bg_random|--arm random --roots 0-15 --out results/phase_5/5.29/B_goal --proposals goal
+mpc5_Bgs_dit5|--arm dit5 --roots 0-15 --out results/phase_5/5.29/B_goal_sc --proposals goal --contract selfcons
+mpc5_Bgs_ens5|--arm ens5 --roots 0-15 --out results/phase_5/5.29/B_goal_sc --proposals goal --contract selfcons
+mpc5_Bgc_dit5|--arm dit5 --roots 32-63 --out results/phase_5/5.29/B_goal_conf --proposals goal
+mpc5_Bgc_ens5|--arm ens5 --roots 32-63 --out results/phase_5/5.29/B_goal_conf --proposals goal
+mpc5_Bgc_sim|--arm sim --roots 32-63 --out results/phase_5/5.29/B_goal_conf --proposals goal
+mpc5_Bgc_random|--arm random --roots 32-63 --out results/phase_5/5.29/B_goal_conf --proposals goal
+mpc5_Bgv_sim|--arm sim --roots 0-15 --out results/phase_5/5.29/B_goal_vid --proposals goal --log --reseed-per-root
+mpc5_Bgv_dit5|--arm dit5 --roots 0-15 --out results/phase_5/5.29/B_goal_vid --proposals goal --log --reseed-per-root
+mpc5_Bgv_ens5|--arm ens5 --roots 0-15 --out results/phase_5/5.29/B_goal_vid --proposals goal --log --reseed-per-root
+mpc5_Bgv_random|--arm random --roots 0-15 --out results/phase_5/5.29/B_goal_vid --proposals goal --log --reseed-per-root

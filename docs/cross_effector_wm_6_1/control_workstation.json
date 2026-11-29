@@ -13,5 +13,18 @@
   "repose": 1.0
  },
  "anon_launch_gb": 32,
- "anon_stop_gb": 40
+ "anon_stop_gb": 40,
+ "sources_large": {
+  "teacher": 0.2,
+  "fixture": 0.35,
+  "edge": 0.35,
+  "coverage": 0.1
+ },
+ "sources_small": {
+  "teacher": 0.3,
+  "fixture": 0.5,
+  "edge": 0.0,
+  "coverage": 0.2
+ },
+ "p_face_fixture": 0.6
 }

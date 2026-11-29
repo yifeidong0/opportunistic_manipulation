@@ -1,0 +1,20 @@
+# Phase 3.11 — decision ledger (one change at a time)
+
+Updated 2026-11-17 16:33 CET. Each row: hypothesis or reason, the variable changed, the matched comparison that decides it, the result, and the keep / reject decision. Gate texts and amendments are in GATES_311.md.
+
+| # | Time | Change (one variable) | Reason / hypothesis | Matched comparison | Result | Decision |
+|---|---|---|---|---|---|---|
+| 1 | 15:20 | Tool collision: convex hull → convex decomposition (CoACD) in the common scene | §5.1: no hull substitution for non-convex tools | physics sensitivity on edge flips (hull vs decomposition, same starts) | the same lift stalls and the same successful flip under both (edgetest311_hull vs _yf) | keep decomposition (plan requirement); hull only as a labelled sensitivity |
+| 2 | 15:28 | Add the contact-closed yaw arc (yaw311) to the new pool | interface smoke: after a tip, 85–167° residual yaw; open-loop eccentric pushes too weak | same cell, D = 4, with vs without yaw arcs (interface test) | the single-tip cell s311_1_00_1 → covered (yaw push → yaw arc → slide, verified) | keep; registered in A2 before the gate run |
+| 3 | 15:30 | v1 new pool (direction-diverse pivots, yaw pushes, yaw arcs, edge flip v4) vs the anchor pool | coverage-first hypothesis H1 | G1 on SMOKE311 (paired cells, fresh-scene verification) | not passed: single-tip face 6 / 19, multi-tip 1 vs 0 of 23 (partial, 62 cells) | reject as sufficient; keep components; repair (A3) |
+| 4 | 15:48 | Transport toward the edge (to_edge) + offer the edge flip only near the edge | v1 edge flips from interior starts aborted ('no overhang') | dev cells (SMOKE311) | transport works; v4 flip still refused flat / narrow placements | keep transport; replace v4 (row 5) |
+| 5 | 15:53 | Edge flip v5: yaw alignment of the chosen face + longer transport + v4 lift | v4 cannot choose the bottom face and refuses narrow placements | direct executions on SMOKE311 starts | v5.0: 0 / 14 flips, 4 objects lost during alignment next to the edge | fix (row 6) |
+| 6 | 16:00 | v5.1: never push toward the edge while aligning within 8 cm; release at COM < 3 cm; yaw arc v1b (slide 60 mm, translation 8 cm limits) | v5.0 losses; arcs pushing non-rotating objects 12 cm | same starts | losses removed in the sweep; flips still rare | keep |
+| 7 | 16:01 | Lift contact position y_frac 0.35 / 0.55 / 0.75 | the held ball slipped off the overhang's outer edge at 0.75 | same starts, three values | the only flip at 0.55 (and 0.75 on the pudding box); cracker box stalls at every value | keep 0.55 (development choice) |
+| 8 | 16:03 | Search v2 (≤ 18 candidates per node, diversity-preserving beam B = 3) for the confirmation, both pools | v1 search exhausted its budget at shallow depth and dropped preparation moves | registered for SMOKE311B (A3) | running | — |
+| 9 | 16:19 | Launch the matched collection before the confirmation finishes | A5: the v2 repertoire is collected in every confirmation outcome | — | running | — |
+| 10 | 16:24 | Fresh-scene verification of face-reaching routes (verifyface311) | item 2 had only full-goal verifications (implementation gap) | both pools, same cells | pending | registered A6 |
+| 11 | 16:15 | Flat-G2 keeps an uncertainty gate (L1 member spread) | the plan forbids disabling gates in the flat comparator; Phase 3.10 flat310 had disabled it | design | — | keep |
+| 12 | 17:16 | Two L2 variants per collector (scratch, historical init) | a 698-row pilot L2 equalled no-motion; historical model trained on ≈ 50k rows | G2 on pooled held-out lineages | no variant passes G2; historical init better at support changes (73.7–74.5° vs no-motion 82.5°) | A7 → historical init for all arms, labelled diagnostic |
+| 13 | 20:39 | Planner311 row builder: neutral placeholder for every family | KeyError on eflip5 candidates in closed loop | — | fixed; one completed record unaffected | keep |
+| 14 | 21:06 | Development reduced to a smoke check; final panel opened | compute: 2,400 final episodes ≈ 87 worker-h | DEV311 partial (OURS 10 / 14 vs anchor 9 / 14; Flat 10 / 13 vs 9 / 13; no failures) | — | A8 |

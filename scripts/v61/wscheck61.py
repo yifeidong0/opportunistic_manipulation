@@ -31,7 +31,7 @@ def route(tag, method, model, units, subset=None, decisions=None, trials=None, c
             if f.exists() or K.unit_active(u):
                 continue
             ctl = (K.CTL.split() + ["--model", f"g61:{model}|{e['system']}|{e['grasp']}"]) if method == "wm" else SIM.split()
-            if contact3:                                                                               # v3 candidate generator (D28)
+            if contact3:                                                                               # v3 candidate generator (DW4)
                 ctl = ctl + ["--contact3"]
             if decisions:
                 ctl[ctl.index("--max-decisions") + 1] = str(decisions); ctl += ["--tick-scale", str(decisions / 24)]   # tick cap scaled with the budget

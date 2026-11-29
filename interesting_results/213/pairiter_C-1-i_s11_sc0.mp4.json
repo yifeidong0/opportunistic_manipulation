@@ -1,0 +1,31 @@
+{
+ "video": "pairiter_C-1-i_s11_sc0.mp4",
+ "ctx": "C-1-i",
+ "seed": 11,
+ "scene": 0,
+ "arms": {
+  "U": {
+   "branches": 48,
+   "ticks": 4100,
+   "tool_tips": 0
+  },
+  "G0": {
+   "branches": 44,
+   "ticks": 3361,
+   "tool_tips": 0
+  },
+  "GS": {
+   "branches": 43,
+   "ticks": 3395,
+   "tool_tips": 0
+  },
+  "G0c": {
+   "branches": 40,
+   "ticks": 2829,
+   "tool_tips": 0
+  }
+ },
+ "root": "results/phase_2_13/iter",
+ "playback": "4x (2 ticks per frame at 20 fps)",
+ "note": "identical scene for every arm; every labelled branch replayed in charged order, counterfactual branches included"
+}

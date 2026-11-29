@@ -1,0 +1,9 @@
+\section{Scope and Limitations}
+This formulation does not claim that a held object replaces the full capability of an articulated hand. Some objects cannot be tipped by a horizontal contact from a broad stable face; others cannot overhang safely or expose a useful tool patch. Future work could expand the physical repertoire with lifting, insertion, and compliant contacts while retaining the same token interface.
+
+The proposed model is data intensive. Unified embodiment models have been demonstrated with substantially larger simulation corpora than our archive~\cite{ha2026transformer}, and diffusion can reproduce the modes present in data without extrapolating to missing contacts. Future work could combine procedural geometry generation with graph-guided boundary collection, but only after scaling curves show that additional interaction improves same-start ranking.
+
+The present setting assumes simulator geometry, privileged contact signals, and rigid attachment within an episode. These assumptions isolate cross-tool dynamics from perception and grasp retention, but they limit hardware conclusions. Future work could replace them with estimated geometry, tactile contact, and an attachment-compliance token, followed by real-world system identification and closed-loop validation.
+
+Finally, one DiT can serve several conditional queries without guaranteeing that every query is equally accurate. Action generation may trade against future prediction, and diffusion guidance can leave the feasible action manifold. The future-mask-only ablation and feasibility audit therefore remain necessary. If direct generation fails while DiT-MPC succeeds, the supported claim is a better stochastic world model, not a unified planner.
+

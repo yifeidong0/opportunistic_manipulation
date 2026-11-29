@@ -1,0 +1,246 @@
+{
+ "layout": {
+  "version": "layout54_v1",
+  "fixture": {
+   "center": [
+    0.09,
+    0.02,
+    0.005
+   ],
+   "half": [
+    0.15,
+    0.005,
+    0.005
+   ],
+   "yaw": 1.5707963267948966,
+   "height_m": 0.01,
+   "mu": 0.625
+  },
+  "start_xy": [
+   -0.05,
+   -0.05
+  ],
+  "jitter": {
+   "xy_m": 0.02,
+   "yaw_deg": 10.0
+  },
+  "edge_y": -0.22,
+  "workspace_x_max": 0.18,
+  "clearances_m": {
+   "start_face_to_fixture": 0.088,
+   "fixture_end_to_table_edge": 0.09,
+   "fixture_far_side_to_workspace_limit": 0.085
+  },
+  "rationale": "CLAUDE_INSTRUCTIONS_54 \u00a72.2: same planar centre / yaw / length as layout52_v1, slender 10 mm x 10 mm rail instead of the 60 mm x 8 mm step; nothing else changes",
+  "supersedes": "layout52_v1 (step half [0.15, 0.03, 0.004], centre z 0.004)",
+  "sha": "c451c7de90719a46"
+ },
+ "scene": {
+  "seed": 1092669054,
+  "n": 1,
+  "arrangement": "phase52_interior_step",
+  "holdout": false,
+  "fixtures": [
+   {
+    "center": [
+     0.09,
+     0.02,
+     0.005
+    ],
+    "half": [
+     0.15,
+     0.005,
+     0.005
+    ],
+    "yaw": 1.5707963267948966,
+    "mu": 0.625
+   }
+  ],
+  "pose": 2,
+  "yaw_deg": 0.0,
+  "xy": [
+   -0.05,
+   -0.05
+  ],
+  "q_start_xyzw": [
+   -0.7063724163221988,
+   0.0011040553992671895,
+   0.001106347126116148,
+   0.7078386585351565
+  ],
+  "rejected": {},
+  "constraint": "low_step_8mm",
+  "recipe": "phase5_fixed",
+  "height_m": 0.01,
+  "layout52": "c451c7de90719a46",
+  "edge_y": -0.22
+ },
+ "views": [
+  "results/phase_5_4/registry/layout54_top.png",
+  "results/phase_5_4/registry/layout54_oblique.png"
+ ],
+ "routes": {
+  "table_pivot": {
+   "family": "tpivot",
+   "attempts": [
+    "ok",
+    "no_proposal",
+    "ok",
+    "ok",
+    "no_proposal",
+    "no_proposal",
+    "no_proposal",
+    "ok"
+   ],
+   "entry_ok": 4
+  },
+  "fixture_transport": {
+   "family": "seat",
+   "attempts": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "entry_ok": 8
+  },
+  "fixture_pivot": {
+   "family": "hpivot",
+   "attempts": [
+    "not_seated",
+    "not_seated",
+    "not_seated",
+    "not_seated",
+    "not_seated",
+    "no_proposal",
+    "not_seated",
+    "no_proposal"
+   ],
+   "entry_ok": 0
+  },
+  "edge_transport": {
+   "family": "to_edge",
+   "attempts": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "entry_ok": 8
+  },
+  "yaw": {
+   "family": "yawarc",
+   "attempts": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "entry_ok": 8
+  },
+  "translate": {
+   "family": "slide",
+   "attempts": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "entry_ok": 8
+  }
+ },
+ "checks": {
+  "seat_to_rail": [
+   {
+    "endpoint": "handoff",
+    "rail_contact": true,
+    "box_xy": [
+     0.0092,
+     -0.0663
+    ],
+    "box_z": 0.0461
+   },
+   {
+    "endpoint": "handoff",
+    "rail_contact": true,
+    "box_xy": [
+     0.0287,
+     -0.0816
+    ],
+    "box_z": 0.0475
+   },
+   {
+    "endpoint": "handoff",
+    "rail_contact": true,
+    "box_xy": [
+     0.0227,
+     -0.0799
+    ],
+    "box_z": 0.0465
+   },
+   {
+    "endpoint": "handoff",
+    "rail_contact": true,
+    "box_xy": [
+     0.0178,
+     -0.0802
+    ],
+    "box_z": 0.0463
+   },
+   {
+    "endpoint": "handoff",
+    "rail_contact": true,
+    "box_xy": [
+     0.0186,
+     -0.0701
+    ],
+    "box_z": 0.0461
+   },
+   {
+    "endpoint": "handoff",
+    "rail_contact": true,
+    "box_xy": [
+     -0.0088,
+     -0.0751
+    ],
+    "box_z": 0.0461
+   }
+  ],
+  "rail_contact_any": true
+ },
+ "start": {
+  "p": [
+   -0.0318,
+   -0.0642,
+   0.0461
+  ],
+  "q": [
+   0.7079,
+   -0.7063,
+   0.001,
+   0.004
+  ],
+  "accepted": true,
+  "contacts": [
+   false,
+   true,
+   false
+  ]
+ }
+}

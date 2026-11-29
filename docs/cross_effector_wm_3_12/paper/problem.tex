@@ -1,0 +1,14 @@
+\section{Problem Formulation and Hypotheses}
+Let $T_{AB}\in\SE$ map coordinates from frame $B$ to frame $A$. A parallel-jaw gripper holds a tool with transform $T_{GT}$, selected before an episode and rigid during execution. It may vary across episodes. Context $c$ contains tool, target, fixture, and table geometry; their poses; the grasp transform; gravity; and declared physical properties. The observable interaction history $h_t$ contains recent object/tool states, commands, and measured contacts. A goal $g$ specifies target position, orientation, or both, with symmetry-aware tolerances and a settling requirement.
+
+The system chooses an action chunk $A_t=(a_t,\ldots,a_{t+H-1})$ and observes future physical states $S_t=(s_{t+1},\ldots,s_{t+H})$. Actions may parameterize contact-closed primitives, but success is judged only from measured object state after release and settling. We seek a task-agnostic model of
+\begin{equation}
+p_\theta(A_t,S_t\mid c,h_t,g),
+\label{eq:joint}
+\end{equation}
+where masking determines which variables are known. When $A_t$ is observed and $S_t$ is noised, Eq.~\eqref{eq:joint} is a stochastic world model. When both are noised while $g$ is observed, it is a goal-conditioned generative planner. The physical training data remain goal-free: achieved future states provide hindsight conditioning for the action mask.
+
+Our central hypothesis is that a cross-category learned physical model enables goal-conditioned closed-loop planning for long-horizon, contact-rich manipulation with diverse held tools, including unseen instances and categories. It decomposes into three falsifiable hypotheses. \emph{Physical affordance}: tools and environmental constraints expand the contact modes available to a simple gripper, enabling pivoting, stabilization, and support-face changes beyond bare-gripper manipulation. \emph{Data coverage}: graph-guided play covers rare transition boundaries sufficiently to learn geometry-conditioned dynamics that transfer across tools and targets. \emph{Predictive decision-making}: multimodal, temporally contextual prediction improves long-horizon action selection and supports fixed-tool planning in UC1 as well as tool--grasp--fixture selection in UC2.
+
+The hypotheses form a dependency rather than three interchangeable explanations. A better model cannot recover an absent physical action; greater play diversity does not help if the representation discards the decisive contact; and lower average prediction error does not imply better ranking at a flip boundary. We therefore evaluate physical coverage, prediction, same-start ranking, and closed-loop control separately.
+

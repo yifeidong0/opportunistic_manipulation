@@ -1,0 +1,12 @@
+# Phase 5.1 run log
+
+- 18:35 5.1.0 audit: HEAD 4e6b0a41, disk 3.2 GB free, RAM 21 GB available, swap full (1 GB), only thermal41 running, Chrome open (37 processes); ASSETS_5 sha 9d1912482fcf0bbe; umap/sklearn missing in env opman. Folders created (docs/cross_effector_wm_5_1, scripts/v51, src/opportunistic_play/phase51, results/phase_5_1, interesting_results/51).
+- 18:57 freeze51.json (sha 2422bced14e9fe6d; dev 4,000 / confirm 8,000 × 3 seeds / noDedup 4,000). Phase 5 audit: 13 % exact collisions, 73 % siblings under threshold, 81 % groups with ≥ 4 near-duplicates. test51 8 / 8. Kill / resume passed. prims51 all families executable. Tiny 8-arm smoke OK. Development matrix (8 × 4,000, seed 0) launched 18:56 as bdex-p51_dev (scripts/v51/chain51.sh).
+- 19:04 dev matrix done (8 × 4,000, ~46 s each). First pass: U51 78 cells / 76 reached; Ours51 47 / 37 with 20 % of the budget in verification and ~77 ticks per transition vs 53 for U51; M51 near-duplicate rate 0.51 vs 0.00 for cache arms. Diagnosing before the one pre-registered repair per mechanism.
+- 19:06 repairs R1 (verification 5 %, 1 repeat) and R2 (cost-aware family weights, new arms) registered; dev matrix rerun as dev2.
+- 19:15 dev2 done: Cov51 74 / 38, Conn51 63 / 62, Ours51 54 / 30, U51 78 / 76 (cells / root-reachable). R1-cap + R3 registered; dev3 launched.
+- 19:22 dev3 done: Cov51 75 / 69, Ours51 69 / 57, noDedup 81 / 70, Conn51 63 / 62, U51 78 / 76. Code frozen (play51 sha d2461d4ea75abccc); confirmation launched: 3 seed chains (bdex-p51_conf_s0/1/2), 7 arms × 8,000 ticks each, + noDedup 4,000 on seed 0.
+- 19:38 confirmation done (22 runs, ~2 min each, 3 chains): Cov51 158 ± 8 cells / 127 ± 6 reachable, Ours51 147 ± 5 / 133 ± 7, Conn51 125 / 123, G0c51 128 / 120, U51 117 ± 13 / 115 ± 13, M51 85 / 79. Bars: dedup vs M51 passed (0.00 vs 0.58), AUC +18 % / +9 % vs U51 and +14 % / +11 % vs G0c51 (bar 20 %) not met, loss passed. Replays + videos + figures launched.
+- 19:38 index.json status bug (RUNNING although charged >= budget when the last shard was empty) fixed in play51 (metadata only) and corrected post hoc in 5 confirmation + 1 dev index files; registries untouched.
+- 19:40 replays: Ours51 5 / 6, U51 4 / 9, Cov51 6 / 10, G0c51 6 / 10 chains completed; undiscovered analysis written; videos launched (all_* at 8×, growth_* at 1.0×).
+- 20:15 all videos rendered and QA'd (sampled frames), copies in interesting_results/51, page built (site51.py) and published in 4 parts as a NEW private artifact https://claude.ai/artifact/X2VQRma5pXkYMzahxCr33G (v4). PHASE 5.1 CLOSED.

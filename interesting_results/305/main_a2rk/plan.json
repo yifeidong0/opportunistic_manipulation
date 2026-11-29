@@ -1,0 +1,540 @@
+{
+ "name": "main_a2rk",
+ "out": "results/phase_3_5/videos/main_a2rk",
+ "title": "main",
+ "rule": "a2rk on the core; panels 1-6 development-exposed tool or object, 7-9 never used in Phase 3.5 development; per panel first 6 of 9 slots successes, then failures; dealt round robin over (stratum, fixture)",
+ "style": "slimforce",
+ "panels": [
+  {
+   "title": "development-exposed tool/object",
+   "episodes": [
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_tetr_id_rot_27",
+     "label": "adjustable wrench :g0 \u00b7 block \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_pos_14",
+     "label": "banana :g0 \u00b7 rail \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_rot_14",
+     "label": "spoon :g0 \u00b7 step \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_pos_25",
+     "label": "fork :g0 \u00b7 block \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_none_rot_04",
+     "label": "fork :g0 \u00b7 none \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trte_id_pos_10",
+     "label": "large clamp :g0 \u00b7 block \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_rot_21",
+     "label": "screwdriver :g0 \u00b7 block \u00b7 reorie face \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_none_pos_26",
+     "label": "tomato soup can :g0 \u00b7 none \u00b7 reposi pos \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_ood_rot_18",
+     "label": "a cups :g0 \u00b7 step \u00b7 reorie yaw \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "development-exposed tool/object",
+   "episodes": [
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_none_rot_09",
+     "label": "screwdriver :g0 \u00b7 none \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_pos_26",
+     "label": "adjustable wrench :g0 \u00b7 step \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_rot_08",
+     "label": "fork :g0 \u00b7 wall \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_none_pos_06",
+     "label": "spoon :g0 \u00b7 none \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_ood_pose_10",
+     "label": "adjustable wrench :g0 \u00b7 rail \u00b7 repose yaw \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_none_pos_12",
+     "label": "fork :g0 \u00b7 none \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_none_rot_17",
+     "label": "spoon :g0 \u00b7 none \u00b7 reorie face \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_tetr_id_pos_28",
+     "label": "screwdriver :g0 \u00b7 rail \u00b7 reposi pos \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_pose_20",
+     "label": "spoon :g0 \u00b7 wall \u00b7 repose yaw \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "development-exposed tool/object",
+   "episodes": [
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_ood_rot_23",
+     "label": "fork :g0 \u00b7 step \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_pos_00",
+     "label": "screwdriver :g0 \u00b7 wall \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_tete_ood_rot_01",
+     "label": "large clamp :g0 \u00b7 block \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_tetr_id_pos_12",
+     "label": "apple :g0 \u00b7 rail \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_pose_24",
+     "label": "fork :g0 \u00b7 step \u00b7 repose yaw \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_tete_ood_pos_19",
+     "label": "knife :g0 \u00b7 rail \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_pose_07",
+     "label": "fork :g0 \u00b7 rail \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_ood_pos_18",
+     "label": "tuna fish can :g0 \u00b7 step \u00b7 reposi pos \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_rot_25",
+     "label": "fork :g0 \u00b7 block \u00b7 reorie face \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "development-exposed tool/object",
+   "episodes": [
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_ood_rot_11",
+     "label": "spoon :g0 \u00b7 wall \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_rot_04",
+     "label": "screwdriver :g0 \u00b7 block \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_none_rot_13",
+     "label": "adjustable wrench :g0 \u00b7 none \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_pos_29",
+     "label": "spoon :g0 \u00b7 step \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_rot_20",
+     "label": "adjustable wrench :g0 \u00b7 wall \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_ood_pos_08",
+     "label": "adjustable wrench :g0 \u00b7 step \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_rot_19",
+     "label": "screwdriver :g0 \u00b7 step \u00b7 reorie face \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_pos_12",
+     "label": "spoon :g0 \u00b7 wall \u00b7 reposi pos \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_none_rot_19",
+     "label": "fork :g0 \u00b7 none \u00b7 reorie face \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "development-exposed tool/object",
+   "episodes": [
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_pos_08",
+     "label": "fork :g0 \u00b7 block \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_none_rot_02",
+     "label": "spoon :g0 \u00b7 none \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_tetr_id_rot_13",
+     "label": "screwdriver :g0 \u00b7 step \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_pos_09",
+     "label": "adjustable wrench :g0 \u00b7 wall \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trte_none_rot_01",
+     "label": "large clamp :g0 \u00b7 none \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_pos_15",
+     "label": "screwdriver :g0 \u00b7 wall \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_rot_05",
+     "label": "adjustable wrench :g0 \u00b7 wall \u00b7 reorie face \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_pose_10",
+     "label": "adjustable wrench :g0 \u00b7 block \u00b7 repose yaw \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_pose_27",
+     "label": "adjustable wrench :g0 \u00b7 rail \u00b7 repose face \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "development-exposed tool/object",
+   "episodes": [
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_none_pos_05",
+     "label": "apple :g0 \u00b7 none \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_rot_22",
+     "label": "adjustable wrench :g0 \u00b7 rail \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_tetr_id_pose_19",
+     "label": "sponge :g0 \u00b7 wall \u00b7 repose face \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trte_ood_pose_06",
+     "label": "scissors :g0 \u00b7 block \u00b7 repose yaw \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_tetr_ood_pose_13",
+     "label": "spoon :g0 \u00b7 wall \u00b7 repose face \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_tetr_id_rot_10",
+     "label": "adjustable wrench :g0 \u00b7 block \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_tetr_id_pos_10",
+     "label": "tomato soup can :g0 \u00b7 block \u00b7 reposi pos \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_none_pose_08",
+     "label": "adjustable wrench :g0 \u00b7 none \u00b7 repose yaw \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_pose_05",
+     "label": "spoon :g0 \u00b7 step \u00b7 repose face \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "held out from Phase 3.5 development",
+   "episodes": [
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_pose_29",
+     "label": "medium clamp :g0 \u00b7 block \u00b7 repose face \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_rot_17",
+     "label": "apple :g0 \u00b7 step \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_none_pos_00",
+     "label": "medium clamp :g0 \u00b7 none \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_pos_02",
+     "label": "sugar box :g0 \u00b7 wall \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_rot_12",
+     "label": "sponge :g0 \u00b7 rail \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_ood_rot_03",
+     "label": "a cups :g0 \u00b7 block \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_rot_23",
+     "label": "banana :g0 \u00b7 block \u00b7 reorie face \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_rot_01",
+     "label": "tennis ball :g0 \u00b7 step \u00b7 reorie face \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_none_pos_09",
+     "label": "tomato soup can :g0 \u00b7 none \u00b7 reposi pos \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "held out from Phase 3.5 development",
+   "episodes": [
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_none_rot_01",
+     "label": "flat screwdriver :g0 \u00b7 none \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_rot_09",
+     "label": "a cups :g0 \u00b7 wall \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_pos_18",
+     "label": "medium clamp :g0 \u00b7 rail \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_rot_16",
+     "label": "tennis ball :g0 \u00b7 block \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_rot_10",
+     "label": "medium clamp :g0 \u00b7 step \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_none_rot_25",
+     "label": "large marker :g0 \u00b7 none \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_none_rot_03",
+     "label": "tennis ball :g0 \u00b7 none \u00b7 reorie face \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_rot_03",
+     "label": "flat screwdriver :g0 \u00b7 wall \u00b7 reorie face \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_pos_23",
+     "label": "tomato soup can :g0 \u00b7 rail \u00b7 reposi pos \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "held out from Phase 3.5 development",
+   "episodes": [
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trte_id_pose_19",
+     "label": "b toy airplane :g0 \u00b7 rail \u00b7 repose face \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_pos_01",
+     "label": "apple :g0 \u00b7 block \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_pos_11",
+     "label": "large marker :g0 \u00b7 step \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_none_rot_00",
+     "label": "a cups :g0 \u00b7 none \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_rot_00",
+     "label": "sugar box :g0 \u00b7 wall \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trte_ood_rot_05",
+     "label": "knife :g0 \u00b7 rail \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_pose_21",
+     "label": "flat screwdriver :g0 \u00b7 rail \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_id_pos_06",
+     "label": "tomato soup can :g0 \u00b7 block \u00b7 reposi pos \u00b7 failure"
+    },
+    {
+     "set": "core",
+     "ctrl": "a2rk",
+     "id": "o_trtr_ood_pos_23",
+     "label": "tomato soup can :g0 \u00b7 step \u00b7 reposi pos \u00b7 failure"
+    }
+   ]
+  }
+ ]
+}

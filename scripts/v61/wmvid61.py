@@ -1,5 +1,5 @@
 """Phase 6.1 video 3 (EXECUTION_61 §9): world-model (outcome DiT + PointNet) prediction error on HELD-OUT validation transitions (shard rows
-with root % 32 == 7, never trained on). Selection (fixed): per outcome class (face change / other motion / refinement) the rows in sha256 order
+with sha256(cell|task|root) % 32 == 7, the validation split of train61.py, never trained on). Selection (fixed): per outcome class (face change / other motion / refinement) the rows in sha256 order
 of (cell, task, root, d, j), round-robin over classes. Each transition: render-only replay of the RECORDED per-tick trajectory (branch store),
 with a blue wireframe ghost of the model's most likely settled pose (mode with the highest probability of 8 DDIM samples) placed from the
 start; sidebar: six-coloured body-frame cubes of the predicted settled orientation and the current (simulated) one, primitive, tool, object,
@@ -7,7 +7,7 @@ fixture, predicted loss probability, and after the last tick the measured error 
 (one frame per tick at 20 fps; labelled), 0.4 s white separators.
   P39_CTX=p55 ... PYTHONPATH=src python scripts/v61/wmvid61.py panel --p 0 --model results/phase_6_1/models/D61_L100 --minutes 10
   python scripts/v61/wmvid61.py stack  -> results/phase_6_1/videos/wm_error.mp4"""
-import argparse, glob, hashlib, json, os, subprocess, sys
+import argparse, glob, hashlib, json, os, subprocess, sys, time
 from pathlib import Path
 
 import numpy as np
@@ -21,12 +21,26 @@ FPS = 20; SEP = 8; OUT = Path("results/phase_6_1/videos/wm")
 
 
 def selection(n_per=400):
+    """Fixed once: shards are frozen to OUT/shards_frozen (the periodic check rebuilds results/phase_6_1/shards, which would shift row indices)
+    and the selection is cached in OUT/selection.json, so resumed panels render the same transitions."""
+    fo = OUT / "selection.json"
+    if fo.exists():
+        return [tuple(x) for x in json.loads(fo.read_text())]
+    fz = OUT / "shards_frozen"
+    if not fz.exists():
+        import shutil
+        tmp = OUT / "shards_frozen.tmp"; shutil.rmtree(tmp, ignore_errors=True); shutil.copytree("results/phase_6_1/shards", tmp); os.replace(tmp, fz)
+    out = _selection(n_per, fz); t = fo.with_suffix(".tmp"); t.write_text(json.dumps(out)); os.replace(t, fo)
+    return out
+
+
+def _selection(n_per, fz):
     import pc55b as PC
     rows = {"face": [], "other": [], "refine": []}
-    for f in sorted(glob.glob("results/phase_6_1/shards/*.pt")):
+    for f in sorted(glob.glob(f"{fz}/*.pt")):
         S = torch.load(f, weights_only=False)
         for i, y in enumerate(S["Y"]):
-            if int(y["root"]) % 32 != 7 or y["lost"] > 0.5:
+            if int(hashlib.sha256(f"{S['cell']}|{y['task']}|{y['root']}".encode()).hexdigest(), 16) % 32 != 7 or y["lost"] > 0.5:
                 continue
             fc = PC.face_of(y["Re"]) != PC.face_of(y["R0"]); dc = 100 * float(np.linalg.norm(np.asarray(y["ce"]) - np.asarray(y["com0"])))
             ang = float(np.degrees(np.arccos(np.clip((np.trace(np.asarray(y["Re"]) @ np.asarray(y["R0"]).T) - 1) / 2, -1, 1))))
@@ -98,26 +112,49 @@ def render_one(cls, shard, i, model, B, T, ids, fonts, writer):
     return True
 
 
+class _Count:
+    """Writer proxy that counts appended frames."""
+    def __init__(self, w):
+        self.w = w; self.n = 0
+
+    def append_data(self, x):
+        self.w.append_data(x); self.n += 1
+
+
 def panel(a):
+    """Resumable: written in segments of SEGN transitions (panel<p>_seg<k>.mp4 + .json); a relaunched panel (e.g. after a kill at the memory cap)
+    skips finished segments. Stops once the panel holds --minutes of video."""
     import imageio
     import mpc61 as X
     import train61 as T61
     X.inject_grasps(); model, B = T61.load(a.model, "cpu"); T, ids = T61.tables("cpu"); sel = selection()[a.p::4]; fonts = (ImageFont.truetype(FONT, 16), ImageFont.truetype(FONT, 12)); OUT.mkdir(parents=True, exist_ok=True)
-    out = OUT / f"panel{a.p}.mp4"; tmp = str(out) + ".tmp.mp4"; w = imageio.get_writer(tmp, fps=FPS, codec="libx264", quality=8, macro_block_size=2, pixelformat="yuv420p"); frames = lambda: w._frame_count if hasattr(w, "_frame_count") else 0; t_max = a.minutes * 60 * FPS; nf = 0
-    for cls, f, i in sel:
-        try:
-            render_one(cls, f, i, model, B, T, ids, fonts, w)
-        except Exception as ex:
-            print("render error", f, i, repr(ex)[:200], flush=True)
-        nf += 1
-        if os.path.exists(tmp) and os.path.getsize(tmp) > 0 and nf * 3 * FPS > t_max:
-            break
-    w.close(); os.replace(tmp, out); print("PANEL_DONE", a.p, nf, flush=True)
+    t_max = a.minutes * 60 * FPS; done = 0; seg = 0; idx = 0; SEGN = 8
+    while done < t_max and idx < len(sel):
+        f = OUT / f"panel{a.p}_seg{seg:03d}.mp4"; fj = OUT / f"panel{a.p}_seg{seg:03d}.json"
+        if f.exists() and fj.exists():
+            done += int(json.loads(fj.read_text())["frames"]); idx += SEGN; seg += 1; continue
+        tmp = str(f) + ".tmp.mp4"; w = imageio.get_writer(tmp, fps=FPS, codec="libx264", quality=8, macro_block_size=2, pixelformat="yuv420p"); cw = _Count(w); items = []
+        for cls, sh, i in sel[idx:idx + SEGN]:
+            try:
+                render_one(cls, sh, i, model, B, T, ids, fonts, cw); items.append((cls, sh, i))
+            except Exception as ex:
+                print("render error", sh, i, repr(ex)[:200], flush=True)
+            if done + cw.n >= t_max:
+                break
+        w.close()
+        if cw.n == 0:
+            idx += SEGN; continue
+        os.replace(tmp, f); t = fj.with_suffix(".tmp"); t.write_text(json.dumps(dict(frames=cw.n, items=items))); os.replace(t, fj)
+        done += cw.n; idx += SEGN; seg += 1; print(time.strftime("%H:%M:%S"), "panel", a.p, "seg", seg, "frames", done, "/", t_max, flush=True)
+    print("PANEL_DONE", a.p, done, flush=True)
 
 
 def stack(a):
+    for p in range(4):
+        segs = sorted(OUT.glob(f"panel{p}_seg*.mp4")); lst = OUT / f"panel{p}.txt"; lst.write_text("".join(f"file '{x.name}'\n" for x in segs))
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(OUT / f"panel{p}.mp4")], check=True)
     ins = sum([["-i", str(OUT / f"panel{p}.mp4")] for p in range(4)], []); out = Path("results/phase_6_1/videos/wm_error.mp4")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + ins + ["-filter_complex", "xstack=inputs=4:layout=0_0|w0_0|0_h0|w0_h0:fill=white", "-t", str(a.minutes * 60), "-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-threads", "4", str(out) + ".tmp.mp4"], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + ins + ["-filter_complex", "xstack=inputs=4:layout=0_0|w0_0|0_h0|w0_h0:fill=white:shortest=1", "-t", str(a.minutes * 60), "-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-threads", "4", str(out) + ".tmp.mp4"], check=True)
     os.replace(str(out) + ".tmp.mp4", out); print(out)
 
 

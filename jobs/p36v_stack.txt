@@ -1,0 +1,4 @@
+p36v_stack_main 3G -- env VD=results/phase_3_6/videos/main bash scripts/v36/stack36.sh
+p36v_stack_ref 3G -- env VD=results/phase_3_6/videos/ref bash scripts/v36/stack36.sh
+p36v_stack_cmp 3G -- env VD=results/phase_3_6/videos/cmp bash scripts/v36/stack36.sh
+p36v_stack_quartet 3G -- env VD=results/phase_3_6/videos/quartet bash scripts/v36/stack36.sh

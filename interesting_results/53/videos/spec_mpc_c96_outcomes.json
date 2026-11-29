@@ -1,0 +1,519 @@
+{
+ "roots": [
+  206,
+  218,
+  240,
+  242,
+  246,
+  248,
+  252,
+  256,
+  260,
+  262,
+  264,
+  268,
+  270,
+  272,
+  276,
+  278,
+  282,
+  284,
+  288,
+  200,
+  201,
+  202,
+  203,
+  204
+ ],
+ "order": "WM-Ours52 successes first (root order), then failures \u2014 curated order, every common root included",
+ "outcomes": {
+  "WM-U52": {
+   "206": {
+    "success": false,
+    "face_change": false,
+    "lost": false
+   },
+   "218": {
+    "success": false,
+    "face_change": false,
+    "lost": false
+   },
+   "240": {
+    "success": false,
+    "face_change": true,
+    "lost": false
+   },
+   "242": {
+    "success": false,
+    "face_change": false,
+    "lost": false
+   },
+   "246": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "248": {
+    "success": false,
+    "face_change": false,
+    "lost": true
+   },
+   "252": {
+    "success": false,
+    "face_change": true,
+    "lost": false
+   },
+   "256": {
+    "success": false,
+    "face_change": false,
+    "lost": false
+   },
+   "260": {
+    "success": false,
+    "face_change": false,
+    "lost": false
+   },
+   "262": {
+    "success": false,
+    "face_change": false,
+    "lost": true
+   },
+   "264": {
+    "success": false,
+    "face_change": false,
+    "lost": true
+   },
+   "268": {
+    "success": false,
+    "face_change": false,
+    "lost": true
+   },
+   "270": {
+    "success": false,
+    "face_change": false,
+    "lost": false
+   },
+   "272": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "276": {
+    "success": false,
+    "face_change": false,
+    "lost": true
+   },
+   "278": {
+    "success": false,
+    "face_change": false,
+    "lost": true
+   },
+   "282": {
+    "success": false,
+    "face_change": false,
+    "lost": false
+   },
+   "284": {
+    "success": false,
+    "face_change": false,
+    "lost": false
+   },
+   "288": {
+    "success": false,
+    "face_change": true,
+    "lost": false
+   },
+   "200": {
+    "success": false,
+    "face_change": false,
+    "lost": false
+   },
+   "201": {
+    "success": false,
+    "face_change": false,
+    "lost": false
+   },
+   "202": {
+    "success": false,
+    "face_change": false,
+    "lost": true
+   },
+   "203": {
+    "success": false,
+    "face_change": true,
+    "lost": false
+   },
+   "204": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   }
+  },
+  "WM-Ours52": {
+   "206": {
+    "success": false,
+    "face_change": false,
+    "lost": false
+   },
+   "218": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "240": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "242": {
+    "success": false,
+    "face_change": false,
+    "lost": false
+   },
+   "246": {
+    "success": false,
+    "face_change": false,
+    "lost": false
+   },
+   "248": {
+    "success": false,
+    "face_change": false,
+    "lost": true
+   },
+   "252": {
+    "success": false,
+    "face_change": false,
+    "lost": true
+   },
+   "256": {
+    "success": false,
+    "face_change": true,
+    "lost": false
+   },
+   "260": {
+    "success": false,
+    "face_change": true,
+    "lost": false
+   },
+   "262": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "264": {
+    "success": false,
+    "face_change": false,
+    "lost": false
+   },
+   "268": {
+    "success": false,
+    "face_change": false,
+    "lost": false
+   },
+   "270": {
+    "success": false,
+    "face_change": true,
+    "lost": false
+   },
+   "272": {
+    "success": false,
+    "face_change": false,
+    "lost": false
+   },
+   "276": {
+    "success": false,
+    "face_change": false,
+    "lost": false
+   },
+   "278": {
+    "success": false,
+    "face_change": false,
+    "lost": false
+   },
+   "282": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "284": {
+    "success": false,
+    "face_change": true,
+    "lost": false
+   },
+   "288": {
+    "success": false,
+    "face_change": false,
+    "lost": true
+   },
+   "200": {
+    "success": false,
+    "face_change": false,
+    "lost": false
+   },
+   "201": {
+    "success": false,
+    "face_change": true,
+    "lost": false
+   },
+   "202": {
+    "success": false,
+    "face_change": false,
+    "lost": true
+   },
+   "203": {
+    "success": false,
+    "face_change": false,
+    "lost": true
+   },
+   "204": {
+    "success": false,
+    "face_change": true,
+    "lost": false
+   }
+  },
+  "WM-V10u": {
+   "206": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "218": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "240": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "242": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "246": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "248": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "252": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "256": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "260": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "262": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "264": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "268": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "270": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "272": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "276": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "278": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "282": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "284": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "288": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "200": {
+    "success": false,
+    "face_change": false,
+    "lost": false
+   },
+   "201": {
+    "success": false,
+    "face_change": true,
+    "lost": false
+   },
+   "202": {
+    "success": false,
+    "face_change": true,
+    "lost": false
+   },
+   "203": {
+    "success": false,
+    "face_change": true,
+    "lost": false
+   },
+   "204": {
+    "success": false,
+    "face_change": false,
+    "lost": true
+   }
+  },
+  "sim": {
+   "206": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "218": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "240": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "242": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "246": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "248": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "252": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "256": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "260": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "262": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "264": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "268": {
+    "success": false,
+    "face_change": false,
+    "lost": false
+   },
+   "270": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "272": {
+    "success": false,
+    "face_change": false,
+    "lost": false
+   },
+   "276": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "278": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "282": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "284": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "288": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "200": {
+    "success": false,
+    "face_change": true,
+    "lost": false
+   },
+   "201": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "202": {
+    "success": false,
+    "face_change": false,
+    "lost": false
+   },
+   "203": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "204": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   }
+  }
+ }
+}

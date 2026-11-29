@@ -1,0 +1,141 @@
+{
+ "roots": [
+  200,
+  202,
+  204,
+  210,
+  201,
+  203
+ ],
+ "order": "Full54: first two thirds successes (root order), then one third failures \u2014 curated qualitative selection, not a success-rate estimate",
+ "outcomes": {
+  "random": {
+   "200": {
+    "success": false,
+    "face_change": false,
+    "lost": false
+   },
+   "202": {
+    "success": false,
+    "face_change": false,
+    "lost": false
+   },
+   "204": {
+    "success": false,
+    "face_change": false,
+    "lost": false
+   },
+   "210": {
+    "success": false,
+    "face_change": false,
+    "lost": false
+   },
+   "201": {
+    "success": false,
+    "face_change": false,
+    "lost": true
+   },
+   "203": {
+    "success": false,
+    "face_change": false,
+    "lost": true
+   }
+  },
+  "Base54": {
+   "200": {
+    "success": false,
+    "face_change": false,
+    "lost": false
+   },
+   "202": {
+    "success": true,
+    "face_change": false,
+    "lost": false
+   },
+   "204": {
+    "success": false,
+    "face_change": false,
+    "lost": false
+   },
+   "210": {
+    "success": true,
+    "face_change": false,
+    "lost": false
+   },
+   "201": {
+    "success": false,
+    "face_change": false,
+    "lost": false
+   },
+   "203": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   }
+  },
+  "Full54": {
+   "200": {
+    "success": true,
+    "face_change": false,
+    "lost": false
+   },
+   "202": {
+    "success": true,
+    "face_change": false,
+    "lost": false
+   },
+   "204": {
+    "success": true,
+    "face_change": false,
+    "lost": false
+   },
+   "210": {
+    "success": true,
+    "face_change": false,
+    "lost": false
+   },
+   "201": {
+    "success": false,
+    "face_change": false,
+    "lost": true
+   },
+   "203": {
+    "success": false,
+    "face_change": false,
+    "lost": false
+   }
+  },
+  "sim": {
+   "200": {
+    "success": true,
+    "face_change": false,
+    "lost": false
+   },
+   "202": {
+    "success": true,
+    "face_change": false,
+    "lost": false
+   },
+   "204": {
+    "success": true,
+    "face_change": false,
+    "lost": false
+   },
+   "210": {
+    "success": true,
+    "face_change": false,
+    "lost": false
+   },
+   "201": {
+    "success": true,
+    "face_change": true,
+    "lost": false
+   },
+   "203": {
+    "success": false,
+    "face_change": false,
+    "lost": false
+   }
+  }
+ }
+}

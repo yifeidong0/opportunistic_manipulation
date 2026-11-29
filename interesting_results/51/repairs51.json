@@ -1,0 +1,33 @@
+{
+ "registered": "2026-11-24 19:06",
+ "after": "development pass 1 (results/phase_5_1/runs/dev, analysis/dev)",
+ "repairs": [
+  {
+   "id": "R1",
+   "mechanism": "verification queue",
+   "change": "verify_budget_frac 0.15 -> 0.05, verify_max_repeats 2 -> 1",
+   "evidence": "Ours51 spent 888 / 4,448 charged ticks (20 %) on repeats that add no coverage or edges by design"
+  },
+  {
+   "id": "R2",
+   "mechanism": "proposal selection of the new arms (Cov51 / Conn51 / Ours51 / noDedup)",
+   "change": "family weights divided by the running mean charged duration of the family (prior 50 ticks); baselines unchanged",
+   "evidence": "edge flips cost 190-330 charged ticks vs 30-50 for pushes / arcs; Ours51 averaged 75 ticks per discovery transition vs 56 for U51 and almost every transition is a new 10 mm cell at this budget, so coverage per tick is governed by transitions per tick"
+  },
+  {
+   "id": "R1-cap",
+   "mechanism": "verification queue (implementation of R1)",
+   "change": "a repeat is dropped when its expected duration (the original transition's charged ticks) exceeds the remaining 5 % verification budget",
+   "evidence": "dev2: Ours51 still charged 565 verification ticks (one edge-flip repeat of 450 ticks) because the 5 % cap was checked only before each repeat"
+  },
+  {
+   "id": "R3",
+   "mechanism": "coverage source selection (new arms)",
+   "change": "constructed-reset share of the coverage bucket 0.35 -> 0.10; +0.5 low-density score bonus for canonical-root-reachable archive states",
+   "evidence": "dev2: Cov51 74 cells but 38 root-reachable, Ours51 54 / 30 vs Conn51 63 / 62 and U51 78 / 76 \u2014 constructed resets and their descendants form unreachable islands (spec \u00a712 row 1 response)",
+   "registered": "2026-11-24 19:15"
+  }
+ ],
+ "rerun": "complete development matrix -> results/phase_5_1/runs/dev2",
+ "rerun2": "complete development matrix -> results/phase_5_1/runs/dev3"
+}

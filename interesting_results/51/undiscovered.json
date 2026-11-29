@@ -1,0 +1,313 @@
+{
+ "union_partitions": 69,
+ "union_reachable_partitions": 43,
+ "union_macro_transitions": 190,
+ "never_reachable_partitions": [
+  "S|-c0|tf-",
+  "S|-c1|t-r",
+  "T|+c0+c1-c2|---",
+  "T|+c0+c1|---",
+  "T|+c0+c2|---",
+  "T|+c0+c2|t--",
+  "T|+c0-c1-c2|---",
+  "T|+c0-c1|---",
+  "T|+c0|---",
+  "T|+c1-c2|---",
+  "T|+c1|---",
+  "T|+c1|-f-",
+  "T|+c1|tf-",
+  "T|+c2|---",
+  "T|+c2|-f-",
+  "T|-c0+c1-c2|---",
+  "T|-c0+c1|---",
+  "T|-c0-c1-c2|---",
+  "T|-c0-c1|---",
+  "T|-c0-c2|---",
+  "T|-c0|---",
+  "T|-c1+c2|---",
+  "T|-c1|t-r",
+  "T|-c2|---",
+  "T|-c2|t--",
+  "T|-c2|t-r"
+ ],
+ "per_arm": {
+  "U51": {
+   "partitions": 18,
+   "reachable": 15,
+   "macro": 27,
+   "supports": {
+    "side": 365,
+    "end": 12,
+    "end+side+side": 1,
+    "end+side": 1,
+    "side+side": 1
+   }
+  },
+  "G0c51": {
+   "partitions": 33,
+   "reachable": 23,
+   "macro": 61,
+   "supports": {
+    "side": 358,
+    "end": 34,
+    "end+side": 7,
+    "end+side+side": 2,
+    "side+side": 1
+   }
+  },
+  "GR51": {
+   "partitions": 24,
+   "reachable": 17,
+   "macro": 52,
+   "supports": {
+    "side": 364,
+    "side+side": 1,
+    "end": 4
+   }
+  },
+  "M51": {
+   "partitions": 22,
+   "reachable": 16,
+   "macro": 30,
+   "supports": {
+    "side": 281,
+    "end": 41,
+    "end+side": 3,
+    "end+side+side": 2,
+    "side+side": 5
+   }
+  },
+  "Cov51": {
+   "partitions": 45,
+   "reachable": 19,
+   "macro": 78,
+   "supports": {
+    "side": 482,
+    "end+side": 8,
+    "end+side+side": 4,
+    "side+side": 2,
+    "end": 19
+   }
+  },
+  "Conn51": {
+   "partitions": 17,
+   "reachable": 16,
+   "macro": 38,
+   "supports": {
+    "side": 417,
+    "end": 5
+   }
+  },
+  "Ours51": {
+   "partitions": 32,
+   "reachable": 21,
+   "macro": 67,
+   "supports": {
+    "side": 482,
+    "end": 26,
+    "end+side+side": 1,
+    "side+side": 2,
+    "end+side": 7
+   }
+  }
+ },
+ "family_face_change_rate": {
+  "yawarc": {
+   "n": 432,
+   "face": 17,
+   "lost": 13
+  },
+  "rand": {
+   "n": 247,
+   "face": 6,
+   "lost": 7
+  },
+  "slide": {
+   "n": 829,
+   "face": 12,
+   "lost": 26
+  },
+  "tpivot": {
+   "n": 357,
+   "face": 21,
+   "lost": 27
+  },
+  "eflip5": {
+   "n": 301,
+   "face": 57,
+   "lost": 26
+  },
+  "seat": {
+   "n": 118,
+   "face": 4,
+   "lost": 20
+  },
+  "poke": {
+   "n": 318,
+   "face": 7,
+   "lost": 8
+  },
+  "hpivot": {
+   "n": 146,
+   "face": 6,
+   "lost": 1
+  },
+  "recontact": {
+   "n": 21,
+   "face": 2,
+   "lost": 1
+  }
+ },
+ "partitions_only_in": [
+  [
+   "S|+c0-c1|t-r",
+   [
+    "G0c51"
+   ]
+  ],
+  [
+   "S|+c1|-fr",
+   [
+    "Ours51"
+   ]
+  ],
+  [
+   "S|+c1|t-r",
+   [
+    "G0c51"
+   ]
+  ],
+  [
+   "S|-c0|tf-",
+   [
+    "Cov51"
+   ]
+  ],
+  [
+   "S|-c0|tfr",
+   [
+    "G0c51"
+   ]
+  ],
+  [
+   "S|-c1|t-r",
+   [
+    "Cov51"
+   ]
+  ],
+  [
+   "S|-c1|tfr",
+   [
+    "Ours51"
+   ]
+  ],
+  [
+   "S|-c2|t-r",
+   [
+    "M51"
+   ]
+  ],
+  [
+   "T|+c0+c2|t--",
+   [
+    "Cov51"
+   ]
+  ],
+  [
+   "T|+c0-c1-c2|---",
+   [
+    "Cov51"
+   ]
+  ],
+  [
+   "T|+c0-c1|---",
+   [
+    "G0c51"
+   ]
+  ],
+  [
+   "T|+c0|tfr",
+   [
+    "Cov51"
+   ]
+  ],
+  [
+   "T|+c1+c2|t--",
+   [
+    "M51"
+   ]
+  ],
+  [
+   "T|+c1|-f-",
+   [
+    "Cov51"
+   ]
+  ],
+  [
+   "T|+c1|t--",
+   [
+    "Cov51"
+   ]
+  ],
+  [
+   "T|+c1|tf-",
+   [
+    "Ours51"
+   ]
+  ],
+  [
+   "T|+c2|--r",
+   [
+    "GR51"
+   ]
+  ],
+  [
+   "T|+c2|-f-",
+   [
+    "Cov51"
+   ]
+  ],
+  [
+   "T|-c0-c2|---",
+   [
+    "Cov51"
+   ]
+  ],
+  [
+   "T|-c1+c2|---",
+   [
+    "Cov51"
+   ]
+  ],
+  [
+   "T|-c1+c2|t--",
+   [
+    "U51"
+   ]
+  ],
+  [
+   "T|-c1|t-r",
+   [
+    "GR51"
+   ]
+  ],
+  [
+   "T|-c2|t--",
+   [
+    "Cov51"
+   ]
+  ],
+  [
+   "T|-c2|t-r",
+   [
+    "Cov51"
+   ]
+  ],
+  [
+   "T|-c2|tfr",
+   [
+    "G0c51"
+   ]
+  ]
+ ]
+}

@@ -40,7 +40,7 @@ PI = PAIR_IDX
 STANDOFF = 0.025
 LIMITS = dict(nav=45, acq=30, pivot=110, seat=70, push=60, release=10, settle=22, total=200)
 Z = np.array([0.0, 0.0, 1.0])
-INCLINED = 0.0   # collection v3 (DECISIONS_61 D28): probability of an inclined upper-rim contact (approach 30-60 deg below horizontal) for slide / poke / tpivot proposals; 0 = unchanged
+INCLINED = 0.0   # collection v3 (DECISIONS_61 DW4): probability of an inclined upper-rim contact (approach 30-60 deg below horizontal) for slide / poke / tpivot proposals; 0 = unchanged
 ENDPOINTS = ("released_settled", "handoff", "lost", "stalled", "aborted", "timeout", "safety", "no_contact")
 
 

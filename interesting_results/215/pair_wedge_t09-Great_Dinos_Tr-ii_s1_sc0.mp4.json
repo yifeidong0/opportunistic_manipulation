@@ -1,0 +1,21 @@
+{
+ "video": "pair_wedge_t09-Great_Dinos_Tr-ii_s1_sc0.mp4",
+ "ctx": "t09-Great_Dinos_Tr-ii",
+ "seed": 1,
+ "scene": 0,
+ "arms": {
+  "G0cw": {
+   "branches": 96,
+   "ticks": 4801,
+   "tool_tips": 44
+  },
+  "G0c": {
+   "branches": 72,
+   "ticks": 3668,
+   "tool_tips": 23
+  }
+ },
+ "root": "results/phase_2_15/play",
+ "playback": "4x (2 ticks per frame at 20 fps)",
+ "note": "identical scene for every arm; every labelled branch replayed in charged order, counterfactual branches included"
+}

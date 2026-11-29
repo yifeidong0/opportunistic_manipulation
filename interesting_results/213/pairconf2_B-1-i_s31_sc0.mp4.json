@@ -1,0 +1,31 @@
+{
+ "video": "pairconf2_B-1-i_s31_sc0.mp4",
+ "ctx": "B-1-i",
+ "seed": 31,
+ "scene": 0,
+ "arms": {
+  "U": {
+   "branches": 48,
+   "ticks": 3371,
+   "tool_tips": 0
+  },
+  "G0": {
+   "branches": 47,
+   "ticks": 2851,
+   "tool_tips": 0
+  },
+  "GS": {
+   "branches": 48,
+   "ticks": 3588,
+   "tool_tips": 0
+  },
+  "G0c": {
+   "branches": 47,
+   "ticks": 3374,
+   "tool_tips": 1
+  }
+ },
+ "root": "results/phase_2_13/conf2",
+ "playback": "4x (2 ticks per frame at 20 fps)",
+ "note": "identical scene for every arm; every labelled branch replayed in charged order, counterfactual branches included"
+}

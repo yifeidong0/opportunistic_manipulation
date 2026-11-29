@@ -1,0 +1,14 @@
+\section{Problem Formulation and Hypotheses}
+Let $T_{AB}$ map coordinates from frame $B$ to frame $A$. A robot holds a tool with transform $T_{GT}\in\SE$ relative to its gripper. This transform is selected before manipulation and remains rigid within an episode. It can vary across episodes. The target state includes pose $T_{WO}$, linear and angular velocity, support geometry and contact measurements; robot joint state and a short contact history complete the planner state $s_t$. The history helps represent contact transients that are not determined by object pose alone. Approximate Markov sufficiency remains a modeling assumption.
+
+Let $c$ denote geometric context: tool and target surfaces, fixture geometry and pose, the finite tabletop, gravity, grasp transform and exposed tool contact patches. Geometry is represented by point sets and local surface descriptors, not instance or category embeddings. A goal $g$ specifies position, orientation or both, with fixed tolerances and a settling requirement. Orientation error uses geodesic distance on $\SO$, minimized over declared object symmetries when appropriate. A support-face change alone does not imply task completion.
+
+A primitive $z=(k,\theta,p)$ selects a family $k$, continuous parameters $\theta$ and a tool patch $p$. Its feedback executor $\pi_z$ produces commands until completion, recovery failure or a budget limit. A macro transition is consequently semi-Markov:
+\begin{equation}
+ (s_{t+\tau},\tau,\chi)\sim P^{\pi_z}(\cdot\mid s_t,c,z,b_t),
+\end{equation}
+where $b_t$ is remaining time and $\chi$ contains termination and path/contact descriptors. Duration $\tau$ is measured, not fixed by the primitive label. The goal is to choose an executable sequence that reaches $g$ while controlling time, contact force and object-loss risk.
+
+We distinguish three hypotheses. \emph{Coverage}: an expanded, feedback-executable repertoire reaches useful intermediate support states absent from local pushing alone. \emph{Collection}: prioritizing both physical-state diversity and primitive transitions improves useful data coverage at a fixed interaction budget beyond uniform or scripted primitive-guided collection. \emph{Hierarchy}: predicting these macro transitions improves long-horizon decisions beyond the same tick model, repertoire and executor without macro prediction. The last hypothesis can fail even when the first two hold, for example if macro errors remove useful candidates during ranking.
+
+The setting assumes known simulator geometry and observable contact information during development. Rigid attachment isolates manipulation from grasp retention; it does not establish performance with compliant or slipping grasps. Low fixtures and a reachable physical table edge are distinct environmental resources. An arbitrary workspace boundary cannot serve as a simulated support edge.

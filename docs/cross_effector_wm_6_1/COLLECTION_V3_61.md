@@ -1,6 +1,6 @@
 # Phase 6.1 collection and control v3: surface-sampled tool contacts, inclined upper-rim contacts, proposal-time feasibility
 
-Written 2026-11-29 11:20 on the workstation (yif-aloe), DECISIONS_61 D28 (user request 2026-11-29 10:40). Status: implemented; workstation
+Written 2026-11-29 11:20 on the workstation (yif-aloe), DECISIONS_61 DW4 (user request 2026-11-29 10:40). Status: implemented; workstation
 collection switched at 11:15 (orchestrator restart; roots issued after it are v3); the laptop switches after merging this branch (its teacher must pass
 `--contact3`, i.e. pull scripts/v61/collect61.py). Records carry `phase61.variant.collection_version = "v3"` and
 `phase61.contact3 = {on, feasibility: {proposed, infeasible, redrawn}}`.

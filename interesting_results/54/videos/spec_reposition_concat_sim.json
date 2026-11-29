@@ -1,0 +1,776 @@
+{
+ "cols": 1,
+ "cap": 1500,
+ "slots": [
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_201.json",
+    "style": "slimforce",
+    "label": "root 201 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_202.json",
+    "style": "slimforce",
+    "label": "root 202 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_204.json",
+    "style": "slimforce",
+    "label": "root 204 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_205.json",
+    "style": "slimforce",
+    "label": "root 205 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_206.json",
+    "style": "slimforce",
+    "label": "root 206 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_207.json",
+    "style": "slimforce",
+    "label": "root 207 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_208.json",
+    "style": "slimforce",
+    "label": "root 208 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_209.json",
+    "style": "slimforce",
+    "label": "root 209 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_210.json",
+    "style": "slimforce",
+    "label": "root 210 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_211.json",
+    "style": "slimforce",
+    "label": "root 211 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_213.json",
+    "style": "slimforce",
+    "label": "root 213 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_214.json",
+    "style": "slimforce",
+    "label": "root 214 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_215.json",
+    "style": "slimforce",
+    "label": "root 215 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_216.json",
+    "style": "slimforce",
+    "label": "root 216 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_217.json",
+    "style": "slimforce",
+    "label": "root 217 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_218.json",
+    "style": "slimforce",
+    "label": "root 218 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_220.json",
+    "style": "slimforce",
+    "label": "root 220 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_221.json",
+    "style": "slimforce",
+    "label": "root 221 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_222.json",
+    "style": "slimforce",
+    "label": "root 222 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_224.json",
+    "style": "slimforce",
+    "label": "root 224 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_228.json",
+    "style": "slimforce",
+    "label": "root 228 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_229.json",
+    "style": "slimforce",
+    "label": "root 229 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_230.json",
+    "style": "slimforce",
+    "label": "root 230 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_231.json",
+    "style": "slimforce",
+    "label": "root 231 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_232.json",
+    "style": "slimforce",
+    "label": "root 232 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_233.json",
+    "style": "slimforce",
+    "label": "root 233 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_234.json",
+    "style": "slimforce",
+    "label": "root 234 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_236.json",
+    "style": "slimforce",
+    "label": "root 236 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_238.json",
+    "style": "slimforce",
+    "label": "root 238 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_239.json",
+    "style": "slimforce",
+    "label": "root 239 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_240.json",
+    "style": "slimforce",
+    "label": "root 240 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_241.json",
+    "style": "slimforce",
+    "label": "root 241 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_242.json",
+    "style": "slimforce",
+    "label": "root 242 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_246.json",
+    "style": "slimforce",
+    "label": "root 246 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_248.json",
+    "style": "slimforce",
+    "label": "root 248 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_249.json",
+    "style": "slimforce",
+    "label": "root 249 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_250.json",
+    "style": "slimforce",
+    "label": "root 250 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_251.json",
+    "style": "slimforce",
+    "label": "root 251 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_252.json",
+    "style": "slimforce",
+    "label": "root 252 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_253.json",
+    "style": "slimforce",
+    "label": "root 253 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_254.json",
+    "style": "slimforce",
+    "label": "root 254 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_255.json",
+    "style": "slimforce",
+    "label": "root 255 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_256.json",
+    "style": "slimforce",
+    "label": "root 256 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_257.json",
+    "style": "slimforce",
+    "label": "root 257 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_259.json",
+    "style": "slimforce",
+    "label": "root 259 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_261.json",
+    "style": "slimforce",
+    "label": "root 261 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_262.json",
+    "style": "slimforce",
+    "label": "root 262 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_264.json",
+    "style": "slimforce",
+    "label": "root 264 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_266.json",
+    "style": "slimforce",
+    "label": "root 266 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_267.json",
+    "style": "slimforce",
+    "label": "root 267 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_268.json",
+    "style": "slimforce",
+    "label": "root 268 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_269.json",
+    "style": "slimforce",
+    "label": "root 269 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_271.json",
+    "style": "slimforce",
+    "label": "root 271 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_272.json",
+    "style": "slimforce",
+    "label": "root 272 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_273.json",
+    "style": "slimforce",
+    "label": "root 273 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_274.json",
+    "style": "slimforce",
+    "label": "root 274 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_275.json",
+    "style": "slimforce",
+    "label": "root 275 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_277.json",
+    "style": "slimforce",
+    "label": "root 277 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_278.json",
+    "style": "slimforce",
+    "label": "root 278 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_279.json",
+    "style": "slimforce",
+    "label": "root 279 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_280.json",
+    "style": "slimforce",
+    "label": "root 280 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_281.json",
+    "style": "slimforce",
+    "label": "root 281 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_282.json",
+    "style": "slimforce",
+    "label": "root 282 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_284.json",
+    "style": "slimforce",
+    "label": "root 284 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_286.json",
+    "style": "slimforce",
+    "label": "root 286 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_287.json",
+    "style": "slimforce",
+    "label": "root 287 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_290.json",
+    "style": "slimforce",
+    "label": "root 290 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_292.json",
+    "style": "slimforce",
+    "label": "root 292 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_294.json",
+    "style": "slimforce",
+    "label": "root 294 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_295.json",
+    "style": "slimforce",
+    "label": "root 295 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_200.json",
+    "style": "slimforce",
+    "label": "root 200 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_203.json",
+    "style": "slimforce",
+    "label": "root 203 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_212.json",
+    "style": "slimforce",
+    "label": "root 212 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_219.json",
+    "style": "slimforce",
+    "label": "root 219 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_223.json",
+    "style": "slimforce",
+    "label": "root 223 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_225.json",
+    "style": "slimforce",
+    "label": "root 225 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_226.json",
+    "style": "slimforce",
+    "label": "root 226 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_227.json",
+    "style": "slimforce",
+    "label": "root 227 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_235.json",
+    "style": "slimforce",
+    "label": "root 235 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_237.json",
+    "style": "slimforce",
+    "label": "root 237 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_243.json",
+    "style": "slimforce",
+    "label": "root 243 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_244.json",
+    "style": "slimforce",
+    "label": "root 244 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_245.json",
+    "style": "slimforce",
+    "label": "root 245 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_247.json",
+    "style": "slimforce",
+    "label": "root 247 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_258.json",
+    "style": "slimforce",
+    "label": "root 258 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_260.json",
+    "style": "slimforce",
+    "label": "root 260 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_263.json",
+    "style": "slimforce",
+    "label": "root 263 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_265.json",
+    "style": "slimforce",
+    "label": "root 265 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_270.json",
+    "style": "slimforce",
+    "label": "root 270 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_276.json",
+    "style": "slimforce",
+    "label": "root 276 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_283.json",
+    "style": "slimforce",
+    "label": "root 283 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_285.json",
+    "style": "slimforce",
+    "label": "root 285 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_288.json",
+    "style": "slimforce",
+    "label": "root 288 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_289.json",
+    "style": "slimforce",
+    "label": "root 289 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_291.json",
+    "style": "slimforce",
+    "label": "root 291 \u00b7 pos goal"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_293.json",
+    "style": "slimforce",
+    "label": "root 293 \u00b7 pos goal"
+   }
+  ]
+ ],
+ "slot_ticks": [
+  122,
+  193,
+  118,
+  130,
+  251,
+  172,
+  69,
+  77,
+  154,
+  85,
+  185,
+  237,
+  233,
+  167,
+  207,
+  224,
+  188,
+  66,
+  76,
+  226,
+  256,
+  198,
+  180,
+  242,
+  196,
+  244,
+  178,
+  215,
+  108,
+  297,
+  176,
+  250,
+  184,
+  237,
+  138,
+  241,
+  93,
+  308,
+  142,
+  295,
+  190,
+  102,
+  228,
+  266,
+  126,
+  69,
+  94,
+  210,
+  227,
+  188,
+  215,
+  233,
+  139,
+  75,
+  114,
+  285,
+  106,
+  129,
+  71,
+  245,
+  157,
+  100,
+  77,
+  116,
+  97,
+  250,
+  109,
+  144,
+  241,
+  134,
+  225,
+  268,
+  82,
+  236,
+  300,
+  297,
+  230,
+  265,
+  234,
+  160,
+  247,
+  249,
+  262,
+  232,
+  278,
+  151,
+  224,
+  233,
+  108,
+  279,
+  245,
+  247,
+  82,
+  283,
+  193,
+  137
+ ]
+}

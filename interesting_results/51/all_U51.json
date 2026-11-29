@@ -1,0 +1,29 @@
+{
+ "runs": [
+  {
+   "run": "results/phase_5_1/runs/confirm/U51_s0",
+   "arm": "U51",
+   "seed": 0,
+   "transitions": 136,
+   "charged": 8016
+  },
+  {
+   "run": "results/phase_5_1/runs/confirm/U51_s1",
+   "arm": "U51",
+   "seed": 1,
+   "transitions": 111,
+   "charged": 8144
+  },
+  {
+   "run": "results/phase_5_1/runs/confirm/U51_s2",
+   "arm": "U51",
+   "seed": 2,
+   "transitions": 110,
+   "charged": 8051
+  }
+ ],
+ "speed": 8.0,
+ "frames": 12371,
+ "seconds": 412.3666666666667,
+ "wall_s": 198.3282597064972
+}

@@ -1,0 +1,469 @@
+{
+ "slots": [
+  [
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tetr_none_rot_11.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.15 ours215c (from-scratch pipeline + wedge family)"
+   },
+   {
+    "rec": "results/oplay210b/eval/r1_m3h/official_t600/o_tetr_none_rot_11.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.10b r1_m3h (best previous)"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tetr_none_pose_23.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.15 ours215c (from-scratch pipeline + wedge family)"
+   },
+   {
+    "rec": "results/oplay210b/eval/r1_m3h/official_t600/o_tetr_none_pose_23.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.10b r1_m3h (best previous)"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_trtr_none_pos_23.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.15 ours215c (from-scratch pipeline + wedge family)"
+   },
+   {
+    "rec": "results/oplay210b/eval/r1_m3h/official_t600/o_trtr_none_pos_23.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.10b r1_m3h (best previous)"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_trtr_id_rot_01.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.15 ours215c (from-scratch pipeline + wedge family)"
+   },
+   {
+    "rec": "results/oplay210b/eval/r1_m3h/official_t600/o_trtr_id_rot_01.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.10b r1_m3h (best previous)"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tetr_id_pose_10.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.15 ours215c (from-scratch pipeline + wedge family)"
+   },
+   {
+    "rec": "results/oplay210b/eval/r1_m3h/official_t600/o_tetr_id_pose_10.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.10b r1_m3h (best previous)"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tetr_ood_rot_12.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.15 ours215c (from-scratch pipeline + wedge family)"
+   },
+   {
+    "rec": "results/oplay210b/eval/r1_m3h/official_t600/o_tetr_ood_rot_12.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.10b r1_m3h (best previous)"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_trtr_none_rot_23.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.15 ours215c (from-scratch pipeline + wedge family)"
+   },
+   {
+    "rec": "results/oplay210b/eval/r1_m3h/official_t600/o_trtr_none_rot_23.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.10b r1_m3h (best previous)"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tetr_none_rot_21.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.15 ours215c (from-scratch pipeline + wedge family)"
+   },
+   {
+    "rec": "results/oplay210b/eval/r1_m3h/official_t600/o_tetr_none_rot_21.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.10b r1_m3h (best previous)"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tetr_ood_pose_04.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.15 ours215c (from-scratch pipeline + wedge family)"
+   },
+   {
+    "rec": "results/oplay210b/eval/r1_m3h/official_t600/o_tetr_ood_pose_04.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.10b r1_m3h (best previous)"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tetr_id_rot_13.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.15 ours215c (from-scratch pipeline + wedge family)"
+   },
+   {
+    "rec": "results/oplay210b/eval/r1_m3h/official_t600/o_tetr_id_rot_13.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.10b r1_m3h (best previous)"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_trtr_none_pose_05.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.15 ours215c (from-scratch pipeline + wedge family)"
+   },
+   {
+    "rec": "results/oplay210b/eval/r1_m3h/official_t600/o_trtr_none_pose_05.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.10b r1_m3h (best previous)"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tetr_none_rot_02.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.15 ours215c (from-scratch pipeline + wedge family)"
+   },
+   {
+    "rec": "results/oplay210b/eval/r1_m3h/official_t600/o_tetr_none_rot_02.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.10b r1_m3h (best previous)"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_trtr_ood_pos_16.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.15 ours215c (from-scratch pipeline + wedge family)"
+   },
+   {
+    "rec": "results/oplay210b/eval/r1_m3h/official_t600/o_trtr_ood_pos_16.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.10b r1_m3h (best previous)"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_trtr_none_rot_13.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.15 ours215c (from-scratch pipeline + wedge family)"
+   },
+   {
+    "rec": "results/oplay210b/eval/r1_m3h/official_t600/o_trtr_none_rot_13.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.10b r1_m3h (best previous)"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_trtr_id_pose_26.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.15 ours215c (from-scratch pipeline + wedge family)"
+   },
+   {
+    "rec": "results/oplay210b/eval/r1_m3h/official_t600/o_trtr_id_pose_26.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.10b r1_m3h (best previous)"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_trte_ood_pos_25.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.15 ours215c (from-scratch pipeline + wedge family)"
+   },
+   {
+    "rec": "results/oplay210b/eval/r1_m3h/official_t600/o_trte_ood_pos_25.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.10b r1_m3h (best previous)"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_trte_ood_rot_11.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.15 ours215c (from-scratch pipeline + wedge family)"
+   },
+   {
+    "rec": "results/oplay210b/eval/r1_m3h/official_t600/o_trte_ood_rot_11.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.10b r1_m3h (best previous)"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_trte_id_pose_26.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.15 ours215c (from-scratch pipeline + wedge family)"
+   },
+   {
+    "rec": "results/oplay210b/eval/r1_m3h/official_t600/o_trte_id_pose_26.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.10b r1_m3h (best previous)"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_trte_id_rot_22.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.15 ours215c (from-scratch pipeline + wedge family)"
+   },
+   {
+    "rec": "results/oplay210b/eval/r1_m3h/official_t600/o_trte_id_rot_22.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.10b r1_m3h (best previous)"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tete_id_rot_21.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.15 ours215c (from-scratch pipeline + wedge family)"
+   },
+   {
+    "rec": "results/oplay210b/eval/r1_m3h/official_t600/o_tete_id_rot_21.json",
+    "manifest": "official",
+    "style": "clean",
+    "label": "Phase 2.10b r1_m3h (best previous)"
+   }
+  ]
+ ],
+ "cols": 2,
+ "cap": 200,
+ "title": "ours215c vs r1_m3h, same trials",
+ "chosen": [
+  {
+   "tool": "ycb:065-a_cups",
+   "id": "o_tetr_none_rot_11",
+   "asset": "Perricone_MD_Chia_Serum",
+   "family": "face",
+   "n_fix": 0,
+   "left_ok": true,
+   "right_ok": false
+  },
+  {
+   "tool": "ycb:044_flat_screwdriver",
+   "id": "o_tetr_none_pose_23",
+   "asset": "Crayola_Crayons_Washable_24_crayons",
+   "family": "repose",
+   "n_fix": 0,
+   "left_ok": false,
+   "right_ok": true
+  },
+  {
+   "tool": "ycb:031_spoon",
+   "id": "o_trtr_none_pos_23",
+   "asset": "BlackBlack_Nintendo_3DSXL",
+   "family": "reposition",
+   "n_fix": 0,
+   "left_ok": true,
+   "right_ok": false
+  },
+  {
+   "tool": "ycb:056_tennis_ball",
+   "id": "o_trtr_id_rot_01",
+   "asset": "Great_Dinos_Triceratops_Toy",
+   "family": "face",
+   "n_fix": 1,
+   "left_ok": false,
+   "right_ok": true
+  },
+  {
+   "tool": "ycb:030_fork",
+   "id": "o_tetr_id_pose_10",
+   "asset": "Little_Big_Planet_3_Plush_Edition",
+   "family": "repose",
+   "n_fix": 1,
+   "left_ok": true,
+   "right_ok": false
+  },
+  {
+   "tool": "ycb:011_banana",
+   "id": "o_tetr_ood_rot_12",
+   "asset": "BUNNY_RATTLE",
+   "family": "yaw",
+   "n_fix": 1,
+   "left_ok": false,
+   "right_ok": true
+  },
+  {
+   "tool": "ycb:007_tuna_fish_can",
+   "id": "o_trtr_none_rot_23",
+   "asset": "Schleich_African_Black_Rhino",
+   "family": "face",
+   "n_fix": 0,
+   "left_ok": true,
+   "right_ok": false
+  },
+  {
+   "tool": "ycb:050_medium_clamp",
+   "id": "o_tetr_none_rot_21",
+   "asset": "SCHOOL_BUS",
+   "family": "face",
+   "n_fix": 0,
+   "left_ok": false,
+   "right_ok": true
+  },
+  {
+   "tool": "ycb:040_large_marker",
+   "id": "o_tetr_ood_pose_04",
+   "asset": "Crayola_Crayons_Washable_24_crayons",
+   "family": "repose",
+   "n_fix": 1,
+   "left_ok": true,
+   "right_ok": false
+  },
+  {
+   "tool": "ycb:043_phillips_screwdriver",
+   "id": "o_tetr_id_rot_13",
+   "asset": "SCHOOL_BUS",
+   "family": "face",
+   "n_fix": 1,
+   "left_ok": false,
+   "right_ok": true
+  },
+  {
+   "tool": "ycb:026_sponge",
+   "id": "o_trtr_none_pose_05",
+   "asset": "Schleich_African_Black_Rhino",
+   "family": "repose",
+   "n_fix": 0,
+   "left_ok": true,
+   "right_ok": false
+  },
+  {
+   "tool": "ycb:004_sugar_box",
+   "id": "o_tetr_none_rot_02",
+   "asset": "3D_Dollhouse_Sink",
+   "family": "yaw",
+   "n_fix": 0,
+   "left_ok": false,
+   "right_ok": true
+  },
+  {
+   "tool": "ycb:013_apple",
+   "id": "o_trtr_ood_pos_16",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "family": "reposition",
+   "n_fix": 1,
+   "left_ok": true,
+   "right_ok": false
+  },
+  {
+   "tool": "ycb:042_adjustable_wrench",
+   "id": "o_trtr_none_rot_13",
+   "asset": "061_foam_brick",
+   "family": "face",
+   "n_fix": 0,
+   "left_ok": false,
+   "right_ok": true
+  },
+  {
+   "tool": "ycb:005_tomato_soup_can",
+   "id": "o_trtr_id_pose_26",
+   "asset": "BlackBlack_Nintendo_3DSXL",
+   "family": "repose",
+   "n_fix": 1,
+   "left_ok": true,
+   "right_ok": false
+  },
+  {
+   "tool": "ycb:032_knife",
+   "id": "o_trte_ood_pos_25",
+   "asset": "008_pudding_box",
+   "family": "reposition",
+   "n_fix": 1,
+   "left_ok": false,
+   "right_ok": true
+  },
+  {
+   "tool": "ycb:051_large_clamp",
+   "id": "o_trte_ood_rot_11",
+   "asset": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "family": "face",
+   "n_fix": 1,
+   "left_ok": true,
+   "right_ok": false
+  },
+  {
+   "tool": "ycb:072-b_toy_airplane",
+   "id": "o_trte_id_pose_26",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "family": "repose",
+   "n_fix": 1,
+   "left_ok": false,
+   "right_ok": true
+  },
+  {
+   "tool": "ycb:037_scissors",
+   "id": "o_trte_id_rot_22",
+   "asset": "003_cracker_box",
+   "family": "yaw",
+   "n_fix": 1,
+   "left_ok": true,
+   "right_ok": false
+  },
+  {
+   "tool": "ycb:055_baseball",
+   "id": "o_tete_id_rot_21",
+   "asset": "Crayola_Crayons_Washable_24_crayons",
+   "family": "face",
+   "n_fix": 1,
+   "left_ok": false,
+   "right_ok": true
+  }
+ ]
+}

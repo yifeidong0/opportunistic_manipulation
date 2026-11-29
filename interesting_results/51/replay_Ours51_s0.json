@@ -1,0 +1,268 @@
+{
+ "summary": {
+  "run": "results/phase_5_1/runs/confirm/Ours51_s0",
+  "attempted": 6,
+  "completed": 5,
+  "failed_by_mode": {
+   "diverged_pose": 1
+  },
+  "by_category": {
+   "step_contact": {
+    "attempted": 3,
+    "completed": 3
+   },
+   "face_change": {
+    "attempted": 3,
+    "completed": 2
+   }
+  }
+ },
+ "chains": [
+  {
+   "category": "step_contact",
+   "root": "sOurs51s0-000000",
+   "n": 2,
+   "transitions": [
+    "tOurs51s0-000001",
+    "tOurs51s0-000006"
+   ],
+   "steps": [
+    {
+     "transition": "tOurs51s0-000001",
+     "family": "yawarc",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 49,
+     "dp_mm": 0.1,
+     "dq_deg": 0.0,
+     "support_ok": true,
+     "same_node": true
+    },
+    {
+     "transition": "tOurs51s0-000006",
+     "family": "slide",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 45,
+     "dp_mm": 15.1,
+     "dq_deg": 5.5,
+     "support_ok": true,
+     "same_node": false
+    }
+   ],
+   "outcome": "completed",
+   "failure": null,
+   "root_restore_dp_mm": 0.13659365281697472,
+   "ticks": 94
+  },
+  {
+   "category": "step_contact",
+   "root": "sOurs51s0-000000",
+   "n": 3,
+   "transitions": [
+    "tOurs51s0-000000",
+    "tOurs51s0-000061",
+    "tOurs51s0-000074"
+   ],
+   "steps": [
+    {
+     "transition": "tOurs51s0-000000",
+     "family": "yawarc",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 52,
+     "dp_mm": 2.2,
+     "dq_deg": 10.1,
+     "support_ok": true,
+     "same_node": true
+    },
+    {
+     "transition": "tOurs51s0-000061",
+     "family": "yawarc",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 40,
+     "dp_mm": 10.5,
+     "dq_deg": 10.8,
+     "support_ok": true,
+     "same_node": false
+    },
+    {
+     "transition": "tOurs51s0-000074",
+     "family": "yawarc",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 20,
+     "dp_mm": 18.5,
+     "dq_deg": 9.8,
+     "support_ok": true,
+     "same_node": false
+    }
+   ],
+   "outcome": "completed",
+   "failure": null,
+   "root_restore_dp_mm": 0.13661964643910965,
+   "ticks": 112
+  },
+  {
+   "category": "step_contact",
+   "root": "sOurs51s0-000000",
+   "n": 3,
+   "transitions": [
+    "tOurs51s0-000000",
+    "tOurs51s0-000061",
+    "tOurs51s0-000075"
+   ],
+   "steps": [
+    {
+     "transition": "tOurs51s0-000000",
+     "family": "yawarc",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 51,
+     "dp_mm": 3.4,
+     "dq_deg": 3.5,
+     "support_ok": true,
+     "same_node": true
+    },
+    {
+     "transition": "tOurs51s0-000061",
+     "family": "yawarc",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 42,
+     "dp_mm": 11.4,
+     "dq_deg": 2.6,
+     "support_ok": true,
+     "same_node": false
+    },
+    {
+     "transition": "tOurs51s0-000075",
+     "family": "poke",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 32,
+     "dp_mm": 12.6,
+     "dq_deg": 3.2,
+     "support_ok": true,
+     "same_node": false
+    }
+   ],
+   "outcome": "completed",
+   "failure": null,
+   "root_restore_dp_mm": 0.13659365281697472,
+   "ticks": 125
+  },
+  {
+   "category": "face_change",
+   "root": "sOurs51s0-000120",
+   "n": 2,
+   "transitions": [
+    "tOurs51s0-000116",
+    "tOurs51s0-000121"
+   ],
+   "steps": [
+    {
+     "transition": "tOurs51s0-000116",
+     "family": "eflip5",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 165,
+     "dp_mm": 6.8,
+     "dq_deg": 1.7,
+     "support_ok": true,
+     "same_node": true
+    },
+    {
+     "transition": "tOurs51s0-000121",
+     "family": "slide",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 55,
+     "dp_mm": 7.5,
+     "dq_deg": 2.4,
+     "support_ok": true,
+     "same_node": false
+    }
+   ],
+   "outcome": "completed",
+   "failure": null,
+   "root_restore_dp_mm": 0.07477505210820412,
+   "ticks": 220
+  },
+  {
+   "category": "face_change",
+   "root": "sOurs51s0-000120",
+   "n": 2,
+   "transitions": [
+    "tOurs51s0-000116",
+    "tOurs51s0-000122"
+   ],
+   "steps": [
+    {
+     "transition": "tOurs51s0-000116",
+     "family": "eflip5",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 182,
+     "dp_mm": 14.2,
+     "dq_deg": 8.6,
+     "support_ok": true,
+     "same_node": false
+    },
+    {
+     "transition": "tOurs51s0-000122",
+     "family": "yawarc",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 37,
+     "dp_mm": 46.4,
+     "dq_deg": 6.7,
+     "support_ok": true,
+     "same_node": false
+    }
+   ],
+   "outcome": "failed",
+   "failure": "diverged_pose",
+   "root_restore_dp_mm": 0.07278095384186051,
+   "ticks": 219
+  },
+  {
+   "category": "face_change",
+   "root": "sOurs51s0-000120",
+   "n": 2,
+   "transitions": [
+    "tOurs51s0-000116",
+    "tOurs51s0-000123"
+   ],
+   "steps": [
+    {
+     "transition": "tOurs51s0-000116",
+     "family": "eflip5",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 167,
+     "dp_mm": 6.2,
+     "dq_deg": 0.2,
+     "support_ok": true,
+     "same_node": true
+    },
+    {
+     "transition": "tOurs51s0-000123",
+     "family": "eflip5",
+     "endpoint": "timeout",
+     "reason": "max_ticks",
+     "ticks": 450,
+     "dp_mm": 19.2,
+     "dq_deg": 0.0,
+     "support_ok": true,
+     "same_node": false
+    }
+   ],
+   "outcome": "completed",
+   "failure": null,
+   "root_restore_dp_mm": 0.0689230785711341,
+   "ticks": 617
+  }
+ ]
+}

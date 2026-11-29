@@ -1,6 +1,6 @@
 # Phase 6.1 report: layered, label-complete data collection (living document)
 
-Updated: 2026-11-28 07:25 CET. Status: **collecting** (since 02:29). Plan: EXECUTION_61.md; decisions: DECISIONS_61.md; chronology:
+Updated: 2026-11-29 08:51 CET. Status: **collecting** (since 02:29). Plan: EXECUTION_61.md; decisions: DECISIONS_61.md; chronology:
 RUN_LOG_61.md; resume: HANDOFF_61.md. Numbers below are copied from results/phase_6_1/{state,datacard}.json at the update time.
 
 ## 1. What is being built
@@ -37,6 +37,12 @@ tool / fixture, object mass) and split labels. The same transitions train both p
 | 04:55 | 25 733 (28 969 incl. running jobs) | 100 | 80 | 67.4 / 15.9 / 16.7 % |
 | 05:55 | 41 055 | 100 | 112 | - (2-root jobs, D20) |
 | 07:25 | 58 259 | 100 | 175 | 68.6 / 15.6 / 15.8 % |
+| 12:25 | 118 647 | 100 | 474 (all cells >= 41) | policy D26 since 11:10 |
+| 13:1x | about 129 000 | **layer 100 complete** (569 active cells; snapshot L100) | 569 | milestone model D61_L100 training |
+| 13:25 | 130 900 | 200 | 256 | |
+| 16:25 | 176 393 | **layer 200 complete** (snapshot L200) | 569 | |
+| 19:32 | about 228 000 | **layer 300 complete** (snapshot L300) | 569 | |
+| 11-29 03:25 | 338 056 | **layer 500 complete** (snapshot L500) | 569 | milestone check D61_L500 |
 
 Throughput: about 10 k transitions per hour with 18 single-thread workers (CPU-bound; 3.6 s of worker time per transition). Projection: layer
 100 at about 08:30, 200 at about 14:30, 500 about 1.5 days, 1 000 about 2.5 days, 2 000 about 5 days (all 603 cells).
@@ -61,7 +67,70 @@ test route (in-domain, unseen tool-object pair, unseen tool, unseen object, held
 First check D61_c0 (06:12; 46 288 outcome samples from 187 cells; the 12 in-domain repose trials skipped by a unit-name bug were rerun at
 06:56): in-domain 13/30, unseen tool-object pair 5/13, unseen tool 6/11 (3 lost), unseen object 5/13, held-out physics 6/11; invalid goals
 (excluded, counted) 6 / 1 / 5 / 3 / 1. 11-30 trials per suite: progress indicators, not results.
+Second check D61_c1 (10:35; 101 430 samples from 563 cells, validation 4 252, 12 147 steps; 10 in-domain trials rerun after a fixture-table
+KeyError during the D26 rebuild; the route mixes the old and the new fixture set): in-domain 12/33, unseen pair 6/13, unseen tool 7/15, unseen
+object 5/13, held-out physics 6/11. Level with D61_c0 at twice the data; with 11-33 trials per suite neither direction is resolved.
+Milestone check D61_L100 (13:11; exactly 100 transitions per cell, about 57 k samples, 569 cells; new fixture set): in-domain 10/33
+(reorient 3/11, reposition 6/12, repose 1/10), unseen pair 5/13, unseen tool 5/15, unseen object 6/13, held-out physics 5/11. All three
+checks are at about 30-45 % and within sampling noise of each other. To separate model from task / candidate limits, the privileged
+simulator planner runs once on the same 94 trials (SIM_D26, scripts/v61/simroute61.py).
+Ceiling (privileged simulator planner, SIM_D26, same 94 trials, 13:56-15:5x): in-domain 19/33, unseen pair 11/13, unseen tool 11/15,
+unseen object 8/13, held-out physics 7/11 -- 56/85 (66 %) vs D61_L100 31/85 (36 %), losses 2 vs 11. By task the learned model is closest to
+the ceiling on repositioning (in-domain 6/12 vs 9/12) and furthest on reorientation and repose (in-domain 3/11 vs 5/11 and 1/10 vs 5/10;
+unseen tool reorientation 0/6 vs 4/6). Reading: (i) the model, not only the task or the candidate set, limits success -- about 30 points of
+headroom, concentrated on face-change tasks; (ii) the ceiling itself is moderate on these scenes, so part of the failures come from the
+primitives / candidates. Note: 6 in-domain test trials use 2 cells later deactivated as unreachable grasps (005g0_T02, 054g0_T02; ceiling
+1/6); the route is kept fixed for comparability across the data-size curve.
+Milestone check D61_L200 (16:26; exactly 200 transitions per cell, 569 cells): in-domain 11/33, unseen pair 7/13, unseen tool 8/15,
+unseen object 4/13, held-out physics 6/11 -- 36/85 (42 %), losses 6, vs D61_L100 31/85 (36 %), losses 11, on the same trials. Paired:
+L200 succeeds where L100 fails on 7 trials, the reverse on 2 (two-sided sign test p = 0.18, not significant). Ceiling 56/85.
+Milestone check D61_L300 (19:33; exactly 300 transitions per cell; 3 trials killed under memory pressure during video rendering were
+rerun 21:38): 37/85 valid trials (44 %), losses 4, vs D61_L200 36/85 (42 %, losses 6) and D61_L100 31/85 (36 %, losses 11). Paired against
+D61_L100 on the 85 common trials: 8 L300-only successes, 2 L100-only (two-sided sign test p = 0.11). In-domain 12/33; face-change
+tasks remain far below the ceiling.
+Milestone check D61_L500 (11-29 03:27; exactly 500 transitions per cell, 281 895 samples, 33 982 steps): 33/85 valid trials (39 %),
+losses 7; in-domain 11/33 (reorient 2/11, reposition 7/12, repose 2/10). Data-size curve on the same 85 trials: 100 -> 31, 200 -> 36,
+300 -> 37, 500 -> 33 (losses 11, 6, 4, 7); paired L500 vs L300: 5 vs 9 discordant (p = 0.42), L500 vs L100: 8 vs 6 (p = 0.79). Reading:
+closed-loop success has plateaued at about 36-44 % from 200 transitions per cell, well below the privileged simulator planner (56/85).
+More data of the same kind does not close the gap so far. Offline prediction quality per milestone (face-change AUROC, rotation / COM
+error on common validation rows) was not logged and is the next diagnostic, to separate a model-accuracy plateau from a planner /
+candidate limit. With n = 85 trials, differences of 4-5 successes are within noise.
 Table: results/phase_6_1/checks/checks.md.
+
+### Offline accuracy of the milestone models (11-29 07:31, scripts/v61/evalwm61.py)
+
+All four milestone models and a no-motion baseline, scored on the same 11 428 unseen validation transitions (train61 split
+sha256(cell|task|root) % 32 == 7, which no milestone model trained on; 1 508 face changes, 180 object losses; 139 of the 569 cells have
+validation roots, because one root yields many transitions). 8 DDIM samples x 10 steps, seed 0, as in planning. "Representative" = the
+sample the planner reports (closest to the sample mean). Full table: results/phase_6_1/evalwm/summary.md.
+
+| Model (training samples) | Face-change AUROC | Rep. face recall / precision | Rotation error, median (deg) | ... face-change rows | ... other rows | COM error, median (cm) | Best of 8, rotation (deg) | Loss AUROC |
+|---|---|---|---|---|---|---|---|---|
+| No motion | 0.50 | 0 / - | 22.0 | 87.7 | 17.8 | 4.67 | - | 0.50 |
+| 100 / cell (54 k) | 0.805 | 0.39 / 0.55 | 21.7 | 61.7 | 19.0 | 3.11 | 7.7 | 0.80 |
+| 200 / cell (109 k) | 0.854 | 0.46 / 0.60 | 20.0 | 55.2 | 17.9 | 2.94 | 7.1 | 0.88 |
+| 300 / cell (163 k) | 0.858 | 0.49 / 0.59 | 18.7 | 52.5 | 16.9 | 2.76 | 6.5 | 0.85 |
+| 500 / cell (272 k) | 0.873 | 0.51 / 0.60 | 17.4 | 47.8 | 15.6 | 2.51 | 5.8 | 0.82 |
+
+Findings. (i) Offline prediction keeps improving with data on every pose / face metric (face AUROC 0.805 -> 0.873, face-change rotation
+error 61.7 -> 47.8 deg, best-of-8 rotation 7.7 -> 5.8 deg), while closed-loop success stays flat (31 / 36 / 37 / 33 of 85): the
+plateau is not a model-accuracy plateau. As in Phase 3.11b, better prediction does not reach the closed loop; the limit lies in how
+predictions are turned into decisions (ranking under the cost, candidate set, execution). (ii) In absolute terms the representative
+prediction is still weak: it recovers half of the face changes (recall 0.51, precision 0.60), and on transitions without a face change its
+rotation error (15.6 deg) is only slightly better than standing still (17.8 deg). The 8 samples cover the outcome much better (best of 8
+5.8 deg). Note (correction 11-29 08:4x): the planner does not rank by the representative pose -- it ranks by the expected hinge cost over
+all 8 samples plus 180 x p(loss) (mpc57sd --sel-cost hinge) -- so representative-pose errors do not directly measure decision quality;
+decision regret does. The uncalibrated loss probability (iii) does enter the ranking directly. (iii) The loss head ranks losses (AUROC
+0.80-0.88, best at 200 / cell) but is not calibrated: its Brier score (0.0145-0.016) is no better than always predicting "not lost" (0.0158).
+Next diagnostic (proposed): decision regret on frozen candidate sets -- the same decision states ranked by the simulator and by each
+milestone model -- to measure whether the accuracy gain changes the chosen skill.
+
+Planner horizon (checked in scripts/v57/mpc57sd.py, 11-29): greedy receding horizon of ONE skill. Each decision scores candidate skills by
+the predicted settled pose after that single skill against the final goal; multi-skill behaviour comes only from hand-designed staging in
+the cost (route choice table / fixture / edge with a preparation-progress bonus, orientation-first position weight 0.25, hinge tolerances).
+Multi-skill lookahead exists only as the privileged diagnostic arm sim2 (two skills, simulator). Candidate Phase 6.2 test: sim2 vs sim
+(privileged) on the test route -- if two-skill lookahead gains clearly, add a learned two-skill lookahead (chain predicted end states).
+
 
 ## 5. Open items
 

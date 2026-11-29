@@ -1,0 +1,112 @@
+{
+ "contexts": 80,
+ "episodes": 19231,
+ "ticks": 798448,
+ "load_s": 137.71378874778748,
+ "labels": {
+  "counts": {
+   "rel": {
+    "free": 3836,
+    "tool": 176940,
+    "table": 707511,
+    "fixture": 191298
+   },
+   "kin": {
+    "none": 3836,
+    "stick": 603056,
+    "slide": 96422,
+    "pivot": 95134
+   },
+   "evt": {
+    "ongoing": 623616,
+    "released": 174475,
+    "lost": 357
+   },
+   "transitions": 151894,
+   "transitions_per_episode": 7.898393154144287
+  },
+  "kinematic_vs_recorded_token_mode": {
+   "sticking->stick": {
+    "n": 57598,
+    "agree": 0.42550089955329895,
+    "dist": {
+     "none": 0,
+     "stick": 24508,
+     "slide": 33090,
+     "pivot": 0
+    }
+   },
+   "sliding->slide": {
+    "n": 26725,
+    "agree": 0.34652945399284363,
+    "dist": {
+     "none": 0,
+     "stick": 0,
+     "slide": 9261,
+     "pivot": 17464
+    }
+   },
+   "pivoting/rolling->pivot": {
+    "n": 1893,
+    "agree": 1.0,
+    "dist": {
+     "none": 0,
+     "stick": 0,
+     "slide": 0,
+     "pivot": 1893
+    }
+   }
+  },
+  "loss_label_at_end_of_lost_records": 1.0,
+  "loss_label_on_non_lost": 0.0,
+  "released_at_end_given_tool_contact": 0.9147696329375885
+ },
+ "leakage": {
+  "local_tokens_identical_after_future_corruption": {
+   "tpatch": true,
+   "opatch": true,
+   "spatch": true,
+   "pscal": true,
+   "act": true,
+   "ctx": true
+  },
+  "future_tokens_changed": true,
+  "n_chunks": 256
+ },
+ "decoding": {
+  "fut_det_err_max": 4.76837158203125e-07,
+  "fut_orth_err_max": 3.5762786865234375e-07,
+  "hist_det_err_max": 0.0,
+  "sup_unit_norm_err_max": 5.960464477539063e-08
+ },
+ "nan": {
+  "ctx": true,
+  "fut": true,
+  "act": true,
+  "hist": true,
+  "local": true,
+  "mode": true
+ },
+ "splits": {
+  "episodes": {
+   "train": 12197,
+   "val": 3021,
+   "ctx_holdout": 1666,
+   "test": 2347
+  },
+  "test_scenes_disjoint_from_train": true,
+  "test_scenes_disjoint_from_val": true,
+  "ctx_holdout_contexts_disjoint": true,
+  "val_vs_train_shared_scenes": 64,
+  "note": "val is lineage-level (3.12 rule): scenes may be shared with train, lineages are not; test is scene-level"
+ },
+ "verdict": {
+  "labels_consistent": true,
+  "no_leakage": true,
+  "decoding_ok": true,
+  "no_nan": true,
+  "splits_ok": true
+ },
+ "pass": true,
+ "wall_s": 140.83131337165833
+}

@@ -1,0 +1,273 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{times}
+\usepackage[numbers]{natbib}
+\usepackage{multicol}
+\usepackage{amsmath,amssymb}
+\usepackage[bookmarks=true]{hyperref}
+
+\hypersetup{hidelinks}
+
+\pdfinfo{
+  /Author (Anonymous Authors)
+  /Title (Contact-Rich Manipulation with Everyday Objects as Temporary End-Effectors)
+  /Subject (Robot manipulation; learned dynamics; extrinsic dexterity)
+  /Keywords (Robot manipulation; learned dynamics; tool use; extrinsic dexterity)
+}
+
+\begin{document}
+
+\title{Contact-Rich Manipulation with Everyday Objects\\
+as Temporary End-Effectors}
+
+% Replace the placeholder below with the OpenReview paper ID when assigned.
+\author{Author Names Omitted for Anonymous Review. Paper-ID [add ID]}
+
+\maketitle
+
+\begin{abstract}
+We study whether a simple parallel-jaw gripper can perform contact-rich
+manipulation by holding everyday objects as temporary end-effectors and by
+exploiting environmental support.  We formulate reorientation, repositioning,
+and full-pose reaching under partial RGB-D observation, with the held tool,
+its grasp pose, and the available support geometry as task variables.  Our
+approach learns cross-category, tool-conditioned dynamics from
+demonstration-free play that emphasizes diverse contact transitions.  The
+learned dynamics support goal-conditioned planning both when the robot must
+use an already-held object and when it may select a tool, grasp pose, or
+fixture configuration.  This formulation tests whether tool-mediated and
+environment-mediated contacts can supply some of the physical capabilities
+usually associated with more articulated hands.
+\end{abstract}
+
+\IEEEpeerreviewmaketitle
+
+\section{Introduction}
+\label{sec:introduction}
+
+Dexterous robotic manipulation often relies on increasingly articulated hands
+that coordinate multiple active contacts.  Yet the physical effects required
+by many manipulation tasks---support, rotation, stabilization, and constrained
+motion---need not be generated exclusively by independently actuated fingers.
+A simple gripper may obtain these capabilities by exploiting surrounding
+surfaces or by grasping an everyday object that temporarily serves as an
+alternative end-effector, which we refer to as a \emph{tool}.
+
+This observation motivates our central question: can a parallel-jaw gripper
+perform contact-rich tasks, such as object reorientation, by holding everyday
+objects as tools and by exploiting the tabletop, a fixture, or the table edge?
+The setting covers both using an object that is already in hand and
+purposefully selecting an object for a use different from its conventional
+function.
+
+We study a cross-category learned dynamics model conditioned on the target,
+tool, tool grasp pose, and environmental support geometry.  The model is
+trained from demonstration-free, graph-guided play between diverse tools and
+target objects, and is used for goal-conditioned planning and configuration
+selection.  Our contributions are:
+\begin{itemize}
+  \item a contact-rich benchmark for tool-mediated manipulation with
+        environmental support, including pivoting, toppling, and support-face
+        changes;
+  \item a tool-conditioned, cross-category dynamics model trained on play
+        containing diverse contact transitions; and
+  \item a planning formulation that uses learned dynamics with a given tool
+        and grasp, or jointly selects the tool, grasp pose, and fixture
+        configuration.
+\end{itemize}
+
+\paragraph{Hypotheses.}
+Our central hypothesis is that learned tool-conditioned dynamics can enable
+goal-conditioned planning for long-horizon, contact-rich manipulation across
+in-domain and unseen objects and tools.  We decompose this claim into three
+testable hypotheses: (H1) tools and environmental supports expand the contact
+modes available to a parallel-jaw gripper; (H2) graph-guided play improves
+coverage of the rare transitions needed to learn geometry-conditioned
+dynamics; and (H3) predictive planning can use these dynamics to select
+effective actions, tools, grasps, and supports.
+
+\section{Related Work}
+\label{sec:related_work}
+
+% TODO: Add verified citations for PlayPolicy, PlayWorld, and OmniReset.
+\textbf{Play-Based Robot Learning.}
+Prior play-based methods treat broad interaction data, including failures, as
+useful supervision for policies or world models.  This perspective motivates
+our use of goal-free interaction, but our focus is contact-transition diversity
+across tools, target objects, grasp poses, and environmental supports.  Rather
+than relying on human demonstrations or semantic task generation, we use
+geometry-aware actions and state-graph resets to explore contact dynamics.
+
+% TODO: Add verified citations for GROW2 and creative tool-use methods.
+\textbf{Creative Tool Use.}
+Prior work has grounded candidate tools and task-relevant interaction poses,
+often combining learned perception with manually specified geometric
+constraints and motion planning.  We instead study a dynamics-centric
+formulation in which an everyday object can be used even when its role differs
+from its designed function, and in which the same predictive model supports
+both an already-held tool and tool selection.
+
+% TODO: Add verified citations for extrinsic dexterity, shared grasping, and
+% tactile non-prehensile manipulation under contact-mode constraints.
+\textbf{Extrinsic Dexterity.}
+Extrinsic-dexterity methods use contact with the environment to augment the
+capabilities of a simple hand.  Closest to our setting, contact-mode control
+has manipulated one object using another object held by a gripper under force
+and geometric constraints.  Our formulation retains tool-mediated and
+environment-mediated contact, while targeting cross-category predictive
+dynamics from partial geometric observations.
+
+\section{Problem Formulation}
+\label{sec:problem}
+
+We consider target objects $\mathcal{O}=\{o_i\}_{i=1}^{N}$ and everyday
+objects $\mathcal{T}=\{\tau_j\}_{j=1}^{M}$ that may serve as tools.  A
+parallel-jaw gripper holds $\tau_j$ at a grasp $g\in\mathcal{G}_j$, which
+defines a rigid tool-to-end-effector transform
+${}^{E}\mathbf{T}_{\tau_j}(g)\in SE(3)$.  The grasp may vary across episodes
+but is fixed within an episode.  Passive environmental supports
+$\mathcal{S}$ comprise the tabletop, table edge, and fixtures.  An episode
+specifies one target object, an initial pose $\mathbf{X}^{o}_0$, and a goal
+pose $\mathbf{X}^{o}_{G}\in SE(3)$.
+
+At time $t$, the robot observes a partial RGB-D point cloud $\mathcal{P}_t$
+and proprioception $\mathbf{q}_t$; occluded geometry and contact modes remain
+latent.  Given the observation history, goal, and configuration
+$c=(\tau_j,g,s)$ with $s\in\mathcal{S}$, it selects an end-effector action
+$a_t$.  Let
+$\mathcal{C}=\{(\tau_j,g,s)\mid g\in\mathcal{G}_j,\ s\in\mathcal{S}\}$
+denote the feasible configurations.  A configuration may be given, as when an
+object is already held, or selected from $\mathcal{C}$.
+
+% Previous single-objective formulation retained for revision history.
+% For the terminal pose $\mathbf{X}^{o}_H=(\mathbf{p}_H,\mathbf{R}_H)$ induced
+% by the action sequence $A=(a_0,\ldots,a_{H-1})$, the objective is
+% \begin{equation}
+% \begin{aligned}
+%  (c^*,A^*)=\arg\min_{c,A}\;\mathbb{E}\!\big[&
+%  \lambda_p\|\mathbf{p}_H-\mathbf{p}_G\|_2 \\
+%  &+\lambda_R d_{SO(3)}(\mathbf{R}_H,\mathbf{R}_G)
+%  +\lambda_S C_{\mathrm{safe}}\big],
+% \end{aligned}
+%  \label{eq:problem_objective}
+% \end{equation}
+% where $d_{SO(3)}$ is geodesic rotation error and $C_{\mathrm{safe}}$ penalizes
+% object loss, workspace violations, and unsafe contact.  The weights recover
+% repositioning, reorientation, or full-pose reaching.  We assume calibrated
+% sensing, rigid bodies, and no regrasping or in-gripper tool slip, but prescribe
+% no contact sequence: any feasible combination of tool and environmental
+% contacts is permitted.
+
+For the terminal pose
+$\mathbf{X}^{o}_H(A,c)=(\mathbf{p}_H,\mathbf{R}_H)$ induced by
+$A=(a_0,\ldots,a_{H-1})$, we define the terminal cost
+\begin{equation}
+\begin{aligned}
+\mathcal{J}(A,c)={}&
+\lambda_p\|\mathbf{p}_H-\mathbf{p}_G\|_2
++\lambda_R d_{SO(3)}(\mathbf{R}_H,\mathbf{R}_G)\\
+&+\lambda_S C_{\mathrm{safe}}(A,c).
+\end{aligned}
+\label{eq:terminal_cost}
+\end{equation}
+The two task settings are then
+\begin{subequations}
+\label{eq:planning_objectives}
+\begin{align}
+A_c^\star
+&=\arg\min_{A\in\mathcal{A}^{H}}
+\mathbb{E}\!\left[\mathcal{J}(A,c)\right],
+\label{eq:conditioned_objective}\\
+(c^\star,A^\star)
+&=\arg\min_{\substack{c\in\mathcal{C}\\A\in\mathcal{A}^{H}}}
+\mathbb{E}\!\left[\mathcal{J}(A,c)\right].
+\label{eq:joint_objective}
+\end{align}
+\end{subequations}
+Equation~\eqref{eq:conditioned_objective} plans actions for a given tool
+configuration, whereas Eq.~\eqref{eq:joint_objective} jointly selects the
+configuration and action sequence.  Here $d_{SO(3)}$ is geodesic rotation
+error, and $C_{\mathrm{safe}}$ penalizes object loss, workspace violations,
+and unsafe contact.  We assume calibrated sensing, rigid bodies, and no
+regrasping or in-gripper tool slip.
+
+\section{Method}
+\label{sec:method}
+
+\subsection{Overview}
+The pipeline has three stages: play data collection with broad contact
+transitions, learning cross-category tool-conditioned dynamics, and
+goal-conditioned planning with optional tool and grasp selection.  This
+separation lets the same learned dynamics support multiple downstream goals
+without collecting task-specific demonstrations.
+
+\subsection{Play Data with Diverse Contact Transitions}
+The play process combines geometry-aware contact actions with a graph over
+visited states.  The graph supports resets to under-covered or otherwise
+informative configurations, while action proposals vary the tool contact
+point, direction, magnitude, and duration.  Both successful and failed
+transitions are retained because the boundary between sticking, sliding,
+pivoting, release, and contact loss determines whether an action changes the
+object's support face.
+
+\subsection{Cross-Category Dynamics}
+The dynamics model is conditioned on the target geometry, tool geometry,
+grasp pose, support geometry, current observation, and candidate action.  It
+predicts the resulting object motion and contact outcome.  We consider both a
+multi-mask diffusion transformer and an ensemble MLP realization; the former
+targets multimodal contact outcomes, whereas the latter provides a compact,
+uncertainty-aware comparison.
+
+\subsection{Planning and Tool Selection}
+At execution time, a goal-conditioned planner evaluates action sequences under
+the learned dynamics and replans from new observations.  When the tool and
+grasp are fixed, planning uses Eq.~\eqref{eq:conditioned_objective}.
+Otherwise, Eq.~\eqref{eq:joint_objective} compares candidate tools, grasp
+poses, and support configurations together with their action sequences.  The
+execution layer may use contact feedback to maintain or recover the selected
+interaction while the planner remains responsible for goal progress.
+
+\section{Evaluation Plan}
+\label{sec:evaluation}
+
+The evaluation will separately test reorientation, repositioning, and
+full-pose reaching.  The hypotheses require three corresponding comparisons:
+(i) held-tool and environmental-support manipulation against a bare-gripper
+condition; (ii) graph-guided play against uniform collection at matched data
+budgets; and (iii) learned-dynamics planning against privileged simulation and
+short-horizon predictive baselines.  We will report final pose error,
+support-face-change rate, task success, object-loss rate, and the quality of
+action/configuration ranking under matched initial states.
+
+\paragraph{Ablations.}
+The planned ablations isolate physically grasped tools from rigid frozen
+attachments, remove environmental supports, remove tool/grasp selection, and
+compare the diffusion-transformer and ensemble-MLP dynamics models.
+
+% TODO: Insert verified preliminary results and uncertainty estimates here.
+
+\section{Limitations and Sim-to-Real Plan}
+\label{sec:limitations}
+
+Goal-free play can contain abundant pushing but few complete sequences of
+contact establishment, stable pivoting, rotation, and release.  Moreover, a
+planner may visit states that are under-represented in the original play data.
+Future work will address these limits through targeted collection around rare
+mode transitions and on-policy data aggregation.  Real-robot transfer will
+also require estimating partial geometry and contact state under sensing and
+friction uncertainty; the corresponding hardware protocol remains to be
+specified.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper formulates contact-rich manipulation in which a parallel-jaw
+gripper uses everyday objects as temporary end-effectors and exploits passive
+environmental support.  The proposed research tests whether graph-guided play
+and tool-conditioned predictive dynamics can support both manipulation with
+an already-held object and joint tool--grasp--support selection.
+
+% Enable these lines after adding verified entries and citations.
+% \bibliographystyle{plainnat}
+% \bibliography{references}
+
+\end{document}

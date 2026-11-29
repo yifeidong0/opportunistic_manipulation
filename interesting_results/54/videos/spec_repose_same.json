@@ -1,0 +1,146 @@
+{
+ "cols": 2,
+ "cap": 1500,
+ "slots": [
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/repose/random/root_220.json",
+    "style": "slimforce",
+    "label": "root 220 \u00b7 full goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/repose/Base54/root_220.json",
+    "style": "slimforce",
+    "label": "root 220 \u00b7 full goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/repose/Full54/root_220.json",
+    "style": "slimforce",
+    "label": "root 220 \u00b7 full goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/repose/sim/root_220.json",
+    "style": "slimforce",
+    "label": "root 220 \u00b7 full goal \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/repose/random/root_227.json",
+    "style": "slimforce",
+    "label": "root 227 \u00b7 full goal \u00b7 lost"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/repose/Base54/root_227.json",
+    "style": "slimforce",
+    "label": "root 227 \u00b7 full goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/repose/Full54/root_227.json",
+    "style": "slimforce",
+    "label": "root 227 \u00b7 full goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/repose/sim/root_227.json",
+    "style": "slimforce",
+    "label": "root 227 \u00b7 full goal \u00b7 success"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/repose/random/root_248.json",
+    "style": "slimforce",
+    "label": "root 248 \u00b7 full goal \u00b7 lost"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/repose/Base54/root_248.json",
+    "style": "slimforce",
+    "label": "root 248 \u00b7 full goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/repose/Full54/root_248.json",
+    "style": "slimforce",
+    "label": "root 248 \u00b7 full goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/repose/sim/root_248.json",
+    "style": "slimforce",
+    "label": "root 248 \u00b7 full goal \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/repose/random/root_286.json",
+    "style": "slimforce",
+    "label": "root 286 \u00b7 full goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/repose/Base54/root_286.json",
+    "style": "slimforce",
+    "label": "root 286 \u00b7 full goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/repose/Full54/root_286.json",
+    "style": "slimforce",
+    "label": "root 286 \u00b7 full goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/repose/sim/root_286.json",
+    "style": "slimforce",
+    "label": "root 286 \u00b7 full goal \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/repose/random/root_200.json",
+    "style": "slimforce",
+    "label": "root 200 \u00b7 full goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/repose/Base54/root_200.json",
+    "style": "slimforce",
+    "label": "root 200 \u00b7 full goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/repose/Full54/root_200.json",
+    "style": "slimforce",
+    "label": "root 200 \u00b7 full goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/repose/sim/root_200.json",
+    "style": "slimforce",
+    "label": "root 200 \u00b7 full goal \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/repose/random/root_201.json",
+    "style": "slimforce",
+    "label": "root 201 \u00b7 full goal \u00b7 lost"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/repose/Base54/root_201.json",
+    "style": "slimforce",
+    "label": "root 201 \u00b7 full goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/repose/Full54/root_201.json",
+    "style": "slimforce",
+    "label": "root 201 \u00b7 full goal \u00b7 lost"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/repose/sim/root_201.json",
+    "style": "slimforce",
+    "label": "root 201 \u00b7 full goal \u00b7 failure"
+   }
+  ]
+ ],
+ "slot_ticks": [
+  355,
+  267,
+  394,
+  372,
+  324,
+  531
+ ]
+}

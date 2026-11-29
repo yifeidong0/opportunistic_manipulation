@@ -1,0 +1,29 @@
+{
+ "runs": [
+  {
+   "run": "results/phase_5_1/runs/confirm/Ours51_s0",
+   "arm": "Ours51",
+   "seed": 0,
+   "transitions": 174,
+   "charged": 8007
+  },
+  {
+   "run": "results/phase_5_1/runs/confirm/Ours51_s1",
+   "arm": "Ours51",
+   "seed": 1,
+   "transitions": 162,
+   "charged": 8019
+  },
+  {
+   "run": "results/phase_5_1/runs/confirm/Ours51_s2",
+   "arm": "Ours51",
+   "seed": 2,
+   "transitions": 165,
+   "charged": 8008
+  }
+ ],
+ "speed": 8.0,
+ "frames": 13699,
+ "seconds": 456.6333333333333,
+ "wall_s": 205.24216413497925
+}

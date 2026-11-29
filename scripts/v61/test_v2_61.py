@@ -1,4 +1,4 @@
-"""Collection v2 checks (DECISIONS_61 D25): fixture heights, size classes, small objects off the edge, determinism, version recorded.
+"""Collection v2 checks (DECISIONS_61 DW1): fixture heights, size classes, small objects off the edge, determinism, version recorded.
   P39_CTX=p55 OPLAY_OBJ_COLLISION=decomp OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src python scripts/v61/test_v2_61.py"""
 import glob, json, sys
 from pathlib import Path

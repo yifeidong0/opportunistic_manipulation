@@ -1,0 +1,21 @@
+{
+ "video": "pair_wedge_t12-Wrigley_Orbit_-i_s1_sc0.mp4",
+ "ctx": "t12-Wrigley_Orbit_-i",
+ "seed": 1,
+ "scene": 0,
+ "arms": {
+  "G0cw": {
+   "branches": 79,
+   "ticks": 5457,
+   "tool_tips": 0
+  },
+  "G0c": {
+   "branches": 72,
+   "ticks": 4762,
+   "tool_tips": 0
+  }
+ },
+ "root": "results/phase_2_15/play",
+ "playback": "4x (2 ticks per frame at 20 fps)",
+ "note": "identical scene for every arm; every labelled branch replayed in charged order, counterfactual branches included"
+}

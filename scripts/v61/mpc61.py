@@ -32,10 +32,11 @@ import mpc57sd as M7                                                            
 import scene52 as S52                                                                              # noqa: E402
 
 P5 = M7.P5; P38 = M7.P38
-FIXTURES61_V1 = dict(rail10=[0.15, 0.005, 0.005], rail20=[0.15, 0.010, 0.010], step8=[0.15, 0.030, 0.004], wall40=[0.15, 0.005, 0.020])   # until D25
-# Collection v2 (DECISIONS_61 D25, COLLECTION_V2_61.md): every fixture at most 15 mm tall
+FIXTURES61_V1 = dict(rail10=[0.15, 0.005, 0.005], rail20=[0.15, 0.010, 0.010], step8=[0.15, 0.030, 0.004], wall40=[0.15, 0.005, 0.020])   # until DW1
+# Collection v2 (DECISIONS_61 DW1, COLLECTION_V2_61.md): every fixture at most 15 mm tall
 FIXTURES61 = dict(rail10=[0.15, 0.005, 0.005], rail15=[0.15, 0.0075, 0.0075], step8=[0.15, 0.030, 0.004], ledge15=[0.15, 0.015, 0.0075])
 COLLECTION_VERSION = "v2"
+FIXTURES61_LAPTOP = dict(ledge12=[0.15, 0.020, 0.006])   # drawn by the laptop's own low-fixture rule (its D26, 11-28 11:13 until the merge with v2 / v3); kept for reading those data
 V2 = dict(large_m=0.07, small_m=0.055, small_edge_clear_m=0.06, medium_edge=(0.03, 0.06), large_edge=(0.01, 0.04), large_prep=(0.06, 0.12), p_prep=0.5,
           fixture_gap=(0.005, 0.02), hpivot_gap_m=0.01, seat_gap_m=0.10, to_edge_margin_m=0.12, n_hpivot=4, n_seat=2, n_to_edge=3)
 PHYS61 = dict(density=(150.0, 1000.0), obj_mu=(0.35, 0.90), table_mu=(0.40, 0.80), tool_mu=(0.40, 0.90), fixture_mu=(0.35, 0.90), heldout=dict(obj_mu_gt=0.80, density_gt=700.0))
@@ -251,7 +252,7 @@ def inject_grasps():
 
 
 def install_contact3(n_tool=12, p_incl=0.3, tries=3):
-    """Collection / control v3 (DECISIONS_61 D28, COLLECTION_V3_61.md): (1) tool contact points = the 3 working faces + n_tool points sampled from
+    """Collection / control v3 (DECISIONS_61 DW4, COLLECTION_V3_61.md): (1) tool contact points = the 3 working faces + n_tool points sampled from
     the tool surface (physical_tool.SURFACE_FACES); (2) inclined upper-rim object contacts with probability p_incl (prims38.INCLINED); (3) a
     proposal-time feasibility check: a candidate whose preparation fails (no tool pose, approach from below, ...) is redrawn from the same family up
     to `tries` times (route / stage / src kept; t1 refinement candidates are kept as they are). The teacher still selects by simulated outcome."""
@@ -279,7 +280,7 @@ def install_contact3(n_tool=12, p_incl=0.3, tries=3):
 
 
 def install_pool_v2():
-    """Collection v2 (D25), collection only: extra fixture-pivot / push-into-fixture / push-to-edge PROPOSALS from the current geometry
+    """Collection v2 (DW1), collection only: extra fixture-pivot / push-into-fixture / push-to-edge PROPOSALS from the current geometry
     (fixture gap, edge margin, object width); the teacher still selects by simulated outcome and --rank-all records every candidate."""
     _desc, _pool = M7.M52.desc_now, M7.make_pool
 
@@ -312,7 +313,7 @@ def main():
     ap.add_argument("--coverage", default=None); ap.add_argument("--splits", default="{}"); ap.add_argument("--pool-rare", action="store_true"); ap.add_argument("--contact3", action="store_true"); x, rest = ap.parse_known_args(sys_argv)
     if x.pool_rare:                                                                                    # collection only (DECISIONS_61 D17): more pivot / flip / route candidates per decision
         M7.POOL.update(tpivot=9, eflip5=5, route=3); install_pool_v2()
-    if x.contact3:                                                                                     # collection and control v3 (D28); after install_pool_v2 so the check covers the v2 proposals too
+    if x.contact3:                                                                                     # collection and control v3 (DW4); after install_pool_v2 so the check covers the v2 proposals too
         install_contact3()
     inject_grasps(); cov = json.loads(Path(x.coverage).read_text()) if x.coverage and Path(x.coverage).exists() else None
     sys.argv = [sys.argv[0]] + rest; orig_run = M7.run_root

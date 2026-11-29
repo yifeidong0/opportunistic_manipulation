@@ -1,0 +1,534 @@
+{
+ "n_per_family": 4,
+ "exec311": "f4dd78eede4b9df5",
+ "families": {
+  "slide": [
+   {
+    "status": "executed",
+    "source": "ordinary",
+    "endpoint": "released_settled:settled",
+    "ticks": 43,
+    "lost": false,
+    "face_change": false,
+    "end_in_contact": false,
+    "effect": {
+     "tilt": 0.3,
+     "ang": 5.2,
+     "env": true
+    },
+    "executor_version": "f8f75eb11104f462",
+    "wall": 0.6
+   },
+   {
+    "status": "executed",
+    "source": "ordinary",
+    "endpoint": "released_settled:settled",
+    "ticks": 38,
+    "lost": false,
+    "face_change": false,
+    "end_in_contact": false,
+    "effect": {
+     "tilt": 0.4,
+     "ang": 12.3,
+     "env": true
+    },
+    "executor_version": "f8f75eb11104f462",
+    "wall": 0.5
+   },
+   {
+    "status": "executed",
+    "source": "ordinary",
+    "endpoint": "released_settled:settled",
+    "ticks": 41,
+    "lost": false,
+    "face_change": false,
+    "end_in_contact": false,
+    "effect": {
+     "tilt": 1.4,
+     "ang": 26.1,
+     "env": true
+    },
+    "executor_version": "f8f75eb11104f462",
+    "wall": 0.7
+   },
+   {
+    "status": "executed",
+    "source": "ordinary",
+    "endpoint": "released_settled:settled",
+    "ticks": 34,
+    "lost": false,
+    "face_change": false,
+    "end_in_contact": false,
+    "effect": {
+     "tilt": 0.2,
+     "ang": 1.6,
+     "env": true
+    },
+    "executor_version": "f8f75eb11104f462",
+    "wall": 0.5
+   }
+  ],
+  "poke": [
+   {
+    "status": "executed",
+    "source": "ordinary",
+    "endpoint": "released_settled:settled",
+    "ticks": 40,
+    "lost": false,
+    "face_change": false,
+    "end_in_contact": false,
+    "effect": {
+     "tilt": 0.2,
+     "ang": 2.5,
+     "env": true
+    },
+    "executor_version": "f8f75eb11104f462",
+    "wall": 0.6
+   },
+   {
+    "status": "executed",
+    "source": "ordinary",
+    "endpoint": "released_settled:settled",
+    "ticks": 36,
+    "lost": false,
+    "face_change": false,
+    "end_in_contact": false,
+    "effect": {
+     "tilt": 0.3,
+     "ang": 7.7,
+     "env": true
+    },
+    "executor_version": "f8f75eb11104f462",
+    "wall": 0.6
+   },
+   {
+    "status": "entry_fail",
+    "source": "ordinary"
+   },
+   {
+    "status": "entry_fail",
+    "source": "ordinary"
+   }
+  ],
+  "yawarc": [
+   {
+    "status": "executed",
+    "source": "ordinary",
+    "endpoint": "released_settled:settled",
+    "ticks": 45,
+    "lost": false,
+    "face_change": false,
+    "end_in_contact": false,
+    "effect": {
+     "tilt": 2.7,
+     "ang": 42.3,
+     "env": true
+    },
+    "executor_version": "yawarc_v1b",
+    "wall": 0.7
+   },
+   {
+    "status": "executed",
+    "source": "ordinary",
+    "endpoint": "released_settled:settled",
+    "ticks": 56,
+    "lost": false,
+    "face_change": false,
+    "end_in_contact": false,
+    "effect": {
+     "tilt": 4.9,
+     "ang": 65.4,
+     "env": true
+    },
+    "executor_version": "yawarc_v1b",
+    "wall": 1.0
+   },
+   {
+    "status": "executed",
+    "source": "ordinary",
+    "endpoint": "released_settled:settled",
+    "ticks": 47,
+    "lost": false,
+    "face_change": false,
+    "end_in_contact": false,
+    "effect": {
+     "tilt": 2.8,
+     "ang": 40.1,
+     "env": true
+    },
+    "executor_version": "yawarc_v1b",
+    "wall": 0.6
+   },
+   {
+    "status": "executed",
+    "source": "ordinary",
+    "endpoint": "released_settled:settled",
+    "ticks": 42,
+    "lost": false,
+    "face_change": false,
+    "end_in_contact": false,
+    "effect": {
+     "tilt": 0.5,
+     "ang": 4.9,
+     "env": true
+    },
+    "executor_version": "yawarc_v1b",
+    "wall": 0.6
+   }
+  ],
+  "seat": [
+   {
+    "status": "executed",
+    "source": "near_step",
+    "endpoint": "handoff:seat_no_support",
+    "ticks": 31,
+    "lost": false,
+    "face_change": false,
+    "end_in_contact": true,
+    "effect": {
+     "tilt": 0.1,
+     "ang": 14.0,
+     "env": false
+    },
+    "executor_version": "f8f75eb11104f462",
+    "wall": 0.3
+   },
+   {
+    "status": "executed",
+    "source": "near_step",
+    "endpoint": "handoff:seat_no_support",
+    "ticks": 28,
+    "lost": false,
+    "face_change": false,
+    "end_in_contact": true,
+    "effect": {
+     "tilt": 0.7,
+     "ang": 0.8,
+     "env": true
+    },
+    "executor_version": "f8f75eb11104f462",
+    "wall": 0.3
+   },
+   {
+    "status": "executed",
+    "source": "near_step",
+    "endpoint": "handoff:seat_no_support",
+    "ticks": 36,
+    "lost": false,
+    "face_change": false,
+    "end_in_contact": true,
+    "effect": {
+     "tilt": 0.5,
+     "ang": 12.5,
+     "env": false
+    },
+    "executor_version": "f8f75eb11104f462",
+    "wall": 0.4
+   },
+   {
+    "status": "executed",
+    "source": "near_step",
+    "endpoint": "handoff:seated",
+    "ticks": 35,
+    "lost": false,
+    "face_change": false,
+    "end_in_contact": true,
+    "effect": {
+     "tilt": 9.3,
+     "ang": 15.9,
+     "env": true
+    },
+    "executor_version": "f8f75eb11104f462",
+    "wall": 0.4
+   }
+  ],
+  "hpivot": [
+   {
+    "status": "entry_fail",
+    "source": "seated"
+   },
+   {
+    "status": "no_proposal",
+    "source": "seated"
+   },
+   {
+    "status": "executed",
+    "source": "seated",
+    "endpoint": "released_settled:settled",
+    "ticks": 25,
+    "lost": false,
+    "face_change": false,
+    "end_in_contact": false,
+    "effect": {
+     "tilt": 0.5,
+     "ang": 8.4,
+     "env": true
+    },
+    "executor_version": "f8f75eb11104f462",
+    "wall": 0.3
+   },
+   {
+    "status": "no_proposal",
+    "source": "seated"
+   }
+  ],
+  "tpivot": [
+   {
+    "status": "entry_fail",
+    "source": "ordinary"
+   },
+   {
+    "status": "executed",
+    "source": "ordinary",
+    "endpoint": "released_settled:settled",
+    "ticks": 45,
+    "lost": false,
+    "face_change": false,
+    "end_in_contact": false,
+    "effect": {
+     "tilt": 0.7,
+     "ang": 9.7,
+     "env": true
+    },
+    "executor_version": "f8f75eb11104f462",
+    "wall": 0.5
+   },
+   {
+    "status": "executed",
+    "source": "ordinary",
+    "endpoint": "released_settled:settled",
+    "ticks": 30,
+    "lost": false,
+    "face_change": false,
+    "end_in_contact": false,
+    "effect": {
+     "tilt": 2.9,
+     "ang": 7.6,
+     "env": true
+    },
+    "executor_version": "f8f75eb11104f462",
+    "wall": 0.3
+   },
+   {
+    "status": "executed",
+    "source": "ordinary",
+    "endpoint": "released_settled:settled",
+    "ticks": 40,
+    "lost": false,
+    "face_change": false,
+    "end_in_contact": false,
+    "effect": {
+     "tilt": 3.1,
+     "ang": 6.7,
+     "env": true
+    },
+    "executor_version": "f8f75eb11104f462",
+    "wall": 0.4
+   }
+  ],
+  "recontact": [
+   {
+    "status": "entry_fail",
+    "source": "ordinary"
+   },
+   {
+    "status": "executed",
+    "source": "ordinary",
+    "endpoint": "released_settled:settled",
+    "ticks": 39,
+    "lost": false,
+    "face_change": false,
+    "end_in_contact": false,
+    "effect": {
+     "tilt": 2.0,
+     "ang": 31.5,
+     "env": true
+    },
+    "executor_version": "f8f75eb11104f462",
+    "wall": 0.4
+   },
+   {
+    "status": "executed",
+    "source": "ordinary",
+    "endpoint": "released_settled:settled",
+    "ticks": 86,
+    "lost": false,
+    "face_change": false,
+    "end_in_contact": false,
+    "effect": {
+     "tilt": 3.1,
+     "ang": 27.1,
+     "env": true
+    },
+    "executor_version": "f8f75eb11104f462",
+    "wall": 1.0
+   },
+   {
+    "status": "no_contact_state"
+   }
+  ],
+  "to_edge": [
+   {
+    "status": "no_proposal",
+    "source": "edge_near"
+   },
+   {
+    "status": "executed",
+    "source": "edge_near",
+    "endpoint": "released_settled:settled",
+    "ticks": 36,
+    "lost": false,
+    "face_change": false,
+    "end_in_contact": false,
+    "effect": {
+     "tilt": 0.1,
+     "ang": 1.5,
+     "env": true
+    },
+    "executor_version": "f8f75eb11104f462",
+    "wall": 0.3
+   },
+   {
+    "status": "entry_fail",
+    "source": "edge_near"
+   },
+   {
+    "status": "executed",
+    "source": "edge_near",
+    "endpoint": "safety:cube_lost",
+    "ticks": 35,
+    "lost": true,
+    "face_change": false,
+    "end_in_contact": false,
+    "effect": {
+     "tilt": 156.7,
+     "ang": 157.3,
+     "env": true
+    },
+    "executor_version": "f8f75eb11104f462",
+    "wall": 0.3
+   }
+  ],
+  "eflip5": [
+   {
+    "status": "executed",
+    "source": "edge_near",
+    "endpoint": "aborted:after_align:com_near_edge",
+    "ticks": 104,
+    "lost": false,
+    "face_change": false,
+    "end_in_contact": false,
+    "effect": {
+     "tilt": 12.6,
+     "ang": 42.9,
+     "env": true
+    },
+    "executor_version": "eflip_v5.1",
+    "wall": 1.0
+   },
+   {
+    "status": "executed",
+    "source": "edge_near",
+    "endpoint": "released_settled:settled",
+    "ticks": 323,
+    "lost": false,
+    "face_change": false,
+    "end_in_contact": false,
+    "effect": {
+     "tilt": 3.7,
+     "ang": 69.4,
+     "env": true
+    },
+    "executor_version": "eflip_v5.1",
+    "wall": 3.3
+   },
+   {
+    "status": "executed",
+    "source": "edge_near",
+    "endpoint": "released_settled:settled",
+    "ticks": 244,
+    "lost": false,
+    "face_change": false,
+    "end_in_contact": false,
+    "effect": {
+     "tilt": 4.6,
+     "ang": 51.8,
+     "env": true
+    },
+    "executor_version": "eflip_v5.1",
+    "wall": 2.5
+   },
+   {
+    "status": "executed",
+    "source": "edge_near",
+    "endpoint": "aborted:align_no_contact",
+    "ticks": 95,
+    "lost": false,
+    "face_change": true,
+    "end_in_contact": false,
+    "effect": {
+     "tilt": 89.5,
+     "ang": 89.8,
+     "env": true
+    },
+    "executor_version": "eflip_v5.1",
+    "wall": 0.9
+   }
+  ],
+  "rand": [
+   {
+    "status": "entry_fail",
+    "source": "ordinary"
+   },
+   {
+    "status": "executed",
+    "source": "ordinary",
+    "endpoint": "released_settled:settled",
+    "ticks": 45,
+    "lost": false,
+    "face_change": false,
+    "end_in_contact": false,
+    "effect": {
+     "tilt": 2.0,
+     "ang": 34.4,
+     "env": true
+    },
+    "executor_version": "rand_v1",
+    "wall": 0.4
+   },
+   {
+    "status": "executed",
+    "source": "ordinary",
+    "endpoint": "released_settled:settled",
+    "ticks": 45,
+    "lost": false,
+    "face_change": false,
+    "end_in_contact": false,
+    "effect": {
+     "tilt": 0.5,
+     "ang": 6.8,
+     "env": true
+    },
+    "executor_version": "rand_v1",
+    "wall": 0.5
+   },
+   {
+    "status": "executed",
+    "source": "ordinary",
+    "endpoint": "released_settled:settled",
+    "ticks": 40,
+    "lost": false,
+    "face_change": false,
+    "end_in_contact": false,
+    "effect": {
+     "tilt": 0.3,
+     "ang": 5.5,
+     "env": true
+    },
+    "executor_version": "rand_v1",
+    "wall": 0.4
+   }
+  ]
+ },
+ "charged": 2331
+}

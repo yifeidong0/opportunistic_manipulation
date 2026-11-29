@@ -1,0 +1,29 @@
+{
+ "runs": [
+  {
+   "run": "results/phase_5_1/runs/confirm/M51_s0",
+   "arm": "M51",
+   "seed": 0,
+   "transitions": 92,
+   "charged": 8035
+  },
+  {
+   "run": "results/phase_5_1/runs/confirm/M51_s1",
+   "arm": "M51",
+   "seed": 1,
+   "transitions": 82,
+   "charged": 8078
+  },
+  {
+   "run": "results/phase_5_1/runs/confirm/M51_s2",
+   "arm": "M51",
+   "seed": 2,
+   "transitions": 139,
+   "charged": 8028
+  }
+ ],
+ "speed": 8.0,
+ "frames": 11976,
+ "seconds": 399.2,
+ "wall_s": 215.59363865852356
+}

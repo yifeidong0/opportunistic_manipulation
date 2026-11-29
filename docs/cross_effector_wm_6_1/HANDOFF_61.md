@@ -1,6 +1,6 @@
 # Phase 6.1 handoff (read first when resuming, e.g. from another account)
 
-Updated: 2026-11-28 08:59 CET. Plan: EXECUTION_61.md. Decisions: DECISIONS_61.md (D1-D23). Chronology: RUN_LOG_61.md. Nothing is committed (user rule).
+Updated: 2026-11-29 10:55 CET. Plan: EXECUTION_61.md. Decisions: DECISIONS_61.md (D1-D29). Chronology: RUN_LOG_61.md. Nothing is committed (user rule).
 User standing rules: no idle time (fix and relaunch immediately), no questions, all jobs via scripts/guard, avoid OOM, update this file often,
 videos at about 10 h of collection (about 12:30 on 11-28; EXECUTION_61 §9).
 
@@ -22,15 +22,28 @@ source steering every 30 min). Throughput about 10 k transitions / h (CPU-bound,
 
 1. Done 03:00-03:08: test objects merged (ASSETS_61 has T01-T10, X01-X08), geometry tables rebuilt, replay statistics (D18).
 2. First model check: automatic (bdex-p61_check) at 06:12 (3.5 h after start; tag D61_c0) and at layer 100 (about 09:00, tag D61_L100, exactly 100 transitions per cell); verify (results/phase_6_1/checks/, results/logs/p61_check.log).
-3. Videos at about 10 h (12:30), scripts ready and tested:
+3. Videos at the LAYER-300 milestone (user): RENDERING since 19:33 (layer 300 complete 19:32; restarted 19:58 after 3 panels were killed by the 4 GB cap -> 6 GB per panel, at most 6 panels at a time, and panels that end without PANEL_DONE are relaunched automatically (they resume from finished segments); and the data-video order extended to 3 roots per cell = 1 772 roots so the panels fill 30 min; if p61_vids dies, FIRST set control.json workers back to 18, then relaunch). AUTOMATED by unit p61_vids (scripts/v61/vids61.py, started 18:3x) -- waits for snapshots/L300.json (expected about 18:45), sets workers 9, renders datavid (9 panels) -> mpcvid (9 panels, checks D61_L200,D61_L100) -> wmvid (4 panels, model D61_L200), stacks, copies to interesting_results/61, restores workers. If it died: rerun `bash scripts/guard/launch.sh p61_vids 3G --env opman -- python scripts/v61/vids61.py` (resumable; finished stacks skipped) and check control.json workers is 18 again. Selections are fixed once before rendering (datavid: videos/data/order.json; wmvid: frozen shard copy videos/wm/shards_frozen + videos/wm/selection.json), so resumed panels render the same items; delete these only to re-select. wmvid61 validation rows fixed 18:3x to the sha256 split of train61 (was root % 32, which included training rows). Manual commands:
    `bash scripts/guard/launch.sh p61_dv<p> 3G --env opman -- env P39_CTX=p55 P39_SCALE=1.0 OPLAY_OBJ_COLLISION=decomp OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=1 python scripts/v61/datavid61.py panel --p <p> --minutes 30`
    for p = 0..8, then `python scripts/v61/datavid61.py stack` (data overview, 3x); `mpcvid61.py panel --p 0..8 --checks <check tags>` + stack (MPC
    routes, 6x); `wmvid61.py panel --p 0..3 --model results/phase_6_1/models/<latest> --minutes 10` + stack (world-model error, 2x).
    Reduce collection workers to about 9 while rendering (control.json).
 4. Bare gripper (D9); REPORT_61.md (data card, checks, composition, throughput).
 
-Second machine (workstation yif-aloe, 32 threads, RTX 4090): see SETUP_WORKSTATION_61.md (D22); when it starts, set the laptop cap:
-`bash scripts/v61/orch61.sh stop; P61_MAX_LAYER=1000 bash scripts/v61/orch61.sh start`.
+Git branch: phase6_1_collect (pushed; latest = D27 contact-hook speed-up; the laptop working tree is on it). Second machine (workstation yif-aloe): WORKSTATION_61.md (one command
+`bash scripts/v61/setup_workstation61.sh`; 25 workers, root base 50000, cap 1 500). When it runs, cap the laptop at 500:
+`bash scripts/v61/orch61.sh stop; P61_MAX_LAYER=500 bash scripts/v61/orch61.sh start`.
+
+Ceiling run SIM_D26 done (15:5x): privileged simulator planner 56/85 vs learned D61_L100 31/85 on the same trials (REPORT_61 §4).
+
+Note: state.json min_cell counted the 34 deactivated cells (showing 0) until the orchestrator is next restarted (fixed in collect61.py 16:5x); transitions_last_hour only covers the time since the last orchestrator start.
+
+Videos status (23:32): data_overview.mp4 DONE (22:05) and mpc_routes.mp4 DONE (23:19), both frame-checked. WM-error video PAUSED at the user's request (night 11-28: collection efficiency first, no kills): 16 finished segments kept in results/phase_6_1/videos/wm (resumable). Resume it only when collection can spare CPU / memory (e.g. in the morning): `bash scripts/guard/launch.sh p61_vids3 3G --env opman -- python scripts/v61/vids61.py --max-units 3 --workers-render 14` (renders only the missing video, then copies all three to interesting_results/61 and restores the workers). Workers are 18. The 22:47-22:49 orchestrator kills were systemd-oomd (memory pressure of user@1000.service > 50 %, caused by leaking render units); orchestrator now has ManagedOOMPreference=avoid (also in orch61.sh; may be ignored for user units), so avoid running render units next to 18 workers.
+
+Note: shard61 logs 'FAILED <cell> ValueError(need at least one array to stack)' for 22 cells at every check -- all are deactivated low-yield cells (inactive.json) without usable decision records; expected and harmless (same list at L300 and L500).
+
+Thermal finding (11-29 04:55): while a check trains on the GPU, the shared laptop cooling throttles both processors (CPU mean 1.24 GHz at 94 C package, GPU 510 MHz with the thermal-slowdown flag); collection jobs take about 2x longer (4-6 -> 8-11 min, all sources), i.e. about 9-11 k instead of 18-19 k transitions / h for the 1-2 h of training per check. With checks every 3.5 h this costs roughly 20-25 % of the collection. Option for the user (not applied): train checks less often or on the workstation, or with fewer steps; the milestone checks are the ones the data-size ablation needs.
+
+Data-size curve (11-29 05:5x): D61_L100 31/85, L200 36/85, L300 37/85, L500 33/85 (ceiling SIM_D26 56/85) -- plateau. Offline metrics DONE 07:31 (scripts/v61/evalwm61.py, results/phase_6_1/evalwm/summary.md, REPORT_61): accuracy improves with data (face AUROC 0.805 -> 0.873, rotation error on face changes 61.7 -> 47.8 deg) while closed loop is flat -> the limit is decision making, not model accuracy. Re-run for new models: `bash scripts/guard/launch.sh p61_evalwm 10G --env opman_gpu -- env OPLAY_DEVICE=cuda P39_CTX=p55 PYTHONPATH=src OMP_NUM_THREADS=2 python scripts/v61/evalwm61.py --models <tags>` (rows frozen in evalwm/rows.json; finished models skipped). Proposed next: decision regret on frozen candidate sets.
 
 ## Watchdog checklist (every 30 min)
 

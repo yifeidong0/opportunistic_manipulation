@@ -1,0 +1,480 @@
+{
+ "summary": {
+  "run": "results/phase_5_1/runs/confirm/U51_s0",
+  "attempted": 9,
+  "completed": 4,
+  "failed_by_mode": {
+   "diverged_pose": 4,
+   "diverged_support": 1
+  },
+  "by_category": {
+   "step_contact": {
+    "attempted": 3,
+    "completed": 1
+   },
+   "face_change": {
+    "attempted": 3,
+    "completed": 1
+   },
+   "edge": {
+    "attempted": 3,
+    "completed": 2
+   }
+  }
+ },
+ "chains": [
+  {
+   "category": "step_contact",
+   "root": "sU51s0-000000",
+   "n": 3,
+   "transitions": [
+    "tU51s0-000002",
+    "tU51s0-000022",
+    "tU51s0-000059"
+   ],
+   "steps": [
+    {
+     "transition": "tU51s0-000002",
+     "family": "yawarc",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 55,
+     "dp_mm": 1.9,
+     "dq_deg": 0.4,
+     "support_ok": true,
+     "same_node": true
+    },
+    {
+     "transition": "tU51s0-000022",
+     "family": "rand",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 64,
+     "dp_mm": 14.7,
+     "dq_deg": 2.6,
+     "support_ok": true,
+     "same_node": false
+    },
+    {
+     "transition": "tU51s0-000059",
+     "family": "yawarc",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 53,
+     "dp_mm": 64.8,
+     "dq_deg": 33.8,
+     "support_ok": true,
+     "same_node": false
+    }
+   ],
+   "outcome": "failed",
+   "failure": "diverged_pose",
+   "root_restore_dp_mm": 0.13659365281697472,
+   "ticks": 172
+  },
+  {
+   "category": "step_contact",
+   "root": "sU51s0-000042",
+   "n": 3,
+   "transitions": [
+    "tU51s0-000039",
+    "tU51s0-000051",
+    "tU51s0-000091"
+   ],
+   "steps": [
+    {
+     "transition": "tU51s0-000039",
+     "family": "slide",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 49,
+     "dp_mm": 38.9,
+     "dq_deg": 7.9,
+     "support_ok": true,
+     "same_node": false
+    },
+    {
+     "transition": "tU51s0-000051",
+     "family": "slide",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 35,
+     "dp_mm": 36.1,
+     "dq_deg": 6.3,
+     "support_ok": true,
+     "same_node": false
+    },
+    {
+     "transition": "tU51s0-000091",
+     "family": "rand",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 48,
+     "dp_mm": 39.5,
+     "dq_deg": 3.4,
+     "support_ok": true,
+     "same_node": false
+    }
+   ],
+   "outcome": "failed",
+   "failure": "diverged_pose",
+   "root_restore_dp_mm": 0.34444486224904636,
+   "ticks": 132
+  },
+  {
+   "category": "step_contact",
+   "root": "sU51s0-000000",
+   "n": 3,
+   "transitions": [
+    "tU51s0-000003",
+    "tU51s0-000005",
+    "tU51s0-000062"
+   ],
+   "steps": [
+    {
+     "transition": "tU51s0-000003",
+     "family": "slide",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 30,
+     "dp_mm": 0.6,
+     "dq_deg": 0.1,
+     "support_ok": true,
+     "same_node": true
+    },
+    {
+     "transition": "tU51s0-000005",
+     "family": "yawarc",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 32,
+     "dp_mm": 0.8,
+     "dq_deg": 0.5,
+     "support_ok": true,
+     "same_node": true
+    },
+    {
+     "transition": "tU51s0-000062",
+     "family": "poke",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 22,
+     "dp_mm": 1.4,
+     "dq_deg": 0.3,
+     "support_ok": true,
+     "same_node": true
+    }
+   ],
+   "outcome": "completed",
+   "failure": null,
+   "root_restore_dp_mm": 0.13659365281697472,
+   "ticks": 84
+  },
+  {
+   "category": "face_change",
+   "root": "sU51s0-000000",
+   "n": 4,
+   "transitions": [
+    "tU51s0-000003",
+    "tU51s0-000007",
+    "tU51s0-000026",
+    "tU51s0-000132"
+   ],
+   "steps": [
+    {
+     "transition": "tU51s0-000003",
+     "family": "slide",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 30,
+     "dp_mm": 0.6,
+     "dq_deg": 0.1,
+     "support_ok": true,
+     "same_node": true
+    },
+    {
+     "transition": "tU51s0-000007",
+     "family": "yawarc",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 29,
+     "dp_mm": 0.7,
+     "dq_deg": 0.3,
+     "support_ok": true,
+     "same_node": true
+    },
+    {
+     "transition": "tU51s0-000026",
+     "family": "rand",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 60,
+     "dp_mm": 2.2,
+     "dq_deg": 0.1,
+     "support_ok": true,
+     "same_node": false
+    },
+    {
+     "transition": "tU51s0-000132",
+     "family": "yawarc",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 56,
+     "dp_mm": 2.1,
+     "dq_deg": 1.9,
+     "support_ok": true,
+     "same_node": true
+    }
+   ],
+   "outcome": "completed",
+   "failure": null,
+   "root_restore_dp_mm": 0.13659365281697472,
+   "ticks": 175
+  },
+  {
+   "category": "face_change",
+   "root": "sU51s0-000000",
+   "n": 3,
+   "transitions": [
+    "tU51s0-000002",
+    "tU51s0-000022",
+    "tU51s0-000023"
+   ],
+   "steps": [
+    {
+     "transition": "tU51s0-000002",
+     "family": "yawarc",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 56,
+     "dp_mm": 5.9,
+     "dq_deg": 1.3,
+     "support_ok": true,
+     "same_node": false
+    },
+    {
+     "transition": "tU51s0-000022",
+     "family": "rand",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 57,
+     "dp_mm": 2.5,
+     "dq_deg": 0.2,
+     "support_ok": true,
+     "same_node": true
+    },
+    {
+     "transition": "tU51s0-000023",
+     "family": "eflip5",
+     "endpoint": "timeout",
+     "reason": "max_ticks",
+     "ticks": 450,
+     "dp_mm": 66.8,
+     "dq_deg": 102.1,
+     "support_ok": false,
+     "same_node": false
+    }
+   ],
+   "outcome": "failed",
+   "failure": "diverged_support",
+   "root_restore_dp_mm": 0.13661964643910965,
+   "ticks": 563
+  },
+  {
+   "category": "face_change",
+   "root": "sU51s0-000000",
+   "n": 2,
+   "transitions": [
+    "tU51s0-000106",
+    "tU51s0-000118"
+   ],
+   "steps": [
+    {
+     "transition": "tU51s0-000106",
+     "family": "hpivot",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 51,
+     "dp_mm": 0.2,
+     "dq_deg": 0.4,
+     "support_ok": true,
+     "same_node": true
+    },
+    {
+     "transition": "tU51s0-000118",
+     "family": "eflip5",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 201,
+     "dp_mm": 201.0,
+     "dq_deg": 19.9,
+     "support_ok": true,
+     "same_node": false
+    }
+   ],
+   "outcome": "failed",
+   "failure": "diverged_pose",
+   "root_restore_dp_mm": 0.13659365281697472,
+   "ticks": 252
+  },
+  {
+   "category": "edge",
+   "root": "sU51s0-000000",
+   "n": 2,
+   "transitions": [
+    "tU51s0-000034",
+    "tU51s0-000066"
+   ],
+   "steps": [
+    {
+     "transition": "tU51s0-000034",
+     "family": "tpivot",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 44,
+     "dp_mm": 4.6,
+     "dq_deg": 2.6,
+     "support_ok": true,
+     "same_node": true
+    },
+    {
+     "transition": "tU51s0-000066",
+     "family": "rand",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 55,
+     "dp_mm": 3.1,
+     "dq_deg": 0.2,
+     "support_ok": true,
+     "same_node": true
+    }
+   ],
+   "outcome": "completed",
+   "failure": null,
+   "root_restore_dp_mm": 0.13610997756336654,
+   "ticks": 99
+  },
+  {
+   "category": "edge",
+   "root": "sU51s0-000000",
+   "n": 4,
+   "transitions": [
+    "tU51s0-000003",
+    "tU51s0-000006",
+    "tU51s0-000008",
+    "tU51s0-000013"
+   ],
+   "steps": [
+    {
+     "transition": "tU51s0-000003",
+     "family": "slide",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 30,
+     "dp_mm": 0.6,
+     "dq_deg": 0.1,
+     "support_ok": true,
+     "same_node": true
+    },
+    {
+     "transition": "tU51s0-000006",
+     "family": "slide",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 37,
+     "dp_mm": 3.8,
+     "dq_deg": 2.3,
+     "support_ok": true,
+     "same_node": false
+    },
+    {
+     "transition": "tU51s0-000008",
+     "family": "slide",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 22,
+     "dp_mm": 3.2,
+     "dq_deg": 1.8,
+     "support_ok": true,
+     "same_node": false
+    },
+    {
+     "transition": "tU51s0-000013",
+     "family": "slide",
+     "endpoint": "no_contact",
+     "reason": "acq_timeout",
+     "ticks": 54,
+     "dp_mm": 2.7,
+     "dq_deg": 5.5,
+     "support_ok": true,
+     "same_node": false
+    }
+   ],
+   "outcome": "completed",
+   "failure": null,
+   "root_restore_dp_mm": 0.13659365281697472,
+   "ticks": 143
+  },
+  {
+   "category": "edge",
+   "root": "sU51s0-000000",
+   "n": 4,
+   "transitions": [
+    "tU51s0-000003",
+    "tU51s0-000007",
+    "tU51s0-000026",
+    "tU51s0-000133"
+   ],
+   "steps": [
+    {
+     "transition": "tU51s0-000003",
+     "family": "slide",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 30,
+     "dp_mm": 0.6,
+     "dq_deg": 0.1,
+     "support_ok": true,
+     "same_node": true
+    },
+    {
+     "transition": "tU51s0-000007",
+     "family": "yawarc",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 29,
+     "dp_mm": 0.7,
+     "dq_deg": 0.3,
+     "support_ok": true,
+     "same_node": true
+    },
+    {
+     "transition": "tU51s0-000026",
+     "family": "rand",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 60,
+     "dp_mm": 2.2,
+     "dq_deg": 0.1,
+     "support_ok": true,
+     "same_node": false
+    },
+    {
+     "transition": "tU51s0-000133",
+     "family": "eflip5",
+     "endpoint": "aborted",
+     "reason": "align_aborted",
+     "ticks": 69,
+     "dp_mm": 29.8,
+     "dq_deg": 8.0,
+     "support_ok": true,
+     "same_node": false
+    }
+   ],
+   "outcome": "failed",
+   "failure": "diverged_pose",
+   "root_restore_dp_mm": 0.13659365281697472,
+   "ticks": 188
+  }
+ ]
+}
