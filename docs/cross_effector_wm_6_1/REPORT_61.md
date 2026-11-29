@@ -1,6 +1,6 @@
 # Phase 6.1 report: layered, label-complete data collection (living document)
 
-Updated: 2026-11-29 11:27 CET. Status: **collecting** (since 02:29). Plan: EXECUTION_61.md; decisions: DECISIONS_61.md; chronology:
+Updated: 2026-11-29 12:25 CET. Status: **collecting** (since 02:29). Plan: EXECUTION_61.md; decisions: DECISIONS_61.md; chronology:
 RUN_LOG_61.md; resume: HANDOFF_61.md. Numbers below are copied from results/phase_6_1/{state,datacard}.json at the update time.
 
 ## 1. What is being built
@@ -96,6 +96,15 @@ More data of the same kind does not close the gap so far. Offline prediction qua
 error on common validation rows) was not logged and is the next diagnostic, to separate a model-accuracy plateau from a planner /
 candidate limit. With n = 85 trials, differences of 4-5 successes are within noise.
 Table: results/phase_6_1/checks/checks.md.
+
+### Collection v3 on the laptop (from 11-29 11:39, D30 / D31)
+
+Measured 12:25: the 34 cells switched off under D26 (low yield: < 30 transitions in 12 roots; mostly tomato soup can, sponge, softball,
+apple, mug grasps against low objects) were re-enabled for v3 at 11:57. Within 30 min, 30 of them gained data: 28 / 34 already hold
+>= 100 transitions (e.g. tomato soup can grasps 0 -> 81-338 transitions from 2-6 v3 roots each); 4 cells (005g4_T04, 005g2_T04, 026g4_T05,
+026g1_T07) had no v3 transition after 2 roots each (too early to judge; the DW5 rule decides). First 22 ordinary v3 jobs: 64 % of roots
+with a valid goal (D26: 81 %), 124 transitions per job (D26: 88). This supports the workstation's A/B indication that v3 makes bulky-tool x
+low-object pairs usable; whether v3 raises the privileged-planner ceiling or model success is not measured yet.
 
 ### Offline accuracy of the milestone models (11-29 07:31, scripts/v61/evalwm61.py)
 
