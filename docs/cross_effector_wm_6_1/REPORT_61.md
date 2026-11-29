@@ -1,6 +1,6 @@
 # Phase 6.1 report: layered, label-complete data collection (living document)
 
-Updated: 2026-11-29 12:25 CET. Status: **collecting** (since 02:29). Plan: EXECUTION_61.md; decisions: DECISIONS_61.md; chronology:
+Updated: 2026-11-29 17:55 CET. Status: **collecting** (since 02:29). Plan: EXECUTION_61.md; decisions: DECISIONS_61.md; chronology:
 RUN_LOG_61.md; resume: HANDOFF_61.md. Numbers below are copied from results/phase_6_1/{state,datacard}.json at the update time.
 
 ## 1. What is being built
@@ -105,6 +105,13 @@ apple, mug grasps against low objects) were re-enabled for v3 at 11:57. Within 3
 026g1_T07) had no v3 transition after 2 roots each (too early to judge; the DW5 rule decides). First 22 ordinary v3 jobs: 64 % of roots
 with a valid goal (D26: 81 %), 124 transitions per job (D26: 88). This supports the workstation's A/B indication that v3 makes bulky-tool x
 low-object pairs usable; whether v3 raises the privileged-planner ceiling or model success is not measured yet.
+
+Workstation result (WORKSTATION_61.md, final 11-29 17:33; frozen TEST4_61, 98 scored trials, 48 decisions; all models trained on the
+workstation L1200 snapshot = v1 + v2 data): with the v3 candidate generator at control time the privileged simulator ceiling rises from
+57/98 (v2 generator) to 82/98, and the outcome DiT from 41/98 to 58/98 (repose 2 -> 8 of 25, ceiling 9 -> 18). With the v3 controller the
+outcome DiT is the best learned model (58/98) ahead of the outcome ensemble MLP 52, per-step DiT 48 and per-step MLP 47 (DiT vs per-step MLP
+16 vs 5 discordant, p = 0.027; other model pairs not significant). Whether v3 *data* improve the models is pending (data-version comparison at
+300 k v3 transitions on the workstation).
 
 ### Offline accuracy of the milestone models (11-29 07:31, scripts/v61/evalwm61.py)
 
