@@ -94,7 +94,7 @@ def main():
             j = json.loads(l); meta[j["unit"]] = j
         except Exception:
             pass
-    rng = random.Random(int(time.time())); last_scan = time.time(); rd = {}; fails = []
+    rng = random.Random(int(time.time())); last_scan = time.time(); rd = {}; fails = []; last_jid = 0
     inact = json.loads((R61 / "inactive.json").read_text()) if (R61 / "inactive.json").exists() else {}
     for c in inact:
         active.pop(c, None)
@@ -140,12 +140,20 @@ def main():
             need = sorted([c for c in active if cnt[c] < L and c not in busy], key=lambda c: (cnt[c], rng.random()))
             if len(need) < int(C["workers"]) - len(run):                                                # DW3: layer tail -> also serve the next layer (cells differ by <= 2 layers; no idle workers)
                 L2 = next((m for m in MILESTONES if m > L), L); need += sorted([c for c in active if L <= cnt[c] < L2 and c not in busy], key=lambda c: (cnt[c], rng.random()))
+            if len(need) < int(C["workers"]) - len(run):                                                # DW6: few cells behind -> up to 3 concurrent jobs per lagging cell (distinct roots), never for cells ahead
+                bc = {}
+                for u, j in meta.items():
+                    if u in run:
+                        bc[j["cell"]] = bc.get(j["cell"], 0) + 1
+                L2 = next((m for m in MILESTONES if m > L), L); lag = sorted([c for c in active if cnt[c] < L2 and c in busy], key=lambda c: (cnt[c], rng.random()))
+                for k in (2, 3):
+                    need += [c for c in lag if bc.get(c, 0) < k]
             while len(run) + launched < int(C["workers"]) and need and launched < 6:
                 c = need.pop(0); cd = active[c]; tc = {t: sum(1 for (tt, _) in done[c] if tt == t) for t in TASKS}; tw = C.get("task_w", {}); task = min(TASKS, key=lambda t: (tc[t] / float(tw.get(t, 1.0)), rng.random()))
                 src = rng.choices(list(C["sources"]), weights=list(C["sources"].values()))[0]; r0 = issued.get(c, ROOT_BASE - 1) + 1   # sources: DW1 (v2; size rules in mpc61.draw_variant)
                 face = task != "reposition" and rng.random() < float(C.get("p_face", 0.7))
                 roots = [r0 + (r0 % 2 == 0) + 2 * k for k in range(ROOTS_PER_JOB)] if face else list(range(r0, r0 + ROOTS_PER_JOB)); issued[c] = roots[-1]
-                jid = f"{int(time.time() * 10) % 10 ** 9}"; jdir = DATA / "br" / c / task / f"j{jid}"; unit = f"p61_w_{c}_{jid}"
+                last_jid = max(int(time.time() * 10) % 10 ** 9, last_jid + 1); jid = f"{last_jid}"; jdir = DATA / "br" / c / task / f"j{jid}"; unit = f"p61_w_{c}_{jid}"   # job id strictly increasing (DW6: several jobs of one cell per loop)
                 cov = R61 / "coverage" / f"{c}.json"
                 cmd = ["bash", "scripts/guard/launch.sh", unit, "3G", "--env", "opman", "--", "bash", "scripts/v61/q61.sh", "--cell", c, "--source", src, "--phys", "train", "--splits", json.dumps(cd.get("splits", {})),
                        "--coverage", str(cov), "--task", task, "--roots", ",".join(map(str, roots)), "--system", cd["system"], "--assets", ASSETS, "--grasp", cd["grasp"], "--max-decisions", str(MAX_DEC)] + TEACH.split() + \
