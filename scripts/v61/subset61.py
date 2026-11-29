@@ -59,6 +59,38 @@ def build(a):
         out = OUT / f"{v}_{tag}.json"; t = Path(str(out) + ".tmp"); t.write_text(json.dumps(dict(info=info, cells=cells))); os.replace(t, out); print(out, json.dumps(info))
 
 
+def build_full(a):
+    """full: model v3 on ALL v3 samples (natural per-cell distribution); model v2 on the same total of v2 samples, per cell min(n_v3_c, n_v2_c)
+    and the remaining deficit water-filled over the cells with spare v2 samples (closest per-cell match to the v3 set). If v3 has more
+    samples than v2, both are capped at the v2 total (v3 water-filled)."""
+    V = versions(); avail = {}
+    for f in sorted(SH.glob("*.pt")):
+        S = torch.load(f, weights_only=False); c = S["cell"]; per = {}
+        for y in S["Y"]:
+            v = V.get((c, y["task"], int(y["root"])))
+            if v in ("v2", "v3"):
+                d = per.setdefault(v, dict(n=0, roots=set())); d["n"] += 1; d["roots"].add((y["task"], int(y["root"])))
+        avail[c] = per
+    n = {v: {c: p.get(v, {}).get("n", 0) for c, p in avail.items()} for v in ("v2", "v3")}; total = min(sum(n["v3"].values()), sum(n["v2"].values()))
+
+    def fill(base, room, need):                                                                    # largest common extra e with sum(min(room, e)) <= need
+        lo, hi = 0, max(room.values()) if room else 0
+        while lo < hi:
+            mid = (lo + hi + 1) // 2
+            if sum(min(r, mid) for r in room.values()) <= need:
+                lo = mid
+            else:
+                hi = mid - 1
+        return {c: base[c] + min(room[c], lo) for c in base}
+    q3 = fill({c: 0 for c in n["v3"]}, n["v3"], total)
+    b2 = {c: min(q3[c], n["v2"][c]) for c in q3}; q2 = fill(b2, {c: n["v2"][c] - b2[c] for c in b2}, total - sum(b2.values()))
+    OUT.mkdir(parents=True, exist_ok=True)
+    for v, q in (("v3", q3), ("v2", q2)):
+        cells = {c: dict(n=q[c], roots=sorted(avail[c].get(v, {}).get("roots", set()))) for c in q if q[c] > 0}
+        info = dict(version=v, total=sum(x["n"] for x in cells.values()), target=total, cells_used=len(cells), per_cell_min=min(x["n"] for x in cells.values()), per_cell_max=max(x["n"] for x in cells.values()))
+        out = OUT / f"{v}_full.json"; t = Path(str(out) + ".tmp"); t.write_text(json.dumps(dict(info=info, cells=cells))); os.replace(t, out); print(out, json.dumps(info))
+
+
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["count", "build"]); ap.add_argument("--total", type=int, default=300000); a = ap.parse_args()
-    dict(count=count, build=build)[a.mode](a)
+    ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["count", "build", "full"]); ap.add_argument("--total", type=int, default=300000); a = ap.parse_args()
+    dict(count=count, build=build, full=build_full)[a.mode](a)

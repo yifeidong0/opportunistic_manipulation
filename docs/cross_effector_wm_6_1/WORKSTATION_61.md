@@ -230,3 +230,11 @@ No OOD transitions with outcome labels existed (collection covers only the 603 t
    settled rotation error, planar COM error, face-change and loss AUROC. -> results/phase_6_1/evalood/summary.md.
 Resume: `bash scripts/guard/launch.sh p61_oodset 1G --env opman -- env PYTHONPATH=src python scripts/v61/oodset61.py --units 4 --collect 21 --restore 25`,
 then `bash scripts/guard/launch.sh p61_evalood 16G --env opman_gpu -- env OPLAY_DEVICE=cuda PYTHONPATH=src python scripts/v61/evalood61.py`.
+
+**18:00 changes (user: "full effort for v3 data collection").** The OOD prediction test was aborted (7 OOD roots kept and reused); collection
+raised to 29 workers; the v2-generator four-model routes (run4_61.sh) paused (W4_SIM, W4_o_dit complete; W4_o_mlp partial); the 300k
+comparison (cmp23_61.sh) keeps running but its rollouts use 2 units with 27 collection workers. **Scheduled for 05:00 on 11-30**
+(scripts/v61/pred23_61.sh, unit bdex-p61_pred23, waiting): outcome DiT on ALL v3 samples (PRED_v3full) vs the same number of v2 samples
+(PRED_v2full, per-cell closest match; subset61 full), OOD set with 2 roots per test cell (3 units, collection 26), then evalood61 on in-domain
+validation and OOD transitions (reference W4_L1200_o_dit) -> results/phase_6_1/evalood/summary.md. v3 had 278 983 transitions at 18:00 (about
+0.7-0.8 M expected by 05:00, not 1 M). Resume: `bash scripts/guard/launch.sh p61_pred23 1G --env opman -- bash scripts/v61/pred23_61.sh`.

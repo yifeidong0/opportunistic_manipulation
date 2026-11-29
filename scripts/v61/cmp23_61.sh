@@ -20,7 +20,7 @@ done
 until [ -f "$MD/CMP_v2/model.pt" ] && [ -f "$MD/CMP_v3/model.pt" ]; do sleep 120; done; log "both models trained"
 route() {  # <tag> <model> [--contact3]
   bash scripts/guard/launch.sh "p61_wsc_$1" 1G --env opman --wait -- env PYTHONPATH=src python scripts/v61/wscheck61.py --method wm --tag "$1" --model "$2" ${3:-} \
-    --trials docs/cross_effector_wm_6_1/TEST4_61.json --decisions 48 --units 4 --collect 21 --restore 25; log "route done $1"; }
+    --trials docs/cross_effector_wm_6_1/TEST4_61.json --decisions 48 --units 2 --collect 27 --restore 29; log "route done $1"; }
 route CMP_v2data_v2ctl "$MD/CMP_v2"
 route CMP_v3data_v3ctl "$MD/CMP_v3" --contact3
 python scripts/v61/score4_61.py W4v3_SIM CMP_v3data_v3ctl CMP_v2data_v2ctl W4_SIM --ref W4v3_SIM | tee results/phase_6_1/checks/cmp23_score.txt

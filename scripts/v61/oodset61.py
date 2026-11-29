@@ -25,8 +25,8 @@ def jobs(n_roots=4):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--units", type=int, default=4); ap.add_argument("--collect", type=int, default=21); ap.add_argument("--restore", type=int, default=25); a = ap.parse_args()
-    J = jobs(); pend = list(J); live = {}; K.set_workers(a.collect)
+    ap = argparse.ArgumentParser(); ap.add_argument("--units", type=int, default=4); ap.add_argument("--collect", type=int, default=21); ap.add_argument("--restore", type=int, default=25); ap.add_argument("--roots-per-cell", type=int, default=4); a = ap.parse_args()
+    J = jobs(a.roots_per_cell); pend = list(J); live = {}; K.set_workers(a.collect)
     done = lambda e: (OUT / "rec" / e["cell"] / e["task"] / "T61" / f"root_{e['root']:03d}.json").exists()
     try:
         while pend or live:
