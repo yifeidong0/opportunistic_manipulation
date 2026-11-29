@@ -193,3 +193,9 @@ that v2 could hardly collect contribute equally little v3 data; the comparison i
 48 decisions. Reference: the v3 privileged ceiling W4v3_SIM (82 / 98) and the v2 ceiling W4_SIM (57 / 98), not rerun.
 Trigger: v3 >= 300 000 transitions (164 428 at 15:00; about 18:00-19:00 at the current rate). Unit bdex-p61_cmp23 (scripts/v61/cmp23_61.sh);
 result table results/phase_6_1/checks/cmp23_score.txt. Resume: `bash scripts/guard/launch.sh p61_cmp23 1G --env opman -- bash scripts/v61/cmp23_61.sh`.
+
+**15:40 (user): the three remaining v3 rollouts run in parallel** (W4v3_o_mlp, W4v3_l1mlp, W4v3_l1dit; 4 units each), collection reduced to
+13 workers for about 1.5 h; run4v3_61.sh stopped after its W4v3_o_dit route. When the three finish, collection returns to 25 workers and
+run4_61.sh (v2-generator routes) resumes. Resume of a v3 route: `bash scripts/guard/launch.sh p61_wsc4v3_W4v3_<m> 1G --env opman -- env
+PYTHONPATH=src python scripts/v61/wscheck61.py --method wm --tag W4v3_<m> --model results/phase_6_1/models/W4_L1200_<m> --trials
+docs/cross_effector_wm_6_1/TEST4_61.json --decisions 48 --contact3 --units 4 --collect 13 --restore 25`.
