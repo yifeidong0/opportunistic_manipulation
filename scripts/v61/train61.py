@@ -16,6 +16,7 @@ import torch.nn as nn
 
 sys.path.insert(0, "src"); sys.path.insert(0, "scripts/v55"); sys.path.insert(0, "scripts/v55b"); sys.path.insert(0, "scripts/v57"); sys.path.insert(0, "scripts/v58")
 import dit57 as D7
+import pc55b as PC
 import trainb58 as TB
 
 SH = Path("results/phase_6_1/shards"); MD = Path("results/phase_6_1/models"); GEO = Path("results/phase_6_1/geom61.npz")
@@ -40,6 +41,20 @@ class Geo61(nn.Module):
 class Box61(nn.Module):
     def __init__(self):
         super().__init__(); self.dit = TB.DiTGeo(level=2); self.geo = Geo61()
+
+
+class Ens61(nn.Module):
+    """Outcome ensemble MLP (pc55b C_all face head) with the same PointNet geometry: 3 members, each its own Geo61 + PC.Net(705 + 96)."""
+
+    def __init__(self, d_in=705, members=3):
+        super().__init__(); self.geos = nn.ModuleList([Geo61() for _ in range(members)]); self.nets = nn.ModuleList([PC.Net(d_in + 96, "face", h=512, depth=3) for _ in range(members)])
+
+    def member(self, k, xn, oid, gid, fid, T):
+        return self.nets[k](torch.cat([xn, self.geos[k](oid, gid, fid, T)], -1))
+
+
+def make_model(family):
+    return Box61() if family == "o_dit" else Ens61()
 
 
 def tables(dev):
@@ -69,7 +84,8 @@ def load_data(milestone=None):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--tag", required=True); ap.add_argument("--milestone", type=int, default=None); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--steps", type=int, default=None); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--tag", required=True); ap.add_argument("--milestone", type=int, default=None); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--steps", type=int, default=None)
+    ap.add_argument("--family", choices=["o_dit", "o_mlp"], default="o_dit"); ap.add_argument("--val-every", type=int, default=2000); a = ap.parse_args()
     out = MD / a.tag; out.mkdir(parents=True, exist_ok=True)
     if (out / "model.pt").exists():
         print("exists", a.tag); return
@@ -82,32 +98,54 @@ def main():
     yy = np.concatenate([np.stack([y["dcom"] for y in Y]), np.stack([y["rel6"] for y in Y])], 1).astype(np.float64); lost = np.array([y["lost"] for y in Y], np.float32)
     ok = (lost < 0.5) & ~val; y_mu = yy[ok].mean(0); y_sd = yy[ok].std(0).clip(0.05); yt = torch.as_tensor((yy - y_mu) / y_sd, dtype=torch.float32, device=dev); lt = torch.as_tensor(lost, device=dev)
     isf = np.array([y["mode"] == 3 for y in Y]); w = np.zeros(N); w[tr] = np.where(isf[tr], 0.25 / max(1, isf[tr].sum()), 0.75 / max(1, (~isf[tr]).sum())); w /= w.sum()
-    model = Box61().to(dev); ema = copy.deepcopy(model).eval(); opt = torch.optim.AdamW(model.parameters(), lr=3e-4, weight_decay=1e-4); brng = np.random.default_rng(a.seed); gen = torch.Generator(device=dev).manual_seed(a.seed)
+    YT = {k: torch.as_tensor(np.stack([y[k] for y in Y]) if k in ("res6", "rel6", "dcom") else np.array([y[k] for y in Y]), dtype=torch.long if k in ("mode", "face") else torch.float32, device=dev) for k in ("mode", "face", "lost", "res6", "rel6", "dcom")} if a.family == "o_mlp" else None
+    vi = np.where(val)[0]; vi = vi[np.random.default_rng(1).permutation(len(vi))[:20000]]; vt = torch.as_tensor(vi, device=dev); best = (np.inf, None, 0)
+
+    def loss_of(net, b, g):                                                                            # mean training loss of a batch (one member batch per ensemble member)
+        if a.family == "o_dit":
+            xf = torch.cat([xt[b], net.geo(oid[b], gid[b], fid[b], T)], -1); return D7.losses(net.dit, xf, yt[b], lt[b], g)
+        L = sum(PC.losses(net.member(k, xt[bk], oid[bk], gid[bk], fid[bk], T), {kk: v[bk] for kk, v in YT.items()}, "face").mean() for k, bk in enumerate(b)) / len(b); return L, L, L
+
+    @torch.no_grad()
+    def val_loss():                                                                                    # fixed noise seed -> comparable across checks
+        g = torch.Generator(device=dev).manual_seed(123); tot = 0.0
+        for i in range(0, len(vt), 4096):
+            b = vt[i:i + 4096]; tot += float(loss_of(ema, b if a.family == "o_dit" else [b] * len(ema.nets), g)[0]) * len(b)
+        return tot / max(1, len(vt))
+    model = make_model(a.family).to(dev); ema = copy.deepcopy(model).eval(); opt = torch.optim.AdamW(model.parameters(), lr=3e-4, weight_decay=1e-4); brng = np.random.default_rng(a.seed); gen = torch.Generator(device=dev).manual_seed(a.seed)
     ck = out / "train_ckpt.pt"; log = []; step0 = 0
     if ck.exists():
         S = torch.load(ck, weights_only=False, map_location=dev); model.load_state_dict(S["net"]); ema.load_state_dict(S["ema"]); opt.load_state_dict(S["opt"]); brng.bit_generator.state = S["brng"]; gen.set_state(S["gen"].cpu()); log = S["log"]; step0 = S["step"]
-    info = dict(n=int(N), n_train=int(len(tr)), n_val=int(val.sum()), face=int(isf.sum()), lost=int(lost.sum()), cells=len({m[3] for m in meta}), milestone=a.milestone, steps=steps); print(a.tag, json.dumps(info), flush=True); win = []
+        best = S.get("best", best)
+    info = dict(n=int(N), n_train=int(len(tr)), n_val=int(val.sum()), n_val_eval=int(len(vt)), face=int(isf.sum()), lost=int(lost.sum()), cells=len({m[3] for m in meta}), milestone=a.milestone, steps=steps, family=a.family); print(a.tag, json.dumps(info), flush=True); win = []
     for step in range(step0, steps):
-        b = torch.as_tensor(brng.choice(N, 256, p=w), device=dev); lr_ = 3e-4 * min(1.0, (step + 1) / 300) * (0.5 * (1 + np.cos(np.pi * step / steps)) * 0.95 + 0.05)
+        b = torch.as_tensor(brng.choice(N, 256, p=w), device=dev) if a.family == "o_dit" else [torch.as_tensor(brng.choice(N, 256, p=w), device=dev) for _ in model.nets]; lr_ = 3e-4 * min(1.0, (step + 1) / 300) * (0.5 * (1 + np.cos(np.pi * step / steps)) * 0.95 + 0.05)
         for gp in opt.param_groups:
             gp["lr"] = lr_
-        model.train(); xf = torch.cat([xt[b], model.geo(oid[b], gid[b], fid[b], T)], -1); L, Ld, Lb = D7.losses(model.dit, xf, yt[b], lt[b], gen); opt.zero_grad(); L.backward(); torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0); opt.step()
+        model.train(); L, Ld, Lb = loss_of(model, b, gen); opt.zero_grad(); L.backward(); torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0); opt.step()
         dec = min(0.999, (1 + step) / (10 + step))
         with torch.no_grad():
             for pe, pm in zip(ema.parameters(), model.parameters()):
                 pe.mul_(dec).add_(pm.detach(), alpha=1 - dec)
         win.append((float(L), float(Ld), float(Lb)))
         if (step + 1) % 1000 == 0 or step == steps - 1:
-            m = np.mean(win, 0); win = []; log.append(dict(step=step + 1, loss=float(m[0]), diff=float(m[1]), bce=float(m[2]), s=round(time.time() - t0))); print(a.tag, json.dumps(log[-1]), flush=True)
+            m = np.mean(win, 0); win = []; log.append(dict(step=step + 1, loss=float(m[0]), diff=float(m[1]), bce=float(m[2]), s=round(time.time() - t0)))
+            if (step + 1) % a.val_every == 0 or step == steps - 1:                                    # validation (held-out roots) with the EMA weights; keep the best
+                v = val_loss(); log[-1]["val"] = v
+                if v < best[0]:
+                    best = (v, {k: t.detach().cpu().clone() for k, t in ema.state_dict().items()}, step + 1)
+            print(a.tag, json.dumps(log[-1]), flush=True)
             if step + 1 < steps:
-                TB.atomic_save(dict(net=model.state_dict(), ema=ema.state_dict(), opt=opt.state_dict(), brng=brng.bit_generator.state, gen=gen.get_state(), log=log, step=step + 1), ck)
-    blob = dict(family="o_dit_geo61", state={k: v.cpu() for k, v in ema.state_dict().items()}, d_in=int(X.shape[1]), mu=mu, sd=sd, y_mu=y_mu, y_sd=y_sd, cfg=model.dit.cfg, info=info, log=log, args=vars(a),
+                TB.atomic_save(dict(net=model.state_dict(), ema=ema.state_dict(), opt=opt.state_dict(), brng=brng.bit_generator.state, gen=gen.get_state(), log=log, step=step + 1, best=best), ck)
+    info.update(best_val=best[0], best_step=best[2])
+    blob = dict(family="o_dit_geo61" if a.family == "o_dit" else "o_mlp_geo61", state=best[1] if best[1] is not None else {k: v.cpu() for k, v in ema.state_dict().items()}, d_in=int(X.shape[1]), mu=mu, sd=sd, y_mu=y_mu, y_sd=y_sd,
+                cfg=model.dit.cfg if a.family == "o_dit" else dict(members=len(model.nets)), info=info, log=log, args=vars(a),
                 ids={k: list(v) for k, v in ids.items()}, params=int(sum(p.numel() for p in model.parameters())), train_wall_s=round(time.time() - t0, 1))
     TB.atomic_save(blob, out / "model.pt"); ck.unlink(missing_ok=True); print("TRAIN61_DONE", a.tag, info, "wall", blob["train_wall_s"], flush=True)
 
 
 def load(path, dev="cpu"):
-    B = torch.load(Path(path) / "model.pt", weights_only=False, map_location="cpu"); m = Box61(); m.load_state_dict(B["state"]); return m.to(dev).eval(), B
+    B = torch.load(Path(path) / "model.pt", weights_only=False, map_location="cpu"); m = make_model("o_mlp" if B["family"].startswith("o_mlp") else "o_dit"); m.load_state_dict(B["state"]); return m.to(dev).eval(), B
 
 
 if __name__ == "__main__":
