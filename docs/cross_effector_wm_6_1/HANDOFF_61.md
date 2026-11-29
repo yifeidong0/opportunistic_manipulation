@@ -1,8 +1,31 @@
 # Phase 6.1 handoff (read first when resuming, e.g. from another account)
 
-Updated: 2026-11-29 11:27 CET. Plan: EXECUTION_61.md. Decisions: DECISIONS_61.md (D1-D29). Chronology: RUN_LOG_61.md. Nothing is committed (user rule).
+Updated: 2026-11-29 11:56 CET. Plan: EXECUTION_61.md. Decisions: DECISIONS_61.md (D1-D31, DW1-DW5). Chronology: RUN_LOG_61.md. Nothing is committed (user rule).
 User standing rules: no idle time (fix and relaunch immediately), no questions, all jobs via scripts/guard, avoid OOM, update this file often,
 videos at about 10 h of collection (about 12:30 on 11-28; EXECUTION_61 §9).
+
+
+## CURRENT STATE (2026-11-29 11:41) -- read this block first; the sections below are the earlier history
+
+- **Laptop (yif-GS66) collects v3** since 11:39 on 11-29 (D30; code = origin/phase6_1_collect 5535d1d1 incl. the workstation's v2 / v3
+  policy DW1-DW4). Orchestrator bdex-p61_orch (collect61.py, Restart=always, ManagedOOMPreference=avoid), 18 workers, root base 10000,
+  cap 2000 per cell (user), layers every 100 (snapshots L100 ... L2000). Data before 11:39 are D26 / v1 (no collection_version field).
+  D31 (11:57): the 34 cells switched off under D26 are re-enabled for v3 (backup results/phase_6_1/inactive_d26.json); they are served first
+  until they reach the other cells' layer (about 800), so new snapshots (L800+) appear only after that; the DW5 rule re-judges them on v3 roots.
+- **No model checks on the laptop** (user, 11-29): bdex-p61_check is stopped on purpose (GPU training throttled laptop collection by about
+  half). Checks and the four-model comparison run on the workstation (wscheck61.py, run4_61.sh, run4v3_61.sh; WORKSTATION_61.md).
+- Results so far (laptop, D26 data, 94-trial route): L100 31/85, L200 36/85, L300 37/85, L500 33/85, all data (c2) 30/85; privileged
+  simulator 56/85; offline accuracy rises with data (REPORT_61, results/phase_6_1/evalwm/summary.md).
+- Pending for the user: MPC comparison of the laptop models with the v3 controller vs the privileged v3 controller (wscheck61 --contact3;
+  deferred because the user asked for full collection effort -- run on the workstation or when collection may slow); a 100-transition
+  video of v3 collection (unit p61_qv3 = `scripts/v61/quickvid61v3.py run`: waits until 100 cells have v3 transitions -- 10 at 11:44 --, fixes
+  the selection in results/phase_6_1/videos/quick100_v3/selection.json, renders 4 parts 2 at a time -> results/phase_6_1/videos/play_data_100_v3.mp4
+  and interesting_results/61; rerun the same command to resume); geometry tables results/phase_6_1/geom61.npz
+  must be rebuilt (scripts/v61/geom61.py, new fixture kinds rail20 / wall40 / ledge15) before any laptop training or evaluation.
+- Resume (laptop): `P61_ROOT_BASE=10000 P61_MAX_LAYER=2000 bash scripts/v61/orch61.sh start` (state rebuilt from disk) and
+  `bash scripts/guard/launch.sh p61_stats 2G --env opman -- bash scripts/v61/stats61_loop.sh` if the data card loop is not active.
+- Watchdog checks: bdex-p61_orch active; state.json running close to 18; failed_last20 near 0; no systemd-oomd kills
+  (`journalctl --since -35min | grep systemd-oomd`); bdex-p61_check inactive is expected.
 
 ## State: COLLECTING (since 02:29 on 11-28)
 
