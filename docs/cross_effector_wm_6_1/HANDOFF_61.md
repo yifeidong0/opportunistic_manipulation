@@ -1,6 +1,6 @@
 # Phase 6.1 handoff (read first when resuming, e.g. from another account)
 
-Updated: 2026-11-29 11:41 CET. Plan: EXECUTION_61.md. Decisions: DECISIONS_61.md (D1-D30, DW1-DW4). Chronology: RUN_LOG_61.md. Nothing is committed (user rule).
+Updated: 2026-11-29 11:45 CET. Plan: EXECUTION_61.md. Decisions: DECISIONS_61.md (D1-D30, DW1-DW4). Chronology: RUN_LOG_61.md. Nothing is committed (user rule).
 User standing rules: no idle time (fix and relaunch immediately), no questions, all jobs via scripts/guard, avoid OOM, update this file often,
 videos at about 10 h of collection (about 12:30 on 11-28; EXECUTION_61 §9).
 
@@ -16,7 +16,9 @@ videos at about 10 h of collection (about 12:30 on 11-28; EXECUTION_61 §9).
   simulator 56/85; offline accuracy rises with data (REPORT_61, results/phase_6_1/evalwm/summary.md).
 - Pending for the user: MPC comparison of the laptop models with the v3 controller vs the privileged v3 controller (wscheck61 --contact3;
   deferred because the user asked for full collection effort -- run on the workstation or when collection may slow); a 100-transition
-  video of v3 collection (scripts/v61/quickvid61.py restricted to v3 roots; in progress); geometry tables results/phase_6_1/geom61.npz
+  video of v3 collection (unit p61_qv3 = `scripts/v61/quickvid61v3.py run`: waits until 100 cells have v3 transitions -- 10 at 11:44 --, fixes
+  the selection in results/phase_6_1/videos/quick100_v3/selection.json, renders 4 parts 2 at a time -> results/phase_6_1/videos/play_data_100_v3.mp4
+  and interesting_results/61; rerun the same command to resume); geometry tables results/phase_6_1/geom61.npz
   must be rebuilt (scripts/v61/geom61.py, new fixture kinds rail20 / wall40 / ledge15) before any laptop training or evaluation.
 - Resume (laptop): `P61_ROOT_BASE=10000 P61_MAX_LAYER=2000 bash scripts/v61/orch61.sh start` (state rebuilt from disk) and
   `bash scripts/guard/launch.sh p61_stats 2G --env opman -- bash scripts/v61/stats61_loop.sh` if the data card loop is not active.
