@@ -180,5 +180,6 @@ Resume: `bash scripts/guard/launch.sh p61_run4v3 1G --env opman -- bash scripts/
 **Order changed 11:40 (user):** the v3-generator rollouts (run4v3_61.sh: W4v3_SIM, then the four models) run first; the v2-generator
 comparison (run4_61.sh) is paused after W4_SIM (120 / 120) and W4_o_dit (120 / 120) and W4_o_mlp (27 / 120 so far) and resumes after the v3
 rollouts (`bash scripts/guard/launch.sh p61_run4 1G --env opman -- bash scripts/v61/run4_61.sh`; finished trials are skipped). All four
-models are trained: outcome DiT (best val at step 78 000 of 80 000? see model.pt info), outcome MLP, per-step MLP (best val 0.537 at 80 000),
-per-step DiT (best val 0.254 at 78 000).
+models are trained: best validation checkpoint of 80 000 steps: outcome DiT at step 30 000 (val 0.198; later overfitting), outcome MLP at 12 000
+(val 1.413; overfitting after), per-step MLP at 80 000 (val 0.537; still improving), per-step DiT at 78 000 (val 0.254). Validation losses are
+not comparable across families (different targets and losses).
