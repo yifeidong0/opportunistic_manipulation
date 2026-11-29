@@ -1,6 +1,6 @@
 # Phase 6.1 handoff (read first when resuming, e.g. from another account)
 
-Updated: 2026-11-29 11:45 CET. Plan: EXECUTION_61.md. Decisions: DECISIONS_61.md (D1-D30, DW1-DW4). Chronology: RUN_LOG_61.md. Nothing is committed (user rule).
+Updated: 2026-11-29 11:56 CET. Plan: EXECUTION_61.md. Decisions: DECISIONS_61.md (D1-D31, DW1-DW5). Chronology: RUN_LOG_61.md. Nothing is committed (user rule).
 User standing rules: no idle time (fix and relaunch immediately), no questions, all jobs via scripts/guard, avoid OOM, update this file often,
 videos at about 10 h of collection (about 12:30 on 11-28; EXECUTION_61 §9).
 
@@ -10,6 +10,8 @@ videos at about 10 h of collection (about 12:30 on 11-28; EXECUTION_61 §9).
 - **Laptop (yif-GS66) collects v3** since 11:39 on 11-29 (D30; code = origin/phase6_1_collect 5535d1d1 incl. the workstation's v2 / v3
   policy DW1-DW4). Orchestrator bdex-p61_orch (collect61.py, Restart=always, ManagedOOMPreference=avoid), 18 workers, root base 10000,
   cap 2000 per cell (user), layers every 100 (snapshots L100 ... L2000). Data before 11:39 are D26 / v1 (no collection_version field).
+  D31 (11:57): the 34 cells switched off under D26 are re-enabled for v3 (backup results/phase_6_1/inactive_d26.json); they are served first
+  until they reach the other cells' layer (about 800), so new snapshots (L800+) appear only after that; the DW5 rule re-judges them on v3 roots.
 - **No model checks on the laptop** (user, 11-29): bdex-p61_check is stopped on purpose (GPU training throttled laptop collection by about
   half). Checks and the four-model comparison run on the workstation (wscheck61.py, run4_61.sh, run4v3_61.sh; WORKSTATION_61.md).
 - Results so far (laptop, D26 data, 94-trial route): L100 31/85, L200 36/85, L300 37/85, L500 33/85, all data (c2) 30/85; privileged
