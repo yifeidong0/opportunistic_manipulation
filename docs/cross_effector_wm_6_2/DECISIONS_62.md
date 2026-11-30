@@ -38,3 +38,9 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
 - **E14 (11-30) Plan rewritten to the 11-30 paper (rss.pdf) with numbered experiments E0-E5 and an 80-hour schedule**; protocol for every
   table: H = 1 (implemented), N = 24 feasible candidates (pool-mult 2 + seeded subsample; to implement), K = 8, 48-skill budget, success
   15 deg / 3 cm / 3 s hold, TEST62, seed s = training and planning seed. Paper text items D-P1-D-P5 listed in EXECUTION_62 section 5.
+- **E15 (12-01 00:06) Goal fallback for coverage play**: in the first minutes of E3.1, 23 of the first 106 roots were dropped by the goal
+  rules (NO_GOAL 9, NO_GOAL_RULE 14; 4 more NO_ROOT), e.g. all four face-goal roots of 005g3_N01. Coverage play is goal-free, so a failed
+  goal draw now falls back to a reposition goal from the same stream (cov62.cov_goal; the goal only shapes the candidate pool, as for the
+  teacher, and never selects skills). Smoke 7 (005g3_N01, the four dropped roots): 4 / 4 roots run, 40 transitions. Jobs started before
+  00:07 ran without the fallback; nothing else changed (same data format, budget accounting unaffected: dropped roots cost no skill
+  simulation).

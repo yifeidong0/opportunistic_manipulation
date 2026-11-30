@@ -1,6 +1,6 @@
 # Phase 6.1 handoff (read first when resuming, e.g. from another account)
 
-Updated: 2026-11-30 23:49 CET. Plan: EXECUTION_61.md. Decisions: DECISIONS_61.md (D1-D32, DW1-DW9). Chronology: RUN_LOG_61.md. Nothing is committed (user rule).
+Updated: 2026-12-01 00:10 CET. Plan: EXECUTION_61.md. Decisions: DECISIONS_61.md (D1-D32, DW1-DW9). Chronology: RUN_LOG_61.md. Nothing is committed (user rule).
 User standing rules: no idle time (fix and relaunch immediately), no questions, all jobs via scripts/guard, avoid OOM, update this file often,
 videos at about 10 h of collection (about 12:30 on 11-28; EXECUTION_61 §9).
 
@@ -9,8 +9,8 @@ videos at about 10 h of collection (about 12:30 on 11-28; EXECUTION_61 §9).
 
 - **12-01 00:00 (user): the laptop STOPS the Phase 6.1 collection** (timer bdex-p62_switch -> scripts/v62/switch62.sh stops bdex-p61_orch and
   bdex-p61_stats; running jobs finish their root) **and runs the Phase 6.2 coverage-driven play baseline instead** (docs/cross_effector_wm_6_2/
-  HANDOFF_62.md, experiment E3.1). Do NOT relaunch bdex-p61_orch on the laptop. Laptop Phase 6.1 data end at about 330 k new-object
-  transitions (all 603 new combinations >= 400); the workstation continues and trains the final models.
+  HANDOFF_62.md, experiment E3.1). Do NOT relaunch bdex-p61_orch on the laptop. Laptop Phase 6.1 data end at 331 239 new-object
+  transitions (min 471, median 535 per new combination; switch verified 00:00:11); the workstation continues and trains the final models.
 
 - **Latest watchdog (23:26)**: healthy. New objects 316 499 transitions, layer 500 at 328 / 603 cells (min 452, median 508; layer 400
   complete since about 22:20), 18 workers, about 24 k transitions per hour (steady), no failures, no deactivations, no oomd kills; disk

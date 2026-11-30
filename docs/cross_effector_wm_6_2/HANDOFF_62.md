@@ -1,10 +1,11 @@
 # Phase 6.2 handoff
 
-**Updated 2026-11-30 23:47 CET (laptop).** Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
-Decisions: DECISIONS_62.md (E1-E14). Smoke tests and runs: RUN_LOG_62.md.
+**Updated 2026-12-01 00:10 CET (laptop).** Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
+Decisions: DECISIONS_62.md (E1-E15). Smoke tests and runs: RUN_LOG_62.md.
 
 ## Current state
-- **E3.1 coverage-driven play on the laptop starts 12-01 00:00** (user): one-shot timer bdex-p62_switch runs scripts/v62/switch62.sh, which
+- **E3.1 coverage-driven play runs on the laptop since 12-01 00:00:11** (user; first 8 min 481 transitions, goal fallback E15 active from
+  00:07): one-shot timer bdex-p62_switch runs scripts/v62/switch62.sh, which
   stops the Phase 6.1 orchestrator and data-card loop (running Phase 6.1 jobs finish their root) and starts bdex-p62c_orch
   (scripts/v62/orch62.sh -> collect62.py): all 1 206 combinations, layers of 100 up to 500, root base 70000, 18 workers, 4 roots per job
   (results/phase_6_2/cov/control.json). Log results/logs/p62c_orch.log; state results/phase_6_2/cov/state.json; switch log
