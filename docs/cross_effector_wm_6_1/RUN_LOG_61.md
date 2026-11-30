@@ -138,3 +138,4 @@
 | 07:25 | Watchdog healthy: 809 367 transitions, 18 / 18 workers, 18.8 k / h, no kills; layer 1200 complete 07:20 (snapshot L1200), layer 1300 at 361 / 603 (min 1202); laptop = origin. |
 | 07:55 | Watchdog healthy: 818 289 transitions, 15-18 workers, 18.0 k / h, no kills; layer 1300 at 407 / 603 (min 1223). Fast-forwarded the workstation's v3-vs-v2 offline prediction comparison (level overall, mixed small differences), noted in REPORT_61. |
 | 08:25 | Watchdog healthy: 827 105 transitions, 18 / 18 workers, 17.7 k / h, no kills; layer 1300 at 449 / 603. Lowest cell 013g4_T09 at 1223 has one long job running (progressing), not stuck. Disk 88 GB; laptop = origin. |
+| 08:55 | Watchdog healthy: 836 793 transitions, 18 / 18 workers, 19.3 k / h, no kills; layer 1300 at 497 / 603 (min 1261); laptop = origin. |
