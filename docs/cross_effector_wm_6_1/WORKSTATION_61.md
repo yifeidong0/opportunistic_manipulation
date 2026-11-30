@@ -253,3 +253,23 @@ test set TEST4_61.json (98 scored trials), 48 decisions.
 | **All** | **82 / 98** | **55 / 98 (56 %)** | **40 / 98 (41 %)** | **57 / 98 (58 %)** |
 | Lost objects | 3 | 6 | 11 | 7 |
 | Decisions per trial | 9.7 | 22.4 | 27.0 | 19.6 |
+
+### Data-version comparison at 300k matched transitions: result (final 2026-11-30 01:42; results/phase_6_1/checks/cmp23_score.txt)
+
+Outcome DiT trained on 299 974 v2 (CMP_v2) or 299 974 v3 (CMP_v3) transitions with identical per-cell quotas over 581 cells (subsets built
+19:34; best-validation checkpoints), tested on TEST4_61 (first 25 valid per group, 48 decisions).
+
+| Group | v3 privileged ceiling | v3 data + v3 controller | v2 data + v2 controller | v2 privileged ceiling |
+|---|---|---|---|---|
+| In-domain reorient | 18 / 23 | 14 / 23 | 10 / 23 | 16 / 23 |
+| In-domain reposition | 24 / 25 | 20 / 25 | 17 / 25 | 19 / 25 |
+| In-domain repose | 18 / 25 | 10 / 25 | 4 / 25 | 9 / 25 |
+| OOD | 22 / 25 | 11 / 25 | 9 / 25 | 13 / 25 |
+| **All** | **82 / 98 (84 %)** | **55 / 98 (56 %)** | **40 / 98 (41 %)** | 57 / 98 (58 %) |
+| Lost objects | 3 | 6 | 11 | 7 |
+| Decisions per trial | 9.7 | 22.4 | 27.0 | 19.6 |
+
+Paired: v3 system vs v2 system 24 vs 9 trials (sign test p = 0.014); v3 ceiling vs v3 system 30 vs 3 (p = 1.4e-6). For reference, the outcome
+DiT trained on the L1200 snapshot (v1 + v2, 680k samples) with the v3 controller: 58 / 98; vs CMP_v3 6 vs 9 (p = 0.61). The comparison
+changes data and controller together (as requested); the v3 controller alone raised the L1200 model from 41 to 58 / 98, so the effect of v3
+data at equal size is not separated by this experiment.
