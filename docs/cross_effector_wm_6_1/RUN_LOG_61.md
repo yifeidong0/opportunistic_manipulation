@@ -145,3 +145,5 @@
 | 10:30 | Merged workstation DW9 (one root per job) and gitsync61.sh; added GITSYNC_EXCLUDE / GITSYNC_THEIRS options; hourly sync timer bdex-p61_gitsync installed on the laptop (excludes paper/main.tex, jobs/p38_play_full.txt; origin preferred). |
 | 10:30 | Watchdog: healthy, 18 workers (8 new-object, 10 old finishing), no failures, no kills; disk 87 GB; sync timer active (first run 11:00). state.json totals include old cells' last jobs -- watch only _N0 cells. |
 | 10:55 | Watchdog healthy: new objects 8 520 transitions in 30 min, 32 / 603 new cells >= 100 (max 441 from the first two-root jobs), 15 new-object + 3 old jobs finishing, no failures, no kills; laptop = origin. |
+| 11:25 | Watchdog healthy: new objects 19 524 transitions, 77 / 603 new cells >= 100, all 17 workers on new objects (old jobs finished), no failures, no kills; disk 87 GB; 11:00 sync 'in sync'; fast-forwarded workstation video-script changes. |
+| 11:55 | Watchdog healthy: new objects 32 813 transitions (+13.3 k in 30 min, about 26 k / h), 133 / 603 new cells >= 100 (layer 100 needs about 60 k), 16-17 workers, no failures, no low-yield deactivations, no kills; laptop = origin. |
