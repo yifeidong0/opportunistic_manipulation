@@ -3,7 +3,7 @@
   * keeps the collection layered: the current layer L is the smallest milestone (100, 200, 500, 1000, 1500, 2000 transitions per cell) that
     some active cell has not reached; only cells below L get jobs, fewest transitions first; a cell that reached L waits for the others;
   * launches one worker unit per job (scripts/guard/launch.sh, 3 GB cap, one CPU thread): mpc61.py with the privileged teacher, --rank-all,
-    --branch-out, at most 4 decisions, ROOTS_PER_JOB roots, source drawn from the current source mix;
+    --branch-out, at most 4 decisions, ROOTS_PER_JOB roots (control.json roots_per_job overrides; laptop D32: 1 for tighter layer balance), source drawn from the current source mix;
   * gates on memory (bdex.slice anonymous memory: no launch >= 12.5 GB, the youngest worker is stopped >= 14.5 GB), free disk (>= 30 GB),
     a worker target (default 16, file results/phase_6_1/control.json can change it live) and a pause flag (results/phase_6_1/.pause);
   * writes results/phase_6_1/state.json (counts per cell, layer, composition, throughput, running jobs) every loop and a milestone snapshot
@@ -155,7 +155,7 @@ def main():
                 c = need.pop(0); cd = active[c]; tc = {t: sum(1 for (tt, _) in done[c] if tt == t) for t in TASKS}; tw = C.get("task_w", {}); task = min(TASKS, key=lambda t: (tc[t] / float(tw.get(t, 1.0)), rng.random()))
                 src = rng.choices(list(C["sources"]), weights=list(C["sources"].values()))[0]; r0 = issued.get(c, ROOT_BASE - 1) + 1   # sources: DW1 (v2; size rules in mpc61.draw_variant)
                 face = task != "reposition" and rng.random() < float(C.get("p_face", 0.7))
-                roots = [r0 + (r0 % 2 == 0) + 2 * k for k in range(ROOTS_PER_JOB)] if face else list(range(r0, r0 + ROOTS_PER_JOB)); issued[c] = roots[-1]
+                rpj = max(1, int(C.get("roots_per_job", ROOTS_PER_JOB))); roots = [r0 + (r0 % 2 == 0) + 2 * k for k in range(rpj)] if face else list(range(r0, r0 + rpj)); issued[c] = roots[-1]
                 last_jid = max(int(time.time() * 10) % 10 ** 9, last_jid + 1); jid = f"{last_jid}"; jdir = DATA / "br" / c / task / f"j{jid}"; unit = f"p61_w_{c}_{jid}"   # job id strictly increasing (DW6: several jobs of one cell per loop)
                 cov = R61 / "coverage" / f"{c}.json"
                 cmd = ["bash", "scripts/guard/launch.sh", unit, "3G", "--env", "opman", "--", "bash", "scripts/v61/q61.sh", "--cell", c, "--source", src, "--phys", "train", "--splits", json.dumps(cd.get("splits", {})),

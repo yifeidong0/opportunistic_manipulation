@@ -1,11 +1,19 @@
 # Phase 6.1 handoff (read first when resuming, e.g. from another account)
 
-Updated: 2026-11-30 09:55 CET. Plan: EXECUTION_61.md. Decisions: DECISIONS_61.md (D1-D31, DW1-DW7). Chronology: RUN_LOG_61.md. Nothing is committed (user rule).
+Updated: 2026-11-30 10:29 CET. Plan: EXECUTION_61.md. Decisions: DECISIONS_61.md (D1-D32, DW1-DW8). Chronology: RUN_LOG_61.md. Nothing is committed (user rule).
 User standing rules: no idle time (fix and relaunch immediately), no questions, all jobs via scripts/guard, avoid OOM, update this file often,
 videos at about 10 h of collection (about 12:30 on 11-28; EXECUTION_61 §9).
 
 
-## CURRENT STATE (2026-11-29 11:41) -- read this block first; the sections below are the earlier history
+## CURRENT STATE (2026-11-30 10:29) -- read this block first; the sections below are the earlier history
+
+- **Laptop collects ONLY the nine new objects N01-N09** (603 cells; D32 / DW8, docs/cross_effector_wm_6_1/NEW9_61.md) since 10:24 on 11-30:
+  `P61_ROOT_BASE=10000 P61_MAX_LAYER=2000 P61_SYSTEMS=N bash scripts/v61/orch61.sh start` (this is the resume command); control.json
+  roots_per_job = 1 (tighter layer balance), 18 workers, v3 policy. The old 603 cells stopped at about 1 300 transitions each (856 k transitions).
+  New-object snapshots: the L<m>.json files of the old cells already exist, so no new L-snapshots are written for the new cells (counts are in state.json).
+- **Hourly git sync with origin at every full hour** (user): fetch, merge origin/phase6_1_collect (remote preferred, -X theirs), push; never commit
+  paper/main.tex or jobs/p38_play_full.txt unless asked; if collect61.py / orch61.sh changed, restart the orchestrator with the command above.
+- Disk 87 GB free (11-30 10:30); data 22 GB for 856 k transitions (about 26 KB each); new objects add about 31 GB at 2 000 per cell.
 
 - **Laptop (yif-GS66) collects v3** since 11:39 on 11-29 (D30; code = origin/phase6_1_collect 5535d1d1 incl. the workstation's v2 / v3
   policy DW1-DW4). Orchestrator bdex-p61_orch (collect61.py, Restart=always, ManagedOOMPreference=avoid), 18 workers, root base 10000,
