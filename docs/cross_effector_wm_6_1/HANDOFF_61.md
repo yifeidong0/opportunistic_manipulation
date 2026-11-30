@@ -10,6 +10,8 @@ videos at about 10 h of collection (about 12:30 on 11-28; EXECUTION_61 §9).
 - **Laptop collects ONLY the nine new objects N01-N09** (603 cells; D32 / DW8, docs/cross_effector_wm_6_1/NEW9_61.md) since 10:24 on 11-30:
   `P61_ROOT_BASE=10000 P61_MAX_LAYER=2000 P61_SYSTEMS=N bash scripts/v61/orch61.sh start` (this is the resume command); control.json
   roots_per_job = 1 (tighter layer balance), 18 workers, v3 policy. The old 603 cells stopped at about 1 300 transitions each (856 k transitions).
+  Watchdog note: state.json counts / total also include old cells whose last jobs finished after the switch; for the new objects use only
+  cells whose name contains _N0 (e.g. python3 -c "...{k:v for k,v in counts.items() if '_N0' in k}...").
   New-object snapshots: the L<m>.json files of the old cells already exist, so no new L-snapshots are written for the new cells (counts are in state.json).
 - **Hourly git sync with origin at every full hour** (user): systemd timer bdex-p61_gitsync (transient; re-create after a reboot):
   `systemd-run --user --unit=bdex-p61_gitsync --on-calendar='*-*-* *:00:00' --working-directory="$PWD" -E GITSYNC_EXCLUDE="paper/main.tex jobs/p38_play_full.txt" -E GITSYNC_THEIRS=1 bash scripts/v61/gitsync61.sh`
