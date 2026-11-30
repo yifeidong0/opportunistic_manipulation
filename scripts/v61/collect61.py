@@ -152,7 +152,7 @@ def main():
                 for k in (2, 3):
                     need += [c for c in lag if bc.get(c, 0) < k]
             while len(run) + launched < int(C["workers"]) and need and launched < 6:
-                c = need.pop(0); cd = active[c]; tc = {t: sum(1 for j_ in meta.values() if j_["cell"] == c and j_["task"] == t) for t in TASKS};   # DW12: balance tasks by jobs issued (a task whose goals keep failing is not chosen forever) tw = C.get("task_w", {}); task = min(TASKS, key=lambda t: (tc[t] / float(tw.get(t, 1.0)), rng.random()))
+                c = need.pop(0); cd = active[c]; tc = {t: sum(1 for j_ in meta.values() if j_["cell"] == c and j_["task"] == t) for t in TASKS}; tw = C.get("task_w", {}); task = min(TASKS, key=lambda t: (tc[t] / float(tw.get(t, 1.0)), rng.random()))   # DW12: tasks balanced by jobs issued (a task whose goals keep failing is not chosen forever)
                 src = rng.choices(list(C["sources"]), weights=list(C["sources"].values()))[0]; r0 = issued.get(c, ROOT_BASE - 1) + 1   # sources: DW1 (v2; size rules in mpc61.draw_variant)
                 face = task != "reposition" and rng.random() < float(C.get("p_face", 0.7))
                 rpj = max(1, int(C.get("roots_per_job", ROOTS_PER_JOB))); roots = [r0 + (r0 % 2 == 0) + 2 * k for k in range(rpj)] if face else list(range(r0, r0 + rpj)); issued[c] = roots[-1]
