@@ -148,3 +148,4 @@
 | 11:25 | Watchdog healthy: new objects 19 524 transitions, 77 / 603 new cells >= 100, all 17 workers on new objects (old jobs finished), no failures, no kills; disk 87 GB; 11:00 sync 'in sync'; fast-forwarded workstation video-script changes. |
 | 11:55 | Watchdog healthy: new objects 32 813 transitions (+13.3 k in 30 min, about 26 k / h), 133 / 603 new cells >= 100 (layer 100 needs about 60 k), 16-17 workers, no failures, no low-yield deactivations, no kills; laptop = origin. |
 | 12:25 | Watchdog healthy: new objects 45 695 transitions (+12.9 k in 30 min), 191 / 603 new cells >= 100 (median 47), 18 workers, no failures, no kills; disk 86 GB; 12:00 sync merged 2 workstation commits (video docs) and pushed; paper/main.tex and jobs file stayed uncommitted. |
+| 12:55 | Watchdog healthy: new objects 59 325 transitions (+13.6 k in 30 min, about 27 k / h), 250 / 603 new cells >= 100 (median 87), 18 workers, no failures, no kills; laptop = origin. |
