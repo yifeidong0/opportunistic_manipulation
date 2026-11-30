@@ -123,3 +123,4 @@
 | 23:55 | Watchdog healthy: 672 835 transitions, 18 / 18 workers, 18.8 k / h, no kills; layer 1000 at 586 / 603 (min 967, L1000 within about an hour); laptop = origin. |
 | 00:25 | **Layer 1000 complete** 00:17 on 11-30 (snapshot L1000, 680 027 transitions, all 603 cells). Watchdog healthy: 681 605 transitions, 18 / 18 workers, 18.3 k / h, no kills; layer 1100 at 322 / 603; laptop = origin. |
 | 00:55 | Watchdog healthy: 690 981 transitions, 16-18 workers, 18.1 k / h, no kills; layer 1100 at 363 / 603 (min 1021); laptop = origin. |
+| 01:25 | Watchdog healthy: 699 525 transitions, 18 / 18 workers, 17.9 k / h, no kills; layer 1100 at 403 / 603 (min 1034); disk 91 GB; laptop = origin. |
