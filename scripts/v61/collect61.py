@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]; os.chdir(ROOT)
 R61 = Path("results/phase_6_1"); DATA = R61 / "data"; LEDGER = R61 / "ledger.jsonl"; STATE = R61 / "state.json"; CTRL = R61 / "control.json"; SNAP = R61 / "snapshots"
-MILESTONES = list(range(100, 4001, 100)); ROOTS_PER_JOB = 2; MAX_DEC = 5
+MILESTONES = list(range(100, 4001, 100)); ROOTS_PER_JOB = 1; MAX_DEC = 5
 # Multi-machine collection without communication (DECISIONS_61 D22): every machine runs all cells with a DISJOINT root range
 # (P61_ROOT_BASE: 10000 on the first machine, 50000 on the second, ...) up to P61_MAX_LAYER transitions per cell; datasets are merged afterwards.
 ROOT_BASE = int(os.environ.get("P61_ROOT_BASE", "10000")); MAX_LAYER = int(os.environ.get("P61_MAX_LAYER", "4000")); MILESTONES = [m for m in MILESTONES if m <= MAX_LAYER]

@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Hourly code sync of this machine's branch with GitHub origin (user request 2026-11-30; systemd timer bdex-p61_gitsync, on the hour).
+#   1. commit modified tracked files (never untracked results / data);  2. fetch;
+#   3. if the incoming commits touch the collection code or scripts that running units execute, do NOT merge (log "REVIEW") -- the teacher
+#      policy follows this machine (user rule); a person / Claude merges these by hand;  4. else merge (on conflict: abort, log "CONFLICT");
+#   5. push. Log: results/logs/p61_gitsync.log.
+#   systemd-run --user --unit=bdex-p61_gitsync --on-calendar='*-*-* *:00:00' --working-directory="$PWD" bash scripts/v61/gitsync61.sh
+set -u; cd "$(dirname "$0")/../.."; B=phase6_1_collect; L=results/logs/p61_gitsync.log; log() { echo "$(date '+%m-%d %H:%M:%S') $*" >> "$L"; }
+[ "$(git rev-parse --abbrev-ref HEAD)" = "$B" ] || { log "SKIP: not on $B"; exit 0; }
+if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
+  git add -u && git commit -q -m "$(hostname) sync $(date '+%m-%d %H:%M')
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0167ejQHiYiNCoxoEG1kQaxQ" && log "committed local changes"
+fi
+git fetch -q origin || { log "FETCH FAILED"; exit 1; }
+n_in=$(git rev-list --count HEAD..origin/$B)
+if [ "$n_in" -gt 0 ]; then
+  live=$(git diff --name-only HEAD...origin/$B | grep -E '^scripts/v61/(collect61|mpc61|q61|orch61|stats61_loop|run4_61|run4v3_61|cmp23_61|pred23_61)\.(py|sh)$|^src/opportunistic_play/(phase38/prims38|envs/physical_tool)\.py$' || true)
+  if [ -n "$live" ]; then
+    log "REVIEW: $n_in incoming commits touch collection / running code, not merged: $(echo $live | tr '\n' ' ')"
+  elif git merge -q --no-edit "origin/$B" >/dev/null 2>&1; then
+    log "merged $n_in incoming commits"
+  else
+    git merge --abort; log "CONFLICT: merge of $n_in incoming commits aborted"
+  fi
+fi
+n_out=$(git rev-list --count origin/$B..HEAD)
+if [ "$n_out" -gt 0 ] && [ "$(git rev-list --count HEAD..origin/$B)" -eq 0 ]; then
+  git push -q origin "$B" && log "pushed $n_out commits" || log "PUSH FAILED"
+elif [ "$n_out" -gt 0 ]; then
+  log "not pushed: $n_out local commits wait for the pending merge"
+else
+  log "in sync"
+fi
