@@ -238,3 +238,18 @@ comparison (cmp23_61.sh) keeps running but its rollouts use 2 units with 27 coll
 (PRED_v2full, per-cell closest match; subset61 full), OOD set with 2 roots per test cell (3 units, collection 26), then evalood61 on in-domain
 validation and OOD transitions (reference W4_L1200_o_dit) -> results/phase_6_1/evalood/summary.md. v3 had 278 983 transitions at 18:00 (about
 0.7-0.8 M expected by 05:00, not 1 M). Resume: `bash scripts/guard/launch.sh p61_pred23 1G --env opman -- bash scripts/v61/pred23_61.sh`.
+
+### 300k data-version comparison: result (final 01:42 on 11-30; results/phase_6_1/checks/cmp23_score.txt)
+
+Outcome DiT trained on 299 974 transitions each (identical per-cell quotas over 581 cells; best validation checkpoint of 80 000 steps), frozen
+test set TEST4_61.json (98 scored trials), 48 decisions.
+
+| Group | v3 ceiling | v3 data + v3 controller | v2 data + v2 controller | v2 ceiling |
+|---|---|---|---|---|
+| In-domain reorient | 18 / 23 | 14 / 23 | 10 / 23 | 16 / 23 |
+| In-domain reposition | 24 / 25 | 20 / 25 | 17 / 25 | 19 / 25 |
+| In-domain repose | 18 / 25 | 10 / 25 | 4 / 25 | 9 / 25 |
+| OOD | 22 / 25 | 11 / 25 | 9 / 25 | 13 / 25 |
+| **All** | **82 / 98** | **55 / 98 (56 %)** | **40 / 98 (41 %)** | **57 / 98 (58 %)** |
+| Lost objects | 3 | 6 | 11 | 7 |
+| Decisions per trial | 9.7 | 22.4 | 27.0 | 19.6 |
