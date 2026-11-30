@@ -1,17 +1,18 @@
 # Phase 6.1 handoff (read first when resuming, e.g. from another account)
 
-Updated: 2026-11-30 22:26 CET. Plan: EXECUTION_61.md. Decisions: DECISIONS_61.md (D1-D32, DW1-DW9). Chronology: RUN_LOG_61.md. Nothing is committed (user rule).
+Updated: 2026-11-30 22:57 CET. Plan: EXECUTION_61.md. Decisions: DECISIONS_61.md (D1-D32, DW1-DW9). Chronology: RUN_LOG_61.md. Nothing is committed (user rule).
 User standing rules: no idle time (fix and relaunch immediately), no questions, all jobs via scripts/guard, avoid OOM, update this file often,
 videos at about 10 h of collection (about 12:30 on 11-28; EXECUTION_61 §9).
 
 
 ## CURRENT STATE (2026-11-30 10:29) -- read this block first; the sections below are the earlier history
 
-- **Latest watchdog (22:26)**: healthy. New-object layer 400 complete (all 603 cells >= 400; min 402, median 469), layer 500 at 189 / 603;
-  292 429 transitions (about 24 k per hour), 15-18 workers, no failures, no deactivations, no oomd kills; disk 80 GB free; 22:00 sync
-  pushed 2 commits. Nothing else is pending on the laptop: collection continues to the 2 000-per-cell cap with the resume command below.
-  Merging with the workstation later: see the caveats in the merge note of WORKSTATION_61.md (shared per-cell manifest.json /
-  variants.jsonl, job-directory check via the two ledgers, version filter, disk space).
+- **Latest watchdog (22:57)**: healthy. New objects 304 158 transitions, layer 500 at 255 / 603 cells (min 425, median 488; layer 400
+  complete since about 22:20), 17-18 workers, about 300 jobs and 24-26 k transitions per full hour (steady; 75-86 transitions per job),
+  no failures, no deactivations, no oomd kills; disk 80 GB free; 22:00 sync pushed 2 commits. Nothing else is pending on the laptop:
+  collection continues to the 2 000-per-cell cap with the resume command below. Merging with the workstation later: see the caveats in the
+  merge note of WORKSTATION_61.md (shared per-cell manifest.json / variants.jsonl, job-directory check via the two ledgers, version filter,
+  disk space).
 - **Phase 6.2 (evaluation of H1-H3, paper Tables I-IV) is being prepared**: plan, code and smoke tests only, no large runs until the user
   says so; read docs/cross_effector_wm_6_2/HANDOFF_62.md. Its smoke units (bdex-p62_*) are finished and must not be relaunched by the 6.1 watchdog.
 
