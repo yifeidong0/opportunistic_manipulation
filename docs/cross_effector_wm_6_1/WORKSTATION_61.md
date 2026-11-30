@@ -78,6 +78,21 @@ python scripts/v61/shard61.py          # rebuild outcome-model shards (per-tick 
 Merged milestones for the data-size ablation: merged m per cell = the first m/4 transitions of the laptop (roots 10000-49999) and the first
 3m/4 of the workstation (roots 50000+), i.e. the final 500 : 1 500 proportion at every milestone.
 
+Before merging (checked on the laptop 11-30 21:30-22:00; the format is identical, but `--ignore-existing` alone is not enough):
+- **Shared per-(cell, task) files** exist on both machines under the same path: `rec/<cell>/<task>/T61/manifest.json` (run constants:
+  com_b, system57 with assets_sha; compare assets_sha, then either copy is fine) and `rec/<cell>/<task>/T61/variants.jsonl` (one line per
+  root; with --ignore-existing the other machine's lines are dropped -- append them instead). Training reads the root jsons, not these files;
+  only stats61 (data card) uses variants.jsonl.
+- **Branch-store job directories** `br/<cell>/<task>/j<jid>` use a decisecond time stamp: unique within a machine (laptop: 10 606 jobs, no
+  repeat), not guaranteed across machines. Compare the `jdir` fields of both ledgers (results/phase_6_1/ledger.jsonl) before copying; a
+  collision would silently drop that job's per-tick data under --ignore-existing.
+- **Versions**: both machines hold pre-v3 data (laptop v1 before 11-29 11:39; workstation v1 / v2). Select with
+  root json phase61.variant.collection_version (missing = v1); phase61.host and the root's commit give machine and code version.
+- **Disk**: laptop data 29 GB on 11-30 22:00 (rec 3.6 GB, br 25 GB, shards 1.1 GB), about 53 GB at the 2 000-per-cell cap of the new
+  objects, leaving about 55 GB free; the workstation's data are probably larger. Prefer merging onto the training machine; outcome models
+  need only rec (shards are rebuilt from the merged rec; per-cell shard files have the same name on both machines and cannot be copied
+  together); br is needed only for per-step models and budget accounting.
+
 ## One-off model check on the workstation (user request 2026-11-28 20:00; started 20:08)
 
 Ours -- outcome DiT + PointNet geometry (train61 default model) + MPC, trained on the workstation's L500 snapshot only (roots 50000+, exactly
