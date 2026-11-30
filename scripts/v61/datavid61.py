@@ -172,10 +172,10 @@ def panel(a):
     print("PANEL_DONE", a.p, done, flush=True)
 
 
-def reel_order(n=100, seed=61):
+def reel_order(n=100, seed=61, systems=None):
     """n distinct training cells (seeded random order, among cells with a finished root); per cell one random finished root (any task) and one
     random non-perturbation transition of it. Selection uses only the seed -- never the outcome."""
-    C = json.loads(Path("docs/cross_effector_wm_6_1/CELLS_61.json").read_text())["cells"]; rng = random.Random(seed); cells = sorted(C); rng.shuffle(cells); out = []
+    C = json.loads(Path("docs/cross_effector_wm_6_1/CELLS_61.json").read_text())["cells"]; rng = random.Random(seed); cells = sorted(c for c in C if not systems or C[c]["system"].startswith(tuple(systems.split(",")))); rng.shuffle(cells); out = []
     for c in cells:
         opts = []
         for jd in sorted(glob.glob(f"results/phase_6_1/data/br/{c}/*/j*/index.json")):
@@ -193,11 +193,11 @@ def reel(a):
     """One transition from each of a.n distinct cells, concatenated (3x, 0.4 s white separators). Job a.p of a.parts renders items p, p+parts, ..."""
     import imageio
     import mpc61 as X
-    X.inject_grasps(); D = OUT.parent / "reel100"; D.mkdir(parents=True, exist_ok=True); fo = D / "order.json"; fonts = (ImageFont.truetype(FONT, 16), ImageFont.truetype(FONT, 12))
+    X.inject_grasps(); D = OUT.parent / (a.name or "reel100"); D.mkdir(parents=True, exist_ok=True); fo = D / "order.json"; fonts = (ImageFont.truetype(FONT, 16), ImageFont.truetype(FONT, 12))
     if fo.exists():  # frozen selection (resume renders the same clips)
         C = json.loads(Path("docs/cross_effector_wm_6_1/CELLS_61.json").read_text())["cells"]; order = [(c, Path(j), r, u) for c, j, r, u in json.loads(fo.read_text())]
     else:
-        order, C = reel_order(a.n)
+        order, C = reel_order(a.n, systems=a.systems)
         if len(order) < a.n:
             sys.exit(f"only {len(order)} cells with a finished root; need {a.n}")
         tmp = str(fo) + ".tmp"; Path(tmp).write_text(json.dumps([(c, str(j), r, u) for c, j, r, u in order])); os.replace(tmp, fo)
@@ -218,8 +218,8 @@ def reel(a):
 
 
 def reelcat(a):
-    D = OUT.parent / "reel100"; segs = sorted(D.glob("t[0-9][0-9][0-9].mp4")); lst = D / "list.txt"; lst.write_text("".join(f"file '{s.name}'\n" for s in segs))
-    out = OUT.parent / "data_reel100.mp4"
+    D = OUT.parent / (a.name or "reel100"); segs = sorted(D.glob("t[0-9][0-9][0-9].mp4")); lst = D / "list.txt"; lst.write_text("".join(f"file '{s.name}'\n" for s in segs))
+    out = OUT.parent / f"data_{a.name or 'reel100'}.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-threads", "2", str(out) + ".tmp.mp4"], check=True)
     os.replace(str(out) + ".tmp.mp4", out); print(out, len(segs), "clips")
 
@@ -236,5 +236,6 @@ def stack(a):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["panel", "stack", "reel", "reelcat"]); ap.add_argument("--p", type=int, default=0); ap.add_argument("--minutes", type=float, default=30)
-    ap.add_argument("--n", type=int, default=100); ap.add_argument("--parts", type=int, default=1); a = ap.parse_args()
+    ap.add_argument("--n", type=int, default=100); ap.add_argument("--parts", type=int, default=1)
+    ap.add_argument("--systems", default=None); ap.add_argument("--name", default=None); a = ap.parse_args()
     dict(panel=panel, stack=stack, reel=reel, reelcat=reelcat)[a.mode](a)

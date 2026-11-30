@@ -112,6 +112,29 @@ def panel(a):
     w.close(); os.replace(tmp, out); print("PANEL_DONE", a.p, len(T), flush=True)
 
 
+def reel(a):
+    """One sequential video of the trials of check a.checks in the order of a.trials (a json with "trials"); trials without a finished root or
+    log are skipped and listed. -> results/phase_6_1/videos/mpc_<check>.mp4"""
+    import imageio
+    import mpc61 as X
+    X.inject_grasps(); ck = a.checks.split(",")[0]; fonts = (ImageFont.truetype(FONT, 16), ImageFont.truetype(FONT, 12)); T = []
+    for e in json.loads(Path(a.trials).read_text())["trials"]:
+        f = Path(f"results/phase_6_1/checks/{ck}/{e['suite']}/{e['cell']}/{e['task']}/W61/root_{e['root']:03d}.json")
+        r = json.loads(f.read_text()) if f.exists() else {}
+        if r.get("status") == "DONE" and r.get("log") and (f.parent / r["log"]).exists():
+            T.append(str(f))
+        else:
+            print("skip", f, r.get("status"), flush=True)
+    out = Path(f"results/phase_6_1/videos/mpc_{ck}.mp4"); out.parent.mkdir(parents=True, exist_ok=True); tmp = str(out) + ".tmp.mp4"
+    w = imageio.get_writer(tmp, fps=FPS, codec="libx264", quality=8, macro_block_size=2, pixelformat="yuv420p")
+    for f in T:
+        try:
+            render_trial(ck, f, fonts, w); print("rendered", f, flush=True)
+        except Exception as ex:
+            print("render error", f, repr(ex)[:200], flush=True)
+    w.close(); os.replace(tmp, out); print("REEL_DONE", out, len(T), flush=True)
+
+
 def stack(a):
     ins = sum([["-i", str(OUT / f"panel{p}.mp4")] for p in range(9)], []); lay = "|".join(f"{['0', 'w0', 'w0+w1'][p % 3]}_{['0', 'h0', 'h0+h3'][p // 3]}" for p in range(9)); out = Path("results/phase_6_1/videos/mpc_routes.mp4")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + ins + ["-filter_complex", f"xstack=inputs=9:layout={lay}:fill=white:shortest=1", "-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-threads", "4", str(out) + ".tmp.mp4"], check=True)
@@ -119,5 +142,5 @@ def stack(a):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["panel", "stack"]); ap.add_argument("--p", type=int, default=0); ap.add_argument("--checks", default="D61_c0"); a = ap.parse_args()
-    panel(a) if a.mode == "panel" else stack(a)
+    ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["panel", "stack", "reel"]); ap.add_argument("--p", type=int, default=0); ap.add_argument("--checks", default="D61_c0"); ap.add_argument("--trials", default=None); a = ap.parse_args()
+    dict(panel=panel, stack=stack, reel=reel)[a.mode](a)
