@@ -20,3 +20,4 @@ All times CET, laptop. Smoke outputs are under results/phase_6_2/cov_smoke* (not
 | 00:08 | E3.1 | first 8 min: 481 transitions; roots DONE 79, NO_GOAL 9, NO_GOAL_RULE 14, NO_ROOT 4 (before the fallback took effect) | running |
 | 00:11 | watchdog | E3.1 healthy: 641 transitions, 18 workers, roots DONE 97 / NO_GOAL 9 / NO_GOAL_RULE 14 / NO_ROOT 4 (rejections all before the 00:07 fallback; 6 fallbacks since), no failures, no oomd kills; 6 Phase 6.1 jobs still finishing | running |
 | 00:24 | watchdog | E3.1 healthy: 2 423 transitions, 18 workers, no failures / kills; Phase 6.1 jobs all finished 00:16; rate about 10 k per hour (00:15-00:20), below the 13-15 k estimate -> projected L500 at about T0 + 60 h | running |
+| 00:53 | watchdog | E3.1 healthy: 7 262 transitions, 18 workers, no failures / kills; steady rate 9.6 k per hour (00:20-00:50) -> projected L400 at T0 + 50 h, L500 at T0 + 63 h | running |
