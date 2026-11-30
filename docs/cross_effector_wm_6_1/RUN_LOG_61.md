@@ -125,3 +125,4 @@
 | 00:55 | Watchdog healthy: 690 981 transitions, 16-18 workers, 18.1 k / h, no kills; layer 1100 at 363 / 603 (min 1021); laptop = origin. |
 | 01:25 | Watchdog healthy: 699 525 transitions, 18 / 18 workers, 17.9 k / h, no kills; layer 1100 at 403 / 603 (min 1034); disk 91 GB; laptop = origin. |
 | 01:55 | Watchdog healthy: 709 279 transitions, 18 / 18 workers, 18.3 k / h, no kills; layer 1100 at 450 / 603 (min 1051). Fast-forwarded the workstation's 300k v2-vs-v3 data comparison (v3 system 55/98 vs v2 system 40/98, p 0.014; data and controller confounded), noted in REPORT_61. |
+| 02:25 | Watchdog healthy: 718 326 transitions, 18 / 18 workers, 18.8 k / h, no kills; layer 1100 at 492 / 603 (min 1062); laptop = origin. |
