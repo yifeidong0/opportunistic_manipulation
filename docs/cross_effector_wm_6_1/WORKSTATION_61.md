@@ -389,3 +389,13 @@ Outcome DiT on all 854 110 v3 samples (PRED_v3full, 603 cells) vs 854 113 v2 sam
 | PRED_v2full | 16.26 | 42.69 | 2.65 | 0.9184 | 0.8634 | 0.9386 |
 | PRED_v3full | 16.86 | 33.53 | 2.65 | 0.9111 | 0.8562 | 0.9448 |
 | W4_L1200_o_dit | 16.47 | 44.82 | 2.69 | 0.9165 | 0.8617 | 0.9342 |
+
+## Videos (11-30, user request)
+
+- results/phase_6_1/videos/data_reel_new9.mp4: 100 collected transitions of the 9 new objects (one per cell, seeded random over cells with a
+  finished root; 100 cells, 14 tools, all 9 objects, reorient 36 / reposition 34 / repose 30), 3x, 3 min 04 s (`datavid61.py reel --systems N
+  --name reel_new9`, then `reelcat --name reel_new9`).
+- results/phase_6_1/videos/mpc_VID30_PRED_v3full.mp4: 30 MPC rollouts of PRED_v3full (outcome DiT on all 854 110 v3 samples) with the v3
+  controller (48 decisions): the first 8 valid trials of each in-domain task group and the first 6 valid OOD trials of TEST4_61.json
+  (results/phase_6_1/checks/vid30_trials.json; not chosen by outcome); 17 / 30 succeeded (in-domain reorient 4 / 8, reposition 6 / 8, repose
+  3 / 8; unseen combination 2 / 2, OOD tool 2 / 2, OOD object 0 / 2); 6x, 6 min 11 s (`mpcvid61.py reel --checks VID30_PRED_v3full --trials ...`).
