@@ -1,6 +1,6 @@
 # Phase 6.1 report: layered, label-complete data collection (living document)
 
-Updated: 2026-11-30 04:55 CET. Status: **collecting** (since 02:29). Plan: EXECUTION_61.md; decisions: DECISIONS_61.md; chronology:
+Updated: 2026-11-30 07:55 CET. Status: **collecting** (since 02:29). Plan: EXECUTION_61.md; decisions: DECISIONS_61.md; chronology:
 RUN_LOG_61.md; resume: HANDOFF_61.md. Numbers below are copied from results/phase_6_1/{state,datacard}.json at the update time.
 
 ## 1. What is being built
@@ -125,6 +125,12 @@ Laptop data composition (11-30 04:3x, scripts/v61/compose61.py -> results/phase_
 back 13.8 %, face change 13.6 % (102 753), small push 13.6 %, no motion 2.5 %, pure push 0.3 %; the outcome mix of v3 equals D26 within
 0.3 pp although its family mix shifted to seats and edge flips. Data-card classes common / mid / rare 69 / 14 / 16 % vs target 50 / 25 / 25
 (rebalanced at training time, D21). Per cell 1 124-1 598 transitions (CV 0.08); v3 per cell median 455.
+
+Workstation offline prediction error, v3 vs v2 data at matched size (final 11-30 07:25; WORKSTATION_61.md, results on the workstation
+results/phase_6_1/evalood/): outcome DiT on 854 110 v3 vs 854 113 v2 samples, scored on in-domain validation and OOD transitions. The two
+are level overall with mixed small differences: v3 better on OOD objects (face-change AUROC 0.69 vs 0.61) and on face-change rotation
+error for OOD tools (33.5 vs 42.7 deg); v2 slightly better on in-domain v1 / v2 validation rows (rotation 16.3 vs 17.1 deg). No sample-size
+or significance analysis beyond the workstation tables.
 
 ### Offline accuracy of the milestone models (11-29 07:31, scripts/v61/evalwm61.py)
 
