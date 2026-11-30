@@ -7,8 +7,12 @@
 #   systemd-run --user --unit=bdex-p61_gitsync --on-calendar='*-*-* *:00:00' --working-directory="$PWD" bash scripts/v61/gitsync61.sh
 set -u; cd "$(dirname "$0")/../.."; B=phase6_1_collect; L=results/logs/p61_gitsync.log; log() { echo "$(date '+%m-%d %H:%M:%S') $*" >> "$L"; }
 [ "$(git rev-parse --abbrev-ref HEAD)" = "$B" ] || { log "SKIP: not on $B"; exit 0; }
-if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
-  git add -u && git commit -q -m "$(hostname) sync $(date '+%m-%d %H:%M')
+# GITSYNC_EXCLUDE (space-separated paths): modified tracked files that are never committed automatically (laptop: the user's own uncommitted
+# edits, e.g. paper/main.tex jobs/p38_play_full.txt). GITSYNC_THEIRS=1: merge with -X theirs (origin preferred on conflicts). Defaults: off.
+EXC=" ${GITSYNC_EXCLUDE:-} "; MOD=""
+for f in $(git diff --name-only; git diff --name-only --cached); do case "$EXC" in *" $f "*) ;; *) MOD="$MOD $f";; esac; done
+if [ -n "$MOD" ]; then
+  git add -- $MOD && git commit -q -m "$(hostname) sync $(date '+%m-%d %H:%M')
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_0167ejQHiYiNCoxoEG1kQaxQ" && log "committed local changes"
@@ -19,7 +23,7 @@ if [ "$n_in" -gt 0 ]; then
   live=$(git diff --name-only HEAD...origin/$B | grep -E '^scripts/v61/(collect61|mpc61|q61|orch61|stats61_loop|run4_61|run4v3_61|cmp23_61|pred23_61)\.(py|sh)$|^src/opportunistic_play/(phase38/prims38|envs/physical_tool)\.py$' || true)
   if [ -n "$live" ]; then
     log "REVIEW: $n_in incoming commits touch collection / running code, not merged: $(echo $live | tr '\n' ' ')"
-  elif git merge -q --no-edit "origin/$B" >/dev/null 2>&1; then
+  elif git merge -q --no-edit $([ "${GITSYNC_THEIRS:-0}" = 1 ] && echo "-X theirs") "origin/$B" >/dev/null 2>&1; then
     log "merged $n_in incoming commits"
   else
     git merge --abort; log "CONFLICT: merge of $n_in incoming commits aborted"
