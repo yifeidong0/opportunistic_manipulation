@@ -1,0 +1,16 @@
+# Phase 6.2 run log (smoke tests only so far; no large run has been started)
+
+All times CET, laptop. Smoke outputs are under results/phase_6_2/cov_smoke* (not used for any result).
+
+| Time (11-30) | Unit | What | Outcome |
+|---|---|---|---|
+| ~20:45 | p62_smoke1 | cov62, 026g0_N02 (sponge x thin box N02), repose, `--stop-rot 0` | crash: ZeroDivisionError in mpc57sd (stop thresholds divide); fixed with `--stop-rot 0.01 --stop-pos 0.01` |
+| ~20:50 | p62_smoke2 | same | works: 11 transitions, 11 simulations reused (no double simulation), 31 steps per transition; both episodes lost the object (push off the table) -> geometric guard (E3) |
+| 20:58 | p62_smoke3 | same, with guard | crash at the end: KeyError 'guarded' (counter not initialized); fixed |
+| 21:00 | p62_smoke4 | same, 4 roots | 18 transitions in 94 s (single job, incl. start-up); 2 of 4 roots unusable (NO_ROOT, NO_GOAL_RULE: unstable thin-box starts) -> start-failure penalty and random tie-break (E8); one root spent 2 of 10 decisions on infeasible skills -> whole-pool feasibility check (E7) |
+| 21:05-21:08 | p62c_orch_smoke3 | collect62 orchestrator, 2 cells (043g0_T01, 026g0_N02), 2 workers, layer 20 | 46 transitions in 160 s with 2 workers; layered quotas, ledger and per-root count files work; jobs on N02 often end with no completed root (thin box). Earlier orchestrator smokes: empty milestone list for a cap below 100 and missing constants (fixed). Data deleted afterwards; state and ledger kept in results/phase_6_2/smoke_orch |
+| 21:08 | p62_shardtest3 | shard62 on the smoke data | 18 samples; needed `--min-ok 1` (rank55 drops decisions with < 3 successful candidates; E6) |
+| 21:09 | p62_cov2dtest2 | cov2d62, our data (2 cells) vs the smoke data | all five outputs written (xy maps, face x yaw, outcome classes, PCA, stats) |
+| 21:13 | (python) | budget62 match on the smoke cell | coverage 18 transitions / 725 steps vs ours 15 / 714 steps |
+| 21:15 | p62_smoke5 | 043g0_T01 (screwdriver x wood block), reposition, 4 roots, whole-pool check | 31 transitions in 139 s, no object lost (guard: 208 candidates down-weighted); one root next to a fixture had no feasible skill for 9 decisions (252 rejected checks) -> stuck rule (E12) |
+| 21:18 | p62_smoke6 | same roots, stuck rule, visits counted on execution only | 29 transitions in 129 s (4.4 s per transition, single job while the 18 Phase 6.1 workers ran); no object lost; rejected checks 300 -> 136; the stuck root skipped 7 decisions; 40.3 simulated steps per transition. Families executed: slide, yaw arc, pivot, poke, fixture seat |
