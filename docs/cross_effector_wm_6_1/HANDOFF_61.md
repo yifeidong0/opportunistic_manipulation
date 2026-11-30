@@ -1,6 +1,6 @@
 # Phase 6.1 handoff (read first when resuming, e.g. from another account)
 
-Updated: 2026-11-30 10:29 CET. Plan: EXECUTION_61.md. Decisions: DECISIONS_61.md (D1-D32, DW1-DW8). Chronology: RUN_LOG_61.md. Nothing is committed (user rule).
+Updated: 2026-11-30 10:30 CET. Plan: EXECUTION_61.md. Decisions: DECISIONS_61.md (D1-D32, DW1-DW9). Chronology: RUN_LOG_61.md. Nothing is committed (user rule).
 User standing rules: no idle time (fix and relaunch immediately), no questions, all jobs via scripts/guard, avoid OOM, update this file often,
 videos at about 10 h of collection (about 12:30 on 11-28; EXECUTION_61 §9).
 
@@ -11,8 +11,11 @@ videos at about 10 h of collection (about 12:30 on 11-28; EXECUTION_61 §9).
   `P61_ROOT_BASE=10000 P61_MAX_LAYER=2000 P61_SYSTEMS=N bash scripts/v61/orch61.sh start` (this is the resume command); control.json
   roots_per_job = 1 (tighter layer balance), 18 workers, v3 policy. The old 603 cells stopped at about 1 300 transitions each (856 k transitions).
   New-object snapshots: the L<m>.json files of the old cells already exist, so no new L-snapshots are written for the new cells (counts are in state.json).
-- **Hourly git sync with origin at every full hour** (user): fetch, merge origin/phase6_1_collect (remote preferred, -X theirs), push; never commit
-  paper/main.tex or jobs/p38_play_full.txt unless asked; if collect61.py / orch61.sh changed, restart the orchestrator with the command above.
+- **Hourly git sync with origin at every full hour** (user): systemd timer bdex-p61_gitsync (transient; re-create after a reboot):
+  `systemd-run --user --unit=bdex-p61_gitsync --on-calendar='*-*-* *:00:00' --working-directory="$PWD" -E GITSYNC_EXCLUDE="paper/main.tex jobs/p38_play_full.txt" -E GITSYNC_THEIRS=1 bash scripts/v61/gitsync61.sh`
+  (scripts/v61/gitsync61.sh from the workstation: commits modified tracked files except the excluded ones, fetches, merges with origin preferred,
+  pushes; incoming changes to collection / running code are NOT merged automatically -- log results/logs/p61_gitsync.log says REVIEW: then merge
+  by hand and restart the orchestrator with the resume command above). roots_per_job = 1 is now also the code default (workstation DW9).
 - Disk 87 GB free (11-30 10:30); data 22 GB for 856 k transitions (about 26 KB each); new objects add about 31 GB at 2 000 per cell.
 
 - **Laptop (yif-GS66) collects v3** since 11:39 on 11-29 (D30; code = origin/phase6_1_collect 5535d1d1 incl. the workstation's v2 / v3
