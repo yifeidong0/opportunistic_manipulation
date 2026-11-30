@@ -110,3 +110,17 @@
 | 17:25 | Watchdog healthy: 556 408 transitions, 17-18 workers, 15.8 k / h (layer-800 tail), no kills; layer 800 at 600 / 603 (min 796); laptop = origin. |
 | 17:55 | Watchdog healthy: 565 325 transitions, 18 workers, 17.0 k / h, no kills; layer 800 complete 17:27 (snapshot L800, 558 541 transitions), layer 900 at 336 / 603. Fast-forwarded the workstation's OOD evaluation scripts and its final v3-controller comparison (ceiling 82 / 98 vs 57 with v2 generator; outcome DiT 58 vs 41), noted in REPORT_61. |
 | 18:25 | Watchdog healthy: 575 649 transitions, 17-18 workers, 19.2 k / h, no kills; layer 900 at 384 / 603 (min 831); disk 94 GB. Fast-forwarded workstation analysis scripts (pred23_61, subset61 full; not collection code). |
+| 18:55 | Watchdog healthy: 583 544 transitions, 17-18 workers, 18.2 k / h, no kills; layer 900 at 424 / 603 (min 836). Fast-forwarded workstation DW7 (its cap 4000; collect61 default MAX_LAYER 4000) -- the laptop runs with P61_MAX_LAYER=2000 explicitly, no restart needed. |
+| 19:25 | Watchdog healthy: 592 409 transitions, 18 / 18 workers, 16.8 k / h, no kills; layer 900 at 469 / 603 (min 852); laptop = origin. (Paper Method section rewritten in paper/main.tex at the user's request; not committed.) |
+| 19:55 | Watchdog healthy: 601 201 transitions (600 k passed), 18 / 18 workers, 17.9 k / h, no kills; layer 900 at 514 / 603 (min 866); laptop = origin. |
+| 20:25 | Watchdog healthy: 611 188 transitions, 18 / 18 workers, 18.8 k / h, no kills; layer 900 at 567 / 603 (min 877); laptop = origin. |
+| 20:55 | Watchdog healthy: 620 158 transitions, 16-18 workers, 19.0 k / h, no kills; layer 900 at 598 / 603 (min 895, L900 snapshot imminent); laptop = origin. |
+| 21:25 | Watchdog healthy: 628 330 transitions, 18 / 18 workers, 17.1 k / h, no kills; layer 900 complete (snapshot L900), layer 1000 at 359 / 603 (min 905); disk 93 GB; laptop = origin. |
+| 21:55 | Watchdog healthy: 637 809 transitions, 17-18 workers, 17.5 k / h, no kills; layer 1000 at 399 / 603 (min 926); laptop = origin. |
+| 22:25 | Watchdog healthy: 646 298 transitions, 18 / 18 workers, 18.0 k / h, no kills; layer 1000 at 440 / 603 (min 937); laptop = origin. |
+| 22:55 | Watchdog healthy: 654 048 transitions, 18 / 18 workers, 16.8 k / h, no kills; layer 1000 at 482 / 603 (min 950); laptop = origin. (Paper: H2 / H3 evaluation plan written in paper/main.tex at the user's request; not committed.) |
+| 23:25 | Watchdog healthy: 663 345 transitions, 18 / 18 workers, 17.0 k / h, no kills; layer 1000 at 529 / 603 (min 963); disk 92 GB; laptop = origin. |
+| 23:55 | Watchdog healthy: 672 835 transitions, 18 / 18 workers, 18.8 k / h, no kills; layer 1000 at 586 / 603 (min 967, L1000 within about an hour); laptop = origin. |
+| 00:25 | **Layer 1000 complete** 00:17 on 11-30 (snapshot L1000, 680 027 transitions, all 603 cells). Watchdog healthy: 681 605 transitions, 18 / 18 workers, 18.3 k / h, no kills; layer 1100 at 322 / 603; laptop = origin. |
+| 00:55 | Watchdog healthy: 690 981 transitions, 16-18 workers, 18.1 k / h, no kills; layer 1100 at 363 / 603 (min 1021); laptop = origin. |
+| 01:25 | Watchdog healthy: 699 525 transitions, 18 / 18 workers, 17.9 k / h, no kills; layer 1100 at 403 / 603 (min 1034); disk 91 GB; laptop = origin. |

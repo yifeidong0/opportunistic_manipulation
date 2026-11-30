@@ -1,6 +1,6 @@
 # Phase 6.1 report: layered, label-complete data collection (living document)
 
-Updated: 2026-11-29 17:55 CET. Status: **collecting** (since 02:29). Plan: EXECUTION_61.md; decisions: DECISIONS_61.md; chronology:
+Updated: 2026-11-30 00:25 CET. Status: **collecting** (since 02:29). Plan: EXECUTION_61.md; decisions: DECISIONS_61.md; chronology:
 RUN_LOG_61.md; resume: HANDOFF_61.md. Numbers below are copied from results/phase_6_1/{state,datacard}.json at the update time.
 
 ## 1. What is being built
@@ -43,6 +43,7 @@ tool / fixture, object mass) and split labels. The same transitions train both p
 | 16:25 | 176 393 | **layer 200 complete** (snapshot L200) | 569 | |
 | 19:32 | about 228 000 | **layer 300 complete** (snapshot L300) | 569 | |
 | 11-29 03:25 | 338 056 | **layer 500 complete** (snapshot L500) | 569 | milestone check D61_L500 |
+| 11-30 00:17 | 680 027 | **layer 1000 complete** (snapshot L1000; all 603 cells incl. the 34 re-enabled for v3) | 603 | laptop checks moved to the workstation (D30) |
 
 Throughput: about 10 k transitions per hour with 18 single-thread workers (CPU-bound; 3.6 s of worker time per transition). Projection: layer
 100 at about 08:30, 200 at about 14:30, 500 about 1.5 days, 1 000 about 2.5 days, 2 000 about 5 days (all 603 cells).
