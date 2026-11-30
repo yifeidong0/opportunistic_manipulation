@@ -1,0 +1,28 @@
+{
+ "version": "objdecomp_v1",
+ "asset": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+ "source": "/home/kei/datasets/gso_models/Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure/textured.obj",
+ "source_sha": "ebe3c3e48823a2f9",
+ "method": "coacd",
+ "params": {
+  "threshold": 0.04,
+  "max_convex_hull": 32,
+  "preprocess_mode": "auto",
+  "preprocess_resolution": 50,
+  "resolution": 2000,
+  "mcts_nodes": 20,
+  "mcts_iterations": 150,
+  "mcts_max_depth": 3,
+  "pca": false,
+  "merge": true,
+  "seed": 0
+ },
+ "n_parts": 32,
+ "parts_sha": "00aa6dfb4150e66c",
+ "build_s": 89.6,
+ "hull_volume": 0.00020446804640246148,
+ "parts_volume": 8.100110168735037e-05,
+ "hull_fill": 0.39615530696621964,
+ "hull_gap_max_m": 0.023720987215282235,
+ "hull_gap_p95_m": 0.016778363861405778
+}

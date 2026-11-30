@@ -80,6 +80,9 @@ def scan(cells):
 
 def main():
     cells = json.loads(Path(CELLS).read_text())["cells"]; active = {k: v for k, v in cells.items() if v.get("active", True)}
+    sysp = tuple(x for x in os.environ.get("P61_SYSTEMS", "").split(",") if x)                      # DW8: collect only cells whose object system id starts with one of these (e.g. "N" = the 9 new objects)
+    if sysp:
+        active = {k: v for k, v in active.items() if v["system"].startswith(sysp)}; log("P61_SYSTEMS", sysp, "->", len(active), "cells")
     # low-yield rule (DW5): a cell with >= 12 roots issued since this start and < 30 transitions gained since this start is deactivated (results/phase_6_1/inactive.json)
     cnt, done, jobs = scan(active); issued = {}; t0 = time.time(); hist = []
     for l in (LEDGER.read_text().splitlines() if LEDGER.exists() else []):

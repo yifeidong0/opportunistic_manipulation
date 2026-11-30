@@ -1,0 +1,2684 @@
+{
+ "kind": "assets57",
+ "created": "2026-11-30 09:52",
+ "script_sha": "fe15c21b1faf0db0",
+ "assets5_sha": "9d1912482fcf0bbe",
+ "assets5_created": "2026-11-24 10:20",
+ "split_v3_sha": "8cfdf1d0cff2f11b",
+ "catalog39_sha": "5b69f37c46a417717b68c9cc7cf87f4f96dfc600fdbc1aff21b68a200ad37dbc",
+ "catalog35_sha": "dd0edceb5a54dfb1985b265ec876ce3684d43fd672a098f6b31c9da6adeff8ef",
+ "tool": "ycb:043_phillips_screwdriver",
+ "chosen_grasp": "043_phillips_screwdriver:g0",
+ "physics": {
+  "density": 575.0,
+  "obj_mu": 0.625,
+  "table_mu": 0.6000000000000001,
+  "tool_mu": 0.65,
+  "fixture_mu": 0.625,
+  "scale": 1.0,
+  "rule": "centres of the Phase 3.9 dr39 ranges, fixed (no randomisation) for the Phase 5 fixed systems; mass = density x decomposition volume (geom310)"
+ },
+ "step": {
+  "half": [
+   0.15,
+   0.03,
+   0.004
+  ],
+  "height_m": 0.008,
+  "yaw": 0.0,
+  "offset_y": -0.09,
+  "note": "8 mm low step, 30 cm long, centred 9 cm in -y of the object start (\u2248 4\u20135 cm of free table between the near face and the step)"
+ },
+ "layout_check": {
+  "xy0": [
+   -0.05,
+   -0.05
+  ],
+  "rail_near_x": 0.085,
+  "edge_y": -0.22,
+  "jitter_xy_m": 0.02,
+  "jitter_yaw_deg": 10.0
+ },
+ "thin_rule": {
+  "thin": 0.4,
+  "tall": 1.8,
+  "source": "scripts/v33/bench01_33.py"
+ },
+ "systems": {
+  "N01": {
+   "asset": "071_nine_hole_peg_test",
+   "role": "box-like target, broad start (assets57)",
+   "start_rule": "broad",
+   "source": "ycb",
+   "license": "YCB object set, ManiSkill distribution",
+   "family": "box",
+   "split": "train",
+   "extents_m": [
+    0.04336835742711952,
+    0.13479486508889305,
+    0.15612637092014658
+   ],
+   "archived_mass_kg_not_used": 0.2366384562076696,
+   "decomposition": {
+    "pieces": 6,
+    "volume_m3": 0.0007230253490490546,
+    "meta": {
+     "version": "objdecomp_v1",
+     "asset": "071_nine_hole_peg_test",
+     "source": "/home/kei/.maniskill/data/assets/mani_skill2_ycb/models/071_nine_hole_peg_test/collision.ply",
+     "source_sha": "5130e6d12890220d",
+     "method": "ycb_collision_ply",
+     "params": {},
+     "n_parts": 6,
+     "parts_sha": "edea2dde2925e246",
+     "build_s": 0.1,
+     "hull_volume": 0.0007041266060944792,
+     "parts_volume": 0.0007230253490490546,
+     "hull_fill": 1.0268399784797217,
+     "hull_gap_max_m": 0.02145337942093217,
+     "hull_gap_p95_m": 0.010375912094281846
+    }
+   },
+   "mass_kg": 0.41574,
+   "opening_dir_asset_frame": null,
+   "opening_area_ratio": 6.842221480992455,
+   "start_pose_index": 1,
+   "start_pose": {
+    "index": 1,
+    "q_xyzw": [
+     -3.1920751506293263e-05,
+     5.0768981778265266e-05,
+     0.8465702757176329,
+     0.5322769623748025
+    ],
+    "down_b": [
+     0.00010809263761518696,
+     -5.197766050687767e-05,
+     -0.9999999928071523
+    ],
+    "prob": 0.4109350453041185,
+    "margin_m": 0.05547733213774328,
+    "com_h": 0.02170815723440067,
+    "foot": [
+     0.19390242578802053,
+     0.168275763892557
+    ],
+    "opening_up_alignment": null
+   },
+   "rest_poses": [
+    {
+     "index": 0,
+     "q_xyzw": [
+      0.8465654923738697,
+      0.532284570064635,
+      3.190553895631809e-05,
+      -5.0743774693166996e-05
+     ],
+     "down_b": [
+      -0.00010804051318403645,
+      5.195020504397078e-05,
+      0.9999999928142119
+     ],
+     "prob": 0.4137678224613933,
+     "margin_m": 0.055881875544080084,
+     "com_h": 0.021660081375749866,
+     "foot": [
+      0.19390157292592525,
+      0.1682747432698552
+     ],
+     "opening_up_alignment": null
+    },
+    {
+     "index": 1,
+     "q_xyzw": [
+      -3.1920751506293263e-05,
+      5.0768981778265266e-05,
+      0.8465702757176329,
+      0.5322769623748025
+     ],
+     "down_b": [
+      0.00010809263761518696,
+      -5.197766050687767e-05,
+      -0.9999999928071523
+     ],
+     "prob": 0.4109350453041185,
+     "margin_m": 0.05547733213774328,
+     "com_h": 0.02170815723440067,
+     "foot": [
+      0.19390242578802053,
+      0.168275763892557
+     ],
+     "opening_up_alignment": null
+    },
+    {
+     "index": 2,
+     "q_xyzw": [
+      -0.49999620487167573,
+      0.49999786652007194,
+      0.5000037951192209,
+      0.5000021334511221
+     ],
+     "down_b": [
+      0.9999999999241814,
+      -3.323316494878231e-06,
+      -1.1857178594822387e-05
+     ],
+     "prob": 0.05981036395905656,
+     "margin_m": 0.02025151007042609,
+     "com_h": 0.06704933530687436,
+     "foot": [
+      0.1561278893111156,
+      0.04338526602320844
+     ],
+     "opening_up_alignment": null
+    },
+    {
+     "index": 3,
+     "q_xyzw": [
+      -0.7053457239789949,
+      0.0027973787191842314,
+      0.0028112859617847605,
+      0.7088523689796699
+     ],
+     "down_b": [
+      0.007931714128108228,
+      0.9999562463213356,
+      -0.0049591686736978466
+     ],
+     "prob": 0.055000121048466626,
+     "margin_m": 0.020084336439457912,
+     "com_h": 0.07079553239079162,
+     "foot": [
+      0.1349516539103322,
+      0.04397819855130446
+     ],
+     "opening_up_alignment": null
+    },
+    {
+     "index": 4,
+     "q_xyzw": [
+      -0.07546657141680599,
+      0.7030947436639077,
+      0.7030421232532758,
+      0.07546092341273154
+     ],
+     "down_b": [
+      0.21222471441406499,
+      -0.9772208885355724,
+      7.484393844762992e-05
+     ],
+     "prob": 0.041740588494547856,
+     "margin_m": 0.017536581636237725,
+     "com_h": 0.07081747919138394,
+     "foot": [
+      0.15814301614231407,
+      0.04338179264498851
+     ],
+     "opening_up_alignment": null
+    }
+   ],
+   "files": {
+    "collision.ply": "5130e6d12890220d",
+    "material_0.mtl": "a1fb81bded71d9fe",
+    "textured.mtl": "24df6d9fd8366665",
+    "textured.obj": "af09ae8d7b676f3b",
+    "decomp/meta.json": "fe369cecb78b07bc",
+    "decomp/parts.ply": "edea2dde2925e246"
+   },
+   "asset_dir": "/home/kei/.maniskill/data/assets/mani_skill2_ycb/models/071_nine_hole_peg_test",
+   "hull_extents_m": [
+    0.04338,
+    0.13479,
+    0.15613
+   ],
+   "thin_ratio": 0.2779,
+   "thin_rule_applies": true,
+   "com_hull_b": [
+    0.000348,
+    0.006734,
+    2.3e-05
+   ],
+   "com_pieces_b": [
+    0.002106,
+    0.01159,
+    1.3e-05
+   ],
+   "com_diff_mm": 5.164,
+   "start_clearance": {
+    "nominal": {
+     "rail_gap_m": 0.038,
+     "edge_gap_m": 0.0859
+    },
+    "worst_jitter": {
+     "rail_gap_m": 0.0154,
+     "edge_gap_m": 0.0619
+    },
+    "rest_height_m": 0.0434
+   },
+   "build_s": 0.7
+  },
+  "N02": {
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "role": "box-like target, broad start (assets57)",
+   "start_rule": "broad",
+   "source": "gso",
+   "license": "CC-BY 4.0, Google Scanned Objects",
+   "family": "box",
+   "split": "train",
+   "extents_m": [
+    0.05007530691612988,
+    0.1932506450200862,
+    0.22842506129476
+   ],
+   "archived_mass_kg_not_used": 0.6336953154585683,
+   "decomposition": {
+    "pieces": 1,
+    "volume_m3": 0.0022618381857032687,
+    "meta": {
+     "version": "objdecomp_v1",
+     "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+     "source": "/home/kei/datasets/gso_models/Wrigley_Orbit_Mint_Variety_18_Count/textured.obj",
+     "source_sha": "05ff2260a73622ba",
+     "method": "coacd",
+     "params": {
+      "threshold": 0.04,
+      "max_convex_hull": 32,
+      "preprocess_mode": "auto",
+      "preprocess_resolution": 50,
+      "resolution": 2000,
+      "mcts_nodes": 20,
+      "mcts_iterations": 150,
+      "mcts_max_depth": 3,
+      "pca": false,
+      "merge": true,
+      "seed": 0
+     },
+     "n_parts": 1,
+     "parts_sha": "be2d338cf957bf2b",
+     "build_s": 0.7,
+     "hull_volume": 0.0021123177229757837,
+     "parts_volume": 0.0022618381857032687,
+     "hull_fill": 1.0707850249520436,
+     "hull_gap_max_m": 0.0010881203947365739,
+     "hull_gap_p95_m": 0.0005476916957553523
+    }
+   },
+   "mass_kg": 1.30056,
+   "opening_dir_asset_frame": null,
+   "opening_area_ratio": 1.0052989182147445,
+   "start_pose_index": 1,
+   "start_pose": {
+    "index": 1,
+    "q_xyzw": [
+     -0.001770469946900262,
+     0.7124445031787124,
+     0.7017240585779887,
+     0.0017438289595695905
+    ],
+    "down_b": [
+     0.0049695254269168316,
+     -0.9998727217707587,
+     0.015160609346790522
+    ],
+    "prob": 0.40861470004148,
+    "margin_m": 0.09536380197935004,
+    "com_h": 0.024856335939389435,
+    "foot": [
+     0.19469475922705387,
+     0.22932105659809965
+    ],
+    "opening_up_alignment": null
+   },
+   "rest_poses": [
+    {
+     "index": 0,
+     "q_xyzw": [
+      -0.7021379709474316,
+      -0.001497923379313324,
+      -0.0015190432590935807,
+      0.7120377226572694
+     ],
+     "down_b": [
+      -0.0042663118068853615,
+      0.9998928928283863,
+      -0.01400005195874706
+     ],
+     "prob": 0.40940328355879596,
+     "margin_m": 0.08295157528003048,
+     "com_h": 0.025126162647239155,
+     "foot": [
+      0.19467796116669406,
+      0.22928294492803133
+     ],
+     "opening_up_alignment": null
+    },
+    {
+     "index": 1,
+     "q_xyzw": [
+      -0.001770469946900262,
+      0.7124445031787124,
+      0.7017240585779887,
+      0.0017438289595695905
+     ],
+     "down_b": [
+      0.0049695254269168316,
+      -0.9998727217707587,
+      0.015160609346790522
+     ],
+     "prob": 0.40861470004148,
+     "margin_m": 0.09536380197935004,
+     "com_h": 0.024856335939389435,
+     "foot": [
+      0.19469475922705387,
+      0.22932105659809965
+     ],
+     "opening_up_alignment": null
+    },
+    {
+     "index": 2,
+     "q_xyzw": [
+      0.5045733598568449,
+      0.4994551470664367,
+      0.49542609112856734,
+      -0.5005030157957966
+     ],
+     "down_b": [
+      -0.9999152294459388,
+      0.010194754186800273,
+      0.008099438816762283
+     ],
+     "prob": 0.053630030387712566,
+     "margin_m": 0.021584776131655613,
+     "com_h": 0.0962903057231165,
+     "foot": [
+      0.05181099413357804,
+      0.22815416221207926
+     ],
+     "opening_up_alignment": null
+    },
+    {
+     "index": 3,
+     "q_xyzw": [
+      -0.4993497295329587,
+      0.49655922813076714,
+      0.500626597974216,
+      0.5034399566723924
+     ],
+     "down_b": [
+      0.9999510251817201,
+      0.005603698257269893,
+      -0.008157561147075384
+     ],
+     "prob": 0.052752251391298056,
+     "margin_m": 0.022698738663575094,
+     "com_h": 0.09659569498845783,
+     "foot": [
+      0.051048416252488585,
+      0.22815995029030217
+     ],
+     "opening_up_alignment": null
+    },
+    {
+     "index": 4,
+     "q_xyzw": [
+      0.00274913563108922,
+      0.0029304675300642104,
+      0.7293049858412198,
+      -0.6841769451249254
+     ],
+     "down_b": [
+      -0.008019833290028467,
+      -0.0005126187254178536,
+      -0.9999677092266742
+     ],
+     "prob": 0.037797159640214364,
+     "margin_m": 0.0222117281407793,
+     "com_h": 0.11378143097387805,
+     "foot": [
+      0.05940294174894059,
+      0.1951438608242037
+     ],
+     "opening_up_alignment": null
+    },
+    {
+     "index": 5,
+     "q_xyzw": [
+      0.9913683800042736,
+      -0.13080483843166493,
+      -0.0011614083828892265,
+      -0.008802300900129022
+     ],
+     "down_b": [
+      0.004605534188273102,
+      0.01714880989558812,
+      0.9998423412588634
+     ],
+     "prob": 0.037802574980507084,
+     "margin_m": 0.022428154614596525,
+     "com_h": 0.1142731219561898,
+     "foot": [
+      0.1974310694886712,
+      0.09573695297573442
+     ],
+     "opening_up_alignment": null
+    }
+   ],
+   "files": {
+    "collision.ply": "c3d9129aab1a7262",
+    "material.mtl": "857543aabcc8a25b",
+    "meta.json": "46bd74b87840ecf7",
+    "textured.obj": "05ff2260a73622ba",
+    "decomp/meta.json": "be4e90128464d1d4",
+    "decomp/parts.ply": "be2d338cf957bf2b"
+   },
+   "asset_dir": "/home/kei/datasets/gso_models/Wrigley_Orbit_Mint_Variety_18_Count",
+   "hull_extents_m": [
+    0.05102,
+    0.19457,
+    0.22901
+   ],
+   "thin_ratio": 0.2228,
+   "thin_rule_applies": true,
+   "com_hull_b": [
+    8.9e-05,
+    0.000341,
+    0.114486
+   ],
+   "com_pieces_b": [
+    0.000123,
+    0.000339,
+    0.114434
+   ],
+   "com_diff_mm": 0.062,
+   "start_clearance": {
+    "nominal": {
+     "rail_gap_m": 0.0377,
+     "edge_gap_m": 0.0553
+    },
+    "worst_jitter": {
+     "rail_gap_m": -0.0,
+     "edge_gap_m": 0.0208
+    },
+    "rest_height_m": 0.05
+   },
+   "build_s": 1.4
+  },
+  "N03": {
+   "asset": "3D_Dollhouse_Swing",
+   "role": "box-like target, broad start (assets57)",
+   "start_rule": "broad",
+   "source": "gso",
+   "license": "CC-BY 4.0, Google Scanned Objects",
+   "family": "irregular",
+   "split": "train",
+   "extents_m": [
+    0.059195302932656055,
+    0.10444759917072445,
+    0.12999541465287084
+   ],
+   "archived_mass_kg_not_used": 0.1321150958109951,
+   "decomposition": {
+    "pieces": 21,
+    "volume_m3": 0.000173604404513525,
+    "meta": {
+     "version": "objdecomp_v1",
+     "asset": "3D_Dollhouse_Swing",
+     "source": "/home/kei/datasets/gso_models/3D_Dollhouse_Swing/textured.obj",
+     "source_sha": "550789bc1a2a9d9b",
+     "method": "coacd",
+     "params": {
+      "threshold": 0.04,
+      "max_convex_hull": 32,
+      "preprocess_mode": "auto",
+      "preprocess_resolution": 50,
+      "resolution": 2000,
+      "mcts_nodes": 20,
+      "mcts_iterations": 150,
+      "mcts_max_depth": 3,
+      "pca": false,
+      "merge": true,
+      "seed": 0
+     },
+     "n_parts": 21,
+     "parts_sha": "a1dc389764b67614",
+     "build_s": 54.5,
+     "hull_volume": 0.00044038365391965316,
+     "parts_volume": 0.000173604404513525,
+     "hull_fill": 0.3942117355363936,
+     "hull_gap_max_m": 0.037833624835672944,
+     "hull_gap_p95_m": 0.026591223223562586
+    }
+   },
+   "mass_kg": 0.09982,
+   "opening_dir_asset_frame": null,
+   "opening_area_ratio": 1.445331411097258,
+   "start_pose_index": 0,
+   "start_pose": {
+    "index": 0,
+    "q_xyzw": [
+     0.0044247980820230175,
+     0.9354157312628811,
+     0.3535180822219685,
+     -0.0016722469805637893
+    ],
+    "down_b": [
+     -0.006256984528704888,
+     -0.6613579520821636,
+     0.750044338264275
+    ],
+    "prob": 0.37833660144695286,
+    "margin_m": 0.029877933378372173,
+    "com_h": 0.021869962163812793,
+    "foot": [
+     0.10522785469097544,
+     0.13084840728123748
+    ],
+    "opening_up_alignment": null
+   },
+   "rest_poses": [
+    {
+     "index": 0,
+     "q_xyzw": [
+      0.0044247980820230175,
+      0.9354157312628811,
+      0.3535180822219685,
+      -0.0016722469805637893
+     ],
+     "down_b": [
+      -0.006256984528704888,
+      -0.6613579520821636,
+      0.750044338264275
+     ],
+     "prob": 0.37833660144695286,
+     "margin_m": 0.029877933378372173,
+     "com_h": 0.021869962163812793,
+     "foot": [
+      0.10522785469097544,
+      0.13084840728123748
+     ],
+     "opening_up_alignment": null
+    },
+    {
+     "index": 1,
+     "q_xyzw": [
+      -0.5720906028618941,
+      -0.0027099134902596363,
+      -0.003885063019627643,
+      0.820176752152439
+     ],
+     "down_b": [
+      -0.008890432180220915,
+      0.9384097688150235,
+      -0.34540999697197977
+     ],
+     "prob": 0.25712378546290654,
+     "margin_m": 0.007315779825970778,
+     "com_h": 0.02951025108281232,
+     "foot": [
+      0.10513117567994773,
+      0.11679083815693897
+     ],
+     "opening_up_alignment": null
+    },
+    {
+     "index": 2,
+     "q_xyzw": [
+      -0.006561029340764432,
+      0.005284608110144901,
+      0.6272593671269007,
+      0.7787648632049805
+     ],
+     "down_b": [
+      0.016461868447955694,
+      0.003589358356722199,
+      -0.9998580516222237
+     ],
+     "prob": 0.19894450820667167,
+     "margin_m": 0.019273837615408067,
+     "com_h": 0.032875214173945295,
+     "foot": [
+      0.10583851238784298,
+      0.11806297677299986
+     ],
+     "opening_up_alignment": null
+    }
+   ],
+   "files": {
+    "collision.ply": "d19384125182d8c1",
+    "material.mtl": "857543aabcc8a25b",
+    "meta.json": "df00f7d825317f25",
+    "textured.obj": "550789bc1a2a9d9b",
+    "decomp/meta.json": "c0108250c318f34f",
+    "decomp/parts.ply": "a1dc389764b67614"
+   },
+   "asset_dir": "/home/kei/datasets/gso_models/3D_Dollhouse_Swing",
+   "hull_extents_m": [
+    0.09215,
+    0.09526,
+    0.10482
+   ],
+   "thin_ratio": 0.8791,
+   "thin_rule_applies": false,
+   "com_hull_b": [
+    -0.000275,
+    0.006417,
+    0.03378
+   ],
+   "com_pieces_b": [
+    -0.000132,
+    0.009875,
+    0.026846
+   ],
+   "com_diff_mm": 7.75,
+   "start_clearance": {
+    "nominal": {
+     "rail_gap_m": 0.0824,
+     "edge_gap_m": 0.1046
+    },
+    "worst_jitter": {
+     "rail_gap_m": 0.057,
+     "edge_gap_m": 0.0804
+    },
+    "rest_height_m": 0.059
+   },
+   "build_s": 56.3
+  },
+  "N04": {
+   "asset": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "role": "box-like target, broad start (assets57)",
+   "start_rule": "broad",
+   "source": "gso",
+   "license": "CC-BY 4.0, Google Scanned Objects",
+   "family": "irregular",
+   "split": "train",
+   "extents_m": [
+    0.04543979423730195,
+    0.09362396206450237,
+    0.10410306498337281
+   ],
+   "archived_mass_kg_not_used": 0.06134041330402717,
+   "decomposition": {
+    "pieces": 32,
+    "volume_m3": 8.100110168735037e-05,
+    "meta": {
+     "version": "objdecomp_v1",
+     "asset": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+     "source": "/home/kei/datasets/gso_models/Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure/textured.obj",
+     "source_sha": "ebe3c3e48823a2f9",
+     "method": "coacd",
+     "params": {
+      "threshold": 0.04,
+      "max_convex_hull": 32,
+      "preprocess_mode": "auto",
+      "preprocess_resolution": 50,
+      "resolution": 2000,
+      "mcts_nodes": 20,
+      "mcts_iterations": 150,
+      "mcts_max_depth": 3,
+      "pca": false,
+      "merge": true,
+      "seed": 0
+     },
+     "n_parts": 32,
+     "parts_sha": "00aa6dfb4150e66c",
+     "build_s": 89.6,
+     "hull_volume": 0.00020446804640246148,
+     "parts_volume": 8.100110168735037e-05,
+     "hull_fill": 0.39615530696621964,
+     "hull_gap_max_m": 0.023720987215282235,
+     "hull_gap_p95_m": 0.016778363861405778
+    }
+   },
+   "mass_kg": 0.04658,
+   "opening_dir_asset_frame": null,
+   "opening_area_ratio": 1.0739246874481696,
+   "start_pose_index": 0,
+   "start_pose": {
+    "index": 0,
+    "q_xyzw": [
+     -0.4674660209582601,
+     0.4411714148971337,
+     0.5257884505977559,
+     0.5571263834581196
+    ],
+    "down_b": [
+     0.9831529394669669,
+     0.05694963791849865,
+     -0.17368660385422535
+    ],
+    "prob": 0.4093026255557741,
+    "margin_m": 0.014205086204615537,
+    "com_h": 0.019304733492927415,
+    "foot": [
+     0.10141891834882058,
+     0.10183601109155056
+    ],
+    "opening_up_alignment": null
+   },
+   "rest_poses": [
+    {
+     "index": 0,
+     "q_xyzw": [
+      -0.4674660209582601,
+      0.4411714148971337,
+      0.5257884505977559,
+      0.5571263834581196
+     ],
+     "down_b": [
+      0.9831529394669669,
+      0.05694963791849865,
+      -0.17368660385422535
+     ],
+     "prob": 0.4093026255557741,
+     "margin_m": 0.014205086204615537,
+     "com_h": 0.019304733492927415,
+     "foot": [
+      0.10141891834882058,
+      0.10183601109155056
+     ],
+     "opening_up_alignment": null
+    },
+    {
+     "index": 1,
+     "q_xyzw": [
+      0.37272125898903435,
+      0.6415754728975319,
+      0.5796937797879208,
+      -0.33677128343896995
+     ],
+     "down_b": [
+      -0.8642567817226636,
+      -0.49279098829693446,
+      0.10108044865212507
+     ],
+     "prob": 0.3019634247202345,
+     "margin_m": 0.016541591427480084,
+     "com_h": 0.02118110593606283,
+     "foot": [
+      0.09440783823935467,
+      0.09988713926101499
+     ],
+     "opening_up_alignment": null
+    },
+    {
+     "index": 2,
+     "q_xyzw": [
+      0.6196939037049654,
+      0.397020464570656,
+      0.3652210706196097,
+      -0.5700594583010334
+     ],
+     "down_b": [
+      -0.905301083870291,
+      0.4165242638602311,
+      0.08329156715399662
+     ],
+     "prob": 0.23032963179677599,
+     "margin_m": 0.008218189552032545,
+     "com_h": 0.02519605816667385,
+     "foot": [
+      0.09381207082982707,
+      0.09991695424618338
+     ],
+     "opening_up_alignment": null
+    },
+    {
+     "index": 3,
+     "q_xyzw": [
+      0.0049253817355737915,
+      0.005715210840309911,
+      0.7574882984179039,
+      -0.6528051430095801
+     ],
+     "down_b": [
+      -0.014923676119753655,
+      -0.00222778161251578,
+      -0.9998861539596193
+     ],
+     "prob": 0.038713556595469927,
+     "margin_m": 0.00916059299005924,
+     "com_h": 0.0453515177076555,
+     "foot": [
+      0.10080524629389877,
+      0.054087324886403915
+     ],
+     "opening_up_alignment": null
+    }
+   ],
+   "files": {
+    "collision.ply": "791c98bc5998df25",
+    "material.mtl": "857543aabcc8a25b",
+    "meta.json": "d0c9575ac9d586e5",
+    "textured.obj": "ebe3c3e48823a2f9",
+    "decomp/meta.json": "6d26fd7da388c702",
+    "decomp/parts.ply": "00aa6dfb4150e66c"
+   },
+   "asset_dir": "/home/kei/datasets/gso_models/Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "hull_extents_m": [
+    0.05306,
+    0.09813,
+    0.10144
+   ],
+   "thin_ratio": 0.5231,
+   "thin_rule_applies": false,
+   "com_hull_b": [
+    0.000968,
+    0.009517,
+    0.045365
+   ],
+   "com_pieces_b": [
+    0.00142,
+    0.012324,
+    0.057683
+   ],
+   "com_diff_mm": 12.642,
+   "start_clearance": {
+    "nominal": {
+     "rail_gap_m": 0.0843,
+     "edge_gap_m": 0.1191
+    },
+    "worst_jitter": {
+     "rail_gap_m": 0.062,
+     "edge_gap_m": 0.0984
+    },
+    "rest_height_m": 0.0456
+   },
+   "build_s": 116.0
+  },
+  "N05": {
+   "asset": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "role": "box-like target, broad start (assets57)",
+   "start_rule": "broad",
+   "source": "gso",
+   "license": "CC-BY 4.0, Google Scanned Objects",
+   "family": "irregular",
+   "split": "train",
+   "extents_m": [
+    0.04962217357823135,
+    0.08651510777002981,
+    0.1473536079692121
+   ],
+   "archived_mass_kg_not_used": 0.16034226997854742,
+   "decomposition": {
+    "pieces": 5,
+    "volume_m3": 0.0005124415393260831,
+    "meta": {
+     "version": "objdecomp_v1",
+     "asset": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+     "source": "/home/kei/datasets/gso_models/Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor/textured.obj",
+     "source_sha": "770cdcef8be05255",
+     "method": "coacd",
+     "params": {
+      "threshold": 0.04,
+      "max_convex_hull": 32,
+      "preprocess_mode": "auto",
+      "preprocess_resolution": 50,
+      "resolution": 2000,
+      "mcts_nodes": 20,
+      "mcts_iterations": 150,
+      "mcts_max_depth": 3,
+      "pca": false,
+      "merge": true,
+      "seed": 0
+     },
+     "n_parts": 5,
+     "parts_sha": "f5e3214dde746b6b",
+     "build_s": 9.5,
+     "hull_volume": 0.0005344742269656886,
+     "parts_volume": 0.0005124415393260831,
+     "hull_fill": 0.958776894136338,
+     "hull_gap_max_m": 0.017695320063928512,
+     "hull_gap_p95_m": 0.010063744254835229
+    }
+   },
+   "mass_kg": 0.29465,
+   "opening_dir_asset_frame": null,
+   "opening_area_ratio": 10.182498948382179,
+   "start_pose_index": 1,
+   "start_pose": {
+    "index": 1,
+    "q_xyzw": [
+     -0.7063182015824265,
+     -0.0014883396153733371,
+     -0.001491654514161476,
+     0.7078913461297338
+    ],
+    "down_b": [
+     -0.004214330935299367,
+     0.9999886448512213,
+     -0.002224765917112153
+    ],
+    "prob": 0.3260276928965239,
+    "margin_m": 0.040526172942577515,
+    "com_h": 0.023741583216500266,
+    "foot": [
+     0.08654766093914162,
+     0.14786611818961315
+    ],
+    "opening_up_alignment": null
+   },
+   "rest_poses": [
+    {
+     "index": 0,
+     "q_xyzw": [
+      -0.0032972833228549314,
+      0.700767357063085,
+      0.7133743564343108,
+      0.0033566023655572062
+     ],
+     "down_b": [
+      0.00940878947369289,
+      -0.9997967893720994,
+      -0.01782847839501516
+     ],
+     "prob": 0.35870946850319535,
+     "margin_m": 0.03290774092104919,
+     "com_h": 0.025773785537864476,
+     "foot": [
+      0.0865438906865926,
+      0.1475936901131012
+     ],
+     "opening_up_alignment": null
+    },
+    {
+     "index": 1,
+     "q_xyzw": [
+      -0.7063182015824265,
+      -0.0014883396153733371,
+      -0.001491654514161476,
+      0.7078913461297338
+     ],
+     "down_b": [
+      -0.004214330935299367,
+      0.9999886448512213,
+      -0.002224765917112153
+     ],
+     "prob": 0.3260276928965239,
+     "margin_m": 0.040526172942577515,
+     "com_h": 0.023741583216500266,
+     "foot": [
+      0.08654766093914162,
+      0.14786611818961315
+     ],
+     "opening_up_alignment": null
+    },
+    {
+     "index": 2,
+     "q_xyzw": [
+      -0.5035101084728706,
+      0.4920904517761295,
+      0.49636516530610286,
+      0.5078840227916686
+     ],
+     "down_b": [
+      0.9996995129017207,
+      0.022936361932115075,
+      -0.008649115872805669
+     ],
+     "prob": 0.12983799949116234,
+     "margin_m": 0.02079843114123733,
+     "com_h": 0.04310214089919413,
+     "foot": [
+      0.05010967980016199,
+      0.1474676741197064
+     ],
+     "opening_up_alignment": null
+    },
+    {
+     "index": 3,
+     "q_xyzw": [
+      0.49125998364959317,
+      0.5187996891621791,
+      0.5080276101154456,
+      -0.48105972430688526
+     ],
+     "down_b": [
+      -0.998294541755423,
+      -0.054478347832439336,
+      0.020978978020344707
+     ],
+     "prob": 0.13135179315892193,
+     "margin_m": 0.018960196296263037,
+     "com_h": 0.04331375959627589,
+     "foot": [
+      0.05203199187833199,
+      0.14813382517626775
+     ],
+     "opening_up_alignment": null
+    },
+    {
+     "index": 4,
+     "q_xyzw": [
+      0.0014318660177936801,
+      0.001825905073819392,
+      0.786896582571163,
+      -0.6170805329680992
+     ],
+     "down_b": [
+      -0.004506921904406508,
+      -0.0011064436345775855,
+      -0.9999892316607369
+     ],
+     "prob": 0.054073045950208246,
+     "margin_m": 0.022977275856634824,
+     "com_h": 0.06617825553139355,
+     "foot": [
+      0.06555534794944545,
+      0.09140881267679708
+     ],
+     "opening_up_alignment": null
+    }
+   ],
+   "files": {
+    "collision.ply": "531dca910f0332fa",
+    "material.mtl": "857543aabcc8a25b",
+    "meta.json": "b6f77682bd754017",
+    "textured.obj": "770cdcef8be05255",
+    "decomp/meta.json": "3a4fa87ab505458d",
+    "decomp/parts.ply": "f5e3214dde746b6b"
+   },
+   "asset_dir": "/home/kei/datasets/gso_models/Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "hull_extents_m": [
+    0.04975,
+    0.08655,
+    0.14779
+   ],
+   "thin_ratio": 0.3366,
+   "thin_rule_applies": true,
+   "com_hull_b": [
+    -0.000117,
+    0.00103,
+    0.066345
+   ],
+   "com_pieces_b": [
+    -0.000181,
+    0.000518,
+    0.059909
+   ],
+   "com_diff_mm": 6.456,
+   "start_clearance": {
+    "nominal": {
+     "rail_gap_m": 0.0917,
+     "edge_gap_m": 0.0961
+    },
+    "worst_jitter": {
+     "rail_gap_m": 0.0621,
+     "edge_gap_m": 0.0708
+    },
+    "rest_height_m": 0.0498
+   },
+   "build_s": 10.0
+  },
+  "N06": {
+   "asset": "038_padlock",
+   "role": "box-like target, broad start (assets57)",
+   "start_rule": "broad",
+   "source": "ycb",
+   "license": "YCB object set, ManiSkill distribution",
+   "family": "irregular",
+   "split": "dev_exposed",
+   "extents_m": [
+    0.029609179124236107,
+    0.055567238479852676,
+    0.07185014337301254
+   ],
+   "archived_mass_kg_not_used": 0.020477337260091284,
+   "decomposition": {
+    "pieces": 8,
+    "volume_m3": 5.5362276383413866e-05,
+    "meta": {
+     "version": "objdecomp_v1",
+     "asset": "038_padlock",
+     "source": "/home/kei/.maniskill/data/assets/mani_skill2_ycb/models/038_padlock/collision.ply",
+     "source_sha": "5786cf6e57f0d229",
+     "method": "ycb_collision_ply",
+     "params": {},
+     "n_parts": 8,
+     "parts_sha": "3b3b27d5a67c3b5e",
+     "build_s": 0.1,
+     "hull_volume": 6.292381624803747e-05,
+     "parts_volume": 5.5362276383413866e-05,
+     "hull_fill": 0.8798302405115258,
+     "hull_gap_max_m": 0.016034706587271175,
+     "hull_gap_p95_m": 0.009199078160178571
+    }
+   },
+   "mass_kg": 0.03183,
+   "opening_dir_asset_frame": null,
+   "opening_area_ratio": 5.040992066792741,
+   "start_pose_index": 1,
+   "start_pose": {
+    "index": 1,
+    "q_xyzw": [
+     0.5312128517000295,
+     0.8397943064285943,
+     0.09470761088357962,
+     -0.05990740788552941
+    ],
+    "down_b": [
+     -0.2012396002206523,
+     -0.09542265482931206,
+     0.9748831418423224
+    ],
+    "prob": 0.3486116534444462,
+    "margin_m": 0.00829611612318612,
+    "com_h": 0.014036901512839166,
+    "foot": [
+     0.06788644249581223,
+     0.0705368100022053
+    ],
+    "opening_up_alignment": null
+   },
+   "rest_poses": [
+    {
+     "index": 0,
+     "q_xyzw": [
+      -0.0,
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "down_b": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "prob": 0.35531447215049505,
+     "margin_m": 0.009621506501801338,
+     "com_h": 0.01392343084704795,
+     "foot": [
+      0.055567238479852676,
+      0.07185014337301254
+     ],
+     "opening_up_alignment": null
+    },
+    {
+     "index": 1,
+     "q_xyzw": [
+      0.5312128517000295,
+      0.8397943064285943,
+      0.09470761088357962,
+      -0.05990740788552941
+     ],
+     "down_b": [
+      -0.2012396002206523,
+      -0.09542265482931206,
+      0.9748831418423224
+     ],
+     "prob": 0.3486116534444462,
+     "margin_m": 0.00829611612318612,
+     "com_h": 0.014036901512839166,
+     "foot": [
+      0.06788644249581223,
+      0.0705368100022053
+     ],
+     "opening_up_alignment": null
+    },
+    {
+     "index": 2,
+     "q_xyzw": [
+      0.7269224616627756,
+      0.0019683847743229258,
+      0.0018595075281449512,
+      -0.6867142072385453
+     ],
+     "down_b": [
+      -0.005406871159358363,
+      0.9983686435166771,
+      0.056840279616978316
+     ],
+     "prob": 0.11421431891629433,
+     "margin_m": 0.014308965701883149,
+     "com_h": 0.025446198712754626,
+     "foot": [
+      0.05555414172529554,
+      0.029964151893817646
+     ],
+     "opening_up_alignment": null
+    },
+    {
+     "index": 3,
+     "q_xyzw": [
+      0.4611451858852025,
+      0.48977677099416783,
+      0.5387028246700749,
+      -0.507211098874927
+     ],
+     "down_b": [
+      -0.9936808568774615,
+      -0.05989234703726132,
+      -0.09492766425885699
+     ],
+     "prob": 0.07949406837799247,
+     "margin_m": 0.01062833404013613,
+     "com_h": 0.025495751850355384,
+     "foot": [
+      0.07206908774688552,
+      0.030019253136013724
+     ],
+     "opening_up_alignment": null
+    },
+    {
+     "index": 4,
+     "q_xyzw": [
+      -0.5118498951429726,
+      0.5371872472290733,
+      0.48535424132962074,
+      0.4624616813098426
+     ],
+     "down_b": [
+      0.9937140701270537,
+      -0.048030291489457075,
+      0.10112090748684348
+     ],
+     "prob": 0.05811398441466779,
+     "margin_m": 0.01066874653081598,
+     "com_h": 0.027189599078486386,
+     "foot": [
+      0.0735726712822029,
+      0.03030136962901548
+     ],
+     "opening_up_alignment": null
+    },
+    {
+     "index": 5,
+     "q_xyzw": [
+      -0.22593307929623796,
+      0.6700404791351937,
+      0.6700404791351937,
+      0.2259330792962379
+     ],
+     "down_b": [
+      0.6055372348165637,
+      -0.7958169747188795,
+      0.0
+     ],
+     "prob": 0.043566064061392046,
+     "margin_m": 0.0081832345849671,
+     "com_h": 0.02759471542364005,
+     "foot": [
+      0.07824118191649938,
+      0.029609179124236107
+     ],
+     "opening_up_alignment": null
+    }
+   ],
+   "files": {
+    "collision.ply": "5786cf6e57f0d229",
+    "material_0.mtl": "a1fb81bded71d9fe",
+    "textured.mtl": "24df6d9fd8366665",
+    "textured.obj": "458edb30bcc9abbd",
+    "decomp/meta.json": "0c4c32d91f8cc4b9",
+    "decomp/parts.ply": "3b3b27d5a67c3b5e"
+   },
+   "asset_dir": "/home/kei/.maniskill/data/assets/mani_skill2_ycb/models/038_padlock",
+   "hull_extents_m": [
+    0.02961,
+    0.05557,
+    0.07185
+   ],
+   "thin_ratio": 0.4121,
+   "thin_rule_applies": false,
+   "com_hull_b": [
+    -0.000805,
+    0.010134,
+    -0.000881
+   ],
+   "com_pieces_b": [
+    -0.00052,
+    0.014519,
+    -0.000641
+   ],
+   "com_diff_mm": 4.401,
+   "start_clearance": {
+    "nominal": {
+     "rail_gap_m": 0.1011,
+     "edge_gap_m": 0.1347
+    },
+    "worst_jitter": {
+     "rail_gap_m": 0.0797,
+     "edge_gap_m": 0.1117
+    },
+    "rest_height_m": 0.0311
+   },
+   "build_s": 1.6
+  },
+  "N07": {
+   "asset": "073-e_lego_duplo",
+   "role": "box-like target, broad start (assets57)",
+   "start_rule": "broad",
+   "source": "ycb",
+   "license": "YCB object set, ManiSkill distribution",
+   "family": "box",
+   "split": "train",
+   "extents_m": [
+    0.03422778099775314,
+    0.044451821595430374,
+    0.09778329730033875
+   ],
+   "archived_mass_kg_not_used": 0.03822883933715863,
+   "decomposition": {
+    "pieces": 13,
+    "volume_m3": 0.0001045980797178676,
+    "meta": {
+     "version": "objdecomp_v1",
+     "asset": "073-e_lego_duplo",
+     "source": "/home/kei/.maniskill/data/assets/mani_skill2_ycb/models/073-e_lego_duplo/collision.ply",
+     "source_sha": "96ee16b756fcd751",
+     "method": "ycb_collision_ply",
+     "params": {},
+     "n_parts": 13,
+     "parts_sha": "c255157cc3867e4d",
+     "build_s": 0.1,
+     "hull_volume": 0.00011374823275254998,
+     "parts_volume": 0.0001045980797178676,
+     "hull_fill": 0.9195578444318534,
+     "hull_gap_max_m": 0.01611466889900341,
+     "hull_gap_p95_m": 0.009120180022198048
+    }
+   },
+   "mass_kg": 0.06014,
+   "opening_dir_asset_frame": null,
+   "opening_area_ratio": 1.0112680351103231,
+   "start_pose_index": 0,
+   "start_pose": {
+    "index": 0,
+    "q_xyzw": [
+     0.5020837778856895,
+     0.5025153693481654,
+     0.49790352387452935,
+     -0.4974758933518656
+    ],
+    "down_b": [
+     -0.999957129158085,
+     -0.000859194516798378,
+     0.009219632894178736
+    ],
+    "prob": 0.28274374082392045,
+    "margin_m": 0.01907238990369549,
+    "com_h": 0.016999838605794116,
+    "foot": [
+     0.0977857718348912,
+     0.044711426068433036
+    ],
+    "opening_up_alignment": null
+   },
+   "rest_poses": [
+    {
+     "index": 0,
+     "q_xyzw": [
+      0.5020837778856895,
+      0.5025153693481654,
+      0.49790352387452935,
+      -0.4974758933518656
+     ],
+     "down_b": [
+      -0.999957129158085,
+      -0.000859194516798378,
+      0.009219632894178736
+     ],
+     "prob": 0.28274374082392045,
+     "margin_m": 0.01907238990369549,
+     "com_h": 0.016999838605794116,
+     "foot": [
+      0.0977857718348912,
+      0.044711426068433036
+     ],
+     "opening_up_alignment": null
+    },
+    {
+     "index": 1,
+     "q_xyzw": [
+      -0.4987293627189179,
+      0.4986189238930059,
+      0.5012668314186455,
+      0.5013778567281109
+     ],
+     "down_b": [
+      0.9999859495422093,
+      0.00022146180433153836,
+      -0.005296382995525726
+     ],
+     "prob": 0.28259115926502243,
+     "margin_m": 0.019115521108890112,
+     "com_h": 0.017053986526778277,
+     "foot": [
+      0.0977839420117758,
+      0.044601558400461844
+     ],
+     "opening_up_alignment": null
+    },
+    {
+     "index": 2,
+     "q_xyzw": [
+      1.0,
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "down_b": [
+      0.0,
+      0.0,
+      0.9999999999999999
+     ],
+     "prob": 0.23155003928156936,
+     "margin_m": 0.01315300825967574,
+     "com_h": 0.024193635500736294,
+     "foot": [
+      0.03422778099775314,
+      0.09778329730033875
+     ],
+     "opening_up_alignment": null
+    },
+    {
+     "index": 3,
+     "q_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "down_b": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "prob": 0.20311506062949283,
+     "margin_m": 0.016922146453565542,
+     "com_h": 0.020258186094694076,
+     "foot": [
+      0.03422778099775314,
+      0.09778329730033875
+     ],
+     "opening_up_alignment": null
+    }
+   ],
+   "files": {
+    "collision.ply": "96ee16b756fcd751",
+    "material_0.mtl": "a1fb81bded71d9fe",
+    "textured.mtl": "24df6d9fd8366665",
+    "textured.obj": "5690d50cbe0ab0ad",
+    "decomp/meta.json": "0f7eaafa05449cb9",
+    "decomp/parts.ply": "c255157cc3867e4d"
+   },
+   "asset_dir": "/home/kei/.maniskill/data/assets/mani_skill2_ycb/models/073-e_lego_duplo",
+   "hull_extents_m": [
+    0.03423,
+    0.04445,
+    0.09778
+   ],
+   "thin_ratio": 0.35,
+   "thin_rule_applies": true,
+   "com_hull_b": [
+    2e-06,
+    1e-06,
+    -0.001968
+   ],
+   "com_pieces_b": [
+    8e-06,
+    0.000278,
+    9.9e-05
+   ],
+   "com_diff_mm": 2.085,
+   "start_clearance": {
+    "nominal": {
+     "rail_gap_m": 0.0861,
+     "edge_gap_m": 0.1476
+    },
+    "worst_jitter": {
+     "rail_gap_m": 0.0661,
+     "edge_gap_m": 0.1215
+    },
+    "rest_height_m": 0.0342
+   },
+   "build_s": 2.7
+  },
+  "N08": {
+   "asset": "009_gelatin_box",
+   "role": "box-like target, broad start (assets57)",
+   "start_rule": "broad",
+   "source": "ycb",
+   "license": "YCB object set, ManiSkill distribution",
+   "family": "box",
+   "split": "dev_exposed",
+   "extents_m": [
+    0.03077780082821846,
+    0.07499115914106369,
+    0.09085705876350403
+   ],
+   "archived_mass_kg_not_used": 0.0589015661450421,
+   "decomposition": {
+    "pieces": 1,
+    "volume_m3": 0.000196338553816807,
+    "meta": {
+     "version": "objdecomp_v1",
+     "asset": "009_gelatin_box",
+     "source": "/home/kei/.maniskill/data/assets/mani_skill2_ycb/models/009_gelatin_box/collision.ply",
+     "source_sha": "e2f79b12b0c2f06a",
+     "method": "ycb_collision_ply",
+     "params": {},
+     "n_parts": 1,
+     "parts_sha": "58723c299937afaa",
+     "build_s": 0.0,
+     "hull_volume": 0.00017920178054278018,
+     "parts_volume": 0.000196338553816807,
+     "hull_fill": 1.0956283649756249,
+     "hull_gap_max_m": 0.002141788771057983,
+     "hull_gap_p95_m": 0.0008935434914928552
+    }
+   },
+   "mass_kg": 0.11289,
+   "opening_dir_asset_frame": null,
+   "opening_area_ratio": 1.0000641079539923,
+   "start_pose_index": 0,
+   "start_pose": {
+    "index": 0,
+    "q_xyzw": [
+     0.7022362372405576,
+     0.711860553121513,
+     0.007760068117598487,
+     -0.007655152419581506
+    ],
+    "down_b": [
+     -0.021797604142531117,
+     -0.00029672190364881973,
+     0.9997623599684865
+    ],
+    "prob": 0.37549726429243274,
+    "margin_m": 0.03511551986694302,
+    "com_h": 0.015341219141347163,
+    "foot": [
+     0.0915083996074169,
+     0.07529469339941162
+    ],
+    "opening_up_alignment": null
+   },
+   "rest_poses": [
+    {
+     "index": 0,
+     "q_xyzw": [
+      0.7022362372405576,
+      0.711860553121513,
+      0.007760068117598487,
+      -0.007655152419581506
+     ],
+     "down_b": [
+      -0.021797604142531117,
+      -0.00029672190364881973,
+      0.9997623599684865
+     ],
+     "prob": 0.37549726429243274,
+     "margin_m": 0.03511551986694302,
+     "com_h": 0.015341219141347163,
+     "foot": [
+      0.0915083996074169,
+      0.07529469339941162
+     ],
+     "opening_up_alignment": null
+    },
+    {
+     "index": 1,
+     "q_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "down_b": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "prob": 0.3685976568717899,
+     "margin_m": 0.036032964936484765,
+     "com_h": 0.014965371871777359,
+     "foot": [
+      0.07499115914106369,
+      0.09085705876350403
+     ],
+     "opening_up_alignment": null
+    },
+    {
+     "index": 2,
+     "q_xyzw": [
+      0.4995222778272831,
+      0.5074830873097724,
+      0.5003657173853496,
+      -0.49251655699502034
+     ],
+     "down_b": [
+      -0.9997752915800494,
+      -0.01580829324976575,
+      0.01412317990243081
+     ],
+     "prob": 0.08169184208973837,
+     "margin_m": 0.012939910993360814,
+     "com_h": 0.037401379573606945,
+     "foot": [
+      0.09165202718409225,
+      0.031750843916052394
+     ],
+     "opening_up_alignment": null
+    },
+    {
+     "index": 3,
+     "q_xyzw": [
+      0.5,
+      -0.5,
+      -0.5,
+      -0.5
+     ],
+     "down_b": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "prob": 0.07828094542892512,
+     "margin_m": 0.014003088768366376,
+     "com_h": 0.03714548297996283,
+     "foot": [
+      0.09085705876350403,
+      0.03077780082821846
+     ],
+     "opening_up_alignment": null
+    },
+    {
+     "index": 4,
+     "q_xyzw": [
+      -0.7000860005815591,
+      -0.0010842892093078564,
+      -0.0011059271899709132,
+      0.7140568556016238
+     ],
+     "down_b": [
+      -0.003096976573444556,
+      0.9998000181621328,
+      -0.019756832213255523
+     ],
+     "prob": 0.05028500318960061,
+     "margin_m": 0.012582394488688293,
+     "com_h": 0.04512795738747357,
+     "foot": [
+      0.07498641508273712,
+      0.03184581088291581
+     ],
+     "opening_up_alignment": null
+    },
+    {
+     "index": 5,
+     "q_xyzw": [
+      -0.0004449125546587268,
+      0.7161068097064835,
+      0.6979904376755126,
+      0.00043365696924577585
+     ],
+     "down_b": [
+      0.001242178835014301,
+      -0.9996710251800272,
+      0.02561832171035847
+     ],
+     "prob": 0.042750274543470544,
+     "margin_m": 0.010717426975953733,
+     "com_h": 0.045568503430183,
+     "foot": [
+      0.07498934250168224,
+      0.03216315250347876
+     ],
+     "opening_up_alignment": null
+    }
+   ],
+   "files": {
+    "collision.ply": "e2f79b12b0c2f06a",
+    "material_0.mtl": "a1fb81bded71d9fe",
+    "textured.mtl": "24df6d9fd8366665",
+    "textured.obj": "18ac60d3c751e461",
+    "decomp/meta.json": "d8de68b76b8fa199",
+    "decomp/parts.ply": "58723c299937afaa"
+   },
+   "asset_dir": "/home/kei/.maniskill/data/assets/mani_skill2_ycb/models/009_gelatin_box",
+   "hull_extents_m": [
+    0.03078,
+    0.07499,
+    0.09086
+   ],
+   "thin_ratio": 0.3387,
+   "thin_rule_applies": true,
+   "com_hull_b": [
+    0.00035,
+    0.000164,
+    -0.000424
+   ],
+   "com_pieces_b": [
+    0.00035,
+    0.000164,
+    -0.000424
+   ],
+   "com_diff_mm": 0.0,
+   "start_clearance": {
+    "nominal": {
+     "rail_gap_m": 0.0892,
+     "edge_gap_m": 0.1324
+    },
+    "worst_jitter": {
+     "rail_gap_m": 0.0643,
+     "edge_gap_m": 0.106
+    },
+    "rest_height_m": 0.0311
+   },
+   "build_s": 0.4
+  },
+  "N09": {
+   "asset": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "role": "box-like target, broad start (assets57)",
+   "start_rule": "broad",
+   "source": "gso",
+   "license": "CC-BY 4.0, Google Scanned Objects",
+   "family": "box",
+   "split": "train",
+   "extents_m": [
+    0.08462720243981084,
+    0.08503992894753037,
+    0.11655345366471055
+   ],
+   "archived_mass_kg_not_used": 0.24317389291922603,
+   "decomposition": {
+    "pieces": 3,
+    "volume_m3": 0.0008405650049515966,
+    "meta": {
+     "version": "objdecomp_v1",
+     "asset": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+     "source": "/home/yif/datasets/gso_models/Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count/textured.obj",
+     "source_sha": "bac91752f2f9052a",
+     "method": "coacd",
+     "params": {
+      "threshold": 0.04,
+      "max_convex_hull": 32,
+      "preprocess_mode": "auto",
+      "preprocess_resolution": 50,
+      "resolution": 2000,
+      "mcts_nodes": 20,
+      "mcts_iterations": 150,
+      "mcts_max_depth": 3,
+      "pca": false,
+      "merge": true,
+      "seed": 0
+     },
+     "n_parts": 3,
+     "parts_sha": "9b7ff57decd9c783",
+     "build_s": 18.4,
+     "hull_volume": 0.0008105796370145325,
+     "parts_volume": 0.0008405650049515966,
+     "hull_fill": 1.036992500881843,
+     "hull_gap_max_m": 0.0017382802213708852,
+     "hull_gap_p95_m": 0.0002924527668352025
+    }
+   },
+   "mass_kg": 0.48332,
+   "opening_dir_asset_frame": null,
+   "opening_area_ratio": 1.0039917527404327,
+   "start_pose_index": 0,
+   "start_pose": {
+    "index": 0,
+    "q_xyzw": [
+     0.7095892626744386,
+     -0.0024074253823965215,
+     -0.002390523355146359,
+     -0.704607385710839
+    ],
+    "down_b": [
+     0.00678515881993732,
+     0.9999521605898314,
+     0.007045434799650635
+    ],
+    "prob": 0.19752967375604782,
+    "margin_m": 0.04017968694704094,
+    "com_h": 0.04240313525863566,
+    "foot": [
+     0.0855031472757106,
+     0.11669031370151137
+    ],
+    "opening_up_alignment": null
+   },
+   "rest_poses": [
+    {
+     "index": 0,
+     "q_xyzw": [
+      0.7095892626744386,
+      -0.0024074253823965215,
+      -0.002390523355146359,
+      -0.704607385710839
+     ],
+     "down_b": [
+      0.00678515881993732,
+      0.9999521605898314,
+      0.007045434799650635
+     ],
+     "prob": 0.19752967375604782,
+     "margin_m": 0.04017968694704094,
+     "com_h": 0.04240313525863566,
+     "foot": [
+      0.0855031472757106,
+      0.11669031370151137
+     ],
+     "opening_up_alignment": null
+    },
+    {
+     "index": 1,
+     "q_xyzw": [
+      -0.5000965200482831,
+      0.49492077818251595,
+      0.49985188193597685,
+      0.5050791918935807
+     ],
+     "down_b": [
+      0.9998967467830687,
+      0.01040252766205983,
+      -0.009913787917620336
+     ],
+     "prob": 0.19512106055311337,
+     "margin_m": 0.04048072651081222,
+     "com_h": 0.04224368072355227,
+     "foot": [
+      0.08517578667502984,
+      0.11658494339827491
+     ],
+     "opening_up_alignment": null
+    },
+    {
+     "index": 2,
+     "q_xyzw": [
+      -0.003280556164910285,
+      0.7062629209846432,
+      0.7079343976276817,
+      0.0032883200908405594
+     ],
+     "down_b": [
+      0.009289674209958163,
+      -0.9999540560305684,
+      -0.0023638487869770274
+     ],
+     "prob": 0.19323946632188602,
+     "margin_m": 0.040853157915279936,
+     "com_h": 0.042521368976001374,
+     "foot": [
+      0.08551075937786574,
+      0.11658027537313329
+     ],
+     "opening_up_alignment": null
+    },
+    {
+     "index": 3,
+     "q_xyzw": [
+      0.5008012508798628,
+      0.5074244215355764,
+      0.4990884771885839,
+      -0.4925741116664892
+     ],
+     "down_b": [
+      -0.9997765347030746,
+      -0.013135901117747676,
+      0.016562872907099194
+     ],
+     "prob": 0.19200301875202458,
+     "margin_m": 0.04029983234925062,
+     "com_h": 0.04225864986416925,
+     "foot": [
+      0.08525622148889447,
+      0.11696831502737388
+     ],
+     "opening_up_alignment": null
+    },
+    {
+     "index": 4,
+     "q_xyzw": [
+      0.002306361980326392,
+      0.002866209711893339,
+      0.7790843823183804,
+      -0.6269082793869378
+     ],
+     "down_b": [
+      -0.007187402395380735,
+      -0.0015742836045109928,
+      -0.9999729310726063
+     ],
+     "prob": 0.1113066639874474,
+     "margin_m": 0.04139406754124384,
+     "com_h": 0.05764667371961704,
+     "foot": [
+      0.09779573918350293,
+      0.09787963967238328
+     ],
+     "opening_up_alignment": null
+    },
+    {
+     "index": 5,
+     "q_xyzw": [
+      -0.02064175827597619,
+      0.9997102842012489,
+      0.012377405375703669,
+      0.0002555654511978703
+     ],
+     "down_b": [
+      0.0010219656393961733,
+      -0.024737088251102924,
+      0.9996934690449313
+     ],
+     "prob": 0.11051426863151424,
+     "margin_m": 0.023950122983647057,
+     "com_h": 0.058230416414686396,
+     "foot": [
+      0.08683160403397894,
+      0.0880964585818125
+     ],
+     "opening_up_alignment": null
+    }
+   ],
+   "files": {
+    "collision.ply": "eea0a3a0c6062997",
+    "material.mtl": "857543aabcc8a25b",
+    "meta.json": "00129a35f75cb3f2",
+    "textured.obj": "bac91752f2f9052a",
+    "decomp/meta.json": "94f6bb1cdbb188de",
+    "decomp/parts.ply": "9b7ff57decd9c783"
+   },
+   "asset_dir": "/home/kei/datasets/gso_models/Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "hull_extents_m": [
+    0.08509,
+    0.08549,
+    0.11653
+   ],
+   "thin_ratio": 0.7302,
+   "thin_rule_applies": false,
+   "com_hull_b": [
+    0.000119,
+    -4.1e-05,
+    0.057874
+   ],
+   "com_pieces_b": [
+    0.000132,
+    -7e-05,
+    0.057759
+   ],
+   "com_diff_mm": 0.119,
+   "start_clearance": {
+    "nominal": {
+     "rail_gap_m": 0.0922,
+     "edge_gap_m": 0.1117
+    },
+    "worst_jitter": {
+     "rail_gap_m": 0.0632,
+     "edge_gap_m": 0.0861
+    },
+    "rest_height_m": 0.0851
+   },
+   "build_s": 0.5
+  }
+ },
+ "args": {
+  "systems": "N01=071_nine_hole_peg_test:broad,N02=Wrigley_Orbit_Mint_Variety_18_Count:broad,N03=3D_Dollhouse_Swing:broad,N04=Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure:broad,N05=Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor:broad,N06=038_padlock:broad,N07=073-e_lego_duplo:broad,N08=009_gelatin_box:broad,N09=Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count:broad",
+  "grasps": "043_phillips_screwdriver:g0",
+  "out": "docs/cross_effector_wm_6_1/ASSETS_61_new.json",
+  "reproduce": "B2=B"
+ },
+ "tool_entry": {
+  "asset": "043_phillips_screwdriver",
+  "category": "screwdriver",
+  "collision": "coacd",
+  "prior_source": "phase32_tools.yaml",
+  "in_core210b": true,
+  "smoke6": true,
+  "mass_kg": 0.038313057730230325,
+  "extents_m": [
+   0.2179,
+   0.0355,
+   0.0357
+  ],
+  "length_m": 0.2178561432065808,
+  "n_proposed": 1600,
+  "n_geometry_feasible": 820,
+  "reject_reasons": {
+   "approach_from_below": 496,
+   "material_in_palm": 284
+  },
+  "mount_rejects": 0,
+  "n_grasps": 4,
+  "status": "ok",
+  "grasp_ids": [
+   "043_phillips_screwdriver:g0",
+   "043_phillips_screwdriver:g1",
+   "043_phillips_screwdriver:g2",
+   "043_phillips_screwdriver:g3"
+  ],
+  "reference_grasp": "043_phillips_screwdriver:g0",
+  "grasp_ids_39": [
+   "043_phillips_screwdriver:g0",
+   "043_phillips_screwdriver:g1",
+   "043_phillips_screwdriver:g2",
+   "043_phillips_screwdriver:g3",
+   "043_phillips_screwdriver:h0",
+   "043_phillips_screwdriver:h1",
+   "043_phillips_screwdriver:h2",
+   "043_phillips_screwdriver:h3",
+   "043_phillips_screwdriver:h4",
+   "043_phillips_screwdriver:h5",
+   "043_phillips_screwdriver:h6",
+   "043_phillips_screwdriver:h7"
+  ]
+ },
+ "grasps": {
+  "043_phillips_screwdriver:g0": {
+   "id": "043_phillips_screwdriver:g0",
+   "tool": "ycb:043_phillips_screwdriver",
+   "k": 0,
+   "family": "T-handle",
+   "affordance": "conventional end",
+   "station_frac": 0.8476,
+   "roll_deg": -0.0,
+   "depth": 0.0,
+   "width": 0.0355,
+   "exposed": {
+    "working": 1.0
+   },
+   "T_GT": [
+    [
+     0.999872,
+     -0.007164,
+     -0.014292,
+     -0.075728
+    ],
+    [
+     -0.007163,
+     -0.999974,
+     0.000171,
+     0.000289
+    ],
+    [
+     -0.014292,
+     -6.8e-05,
+     -0.999898,
+     -0.011743
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tip_reach_m": 0.1851,
+   "reference": true,
+   "bank": "CATALOG_35"
+  },
+  "043_phillips_screwdriver:g1": {
+   "id": "043_phillips_screwdriver:g1",
+   "tool": "ycb:043_phillips_screwdriver",
+   "k": 1,
+   "family": "A-handle",
+   "affordance": "conventional tip",
+   "station_frac": 0.9364,
+   "roll_deg": 1.3,
+   "depth": 0.04006650285350498,
+   "width": 0.0352,
+   "exposed": {
+    "working": 1.0
+   },
+   "T_GT": [
+    [
+     0.014445,
+     0.021904,
+     0.999656,
+     -0.001176
+    ],
+    [
+     0.006849,
+     0.999734,
+     -0.022005,
+     -0.000726
+    ],
+    [
+     -0.999872,
+     0.007164,
+     0.014292,
+     0.055007
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tip_reach_m": 0.164,
+   "reference": false,
+   "bank": "CATALOG_35"
+  },
+  "043_phillips_screwdriver:g2": {
+   "id": "043_phillips_screwdriver:g2",
+   "tool": "ycb:043_phillips_screwdriver",
+   "k": 2,
+   "family": "T-head",
+   "affordance": "unconventional end",
+   "station_frac": 0.174,
+   "roll_deg": -0.7,
+   "depth": 0.0,
+   "width": 0.0112,
+   "exposed": {
+    "handle": 1.0
+   },
+   "T_GT": [
+    [
+     0.999872,
+     -0.007164,
+     -0.014292,
+     0.07102
+    ],
+    [
+     -0.006984,
+     -0.999896,
+     0.012647,
+     -2.8e-05
+    ],
+    [
+     -0.014381,
+     -0.012545,
+     -0.999818,
+     -0.011148
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tip_reach_m": 0.1805,
+   "reference": false,
+   "bank": "CATALOG_35"
+  },
+  "043_phillips_screwdriver:g3": {
+   "id": "043_phillips_screwdriver:g3",
+   "tool": "ycb:043_phillips_screwdriver",
+   "k": 3,
+   "family": "T-mid",
+   "affordance": "both ends",
+   "station_frac": 0.4595,
+   "roll_deg": -1.6,
+   "depth": 0.0,
+   "width": 0.0252,
+   "exposed": {
+    "working": 1.0,
+    "handle": 1.0
+   },
+   "T_GT": [
+    [
+     0.999872,
+     -0.007164,
+     -0.014292,
+     0.008832
+    ],
+    [
+     -0.006764,
+     -0.999588,
+     0.02789,
+     0.001422
+    ],
+    [
+     -0.014485,
+     -0.02779,
+     -0.999509,
+     -0.011035
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tip_reach_m": 0.1185,
+   "reference": false,
+   "bank": "CATALOG_35"
+  },
+  "043_phillips_screwdriver:h0": {
+   "id": "043_phillips_screwdriver:h0",
+   "tool": "ycb:043_phillips_screwdriver",
+   "k": 100,
+   "family": "A-handle",
+   "affordance": "conventional tip",
+   "station_frac": 0.8694,
+   "roll_deg": -161.9,
+   "depth": 0.025754566880887602,
+   "width": 0.0366,
+   "exposed": {
+    "working": 1.0
+   },
+   "T_GT": [
+    [
+     -0.015811,
+     -0.310921,
+     -0.950304,
+     0.000773
+    ],
+    [
+     -0.002365,
+     -0.950409,
+     0.310994,
+     -9.8e-05
+    ],
+    [
+     -0.999872,
+     0.007164,
+     0.014292,
+     0.054714
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tip_reach_m": 0.1637,
+   "reference": false,
+   "bank": "G39"
+  },
+  "043_phillips_screwdriver:h1": {
+   "id": "043_phillips_screwdriver:h1",
+   "tool": "ycb:043_phillips_screwdriver",
+   "k": 101,
+   "family": "A-head",
+   "affordance": "unconventional tip",
+   "station_frac": 0.0971,
+   "roll_deg": 138.3,
+   "depth": 0.03378290856047167,
+   "width": 0.0094,
+   "exposed": {
+    "handle": 1.0
+   },
+   "T_GT": [
+    [
+     -0.01544,
+     -0.664611,
+     -0.74703,
+     0.00017
+    ],
+    [
+     -0.004146,
+     0.747155,
+     -0.664637,
+     0.001199
+    ],
+    [
+     0.999872,
+     -0.007164,
+     -0.014292,
+     0.05399
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tip_reach_m": 0.1629,
+   "reference": false,
+   "bank": "G39"
+  },
+  "043_phillips_screwdriver:h2": {
+   "id": "043_phillips_screwdriver:h2",
+   "tool": "ycb:043_phillips_screwdriver",
+   "k": 102,
+   "family": "T-handle",
+   "affordance": "conventional end",
+   "station_frac": 0.7007,
+   "roll_deg": -66.2,
+   "depth": 0.0,
+   "width": 0.0345,
+   "exposed": {
+    "working": 1.0
+   },
+   "T_GT": [
+    [
+     0.999872,
+     -0.007164,
+     -0.014292,
+     -0.043712
+    ],
+    [
+     0.010176,
+     -0.404265,
+     0.914585,
+     -0.000271
+    ],
+    [
+     -0.01233,
+     -0.914614,
+     -0.404141,
+     -0.011501
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tip_reach_m": 0.153,
+   "reference": false,
+   "bank": "G39"
+  },
+  "043_phillips_screwdriver:h3": {
+   "id": "043_phillips_screwdriver:h3",
+   "tool": "ycb:043_phillips_screwdriver",
+   "k": 103,
+   "family": "T-head",
+   "affordance": "unconventional end",
+   "station_frac": 0.2217,
+   "roll_deg": -73.4,
+   "depth": 0.0,
+   "width": 0.0091,
+   "exposed": {
+    "handle": 1.0
+   },
+   "T_GT": [
+    [
+     0.999872,
+     -0.007164,
+     -0.014292,
+     0.060631
+    ],
+    [
+     0.011656,
+     -0.285166,
+     0.958407,
+     -0.000732
+    ],
+    [
+     -0.010942,
+     -0.958451,
+     -0.285046,
+     -0.011078
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tip_reach_m": 0.1702,
+   "reference": false,
+   "bank": "G39"
+  },
+  "043_phillips_screwdriver:h4": {
+   "id": "043_phillips_screwdriver:h4",
+   "tool": "ycb:043_phillips_screwdriver",
+   "k": 104,
+   "family": "A-handle",
+   "affordance": "conventional tip",
+   "station_frac": 0.9202,
+   "roll_deg": 125.4,
+   "depth": 0.039008551922343884,
+   "width": 0.0361,
+   "exposed": {
+    "working": 1.0
+   },
+   "T_GT": [
+    [
+     -0.002436,
+     0.815241,
+     -0.579117,
+     0.000109
+    ],
+    [
+     -0.0158,
+     -0.579078,
+     -0.815119,
+     0.001319
+    ],
+    [
+     -0.999872,
+     0.007164,
+     0.014292,
+     0.052527
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tip_reach_m": 0.1615,
+   "reference": false,
+   "bank": "G39"
+  },
+  "043_phillips_screwdriver:h5": {
+   "id": "043_phillips_screwdriver:h5",
+   "tool": "ycb:043_phillips_screwdriver",
+   "k": 105,
+   "family": "A-head",
+   "affordance": "unconventional tip",
+   "station_frac": 0.0481,
+   "roll_deg": -58.6,
+   "depth": 0.02937520105844013,
+   "width": 0.0081,
+   "exposed": {
+    "handle": 1.0
+   },
+   "T_GT": [
+    [
+     0.013555,
+     0.853885,
+     0.520286,
+     0.000328
+    ],
+    [
+     0.008476,
+     -0.520413,
+     0.853873,
+     -0.00142
+    ],
+    [
+     0.999872,
+     -0.007164,
+     -0.014292,
+     0.069077
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tip_reach_m": 0.178,
+   "reference": false,
+   "bank": "G39"
+  },
+  "043_phillips_screwdriver:h6": {
+   "id": "043_phillips_screwdriver:h6",
+   "tool": "ycb:043_phillips_screwdriver",
+   "k": 106,
+   "family": "T-handle",
+   "affordance": "conventional end",
+   "station_frac": 0.6163,
+   "roll_deg": 12.3,
+   "depth": 0.0,
+   "width": 0.0282,
+   "exposed": {
+    "working": 1.0
+   },
+   "T_GT": [
+    [
+     0.999872,
+     -0.007164,
+     -0.014292,
+     -0.025327
+    ],
+    [
+     -0.01005,
+     -0.976912,
+     -0.213404,
+     -0.000169
+    ],
+    [
+     -0.012433,
+     0.21352,
+     -0.97686,
+     -0.01149
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tip_reach_m": 0.1349,
+   "reference": false,
+   "bank": "G39"
+  },
+  "043_phillips_screwdriver:h7": {
+   "id": "043_phillips_screwdriver:h7",
+   "tool": "ycb:043_phillips_screwdriver",
+   "k": 107,
+   "family": "T-head",
+   "affordance": "unconventional end",
+   "station_frac": 0.3364,
+   "roll_deg": 94.6,
+   "depth": 0.0,
+   "width": 0.0098,
+   "exposed": {
+    "handle": 1.0
+   },
+   "T_GT": [
+    [
+     0.999872,
+     -0.007164,
+     -0.014292,
+     0.035657
+    ],
+    [
+     -0.013669,
+     0.080507,
+     -0.99666,
+     0.000975
+    ],
+    [
+     0.008291,
+     0.996728,
+     0.080399,
+     -0.014253
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tip_reach_m": 0.1453,
+   "reference": false,
+   "bank": "G39"
+  }
+ },
+ "grasp_choice": {
+  "id": "043_phillips_screwdriver:g0",
+  "rule": "the catalogue's reference grasp of the screwdriver: T-handle family, conventional working end exposed (exposed working 1.0), largest tip reach of the bank (0.185 m), width 35.5 mm; one grasp for both tracks and both architectures; physical validity (mount, workspace, insertion) is tested in 5.03 \u2014 alternatives h0 / h4 / g1 (A-handle, tip along the gripper axis) are recorded, not used"
+ },
+ "tool_files": {
+  "ycb:043_phillips_screwdriver": {
+   "phys_043_phillips_screwdriver/hull.obj": "33edca83795f0a2d",
+   "phys_043_phillips_screwdriver/material.mtl": "0d90fe7d688a6da0",
+   "phys_043_phillips_screwdriver/material_0.png": "67a0d9568c404e4b",
+   "phys_043_phillips_screwdriver/mesh.obj": "6617d5b34b84dcfa",
+   "phys_043_phillips_screwdriver/mesh.obj.coacd.ply": "3957d703b85c038f",
+   "phys_043_phillips_screwdriver/visual.obj": "95d2186484ae525b",
+   "oplay_ycb_043_phillips_screwdriver/collision.obj": "25455caae09152cd",
+   "oplay_ycb_043_phillips_screwdriver/material.mtl": "0d90fe7d688a6da0",
+   "oplay_ycb_043_phillips_screwdriver/material_0.png": "67a0d9568c404e4b",
+   "oplay_ycb_043_phillips_screwdriver/meta.json": "b6501424abec261d",
+   "oplay_ycb_043_phillips_screwdriver/texture_map.png": "67a0d9568c404e4b",
+   "oplay_ycb_043_phillips_screwdriver/visual.obj": "592849cd690694b3"
+  }
+ },
+ "requested_grasps": {
+  "043_phillips_screwdriver:g0": {
+   "id": "043_phillips_screwdriver:g0",
+   "tool": "ycb:043_phillips_screwdriver",
+   "k": 0,
+   "family": "T-handle",
+   "affordance": "conventional end",
+   "station_frac": 0.8476,
+   "roll_deg": -0.0,
+   "depth": 0.0,
+   "width": 0.0355,
+   "exposed": {
+    "working": 1.0
+   },
+   "T_GT": [
+    [
+     0.999872,
+     -0.007164,
+     -0.014292,
+     -0.075728
+    ],
+    [
+     -0.007163,
+     -0.999974,
+     0.000171,
+     0.000289
+    ],
+    [
+     -0.014292,
+     -6.8e-05,
+     -0.999898,
+     -0.011743
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tip_reach_m": 0.1851,
+   "reference": true,
+   "catalog": "CATALOG_35",
+   "catalog39_equal": true,
+   "tool_entry": {
+    "asset": "043_phillips_screwdriver",
+    "category": "screwdriver",
+    "collision": "coacd",
+    "prior_source": "phase32_tools.yaml",
+    "in_core210b": true,
+    "smoke6": true,
+    "mass_kg": 0.038313057730230325,
+    "extents_m": [
+     0.2179,
+     0.0355,
+     0.0357
+    ],
+    "length_m": 0.2178561432065808,
+    "n_proposed": 1600,
+    "n_geometry_feasible": 820,
+    "reject_reasons": {
+     "approach_from_below": 496,
+     "material_in_palm": 284
+    },
+    "mount_rejects": 0,
+    "n_grasps": 4,
+    "status": "ok",
+    "grasp_ids": [
+     "043_phillips_screwdriver:g0",
+     "043_phillips_screwdriver:g1",
+     "043_phillips_screwdriver:g2",
+     "043_phillips_screwdriver:g3"
+    ],
+    "reference_grasp": "043_phillips_screwdriver:g0"
+   }
+  }
+ }
+}

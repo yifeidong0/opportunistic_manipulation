@@ -45,5 +45,19 @@ def main():
     print(len(cells), "training cells;", {k: len(v) for k, v in test.items()}, "held-out pairs", sorted(held))
 
 
+def add_new(prefix="N", n=9):
+    """DW8 (11-30): append the cells of the 9 added training objects N01-N09 (ASSETS_61.json) -- every training tool x grasp x new object, no
+    held-out pairs (the unseen-combination test set stays on T01-T10) -- marked batch "new9"; existing cells and test sets are unchanged."""
+    p = Path("docs/cross_effector_wm_6_1/CELLS_61.json"); C = json.loads(p.read_text()); new = [f"{prefix}{i:02d}" for i in range(1, n + 1)]; k_add = 0
+    for t in TRAIN:
+        for o in new:
+            for gid in G["tools"][f"ycb:{t}"]["grasp_ids"]:
+                cid = f"{short(t)}g{int(gid.split('g61_')[1])}_{o}"
+                if cid not in C["cells"]:
+                    C["cells"][cid] = dict(tool=t, grasp=gid, system=o, object=A["systems"][o]["asset"], splits=dict(tool="train", object="train", pair="seen"), active=True, batch="new9"); k_add += 1
+    C["n_cells"] = len(C["cells"]); C["new9"] = dict(added=time.strftime("%Y-%m-%d %H:%M %Z"), systems=new, cells=sum(1 for v in C["cells"].values() if v.get("batch") == "new9"), assets_sha=hashlib.sha256(Path("docs/cross_effector_wm_6_1/ASSETS_61.json").read_bytes()).hexdigest()[:16])
+    t_ = p.with_suffix(".tmp"); t_.write_text(json.dumps(C, indent=1)); os.replace(t_, p); print("added", k_add, "cells; total", C["n_cells"], C["new9"])
+
+
 if __name__ == "__main__":
-    main()
+    add_new() if "--add-new" in sys.argv else main()

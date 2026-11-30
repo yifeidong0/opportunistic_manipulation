@@ -1,0 +1,16 @@
+{
+ "version": "objdecomp_v1",
+ "asset": "038_padlock",
+ "source": "/home/kei/.maniskill/data/assets/mani_skill2_ycb/models/038_padlock/collision.ply",
+ "source_sha": "5786cf6e57f0d229",
+ "method": "ycb_collision_ply",
+ "params": {},
+ "n_parts": 8,
+ "parts_sha": "3b3b27d5a67c3b5e",
+ "build_s": 0.1,
+ "hull_volume": 6.292381624803747e-05,
+ "parts_volume": 5.5362276383413866e-05,
+ "hull_fill": 0.8798302405115258,
+ "hull_gap_max_m": 0.016034706587271175,
+ "hull_gap_p95_m": 0.009199078160178571
+}

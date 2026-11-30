@@ -68,7 +68,7 @@
    "T05"
   ]
  ],
- "n_cells": 603,
+ "n_cells": 1206,
  "cells": {
   "013g0_T01": {
    "tool": "013_apple",
@@ -7305,6 +7305,7845 @@
     "pair": "seen"
    },
    "active": true
+  },
+  "013g0_N01": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_0",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g1_N01": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_1",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g2_N01": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_2",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g3_N01": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_3",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g4_N01": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_4",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g0_N02": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_0",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g1_N02": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_1",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g2_N02": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_2",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g3_N02": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_3",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g4_N02": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_4",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g0_N03": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_0",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g1_N03": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_1",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g2_N03": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_2",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g3_N03": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_3",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g4_N03": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_4",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g0_N04": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_0",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g1_N04": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_1",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g2_N04": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_2",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g3_N04": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_3",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g4_N04": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_4",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g0_N05": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_0",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g1_N05": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_1",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g2_N05": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_2",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g3_N05": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_3",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g4_N05": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_4",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g0_N06": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_0",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g1_N06": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_1",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g2_N06": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_2",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g3_N06": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_3",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g4_N06": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_4",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g0_N07": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_0",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g1_N07": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_1",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g2_N07": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_2",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g3_N07": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_3",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g4_N07": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_4",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g0_N08": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_0",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g1_N08": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_1",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g2_N08": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_2",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g3_N08": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_3",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g4_N08": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_4",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g0_N09": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_0",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g1_N09": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_1",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g2_N09": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_2",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g3_N09": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_3",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "013g4_N09": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_4",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "011g0_N01": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_0",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "011g1_N01": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_1",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "011g2_N01": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_2",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "011g3_N01": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_3",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "011g0_N02": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_0",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "011g1_N02": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_1",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "011g2_N02": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_2",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "011g3_N02": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_3",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "011g0_N03": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_0",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "011g1_N03": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_1",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "011g2_N03": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_2",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "011g3_N03": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_3",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "011g0_N04": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_0",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "011g1_N04": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_1",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "011g2_N04": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_2",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "011g3_N04": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_3",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "011g0_N05": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_0",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "011g1_N05": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_1",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "011g2_N05": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_2",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "011g3_N05": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_3",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "011g0_N06": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_0",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "011g1_N06": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_1",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "011g2_N06": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_2",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "011g3_N06": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_3",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "011g0_N07": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_0",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "011g1_N07": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_1",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "011g2_N07": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_2",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "011g3_N07": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_3",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "011g0_N08": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_0",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "011g1_N08": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_1",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "011g2_N08": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_2",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "011g3_N08": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_3",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "011g0_N09": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_0",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "011g1_N09": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_1",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "011g2_N09": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_2",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "011g3_N09": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_3",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g0_N01": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_0",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g1_N01": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_1",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g2_N01": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_2",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g3_N01": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_3",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g4_N01": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_4",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g0_N02": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_0",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g1_N02": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_1",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g2_N02": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_2",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g3_N02": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_3",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g4_N02": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_4",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g0_N03": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_0",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g1_N03": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_1",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g2_N03": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_2",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g3_N03": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_3",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g4_N03": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_4",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g0_N04": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_0",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g1_N04": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_1",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g2_N04": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_2",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g3_N04": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_3",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g4_N04": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_4",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g0_N05": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_0",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g1_N05": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_1",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g2_N05": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_2",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g3_N05": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_3",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g4_N05": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_4",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g0_N06": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_0",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g1_N06": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_1",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g2_N06": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_2",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g3_N06": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_3",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g4_N06": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_4",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g0_N07": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_0",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g1_N07": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_1",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g2_N07": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_2",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g3_N07": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_3",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g4_N07": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_4",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g0_N08": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_0",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g1_N08": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_1",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g2_N08": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_2",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g3_N08": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_3",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g4_N08": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_4",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g0_N09": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_0",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g1_N09": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_1",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g2_N09": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_2",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g3_N09": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_3",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "037g4_N09": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_4",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g0_N01": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_0",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g1_N01": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_1",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g2_N01": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_2",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g3_N01": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_3",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g4_N01": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_4",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g0_N02": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_0",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g1_N02": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_1",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g2_N02": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_2",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g3_N02": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_3",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g4_N02": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_4",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g0_N03": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_0",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g1_N03": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_1",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g2_N03": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_2",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g3_N03": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_3",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g4_N03": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_4",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g0_N04": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_0",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g1_N04": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_1",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g2_N04": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_2",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g3_N04": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_3",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g4_N04": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_4",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g0_N05": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_0",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g1_N05": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_1",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g2_N05": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_2",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g3_N05": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_3",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g4_N05": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_4",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g0_N06": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_0",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g1_N06": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_1",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g2_N06": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_2",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g3_N06": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_3",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g4_N06": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_4",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g0_N07": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_0",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g1_N07": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_1",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g2_N07": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_2",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g3_N07": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_3",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g4_N07": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_4",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g0_N08": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_0",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g1_N08": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_1",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g2_N08": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_2",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g3_N08": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_3",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g4_N08": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_4",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g0_N09": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_0",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g1_N09": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_1",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g2_N09": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_2",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g3_N09": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_3",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "030g4_N09": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_4",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g0_N01": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_0",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g1_N01": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_1",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g2_N01": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_2",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g3_N01": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_3",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g4_N01": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_4",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g0_N02": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_0",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g1_N02": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_1",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g2_N02": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_2",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g3_N02": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_3",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g4_N02": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_4",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g0_N03": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_0",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g1_N03": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_1",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g2_N03": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_2",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g3_N03": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_3",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g4_N03": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_4",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g0_N04": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_0",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g1_N04": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_1",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g2_N04": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_2",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g3_N04": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_3",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g4_N04": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_4",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g0_N05": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_0",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g1_N05": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_1",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g2_N05": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_2",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g3_N05": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_3",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g4_N05": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_4",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g0_N06": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_0",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g1_N06": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_1",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g2_N06": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_2",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g3_N06": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_3",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g4_N06": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_4",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g0_N07": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_0",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g1_N07": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_1",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g2_N07": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_2",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g3_N07": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_3",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g4_N07": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_4",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g0_N08": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_0",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g1_N08": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_1",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g2_N08": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_2",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g3_N08": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_3",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g4_N08": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_4",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g0_N09": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_0",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g1_N09": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_1",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g2_N09": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_2",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g3_N09": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_3",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "043g4_N09": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_4",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g0_N01": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_0",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g1_N01": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_1",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g2_N01": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_2",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g3_N01": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_3",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g4_N01": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_4",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g0_N02": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_0",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g1_N02": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_1",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g2_N02": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_2",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g3_N02": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_3",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g4_N02": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_4",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g0_N03": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_0",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g1_N03": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_1",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g2_N03": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_2",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g3_N03": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_3",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g4_N03": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_4",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g0_N04": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_0",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g1_N04": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_1",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g2_N04": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_2",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g3_N04": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_3",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g4_N04": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_4",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g0_N05": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_0",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g1_N05": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_1",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g2_N05": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_2",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g3_N05": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_3",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g4_N05": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_4",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g0_N06": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_0",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g1_N06": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_1",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g2_N06": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_2",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g3_N06": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_3",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g4_N06": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_4",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g0_N07": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_0",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g1_N07": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_1",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g2_N07": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_2",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g3_N07": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_3",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g4_N07": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_4",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g0_N08": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_0",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g1_N08": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_1",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g2_N08": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_2",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g3_N08": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_3",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g4_N08": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_4",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g0_N09": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_0",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g1_N09": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_1",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g2_N09": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_2",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g3_N09": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_3",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "056g4_N09": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_4",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g0_N01": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_0",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g1_N01": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_1",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g2_N01": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_2",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g3_N01": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_3",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g4_N01": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_4",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g0_N02": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_0",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g1_N02": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_1",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g2_N02": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_2",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g3_N02": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_3",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g4_N02": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_4",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g0_N03": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_0",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g1_N03": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_1",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g2_N03": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_2",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g3_N03": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_3",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g4_N03": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_4",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g0_N04": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_0",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g1_N04": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_1",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g2_N04": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_2",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g3_N04": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_3",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g4_N04": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_4",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g0_N05": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_0",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g1_N05": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_1",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g2_N05": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_2",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g3_N05": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_3",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g4_N05": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_4",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g0_N06": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_0",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g1_N06": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_1",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g2_N06": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_2",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g3_N06": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_3",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g4_N06": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_4",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g0_N07": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_0",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g1_N07": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_1",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g2_N07": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_2",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g3_N07": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_3",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g4_N07": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_4",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g0_N08": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_0",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g1_N08": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_1",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g2_N08": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_2",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g3_N08": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_3",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g4_N08": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_4",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g0_N09": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_0",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g1_N09": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_1",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g2_N09": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_2",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g3_N09": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_3",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "054g4_N09": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_4",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g0_N01": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_0",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g1_N01": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_1",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g2_N01": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_2",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g3_N01": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_3",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g4_N01": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_4",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g0_N02": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_0",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g1_N02": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_1",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g2_N02": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_2",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g3_N02": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_3",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g4_N02": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_4",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g0_N03": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_0",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g1_N03": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_1",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g2_N03": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_2",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g3_N03": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_3",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g4_N03": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_4",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g0_N04": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_0",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g1_N04": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_1",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g2_N04": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_2",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g3_N04": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_3",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g4_N04": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_4",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g0_N05": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_0",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g1_N05": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_1",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g2_N05": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_2",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g3_N05": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_3",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g4_N05": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_4",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g0_N06": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_0",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g1_N06": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_1",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g2_N06": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_2",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g3_N06": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_3",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g4_N06": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_4",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g0_N07": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_0",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g1_N07": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_1",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g2_N07": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_2",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g3_N07": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_3",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g4_N07": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_4",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g0_N08": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_0",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g1_N08": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_1",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g2_N08": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_2",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g3_N08": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_3",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g4_N08": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_4",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g0_N09": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_0",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g1_N09": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_1",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g2_N09": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_2",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g3_N09": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_3",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "005g4_N09": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_4",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g0_N01": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_0",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g1_N01": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_1",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g2_N01": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_2",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g3_N01": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_3",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g4_N01": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_4",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g0_N02": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_0",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g1_N02": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_1",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g2_N02": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_2",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g3_N02": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_3",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g4_N02": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_4",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g0_N03": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_0",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g1_N03": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_1",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g2_N03": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_2",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g3_N03": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_3",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g4_N03": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_4",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g0_N04": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_0",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g1_N04": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_1",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g2_N04": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_2",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g3_N04": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_3",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g4_N04": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_4",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g0_N05": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_0",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g1_N05": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_1",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g2_N05": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_2",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g3_N05": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_3",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g4_N05": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_4",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g0_N06": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_0",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g1_N06": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_1",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g2_N06": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_2",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g3_N06": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_3",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g4_N06": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_4",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g0_N07": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_0",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g1_N07": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_1",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g2_N07": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_2",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g3_N07": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_3",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g4_N07": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_4",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g0_N08": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_0",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g1_N08": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_1",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g2_N08": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_2",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g3_N08": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_3",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g4_N08": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_4",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g0_N09": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_0",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g1_N09": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_1",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g2_N09": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_2",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g3_N09": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_3",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "016g4_N09": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_4",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g0_N01": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_0",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g1_N01": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_1",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g2_N01": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_2",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g3_N01": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_3",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g4_N01": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_4",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g0_N02": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_0",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g1_N02": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_1",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g2_N02": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_2",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g3_N02": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_3",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g4_N02": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_4",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g0_N03": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_0",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g1_N03": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_1",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g2_N03": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_2",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g3_N03": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_3",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g4_N03": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_4",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g0_N04": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_0",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g1_N04": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_1",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g2_N04": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_2",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g3_N04": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_3",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g4_N04": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_4",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g0_N05": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_0",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g1_N05": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_1",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g2_N05": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_2",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g3_N05": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_3",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g4_N05": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_4",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g0_N06": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_0",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g1_N06": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_1",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g2_N06": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_2",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g3_N06": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_3",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g4_N06": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_4",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g0_N07": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_0",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g1_N07": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_1",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g2_N07": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_2",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g3_N07": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_3",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g4_N07": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_4",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g0_N08": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_0",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g1_N08": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_1",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g2_N08": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_2",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g3_N08": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_3",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g4_N08": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_4",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g0_N09": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_0",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g1_N09": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_1",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g2_N09": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_2",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g3_N09": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_3",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "025g4_N09": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_4",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "003g0_N01": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_0",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "003g1_N01": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_1",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "003g2_N01": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_2",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "003g0_N02": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_0",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "003g1_N02": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_1",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "003g2_N02": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_2",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "003g0_N03": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_0",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "003g1_N03": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_1",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "003g2_N03": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_2",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "003g0_N04": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_0",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "003g1_N04": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_1",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "003g2_N04": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_2",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "003g0_N05": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_0",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "003g1_N05": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_1",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "003g2_N05": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_2",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "003g0_N06": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_0",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "003g1_N06": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_1",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "003g2_N06": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_2",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "003g0_N07": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_0",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "003g1_N07": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_1",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "003g2_N07": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_2",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "003g0_N08": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_0",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "003g1_N08": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_1",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "003g2_N08": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_2",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "003g0_N09": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_0",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "003g1_N09": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_1",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "003g2_N09": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_2",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg0_N01": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_0",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg1_N01": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_1",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg2_N01": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_2",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg3_N01": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_3",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg4_N01": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_4",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg0_N02": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_0",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg1_N02": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_1",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg2_N02": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_2",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg3_N02": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_3",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg4_N02": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_4",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg0_N03": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_0",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg1_N03": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_1",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg2_N03": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_2",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg3_N03": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_3",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg4_N03": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_4",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg0_N04": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_0",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg1_N04": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_1",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg2_N04": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_2",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg3_N04": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_3",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg4_N04": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_4",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg0_N05": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_0",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg1_N05": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_1",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg2_N05": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_2",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg3_N05": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_3",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg4_N05": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_4",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg0_N06": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_0",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg1_N06": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_1",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg2_N06": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_2",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg3_N06": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_3",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg4_N06": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_4",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg0_N07": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_0",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg1_N07": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_1",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg2_N07": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_2",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg3_N07": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_3",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg4_N07": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_4",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg0_N08": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_0",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg1_N08": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_1",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg2_N08": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_2",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg3_N08": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_3",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg4_N08": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_4",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg0_N09": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_0",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg1_N09": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_1",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg2_N09": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_2",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg3_N09": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_3",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "073-bg4_N09": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_4",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g0_N01": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_0",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g1_N01": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_1",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g2_N01": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_2",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g3_N01": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_3",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g4_N01": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_4",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g0_N02": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_0",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g1_N02": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_1",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g2_N02": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_2",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g3_N02": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_3",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g4_N02": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_4",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g0_N03": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_0",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g1_N03": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_1",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g2_N03": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_2",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g3_N03": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_3",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g4_N03": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_4",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g0_N04": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_0",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g1_N04": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_1",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g2_N04": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_2",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g3_N04": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_3",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g4_N04": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_4",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g0_N05": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_0",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g1_N05": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_1",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g2_N05": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_2",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g3_N05": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_3",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g4_N05": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_4",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g0_N06": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_0",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g1_N06": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_1",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g2_N06": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_2",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g3_N06": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_3",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g4_N06": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_4",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g0_N07": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_0",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g1_N07": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_1",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g2_N07": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_2",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g3_N07": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_3",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g4_N07": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_4",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g0_N08": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_0",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g1_N08": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_1",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g2_N08": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_2",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g3_N08": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_3",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g4_N08": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_4",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g0_N09": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_0",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g1_N09": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_1",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g2_N09": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_2",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g3_N09": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_3",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "026g4_N09": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_4",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g0_N01": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_0",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g1_N01": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_1",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g2_N01": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_2",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g3_N01": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_3",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g4_N01": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_4",
+   "system": "N01",
+   "object": "071_nine_hole_peg_test",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g0_N02": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_0",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g1_N02": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_1",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g2_N02": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_2",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g3_N02": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_3",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g4_N02": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_4",
+   "system": "N02",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g0_N03": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_0",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g1_N03": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_1",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g2_N03": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_2",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g3_N03": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_3",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g4_N03": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_4",
+   "system": "N03",
+   "object": "3D_Dollhouse_Swing",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g0_N04": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_0",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g1_N04": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_1",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g2_N04": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_2",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g3_N04": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_3",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g4_N04": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_4",
+   "system": "N04",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g0_N05": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_0",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g1_N05": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_1",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g2_N05": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_2",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g3_N05": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_3",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g4_N05": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_4",
+   "system": "N05",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g0_N06": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_0",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g1_N06": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_1",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g2_N06": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_2",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g3_N06": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_3",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g4_N06": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_4",
+   "system": "N06",
+   "object": "038_padlock",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g0_N07": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_0",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g1_N07": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_1",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g2_N07": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_2",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g3_N07": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_3",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g4_N07": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_4",
+   "system": "N07",
+   "object": "073-e_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g0_N08": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_0",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g1_N08": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_1",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g2_N08": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_2",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g3_N08": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_3",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g4_N08": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_4",
+   "system": "N08",
+   "object": "009_gelatin_box",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g0_N09": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_0",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g1_N09": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_1",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g2_N09": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_2",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g3_N09": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_3",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
+  },
+  "006g4_N09": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_4",
+   "system": "N09",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true,
+   "batch": "new9"
   }
  },
  "test": {
@@ -7710,5 +15549,21 @@
   ]
  },
  "grasps_sha": "950467f2c8223e55",
- "assets_sha": "42230bb533e1d6cc"
+ "assets_sha": "42230bb533e1d6cc",
+ "new9": {
+  "added": "2026-11-30 09:56 CET",
+  "systems": [
+   "N01",
+   "N02",
+   "N03",
+   "N04",
+   "N05",
+   "N06",
+   "N07",
+   "N08",
+   "N09"
+  ],
+  "cells": 603,
+  "assets_sha": "aca528cf898f6c6c"
+ }
 }

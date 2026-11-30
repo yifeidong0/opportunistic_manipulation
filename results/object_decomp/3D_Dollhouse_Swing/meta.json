@@ -1,0 +1,28 @@
+{
+ "version": "objdecomp_v1",
+ "asset": "3D_Dollhouse_Swing",
+ "source": "/home/kei/datasets/gso_models/3D_Dollhouse_Swing/textured.obj",
+ "source_sha": "550789bc1a2a9d9b",
+ "method": "coacd",
+ "params": {
+  "threshold": 0.04,
+  "max_convex_hull": 32,
+  "preprocess_mode": "auto",
+  "preprocess_resolution": 50,
+  "resolution": 2000,
+  "mcts_nodes": 20,
+  "mcts_iterations": 150,
+  "mcts_max_depth": 3,
+  "pca": false,
+  "merge": true,
+  "seed": 0
+ },
+ "n_parts": 21,
+ "parts_sha": "a1dc389764b67614",
+ "build_s": 54.5,
+ "hull_volume": 0.00044038365391965316,
+ "parts_volume": 0.000173604404513525,
+ "hull_fill": 0.3942117355363936,
+ "hull_gap_max_m": 0.037833624835672944,
+ "hull_gap_p95_m": 0.026591223223562586
+}

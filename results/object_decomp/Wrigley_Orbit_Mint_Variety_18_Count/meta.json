@@ -1,0 +1,28 @@
+{
+ "version": "objdecomp_v1",
+ "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+ "source": "/home/kei/datasets/gso_models/Wrigley_Orbit_Mint_Variety_18_Count/textured.obj",
+ "source_sha": "05ff2260a73622ba",
+ "method": "coacd",
+ "params": {
+  "threshold": 0.04,
+  "max_convex_hull": 32,
+  "preprocess_mode": "auto",
+  "preprocess_resolution": 50,
+  "resolution": 2000,
+  "mcts_nodes": 20,
+  "mcts_iterations": 150,
+  "mcts_max_depth": 3,
+  "pca": false,
+  "merge": true,
+  "seed": 0
+ },
+ "n_parts": 1,
+ "parts_sha": "be2d338cf957bf2b",
+ "build_s": 0.7,
+ "hull_volume": 0.0021123177229757837,
+ "parts_volume": 0.0022618381857032687,
+ "hull_fill": 1.0707850249520436,
+ "hull_gap_max_m": 0.0010881203947365739,
+ "hull_gap_p95_m": 0.0005476916957553523
+}

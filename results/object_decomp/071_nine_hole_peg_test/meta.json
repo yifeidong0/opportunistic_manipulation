@@ -1,0 +1,16 @@
+{
+ "version": "objdecomp_v1",
+ "asset": "071_nine_hole_peg_test",
+ "source": "/home/kei/.maniskill/data/assets/mani_skill2_ycb/models/071_nine_hole_peg_test/collision.ply",
+ "source_sha": "5130e6d12890220d",
+ "method": "ycb_collision_ply",
+ "params": {},
+ "n_parts": 6,
+ "parts_sha": "edea2dde2925e246",
+ "build_s": 0.1,
+ "hull_volume": 0.0007041266060944792,
+ "parts_volume": 0.0007230253490490546,
+ "hull_fill": 1.0268399784797217,
+ "hull_gap_max_m": 0.02145337942093217,
+ "hull_gap_p95_m": 0.010375912094281846
+}

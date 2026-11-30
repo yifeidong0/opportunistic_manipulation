@@ -1,0 +1,16 @@
+{
+ "version": "objdecomp_v1",
+ "asset": "009_gelatin_box",
+ "source": "/home/kei/.maniskill/data/assets/mani_skill2_ycb/models/009_gelatin_box/collision.ply",
+ "source_sha": "e2f79b12b0c2f06a",
+ "method": "ycb_collision_ply",
+ "params": {},
+ "n_parts": 1,
+ "parts_sha": "58723c299937afaa",
+ "build_s": 0.0,
+ "hull_volume": 0.00017920178054278018,
+ "parts_volume": 0.000196338553816807,
+ "hull_fill": 1.0956283649756249,
+ "hull_gap_max_m": 0.002141788771057983,
+ "hull_gap_p95_m": 0.0008935434914928552
+}

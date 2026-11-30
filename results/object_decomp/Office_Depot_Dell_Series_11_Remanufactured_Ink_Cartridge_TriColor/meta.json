@@ -1,0 +1,28 @@
+{
+ "version": "objdecomp_v1",
+ "asset": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+ "source": "/home/kei/datasets/gso_models/Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor/textured.obj",
+ "source_sha": "770cdcef8be05255",
+ "method": "coacd",
+ "params": {
+  "threshold": 0.04,
+  "max_convex_hull": 32,
+  "preprocess_mode": "auto",
+  "preprocess_resolution": 50,
+  "resolution": 2000,
+  "mcts_nodes": 20,
+  "mcts_iterations": 150,
+  "mcts_max_depth": 3,
+  "pca": false,
+  "merge": true,
+  "seed": 0
+ },
+ "n_parts": 5,
+ "parts_sha": "f5e3214dde746b6b",
+ "build_s": 9.5,
+ "hull_volume": 0.0005344742269656886,
+ "parts_volume": 0.0005124415393260831,
+ "hull_fill": 0.958776894136338,
+ "hull_gap_max_m": 0.017695320063928512,
+ "hull_gap_p95_m": 0.010063744254835229
+}
