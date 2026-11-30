@@ -273,3 +273,61 @@ Paired: v3 system vs v2 system 24 vs 9 trials (sign test p = 0.014); v3 ceiling 
 DiT trained on the L1200 snapshot (v1 + v2, 680k samples) with the v3 controller: 58 / 98; vs CMP_v3 6 vs 9 (p = 0.61). The comparison
 changes data and controller together (as requested); the v3 controller alone raised the L1200 model from 41 to 58 / 98, so the effect of v3
 data at equal size is not separated by this experiment.
+
+### Prediction error, v3 data vs v2 data (final 07:25 on 11-30; results/phase_6_1/evalood/summary.md)
+
+Outcome DiT on all 854 110 v3 samples (PRED_v3full) vs 854 113 v2 samples (PRED_v2full, per-cell closest match), reference W4_L1200_o_dit (v1 + v2, 1 200 per cell); 69 459 transitions never trained on (validation-split roots of the training cells; OOD set of 104 roots on the 52 test cells, v3 teacher). Settled pose of the representative prediction vs the recorded one.
+
+### in_domain_v1v2: 31685 transitions (4603 face changes, 507 object losses)
+
+| Model | Rot. err. median (deg) | Rot. median, face-change rows | COM err. median (cm) | Face AUROC | Face acc. | Loss AUROC |
+|---|---|---|---|---|---|---|
+| no motion | 22.75 | 89.91 | 5.18 | 0.5 | 0.8524 | 0.5 |
+| PRED_v2full | 16.25 | 41.79 | 2.42 | 0.8924 | 0.8866 | 0.9468 |
+| PRED_v3full | 17.08 | 44.52 | 2.54 | 0.888 | 0.8809 | 0.9349 |
+| W4_L1200_o_dit | 16.56 | 42.28 | 2.45 | 0.8902 | 0.8873 | 0.9379 |
+
+### in_domain_v3: 29473 transitions (3974 face changes, 288 object losses)
+
+| Model | Rot. err. median (deg) | Rot. median, face-change rows | COM err. median (cm) | Face AUROC | Face acc. | Loss AUROC |
+|---|---|---|---|---|---|---|
+| no motion | 22.6 | 89.26 | 4.65 | 0.5 | 0.8638 | 0.5 |
+| PRED_v2full | 17.08 | 59.12 | 2.53 | 0.8775 | 0.8895 | 0.9218 |
+| PRED_v3full | 17.11 | 52.55 | 2.51 | 0.886 | 0.8886 | 0.9219 |
+| W4_L1200_o_dit | 17.48 | 61.17 | 2.57 | 0.875 | 0.8905 | 0.9108 |
+
+### heldout_physics: 1058 transitions (218 face changes, 24 object losses)
+
+| Model | Rot. err. median (deg) | Rot. median, face-change rows | COM err. median (cm) | Face AUROC | Face acc. | Loss AUROC |
+|---|---|---|---|---|---|---|
+| no motion | 21.49 | 90.31 | 5.14 | 0.5 | 0.7892 | 0.5 |
+| PRED_v2full | 15.19 | 46.72 | 2.64 | 0.8387 | 0.8191 | 0.7747 |
+| PRED_v3full | 14.58 | 51.42 | 2.57 | 0.8362 | 0.825 | 0.8272 |
+| W4_L1200_o_dit | 15.42 | 47.89 | 2.6 | 0.8504 | 0.8201 | 0.8633 |
+
+### unseen_combination: 2155 transitions (227 face changes, 7 object losses)
+
+| Model | Rot. err. median (deg) | Rot. median, face-change rows | COM err. median (cm) | Face AUROC | Face acc. | Loss AUROC |
+|---|---|---|---|---|---|---|
+| no motion | 21.09 | 90.17 | 5.22 | 0.5 | 0.8943 | 0.5 |
+| PRED_v2full | 15.64 | 54.62 | 2.64 | 0.8912 | 0.9181 | 0.962 |
+| PRED_v3full | 15.7 | 57.52 | 2.55 | 0.9096 | 0.9097 | 0.9748 |
+| W4_L1200_o_dit | 15.5 | 67.05 | 2.66 | 0.8947 | 0.9176 | 0.946 |
+
+### ood_object: 2156 transitions (501 face changes, 11 object losses)
+
+| Model | Rot. err. median (deg) | Rot. median, face-change rows | COM err. median (cm) | Face AUROC | Face acc. | Loss AUROC |
+|---|---|---|---|---|---|---|
+| no motion | 24.3 | 90.93 | 5.56 | 0.5 | 0.7664 | 0.5 |
+| PRED_v2full | 18.94 | 90.36 | 3.28 | 0.6107 | 0.7767 | 0.924 |
+| PRED_v3full | 18.69 | 90.27 | 3.21 | 0.6908 | 0.7748 | 0.9157 |
+| W4_L1200_o_dit | 20.85 | 90.22 | 3.41 | 0.6125 | 0.7688 | 0.9301 |
+
+### ood_tool: 2932 transitions (627 face changes, 32 object losses)
+
+| Model | Rot. err. median (deg) | Rot. median, face-change rows | COM err. median (cm) | Face AUROC | Face acc. | Loss AUROC |
+|---|---|---|---|---|---|---|
+| no motion | 23.22 | 87.11 | 5.56 | 0.5 | 0.7838 | 0.5 |
+| PRED_v2full | 16.26 | 42.69 | 2.65 | 0.9184 | 0.8634 | 0.9386 |
+| PRED_v3full | 16.86 | 33.53 | 2.65 | 0.9111 | 0.8562 | 0.9448 |
+| W4_L1200_o_dit | 16.47 | 44.82 | 2.69 | 0.9165 | 0.8617 | 0.9342 |
