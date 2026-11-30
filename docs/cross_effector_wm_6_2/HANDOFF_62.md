@@ -1,6 +1,6 @@
 # Phase 6.2 handoff
 
-**Updated 2026-12-01 00:11 CET (laptop).** Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
+**Updated 2026-12-01 00:24 CET (laptop).** Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
 Decisions: DECISIONS_62.md (E1-E15). Smoke tests and runs: RUN_LOG_62.md.
 
 ## Current state
@@ -10,10 +10,14 @@ Decisions: DECISIONS_62.md (E1-E15). Smoke tests and runs: RUN_LOG_62.md.
   (scripts/v62/orch62.sh -> collect62.py): all 1 206 combinations, layers of 100 up to 500, root base 70000, 18 workers, 4 roots per job
   (results/phase_6_2/cov/control.json). Log results/logs/p62c_orch.log; state results/phase_6_2/cov/state.json; switch log
   results/logs/p62_switch.log.
-- **Latest watchdog (00:11)**: healthy. bdex-p62c_orch active, 18 coverage workers, 641 transitions in the first 9.5 min (23 of 1 206
-  combinations started; layer 100 in progress), no failed jobs, no oomd kills; one job stopped by the memory gate at 00:01 while Phase 6.1
-  jobs were still finishing (6 of them still running, the orchestrator issues no new ones). Throughput not yet at steady state (CPU shared
-  with the finishing Phase 6.1 jobs); first steady-state rate at the next check. Memory 10.4 GB, disk 79 GB free, GPU 75 C idle.
+- **Latest watchdog (00:24)**: healthy. 18 coverage workers, 2 423 transitions (73 of 1 206 combinations started, layer 100 in progress),
+  no failed jobs, no oomd kills, memory 7.0 GB, disk 79 GB free, GPU 73 C idle. All Phase 6.1 jobs finished at 00:16. Roots: DONE 287,
+  NO_GOAL 10, NO_GOAL_RULE 16, NO_ROOT 8 (goal rejections essentially stopped after the 00:07 fallback, 55 fallbacks since).
+  **Throughput below the plan's estimate**: about 10 k transitions per hour once the Phase 6.1 jobs had finished (00:15-00:20 bin; 7 k
+  per hour over the first 20 min), about 10 s per transition inside a root vs 4.4 s in smoke 6. Projection at 10 k per hour: layer 100 at
+  about T0 + 12 h, layer 300 at about T0 + 36 h, layer 500 at about T0 + 60 h, i.e. past the T0 + 56 h stop rule of EXECUTION_62 E3.1
+  (would stop at layer 400). Re-measure at the next check; options for the user: accept L400, or add workstation coverage workers
+  (root base 90000) after its training.
 - **Nothing else runs.** All other experiments wait for the user's go by number, and those needing models wait for the workstation's
   final training data (E0.1).
 - Frozen test set docs/cross_effector_wm_6_2/TEST62.json.
