@@ -1,6 +1,6 @@
 # Phase 6.2 handoff
 
-**Updated 2026-12-01 00:10 CET (laptop).** Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
+**Updated 2026-12-01 00:11 CET (laptop).** Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
 Decisions: DECISIONS_62.md (E1-E15). Smoke tests and runs: RUN_LOG_62.md.
 
 ## Current state
@@ -10,6 +10,10 @@ Decisions: DECISIONS_62.md (E1-E15). Smoke tests and runs: RUN_LOG_62.md.
   (scripts/v62/orch62.sh -> collect62.py): all 1 206 combinations, layers of 100 up to 500, root base 70000, 18 workers, 4 roots per job
   (results/phase_6_2/cov/control.json). Log results/logs/p62c_orch.log; state results/phase_6_2/cov/state.json; switch log
   results/logs/p62_switch.log.
+- **Latest watchdog (00:11)**: healthy. bdex-p62c_orch active, 18 coverage workers, 641 transitions in the first 9.5 min (23 of 1 206
+  combinations started; layer 100 in progress), no failed jobs, no oomd kills; one job stopped by the memory gate at 00:01 while Phase 6.1
+  jobs were still finishing (6 of them still running, the orchestrator issues no new ones). Throughput not yet at steady state (CPU shared
+  with the finishing Phase 6.1 jobs); first steady-state rate at the next check. Memory 10.4 GB, disk 79 GB free, GPU 75 C idle.
 - **Nothing else runs.** All other experiments wait for the user's go by number, and those needing models wait for the workstation's
   final training data (E0.1).
 - Frozen test set docs/cross_effector_wm_6_2/TEST62.json.
