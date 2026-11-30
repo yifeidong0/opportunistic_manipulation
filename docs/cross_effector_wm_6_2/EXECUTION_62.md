@@ -1,223 +1,154 @@
-# Phase 6.2 execution plan: evaluation of H1-H3 (bold rows of Tables I-IV)
+# Phase 6.2 execution plan: evaluation of H1-H3 (bold rows of paper Tables I-IV), numbered experiments, 80-hour schedule
 
-Written 2026-11-30 21:15 CET on the laptop (yif-GS66), branch phase6_1_collect (6.2 code lives in scripts/v62 and docs/cross_effector_wm_6_2,
-new files only, so the running Phase 6.1 collection is untouched). Source of the experiment definitions: the paper draft
-`_RSS_2027__held_object_manipulation (8).pdf` (Section V, Tables I-IV). Decisions: DECISIONS_62.md. State and resume: HANDOFF_62.md.
+Updated 2026-11-30 23:45 CET (laptop), following the paper draft `paper/rss.pdf` (11-30 23:32). Decisions: DECISIONS_62.md. State and
+resume: HANDOFF_62.md. Smoke tests: RUN_LOG_62.md.
 
-**Status: plan + code. Large collection, training and comparison runs start only on the user's go.** Small smoke tests are allowed and done
-(section 9). The Phase 6.1 collection of the nine new objects keeps running on both machines.
+**Rule: experiments are started only when the user names their number (E-id) and the machine.** The only experiment running is E3.1
+(coverage-driven play on the laptop, started 12-01 00:00 by the user's instruction). Everything that needs trained models waits for the
+workstation's final training data.
 
-## 0. Scope
+## 0. Scope and what each experiment must show
 
-Only the rows the user marked bold are run in Phase 6.2; every other row of Tables I-IV stays blank (`\tbd`).
+Bold rows of `paper/rss.pdf` (checked from the PDF fonts): Table I Oracle MPC, Diffusion Policy, Per-step PETS-style, Per-step Diffusion WM,
+OMO-WM; Table II Grounded in Contact, Per-step Diffusion WM, OMO-WM; Table III Coverage-driven play, Counterfactual play (ours); Table IV
+Given configuration, Tool selection only, Joint selection. All other rows stay blank.
 
-| # | Table | Row | What it is | Status |
-|---|---|---|---|---|
-| 1 | I (H1 planning) | Oracle MPC | same planner, simulator as dynamics (privileged upper reference) | code exists (wscheck61 --method sim) |
-| 2 | I | Diffusion Policy | model-free policy trained on teacher-executed skills | to implement (dp62.py) |
-| 3 | I | Per-step PETS-style | per-step probabilistic ensemble (MLP), rolled out over each skill | code exists on the workstation (l161, l1mlp) |
-| 4 | I | Per-step Diffusion WM | per-step DiT, same backbone and data as OMO-WM, rolled out over each skill | code exists (l161, l1dit) |
-| 5 | I | OMO-WM (ours) | outcome DiT + PointNet geometry | code exists (train61 o_dit) |
-| 6 | II (H1 prediction / decisions) | Grounded in Contact | flow-matching skill-effect model adapted to our setting | to implement (fm62.py) |
-| 7 | II | Per-step Diffusion WM | = row 4, prediction quality | evaluator partly exists (evalood61) |
-| 8 | II | OMO-WM (ours) | = row 5 | idem |
-| 9 | III (H2 data curation) | Coverage-driven play | collection that spreads visits over the state space | **code done + smoke-tested (cov62 / collect62)** |
-| 10 | III | Counterfactual play (ours) | our data, sub-sampled to the same simulation budget | **code done (budget62)** |
-| 11 | IV (H3 selection) | Given configuration | no selection | to implement (sel62.py) |
-| 12 | IV | Tool selection only | choose the tool | idem |
-| 13 | IV | Joint selection | choose tool, grasp and support | idem |
-
-Order of work (user): **Table III first** (the only part that needs new data), then the models for Tables I-II, then Table IV, then figures.
-
-## 1. Fixed ingredients (shared by all tables)
-
-- **Simulator, robot, controller, skills**: as in Phase 6.1 (ManiSkill3 / PhysX CPU, xArm7 + parallel gripper, rigid held tool, v3 candidate
-  generator `--contact3`, Ours 5.6 controller: kin-check, hinge selection cost, stop 12 deg / 2.4 cm, success 15 deg / 3 cm after a 3 s hold).
-- **Training data**: Phase 6.1 collection, 14 training tools x their 67 grasps x 19 training objects = 1 206 cells (T01-T10 + N01-N09); both
-  machines, disjoint root ranges (laptop 10000+, workstation 50000+), merged at the shard level (outcome models) or trained on the workstation's
-  own branch stores (per-step models).
-- **Test set TEST62** (frozen 21:10, docs/cross_effector_wm_6_2/TEST62.json, scripts/v62/test62.py): five splits as in the paper (in-domain over
-  all 19 training objects, unseen combination, OOD tool, OOD object, held-out physics), 96 candidate trials per split (32 per task) in a fixed
-  order; every method is scored on the **first 72 trials per split with a valid goal** (start, goal and physics are a pure function of cell,
-  task and root, so the scored trials are identical across methods). Roots 940000+.
-- **Planner defaults** (paper): N = 24 candidates, K = 8 samples. The implemented planner is the one-skill horizon (H = 1) with staged cost;
-  multi-skill chaining (H = 4) is not implemented yet -- all Phase 6.2 results use H = 1 and the paper must say so (section 8).
-- **Seeds**: 1 planning seed first for every row; 3 seeds (paper caption) only if time allows (section 7).
-
-## 2. Table III (H2: data curation) -- priority 1
-
-### 2.1 Question and claim
-At an equal **simulation budget**, does our simulator-guided counterfactual play (goal-directed teacher, every simulated candidate recorded,
-transition-emphasizing starts) train a better skill-level model than coverage-driven play, which spreads visits uniformly over the state
-space? Prediction (H2): ours has higher face-change AUROC, lower rotation error on face-change transitions, lower regret and higher planning
-success, with the largest gap at small budgets.
-
-### 2.2 Coverage-driven play (implemented: scripts/v62/cov62.py)
-Same simulator, scenes, fixtures, physics randomization, v3 candidate generator, controller and recording as ours; what differs:
-1. **Starts**: 8 start proposals per episode (ordinary, near-fixture, near-edge placements in turn) and the one whose discretized state is
-   least visited for this cell is used. State = support face (6) x yaw bin (8) x planar position bin (3 x 3) x support context (free / near
-   fixture / near edge). Ties at random; a start that cannot be used (e.g. unstable rest pose) adds 5 penalty visits to its bin.
-2. **Skills**: the full candidate pool is generated as for the teacher; one skill is chosen by coverage, not by task cost:
-   `score = need(dimension the skill family changes) / sqrt(1 + uses of its skill bin)`, sampled with p ~ score^2. need(d) = visits of the
-   current value of state dimension d / mean visits over d's values (> 1: over-visited, so changing d spreads the visits). Families map to
-   dimensions: pivots and flips -> face, yaw arcs -> yaw, pushes and pokes -> position, fixture seat / push-to-edge -> context. Skill bin =
-   family x push-direction octant and elevation (object frame) x tool contact kind (tip / side / surface point). Candidates are checked for
-   kinematic feasibility in sampled order over the whole pool (the teacher checks its whole pool too); the first feasible one is executed.
-3. **Safety guard** (geometric, no simulation): pushes and pokes whose nominal end (COM + travel along the push direction) leaves the workspace
-   or reaches the table edge get weight 0.05. Without it, 2 of the first 2 smoke episodes ended with the object pushed off the table.
-4. **Recording**: only the executed skill (no counterfactual branches); the execution reuses the skill's simulation (no second simulation).
-   Goal-free: 10 skills per episode (or until the object is lost); the task's goal is drawn only to keep the same goal rules as ours.
-5. **Counts** are per cell, persisted per finished root (results/phase_6_2/cov/counts/<cell>/r<root>.json), so the collection is
-   resumable and the coverage state survives power loss.
-
-### 2.3 Equal simulation budget (implemented: scripts/v62/budget62.py)
-Budget = simulated control steps (ticks + settle ticks) of every distinct skill rollout that produced a recorded transition. Ours: every
-simulated candidate (all recorded). Coverage: the executed skill. The teacher's second simulation of its executed skill is an implementation
-artifact and is charged to neither scheme. For each cell, the coverage subset is the first L transitions (L = 100, 200, 300, 500) and ours is
-the longest prefix of our **v3** transitions (train61 sample order) with at most the same simulated steps -> `results/phase_6_2/subsets/
-{cov,ours}_L<L>.json` (train61 --subset format).
-Measured: coverage play 40.3 simulated steps per transition (smoke, 18 transitions); ours (v3) 42.6 / 50.8 / 37.2 steps per transition on
-three cells (026g0_N02 / 043g0_T01 / 005g1_N01). At equal budget, ours therefore has roughly 0.8-1.1 times as many transitions as coverage
-play; the difference comes from the outcome mix (ours contains more pivots and flips, which run longer). Matching tested on the smoke cell:
-coverage 18 transitions / 725 steps vs ours 15 transitions / 714 steps. Approximation: the subset lists roots plus a count; shards drop
-candidates whose simulation failed, so the first n shard samples can extend a few samples past the budget in the last root (bounded by the
-number of dropped candidates, which the budget already charged).
-
-### 2.4 Scale (decision needed from the user before launch)
-Measured cost of coverage play: 4.4 s per transition for a single job of 4 roots including start-up, while the 18 Phase 6.1 workers
-ran (smoke 6: 29 transitions in 129 s); thin-box cells cost more because more starts are unusable (smoke 4: 18 transitions in 94 s; the
-2-worker orchestrator smoke: 46 transitions in 160 s). Estimate 4.5-7 CPU-s per transition. Options:
-
-| Option | Cells | Per cell | Transitions | CPU-h | Wall-clock with about 32 workers (laptop 18 + half workstation 14) |
-|---|---|---|---|---|---|
-| A | 1 206 (all tools x grasps x objects) | 500 | 603 k | 750-1 170 | 23-37 h |
-| **B (recommended)** | 266 (14 tools x 19 objects, first grasp g0 of each tool) | 500 | 133 k | 165-260 | 5-8 h |
-| C | 1 206 | 100 | 121 k | 150-235 | 5-7 h |
-
-B keeps every tool and every object (the user's requirement) and reaches the 500-per-cell budget; A does not fit the four days next to the
-other tables. Our budget-matched subset uses the same 266 cells. Laptop root base 70000, workstation 90000 (disjoint).
-
-### 2.5 Training and evaluation
-- Shards for BOTH data sets with `shard62.py --min-ok 1` (rank55 drops decisions with < 3 successful candidates; coverage has 1 per decision,
-  so both sets use the same setting), written to results/phase_6_2/{cov,ours}/shards (Phase 6.1 shards untouched).
-- Models: `train62.py` = train61 o_dit, identical architecture and schedule, at L = 500 for both schemes first (2 models), then L = 100, 200,
-  300 for the budget curve (6 models). Workstation GPU, about 15-30 min each.
-- Metrics (Table III columns): face-change AUROC and rotation error on face-change transitions on two held-out sets reported separately
-  and averaged (validation roots of both schemes on the 266 cells); selection regret on frozen candidate sets (teacher decisions, rank62);
-  planning success on TEST62 in-domain (72) and OOD (72, pooled over the four OOD splits) for the L = 500 pair.
-- Figures (scripts/v62/cov2d62.py, tested): planar COM coverage maps, support-face x yaw occupancy, outcome-class composition, 2D PCA of
-  settled states, occupied state bins and normalized entropy per scheme; plus budget curves (AUROC, rotation error, success vs simulated steps).
-
-### 2.6 Commands (on the user's go)
-```bash
-# cells of option B (first grasp of each tool x 19 objects)
-python3 -c "import json;C=json.load(open('docs/cross_effector_wm_6_1/CELLS_61.json'))['cells'];print(json.dumps(sorted(k for k,v in C.items() if v['grasp'].endswith(':g61_0'))))" > docs/cross_effector_wm_6_2/CELLS_COV_B.json
-mkdir -p results/phase_6_2/cov && echo '{"workers": 18, "roots_per_job": 4, "sources": {"teacher": 1.0}}' > results/phase_6_2/cov/control.json
-bash scripts/guard/launch.sh p62c_orch 2G --env opman -- env P62_CELLS=docs/cross_effector_wm_6_2/CELLS_COV_B.json P62_MAX_LAYER=500 P62_ROOT_BASE=70000 python scripts/v62/collect62.py
-# workstation: same with P62_ROOT_BASE=90000 and its own worker count; merge: rsync -a --ignore-existing <ws>:.../results/phase_6_2/cov/data/ results/phase_6_2/cov/data/
-python scripts/v62/budget62.py match --cov results/phase_6_2/cov/data --ours results/phase_6_1/data --version v3 --layer 500 --tag L500
-PYTHONPATH=src ... python scripts/v62/shard62.py --root results/phase_6_2/cov
-PYTHONPATH=src ... python scripts/v62/shard62.py --root results/phase_6_1 --out results/phase_6_2/ours/shards --cells <cells of the subset>
-OPLAY_DEVICE=cuda PYTHONPATH=src python scripts/v62/train62.py --shards results/phase_6_2/cov/shards --tag C62_L500 --subset results/phase_6_2/subsets/cov_L500.json
-OPLAY_DEVICE=cuda PYTHONPATH=src python scripts/v62/train62.py --shards results/phase_6_2/ours/shards --tag O62_L500 --subset results/phase_6_2/subsets/ours_L500.json
-python scripts/v62/cov2d62.py --set "Counterfactual play (ours)=results/phase_6_2/ours/shards:results/phase_6_2/subsets/ours_L500.json" \
-  --set "Coverage-driven play=results/phase_6_2/cov/shards:results/phase_6_2/subsets/cov_L500.json" --out results/phase_6_2/figs
-```
-Our v3 data on the 266 cells: the laptop has about 450 v3 transitions per old cell and up to 2 000 per new cell; the workstation about
-1 800 per old cell. The ours-subset is built where enough v3 data exist (workstation for old cells) -- budget62 reports cells where ours has
-less data than the budget allows (`short_cells`).
-
-## 3. Final training set and models for Tables I-II -- priority 2
-
-- **Data**: merged shards of both machines (outcome models) after the new-object collection ends; curated composition as planned by the
-  user (raise face changes, pivots / transitions and refinements, lower ordinary pushes; target rare / mid / common = 1/3 / 1/3 / 1/3 by the
-  measured outcome classes) at about 1 M samples -> `curate62.py` (to write; same subset format). The natural-composition set of equal size
-  is kept for reference.
-- **Models** (workstation GPU, half capacity): OMO-WM (train61 o_dit, 80 k steps, best validation checkpoint, about 1 h); per-step DiT and
-  per-step MLP ensemble (l161, on the workstation's branch stores, about 2-3 h each); GiC-style flow-matching model (fm62.py, about 1 h);
-  Diffusion Policy (dp62.py, about 1 h). Geometry tables must be rebuilt on any machine that trains (27 objects):
-  `OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src python scripts/v61/geom61.py`.
-- **Grounded in Contact (row 6), our re-implementation**: conditional flow matching (rectified flow, 10 Euler steps, K samples) on the same
-  9-D settled outcome and the same inputs as OMO-WM, so the row isolates the generative objective; the paper must call it "GiC-style
-  flow-matching skill-effect model (our re-implementation)". Architecture details of Kim et al. are to be aligned by the user (not verified).
-- **Diffusion Policy (row 2)**: conditional diffusion over the parameters of the teacher-executed skill (branch entries flagged
-  `selected`), conditioned on state, goal and geometry; at test time it ranks the candidate pool by the policy's denoising loss and executes
-  the best, so the controller and the candidate generator are identical to the other rows ("candidate-projected Diffusion Policy").
-
-## 4. Table I (H1 planning) -- priority 3
-
-- Rows 1, 2, 3, 4, 5 on TEST62 (5 splits x 72 scored trials), H = 1, N as implemented, K = 8, 24-decision budget, `wscheck61 --contact3
-  --trials docs/cross_effector_wm_6_2/TEST62.json` (methods: `sim` for the oracle, `wm` with the model directory for the learned models;
-  per-step models through pred61's dispatch). Scoring: first 72 valid per split (score62.py, to write; generalizes score4_61).
-- Cost per seed: learned models about 5 CPU-min per trial, oracle about 8 -> about 30 CPU-h per learned row and about 55 for the oracle;
-  all five rows about 180 CPU-h, i.e. about 6 h on 30 cores per seed. Per-step rollouts are slower on CPU -> run them on the workstation.
-
-## 5. Table II (H1 prediction and decision quality) -- with priority 3
-
-- Rows 6, 7, 8. Held-out transitions: the OOD teacher set (oodset61, v3 teacher on the 52 test cells, 4 roots each, all candidates recorded;
-  about 3 CPU-h) plus in-domain validation roots.
-- Columns: Pos (cm) and Rot (deg) = settled COM / rotation error of the representative prediction (evalood61); **Contact (%)** = accuracy of
-  the predicted support-contact transition (face change yes / no) -- the definition must be stated in the paper; **Rank (rho)** = Spearman
-  correlation between predicted and simulated candidate costs per decision; **Regret** = simulated cost of the model's choice minus the
-  best simulated cost in the same frozen candidate set (rank62.py, to write: candidates of one teacher decision = one frozen set, simulated
-  outcomes from the records, predicted costs with the planner's hinge cost over K samples).
-
-## 6. Table IV (H3 tool selection) -- priority 4
-
-- **Procedure** (paper Sec. IV-C, H = 1 for now): a configuration c = (tool, grasp, support placement) is scored without execution by the
-  planner's predicted cost from the task's start state, J*(c) = min over the candidate skills of the expected cost (K samples); the selected
-  configuration is then fixed during execution.
-- **Settings (rows)**: given configuration = a random (tool, grasp, support) per task (seeded), no selection; tool selection only = choose
-  the tool, with each tool's default grasp g0 and the task's given support, so that only the tool factor changes; joint selection = choose
-  tool and grasp, and the support per task.
-- **Columns**: per-category = one tool and grasp per object category chosen by the mean J* over that category's selection tasks;
-  cross-category = one tool and grasp for all categories. Support still chosen per task. Categories = asset family (DECISIONS_62 E11): box
-  (8 training objects) and non-box (10 irregular + 1 elongated). The given-configuration row involves no selection, so it is the same
-  number in both columns (one random draw per evaluation task).
-- **Selection score** (paper Sec. IV-C): J*(c) = min over skill sequences of the Eq. (4) objective from the start state with configuration
-  c; with H = 1 this is the best single candidate's expected cost including the staging term and the loss penalty. Selection tasks
-  (starts and goals) are disjoint from the evaluation tasks.
-- **Sizes**: 12 selection tasks per category x 28 tool-grasps (2 grasps per tool) x 3 support options (none, low rail, step) about 2 k
-  scoring runs x about 40 s = about 22 CPU-h; evaluation 24 held-out tasks per category and setting -> 3 x 2 x 2 x 24 = 288 closed-loop trials
-  about 24 CPU-h. sel62.py (to write) wraps mpc61 with --arm wm --max-decisions 1 and reads the predicted costs from the decision record.
-- **Qualitative**: the selected tool and grasp per category with the ranked predicted costs (gallery figure), and executions of the selected
-  configurations (mpcvid61).
-
-## 7. Compute plan (estimate; starts on the user's go)
-
-| Block | Where | Size | Estimate |
+| Hypothesis (paper) | Evidence that supports it | Evidence that would refute it | Experiments |
 |---|---|---|---|
-| Table III collection (option B) | laptop 18 + workstation about 14 workers | 133 k transitions | 5-8 h |
-| Table III shards + 8 models + figures | workstation GPU | | 3-4 h |
-| Table III evaluation (offline + 2 x 144 trials) | CPU | | about 3 h |
-| Final curated set + 5 models (rows 2-6, 8) | workstation GPU | | about 8 h |
-| OOD transition set (Table II) | CPU | 208 teacher roots | about 3 h |
-| Table I (5 rows x 360 trials, 1 seed) | CPU, per-step rows on the workstation | | about 6-8 h |
-| Table II evaluation | GPU / CPU | | about 1 h |
-| Table IV scoring + 288 trials | CPU | | about 1 day of CPU, about 4-6 h wall |
-| Figures, videos, artifact page | | | about 0.5 day |
+| **H1** shared contact dynamics: one geometry-conditioned skill-effect model predicts well enough to plan with unseen objects and tools | OMO-WM success close to the oracle and clearly above the model-free policy on all five splits, with a modest in-domain to OOD drop; lower OOD pose / contact error and higher rank correlation than the alternatives | OOD success near the model-free policy, or OOD prediction no better than the per-step / flow-matching models | E1.x, E2.x |
+| **H2a** temporal abstraction: skill-outcome prediction plans better than per-step dynamics | OMO-WM > per-step DiT and > PETS-style ensemble at matched data, backbone, candidates, objective and search budget (Table I), and better regret (Table II) | per-step models equal or better (Phase 6.1 v1 + v2 data: 58 vs 48 / 47 of 98, p 0.027-0.053, so not yet settled) | E1.6-E1.8, E2.3 |
+| **H2b** contact-transition data: counterfactual play beats coverage-driven play at equal simulation budget, most at small budgets | higher face-change AUROC, lower face-change rotation error and regret, higher planning success, at every budget | coverage play equal or better at matched simulation steps | E3.x |
+| **H3** joint selection of tool, grasp and support beats fixed or tool-only choices and finds tools that work across tasks | joint > tool only > given configuration, per-category >= cross-category > given | no gain over a random configuration | E4.x |
 
-Collection of the new objects keeps priority on CPU until it ends (workstation estimate about 11:00 on 12-01); Table III collection uses the
-CPU after that, or a share of it earlier if the user decides.
+## 1. Frozen protocol and hyperparameters (identical for every method in a table)
 
-## 8. Notes for the paper (to keep the text consistent with what is run)
-- State H = 1 (one-skill lookahead with staged cost) for all Phase 6.2 results; Eq. (4) with H > 1 is future work unless implemented.
-- Table III: define the simulation budget (simulated control steps); say that coverage play records only executed skills and uses a geometric
-  safety guard; report both held-out sets.
-- Table II "Contact (%)" = support-contact transition (face change) accuracy; "Grounded in Contact" row = our flow-matching re-implementation.
-- Table I caption says 3 seeds; report 1 seed unless more are run.
-- Table IV: one-skill scoring approximation; categories = SPLIT_V3 kinds.
+| Item | Paper (rss.pdf) | Used in Phase 6.2 | Note |
+|---|---|---|---|
+| Planning horizon H | default 4 (Eq. 4) | **1** | the implemented planner is one-skill receding horizon with staged cost (C_prep) and loss term; multi-skill chaining is not implemented. Paper must state H = 1 for these results (D-P1). Oracle with H = 4 would cost about N^H simulations per decision. |
+| Candidate pool N | 24 | **24 feasible candidates** (`--pool-mult 2`, uniform seeded subsample to 24 if more) | measured today: v1 controller median 16 feasible of 30 proposed, so a cap alone is not enough; flag `--pool-n 24` to write (E0.3) |
+| Rollouts per candidate K | 8 | **8** (DDIM, 10 steps) | OMO-WM, per-step DiT, flow-matching; PETS-style: one rollout per member (trajectory sampling) |
+| Cost | Eq. (4): C_goal + C_prep + lambda_loss p_loss | hinge cost with staged terms, lambda_loss = 180 (COST54) | as in all Phase 6.1 results |
+| Decision budget | "planning budget" | 48 skills per trial | TEST4_61 protocol (Phase 6.1 v3 results 58 / 98) |
+| Success | 15 deg / 3 cm / both, 3 s hold | same | also report object loss and face-change success |
+| Test set | 5 splits, 72 trials per split | TEST62.json (frozen 11-30 21:10): first 72 trials per split with a valid goal | 0/1 fixture and no-thin-box-upright rules apply |
+| Seeds | 3 (Table I caption) | seed s = model training seed s **and** planning seed s (pool subsample + DDIM noise), same trials | seed 0 for all rows first, then seeds 1, 2 by priority (section 4) |
+| Training | train61 defaults | outcome DiT 80 000 steps, best-validation checkpoint, PointNet geometry, face-change re-weighting as in the paper | verify the re-weighting flag in train61 (E0.3) |
+| Data | ~1.2 M, 603 combinations (setup text) | final merged set of both machines, 1 206 combinations (14 tools x their grasps x 19 objects) | setup text in the paper is outdated (D-P3) |
 
-## 9. Code status (all new files; nothing in scripts/v61 or scripts/v57 is modified)
+## 2. Experiments (IDs)
 
+Columns: machine (L = laptop, 18 CPU workers; W = workstation, the usable half: about 29 CPU workers and the RTX 4090), depends on, size,
+estimated cost, output. Costs are estimates from Phase 6.1 measurements; E0.4 replaces them by measured times before E1 / E3.5 / E4 start.
+
+### E0. Preparation (no paper numbers)
+| ID | What | Machine | Depends on | Cost | Status |
+|---|---|---|---|---|---|
+| E0.1 | Freeze the final training data: stop W collection, merge the laptop's `rec` (v3 + earlier, see WORKSTATION_61 merge caveats: shared manifest/variants files, job-dir check via both ledgers, version filter), rebuild shards and geometry tables (geom61, all training + test objects) | W | user's end of W collection | 1-2 h | commands exist (rsync, shard61, geom61) |
+| E0.2 | Frozen evaluation sets: TEST62 (done), held-out validation roots (sha split of train61), SEL62 (Table IV, E4.1) | L or W | - | minutes | TEST62 done; SEL62 to write |
+| E0.3 | Code: `--pool-n 24` and `--plan-seed s` in the controller, score62 (TEST62 scorer), rank62 (Table II metrics), dp62 (Diffusion Policy), fm62 (GiC-style flow matching), sel62 (Table IV), face-change re-weighting check | - | - | about 1 day of coding | to write; smoke-tested before use |
+| E0.4 | Timing pilot: 4 TEST62 trials per Table I method (oracle, OMO-WM, per-step DiT, PETS-style, DP) with the final protocol; not scored | W | E0.3, E1.1-E1.4 seed 0 | about 1 h | - |
+
+### E1. Table I -- H1 planning (task success on 5 splits x 72 trials)
+| ID | Row | What | Machine | Depends on | Size per seed | Est. cost per seed |
+|---|---|---|---|---|---|---|
+| E1.1 | OMO-WM (ours) | train outcome DiT + PointNet (train61 o_dit), seeds 0 / 1 / 2 | W GPU | E0.1 | 3 models | 0.5-1 h GPU each (W61_L500 took 16.5 min) |
+| E1.2 | Per-step Diffusion WM | train per-step DiT (l161 dit, same backbone, geometry, data), seeds 0-2 | W GPU | E0.1 | 3 models | 2-3 h GPU each |
+| E1.3 | Per-step PETS-style | train per-step probabilistic MLP ensemble (l161 mlp), seeds 0-2 | W GPU | E0.1 | 3 models | 1-2 h GPU each |
+| E1.4 | Diffusion Policy | train dp62: conditional diffusion over the teacher-executed skill parameters (state, goal, geometry as condition) | W GPU | E0.1, E0.3 | 3 models | 0.5-1 h GPU each |
+| E1.5 | Oracle MPC | simulator in place of the model, same pool (N = 24), objective, H = 1; privileged upper reference | W or L CPU | E0.3 only (no training) | 360 trials | about 60 CPU-h |
+| E1.6 | OMO-WM (ours) | MPC with E1.1 model | W / L CPU | E1.1, E0.3 | 360 trials | about 30 CPU-h |
+| E1.7 | Per-step Diffusion WM | MPC, each candidate rolled out per step over the skill | W CPU (+GPU if available) | E1.2 | 360 trials | 60-90 CPU-h (pilot E0.4) |
+| E1.8 | Per-step PETS-style | MPC with trajectory sampling over ensemble members | W CPU | E1.3 | 360 trials | 40-60 CPU-h (pilot) |
+| E1.9 | Diffusion Policy | model-free: K = 8 skill samples, each snapped to the nearest feasible pool candidate of its family; most frequent candidate executed; no cost or world model | W / L CPU | E1.4 | 360 trials | about 20 CPU-h |
+
+Paired analysis: success per split with denominators, sign tests on the same trials (OMO-WM vs each baseline), object losses, face-change
+success, decisions per trial.
+
+### E2. Table II -- H1 OOD prediction and decision quality
+| ID | Row / item | What | Machine | Depends on | Cost |
+|---|---|---|---|---|---|
+| E2.1 | frozen OOD candidate sets | oodset61: v3 teacher on the test cells (unseen combination, OOD tool, OOD object, held-out physics), every candidate simulated and recorded; one decision = one frozen candidate set with simulated outcomes | W CPU (or L) | - (can run now) | about 6 CPU-h |
+| E2.2 | Grounded in Contact | train fm62: conditional flow matching (rectified flow, 10 Euler steps, K = 8) on the same inputs, targets (9-D outcome + loss) and data as OMO-WM; labelled "GiC-style re-implementation" | W GPU | E0.1, E0.3 | 0.5-1 h GPU per seed |
+| E2.3 | all three rows | Pos (cm) and Rot (deg) of the predicted settled pose; Contact (%) = accuracy of the predicted support-face change; Rank = Spearman rho between predicted and simulated candidate cost per set; Regret = J_sim(chosen) - min J_sim over the set. Per-step DiT rolled out per skill | W GPU | E2.1, E1.1, E1.2, E2.2 | about 1-2 h per seed |
+
+### E3. Table III -- H2 data curation at equal simulation budget
+| ID | What | Machine | Depends on | Size / cost |
+|---|---|---|---|---|
+| **E3.1** | **coverage-driven play (cov62 via collect62/orch62)**: all 1 206 combinations, layers of 100 up to 500 per combination, root base 70000, 18 workers, 4 roots per job. **Running since 12-01 00:00.** | L | - | 603 k transitions; at 13-15 k per hour about 40-46 h (layer 100 after about 9 h). Stop rule: if at T0 + 36 h the projected end of layer 500 is later than T0 + 56 h, stop at the last complete layer at T0 + 56 h |
+| E3.2 | equal-simulation-budget subsets at L = 100, 200, 300, 500 (budget62 match; ours = v3 counterfactual data of the merged set) | W | E3.1 layer done, E0.1 | minutes |
+| E3.3 | train OMO-WM on each subset (same architecture, schedule, steps scaled by nothing: 80 000 steps, best validation), coverage vs ours | W GPU | E3.2 | 8 models per seed, 0.3-0.5 h each |
+| E3.4 | offline metrics: face-change AUROC, rotation error on face-change transitions, regret; evaluated on two frozen held-out sets reported separately -- teacher candidate sets (E2.1 + in-domain validation roots) and held-out coverage episodes (roots 79000+, not used for training) | W GPU | E3.3, E2.1 | about 1 h |
+| E3.5 | planning success: TEST62 in-domain (72) and unseen-combination (72) for the L500 pair (L100 pair if time) | W / L CPU | E3.3 | 288 trials per budget, about 25 CPU-h |
+| E3.6 | coverage figures (cov2d62: planar maps, face x yaw occupancy, outcome classes, PCA, occupied state bins and entropy) and budget curves | L | E3.2 | minutes |
+
+### E4. Table IV -- H3 configuration selection (OMO-WM, H = 1)
+| ID | What | Machine | Depends on | Size / cost |
+|---|---|---|---|---|
+| E4.1 | frozen SEL62: categories by asset family (box: 8 training objects; non-box: 11); per category 12 selection tasks (start, goal) and 36 evaluation tasks, disjoint roots; candidate configurations = 14 training + 8 unseen tools x 2 grasps x supports {none, 2 fixture placements} | L | - | minutes (script sel62, E0.3) |
+| E4.2 | scoring: J*(c) = predicted cost of the best candidate skill from the start state for every configuration on every selection task (one planner decision, no execution) | W CPU | E1.1, E4.1 | 24 tasks x 132 configs x about 40 s = about 35 CPU-h |
+| E4.3 | selection: per-category and cross-category (tool, grasp) by the mean start-normalized J*; tool only = tool with default grasp g0 and the task's given support; joint = tool and grasp, support chosen per evaluation task (3 options scored) | W | E4.2 | about 3 CPU-h |
+| E4.4 | execution on the 72 evaluation tasks: given configuration (random, seeded; same number in both columns), tool only x 2 columns, joint x 2 columns | W / L CPU | E4.3 | 360 trials, about 30 CPU-h per seed |
+| E4.5 | qualitative: selected tool / grasp per category with ranked predicted costs; executions of selected configurations (mpcvid61) | L | E4.4 | - |
+
+### E5. Figures, videos, artifact
+E5.1 tables with denominators and paired tests; E5.2 budget curves and coverage maps (E3.6); E5.3 selected-tool gallery (E4.5); E5.4 videos
+(same-trial comparisons ours vs baselines, success-first mosaics per the repository standard); E5.5 artifact page from the verified records.
+
+## 3. Schedule (T0 = 12-01 00:00; 80 h = until 12-04 08:00)
+
+| Window | Laptop (18 workers) | Workstation, half (about 29 workers + RTX 4090) |
+|---|---|---|
+| T0 - T0+~12 h | E3.1 coverage | ends paper-data collection (user); E2.1 OOD candidate sets can run on spare CPU; code E0.3 written and smoke-tested |
+| ~T0+12 - 24 h | E3.1 | E0.1 freeze + shards; GPU: E1.1 s0 -> E1.4 s0 -> E2.2 s0 -> E1.3 s0 -> E1.2 s0; CPU: E1.5 oracle s0 (no model needed) |
+| T0+24 - 48 h | E3.1 (layer 300-500) | E0.4 pilot; CPU: E1.6 s0, E1.9 s0, E1.8 s0, E1.7 s0; E2.3 s0; E4.2-E4.4 s0; GPU: seeds 1-2 of E1.1, E1.2, E1.3, E1.4, E2.2 |
+| T0+40 - 60 h | E3.1 ends -> E1.x seeds 1-2 trials (laptop CPU) | E3.2-E3.4 (as layers finish), E3.5; Table I seeds 1-2 |
+| T0+60 - 80 h | E3.5 / E4.4 seed 1-2, E5 figures and videos | remaining seeds; buffer for re-runs |
+
+CPU budget (estimate): Table I about 250 CPU-h per seed (x3 = 750), Table III planning 25-50, Table IV about 70 per seed, OOD set 6;
+available about 1 900 CPU-h on W (29 workers x 65 h) + about 630 on L after coverage -> 3 seeds for Table I fit if the per-step rollouts
+cost what is estimated. GPU: about 25 h of training in total.
+
+## 4. Priority if time runs short
+1. Seed 0 of every bold row (E1.5-E1.9, E2.3, E3.5 at L500, E4.4).
+2. Table III budget curve (L100, L300) offline; Table II GiC row.
+3. Seeds 1-2: OMO-WM and oracle first, then per-step DiT, PETS-style, DP; then Table III / IV seeds.
+
+## 5. Paper text to align (D-P items)
+- D-P1: results use H = 1 (Sec. V "Other Experiments" says H = 4 default) -- or implement chaining first (not in the 80 h plan).
+- D-P2: Table III "budgets from 1,000 to 2,000 transitions per combination" -> 100 to 500 per combination, measured as equal simulation steps.
+- D-P3: setup "14 tools ... and the 10 objects form 603 training combinations ... about 1.2 M" -> 19 objects, 1 206 combinations, final count.
+- D-P4: Table II "Contact (%)" = support-face-change accuracy; "Grounded in Contact" = our flow-matching re-implementation.
+- D-P5: H3 sentence "than selecting these factors independently" vs rows given / tool only / joint: say "than fixed configurations or tool-only selection", or add an independent-selection row.
+
+## 6. Coverage-driven play (E3.1) -- design (implemented: scripts/v62/cov62.py)
+Same simulator, scenes, fixtures, physics randomization, v3 candidate generator, controller and recording as ours; what differs:
+1. **Starts**: 8 start proposals per episode (ordinary, near-fixture, near-edge placements in turn); the least-visited discretized state for
+   this cell is used. State = support face (6) x yaw bin (8) x planar position bin (3 x 3) x support context (free / near fixture / near
+   edge). Ties at random; a start that cannot be used (e.g. unstable rest pose) adds 5 penalty visits to its bin.
+2. **Skills**: the full candidate pool is generated as for the teacher; one skill is chosen by coverage, not task cost:
+   `score = need(dimension the skill family changes) / sqrt(1 + uses of its skill bin)`, sampled with p ~ score^2. need(d) = visits of the
+   current value of state dimension d / mean visits over d's values. Families -> dimensions: pivots and flips -> face, yaw arcs -> yaw,
+   pushes and pokes -> position, fixture seat / push-to-edge -> context. Skill bin = family x push-direction octant and elevation x tool
+   contact kind. Feasibility checked in sampled order over the whole pool; the first feasible one is executed.
+3. **Safety guard** (geometric): pushes and pokes whose nominal end leaves the workspace or reaches the table edge get weight 0.05.
+4. **Stuck rule**: after 2 consecutive decisions without a feasible skill, the rest of the root skips the checks; visits count only when a
+   skill is executed.
+5. **Recording**: only the executed skill; the execution reuses its simulation. Goal-free: up to 10 skills per episode or until the object is
+   lost. Counts per cell persisted per root (results/phase_6_2/cov/counts), so the collection resumes after power loss.
+
+**Equal simulation budget** (budget62.py): budget = simulated control steps (ticks + settle ticks) of every recorded skill rollout. Coverage
+subset = first L transitions per combination; ours = the longest prefix of our v3 transitions with at most the same steps. Measured: coverage
+40.3 steps per transition; ours 37-51 (three combinations), so ours gets about 0.8-1.1 times as many transitions. Approximation: shards drop
+candidates whose simulation failed, so the subset can exceed the budget by those few samples in the last root.
+
+**Resume / control** (laptop): `P62_ROOT_BASE=70000 P62_MAX_LAYER=500 bash scripts/v62/orch62.sh start` (state rebuilt from disk);
+pause: `touch results/phase_6_2/cov/.pause`; workers: results/phase_6_2/cov/control.json. Workstation share (only if the user decides):
+same command with `P62_ROOT_BASE=90000` on its own disk, merged afterwards like the Phase 6.1 data.
+
+## 7. Code status
 | File | Purpose | State |
 |---|---|---|
-| scripts/v62/cov62.py | coverage-driven play job (hooks around mpc61) | written, 6 smoke tests (RUN_LOG_62.md); last: 29 transitions, no losses, 0 double simulations |
-| scripts/v62/q62.sh | worker script | tested |
-| scripts/v62/collect62.py | orchestrator (copy of collect61, own data root / units) | tested end-to-end (2 cells, 2 workers, 46 transitions), then data removed |
-| scripts/v62/budget62.py | budget accounting, equal-budget subsets | stats and match tested (smoke cell vs our v3 data) |
-| scripts/v62/shard62.py | shards for any root, --min-ok | tested (smoke data) |
-| scripts/v62/train62.py | train61 on any shards | written (thin wrapper; first run at launch) |
-| scripts/v62/cov2d62.py | coverage figures and statistics | tested |
-| scripts/v62/test62.py | frozen TEST62 | done (TEST62.json) |
-| score62.py, rank62.py, curate62.py, fm62.py, dp62.py, sel62.py | scoring, Table II metrics, curated set, GiC-style model, Diffusion Policy, Table IV | to write, in this order |
+| scripts/v62/cov62.py, q62.sh, collect62.py, orch62.sh, switch62.sh | coverage-driven play (E3.1) | written, 6 smoke tests, running since 00:00 |
+| scripts/v62/budget62.py, shard62.py, train62.py, cov2d62.py | E3.2-E3.4, E3.6 | written, smoke-tested except train62 (thin wrapper of train61) |
+| scripts/v62/test62.py | TEST62 | done |
+| --pool-n, --plan-seed, score62, rank62, dp62, fm62, sel62 | E0.3 | to write |
