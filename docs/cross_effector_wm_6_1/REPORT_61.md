@@ -1,6 +1,6 @@
 # Phase 6.1 report: layered, label-complete data collection (living document)
 
-Updated: 2026-11-30 00:25 CET. Status: **collecting** (since 02:29). Plan: EXECUTION_61.md; decisions: DECISIONS_61.md; chronology:
+Updated: 2026-11-30 01:55 CET. Status: **collecting** (since 02:29). Plan: EXECUTION_61.md; decisions: DECISIONS_61.md; chronology:
 RUN_LOG_61.md; resume: HANDOFF_61.md. Numbers below are copied from results/phase_6_1/{state,datacard}.json at the update time.
 
 ## 1. What is being built
@@ -113,6 +113,11 @@ workstation L1200 snapshot = v1 + v2 data): with the v3 candidate generator at c
 outcome DiT is the best learned model (58/98) ahead of the outcome ensemble MLP 52, per-step DiT 48 and per-step MLP 47 (DiT vs per-step MLP
 16 vs 5 discordant, p = 0.027; other model pairs not significant). Whether v3 *data* improve the models is pending (data-version comparison at
 300 k v3 transitions on the workstation).
+
+Workstation data-version comparison (final 11-30 01:42; WORKSTATION_61.md): outcome DiT trained on 299 974 v2 or 299 974 v3 transitions
+(identical per-cell quotas, 581 cells), TEST4_61, 98 scored trials: v3 data + v3 controller 55/98 (losses 6) vs v2 data + v2 controller
+40/98 (losses 11), paired 24 vs 9 (p = 0.014); privileged v3 ceiling 82/98. Data and controller change together, so the effect of v3 data
+alone is not separated; the 300k v3-data model is level with the 680k v1 + v2 model under the v3 controller (58/98; 6 vs 9, p = 0.61).
 
 ### Offline accuracy of the milestone models (11-29 07:31, scripts/v61/evalwm61.py)
 
