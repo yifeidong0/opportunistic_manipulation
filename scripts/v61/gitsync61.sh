@@ -7,10 +7,13 @@
 #   systemd-run --user --unit=bdex-p61_gitsync --on-calendar='*-*-* *:00:00' --working-directory="$PWD" bash scripts/v61/gitsync61.sh
 set -u; cd "$(dirname "$0")/../.."; B=phase6_1_collect; L=results/logs/p61_gitsync.log; log() { echo "$(date '+%m-%d %H:%M:%S') $*" >> "$L"; }
 [ "$(git rev-parse --abbrev-ref HEAD)" = "$B" ] || { log "SKIP: not on $B"; exit 0; }
-# GITSYNC_EXCLUDE (space-separated paths): modified tracked files that are never committed automatically (laptop: the user's own uncommitted
-# edits, e.g. paper/main.tex jobs/p38_play_full.txt). GITSYNC_THEIRS=1: merge with -X theirs (origin preferred on conflicts). Defaults: off.
+# GITSYNC_EXCLUDE (space-separated paths; an entry ending in / excludes a directory): modified tracked files that are never committed
+# automatically (laptop: the user's own uncommitted edits, e.g. paper/ jobs/p38_play_full.txt). GITSYNC_THEIRS=1: merge with -X theirs (origin preferred on conflicts). Defaults: off.
 EXC=" ${GITSYNC_EXCLUDE:-} "; MOD=""
-for f in $(git diff --name-only; git diff --name-only --cached); do case "$EXC" in *" $f "*) ;; *) MOD="$MOD $f";; esac; done
+for f in $(git diff --name-only; git diff --name-only --cached); do
+  skip=0; for e in $EXC; do case "$f" in "$e"|"$e"*) [ "${e%/}" != "$e" ] || [ "$f" = "$e" ] && skip=1;; esac; done   # entries ending in / exclude a directory
+  [ "$skip" = 1 ] || MOD="$MOD $f"
+done
 if [ -n "$MOD" ]; then
   git add -- $MOD && git commit -q -m "$(hostname) sync $(date '+%m-%d %H:%M')
 
