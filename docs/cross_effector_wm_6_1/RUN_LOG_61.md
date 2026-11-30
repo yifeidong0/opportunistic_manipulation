@@ -158,3 +158,4 @@
 | 15:55 | Watchdog healthy: new-object layer 100 complete (all 603 >= 100 about 15:30), now layer 200 at 331 / 603 (min 128, median 211); 131 279 transitions (+12.7 k in 30 min), 18 workers, no failures, no deactivations, no kills; laptop = origin. |
 | 16:25 | Watchdog healthy: new objects 142 384 transitions (+11.1 k in 30 min), layer 200 at 406 / 603 (min 144, median 228), 18 workers, no failures, no deactivations, no kills; disk 84 GB; 16:00 sync 'in sync'. |
 | 16:55 | Watchdog healthy: new objects 155 437 transitions (+13.1 k in 30 min), layer 200 at 525 / 603 (min 177, median 243), 17-18 workers, no failures, no deactivations, no kills; laptop = origin. |
+| 17:25 | Watchdog healthy: new objects 167 182 transitions (+11.7 k in 30 min), layer 200 at 602 / 603 (min 198, median 261), 176 >= 300, 18 workers, no failures, no deactivations, no kills; disk 83 GB; 17:00 sync 'in sync'. |
