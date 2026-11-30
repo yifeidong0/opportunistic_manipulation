@@ -139,7 +139,7 @@ def main():
         if a >= float(C["anon_stop_gb"]) and run:
             young = sorted((j["t"], u) for u, j in meta.items() if u in run)[-1][1]; subprocess.run(["systemctl", "--user", "stop", f"bdex-{young}.service"]); log("MEMORY", round(a, 1), "GB: stopped", young)
         launched = 0
-        if not C["pause"] and fr > 30 and a < float(C["anon_launch_gb"]):
+        if not C["pause"] and fr > float(C.get("min_free_gb", 30)) and a < float(C["anon_launch_gb"]):          # DW11: disk stop threshold in control.json (default 30 GB)
             need = sorted([c for c in active if cnt[c] < L and c not in busy], key=lambda c: (cnt[c], rng.random()))
             if len(need) < int(C["workers"]) - len(run):                                                # DW3: layer tail -> also serve the next layer (cells differ by <= 2 layers; no idle workers)
                 L2 = next((m for m in MILESTONES if m > L), L); need += sorted([c for c in active if L <= cnt[c] < L2 and c not in busy], key=lambda c: (cnt[c], rng.random()))
