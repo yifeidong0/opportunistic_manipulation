@@ -44,3 +44,7 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
   teacher, and never selects skills). Smoke 7 (005g3_N01, the four dropped roots): 4 / 4 roots run, 40 transitions. Jobs started before
   00:07 ran without the fallback; nothing else changed (same data format, budget accounting unaffected: dropped roots cost no skill
   simulation).
+- **E16 (12-01 00:15) One common training set for all models of Tables I-II**: the workstation's data at one milestone per combination
+  (default 1 200), because the per-step models need the per-tick branch stores, which exist only on the machine that collected them, and the
+  laptop's 25 GB of branch stores do not fit on the workstation (DW11: 24 GB disk threshold). Matched comparisons (H2a) require the
+  identical candidate set for outcome and per-step models (l161 rule). The user may change m or the version filter at E0.1.

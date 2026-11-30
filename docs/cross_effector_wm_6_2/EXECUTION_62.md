@@ -1,6 +1,6 @@
 # Phase 6.2 execution plan: evaluation of H1-H3 (bold rows of paper Tables I-IV), numbered experiments, 80-hour schedule
 
-Updated 2026-11-30 23:45 CET (laptop), following the paper draft `paper/rss.pdf` (11-30 23:32). Decisions: DECISIONS_62.md. State and
+Updated 2026-12-01 00:15 CET (laptop), following the paper draft `paper/rss.pdf` (11-30 23:32). Decisions: DECISIONS_62.md. State and
 resume: HANDOFF_62.md. Smoke tests: RUN_LOG_62.md.
 
 **Rule: experiments are started only when the user names their number (E-id) and the machine.** The only experiment running is E3.1
@@ -43,7 +43,7 @@ estimated cost, output. Costs are estimates from Phase 6.1 measurements; E0.4 re
 ### E0. Preparation (no paper numbers)
 | ID | What | Machine | Depends on | Cost | Status |
 |---|---|---|---|---|---|
-| E0.1 | Freeze the final training data: stop W collection, merge the laptop's `rec` (v3 + earlier, see WORKSTATION_61 merge caveats: shared manifest/variants files, job-dir check via both ledgers, version filter), rebuild shards and geometry tables (geom61, all training + test objects) | W | user's end of W collection | 1-2 h | commands exist (rsync, shard61, geom61) |
+| E0.1 | Freeze the final training data after W's collection stops at 12-01 10:00 (DW10): **common training set D for every model of Tables I-II = the workstation's data at one milestone per combination (default m = 1 200, the train61 / l161 milestone rule, so outcome and per-step models see the identical candidate set)**; the laptop's branch stores (25 GB) do not fit on W (disk threshold 24 GB, DW11), so laptop data enter only through `rec` (about 5 GB; outcome-model-only extras, not used in matched comparisons). Rebuild shards, per-step data (l161 data/merge at m) and geometry tables (geom61, all training + test objects). Merge caveats: WORKSTATION_61 | W | W collection stop (10:00) | 2-4 h (per-step data build dominates) | commands exist (shard61, l161 data/merge, geom61) |
 | E0.2 | Frozen evaluation sets: TEST62 (done), held-out validation roots (sha split of train61), SEL62 (Table IV, E4.1) | L or W | - | minutes | TEST62 done; SEL62 to write |
 | E0.3 | Code: `--pool-n 24` and `--plan-seed s` in the controller, score62 (TEST62 scorer), rank62 (Table II metrics), dp62 (Diffusion Policy), fm62 (GiC-style flow matching), sel62 (Table IV), face-change re-weighting check | - | - | about 1 day of coding | to write; smoke-tested before use |
 | E0.4 | Timing pilot: 4 TEST62 trials per Table I method (oracle, OMO-WM, per-step DiT, PETS-style, DP) with the final protocol; not scored | W | E0.3, E1.1-E1.4 seed 0 | about 1 h | - |
@@ -98,8 +98,8 @@ E5.1 tables with denominators and paired tests; E5.2 budget curves and coverage 
 
 | Window | Laptop (18 workers) | Workstation, half (about 29 workers + RTX 4090) |
 |---|---|---|
-| T0 - T0+~12 h | E3.1 coverage | ends paper-data collection (user); E2.1 OOD candidate sets can run on spare CPU; code E0.3 written and smoke-tested |
-| ~T0+12 - 24 h | E3.1 | E0.1 freeze + shards; GPU: E1.1 s0 -> E1.4 s0 -> E2.2 s0 -> E1.3 s0 -> E1.2 s0; CPU: E1.5 oracle s0 (no model needed) |
+| T0 - T0+10 h | E3.1 coverage | collects new objects until 10:00 (DW10); code E0.3 written (laptop) and smoke-tested |
+| T0+10 - 24 h | E3.1 | E0.1 freeze + shards + per-step data; GPU: E1.1 s0 -> E1.4 s0 -> E2.2 s0 -> E1.3 s0 -> E1.2 s0; CPU: E2.1 OOD sets, E1.5 oracle s0 (no model needed) |
 | T0+24 - 48 h | E3.1 (layer 300-500) | E0.4 pilot; CPU: E1.6 s0, E1.9 s0, E1.8 s0, E1.7 s0; E2.3 s0; E4.2-E4.4 s0; GPU: seeds 1-2 of E1.1, E1.2, E1.3, E1.4, E2.2 |
 | T0+40 - 60 h | E3.1 ends -> E1.x seeds 1-2 trials (laptop CPU) | E3.2-E3.4 (as layers finish), E3.5; Table I seeds 1-2 |
 | T0+60 - 80 h | E3.5 / E4.4 seed 1-2, E5 figures and videos | remaining seeds; buffer for re-runs |
