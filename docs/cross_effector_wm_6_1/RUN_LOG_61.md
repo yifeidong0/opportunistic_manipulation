@@ -141,3 +141,7 @@
 | 08:55 | Watchdog healthy: 836 793 transitions, 18 / 18 workers, 19.3 k / h, no kills; layer 1300 at 497 / 603 (min 1261); laptop = origin. |
 | 09:25 | Watchdog healthy: 845 603 transitions, 18 / 18 workers, 18.5 k / h, no kills; layer 1300 at 547 / 603 (min 1266); disk 88 GB; laptop = origin. |
 | 09:55 | Watchdog healthy: 854 461 transitions, 17-18 workers, 17.7 k / h, no kills; layer 1300 at 593 / 603 (min 1290); laptop = origin. (Rendered the 14 SPLIT_V3 objects unused in 6.1 to results/phase_6_1/object_pics for the user.) |
+| 10:29 | D32: pulled origin 3317b0b6 (DW8, nine new objects), orchestrator restarted 10:24 with P61_SYSTEMS=N (603 new cells, 0 transitions), roots_per_job 1 (restart 10:28); first new-object jobs run without errors. Disk 87 GB free. Hourly origin sync requested by the user. |
+| 10:30 | Merged workstation DW9 (one root per job) and gitsync61.sh; added GITSYNC_EXCLUDE / GITSYNC_THEIRS options; hourly sync timer bdex-p61_gitsync installed on the laptop (excludes paper/main.tex, jobs/p38_play_full.txt; origin preferred). |
+| 10:30 | Watchdog: healthy, 18 workers (8 new-object, 10 old finishing), no failures, no kills; disk 87 GB; sync timer active (first run 11:00). state.json totals include old cells' last jobs -- watch only _N0 cells. |
+| 10:55 | Watchdog healthy: new objects 8 520 transitions in 30 min, 32 / 603 new cells >= 100 (max 441 from the first two-root jobs), 15 new-object + 3 old jobs finishing, no failures, no kills; laptop = origin. |
