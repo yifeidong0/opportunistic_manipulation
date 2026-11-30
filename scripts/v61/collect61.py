@@ -112,7 +112,7 @@ def main():
         for u, j in list(meta.items()):
             if u not in run and not j.get("counted"):
                 n, roots = count_job(j["jdir"]); cnt[j["cell"]] = cnt.get(j["cell"], 0) - jobs.get(j["jdir"], 0) + n; jobs[j["jdir"]] = n
-                done[j["cell"]] |= {(j["task"], r) for r in roots}; j["counted"] = True; j["n"] = n
+                done.setdefault(j["cell"], set()).update((j["task"], r) for r in roots); j["counted"] = True; j["n"] = n   # setdefault: jobs of cells outside P61_SYSTEMS (DW8) may still finish
                 try:
                     failed = "FAILED" in open(f"results/logs/{u}.log", errors="ignore").read()
                 except Exception:
