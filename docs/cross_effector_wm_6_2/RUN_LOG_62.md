@@ -33,3 +33,4 @@ All times CET, laptop. Smoke outputs are under results/phase_6_2/cov_smoke* (not
 | 05:52 | watchdog | E3.1 healthy: 56 279 transitions (9 898 in the last hour), min 33 / median 40 per combination, 16-18 workers, no failures / kills / deactivations; projection unchanged | running |
 | 06:22 | watchdog | E3.1 healthy: 61 067 transitions (9 773 in the last hour), min 35 / median 40 per combination, 16-18 workers, no failures / kills / deactivations; projection unchanged | running |
 | 06:53 | watchdog | E3.1 healthy: 65 825 transitions (9 546 in the last hour), min 38 / median 56 per combination, 17-18 workers, no failures / kills / deactivations; projection unchanged | running |
+| 07:23 | watchdog | E3.1 healthy: 70 382 transitions (9 388 in the last hour, slow downward drift), min 40 / median 63 per combination, 16-18 workers, no failures / kills / deactivations | running |
