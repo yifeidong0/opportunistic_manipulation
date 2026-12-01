@@ -39,6 +39,10 @@ before plan.json (K = 2516) existed; merge 11:29: 1 205 cells, 924 926 episodes,
 exactly the per-step roots; a 2516 retrain would *not* match. Use K = 2500 for every matched model (E1.1m s1-s2 too). Per-cell L62000/ deleted
 after the merge was verified (user approval, disk). Disk 18 GB free; disk alert below 10 GB (bdex-diskalert.timer).
 
+Inbox (from laptop, 12-01 11:45, read-only check): memory is tight while P62_l1dit_s0 (27.8 M transitions) and O62m_s0 run together next
+to the other project: host 48 of 62 GB used (12 GB available), GPU 19.4 of 24.6 GB. The 11:32 kill was a memory kill; consider keeping the
+next per-step model from starting until O62m_s0 has finished (about 12:55), or watch `free -g` / the bdex slice when it does.
+
 | Step | E-id | Command (repo root, after `git pull`) | State |
 |---|---|---|---|
 | W2 | E2.1 complete the OOD candidate set (107 of 208 roots exist; resumable) | `bash scripts/guard/launch.sh p61_oodset 1G --env opman -- env $ENV python scripts/v61/oodset61.py --units 4 --collect 0 --restore 0` | **running, launched by laptop 11:11** (109 / 208 at 11:12, 4 units) |
@@ -50,10 +54,14 @@ after the merge was verified (user approval, disk). Disk 18 GB free; disk alert 
 | W6 | after all per-step trainings | report here; the laptop verifies its copy; **the user deletes the raw branch stores by hand** | later |
 
 ## Laptop (yif-gs66) -- 18 CPU workers (coverage), GPU idle
-| Item | State (12-01 11:15) |
+Observed on the workstation (read only, 11:43): bdex-p62_perstep chain running P62_l1dit_s0 (27.8 M train / 0.99 M val transitions),
+O62m_s0 at step 17 000 (about 70 min for 80 000 on the shared GPU), W2 OOD set 150 / 208; GPU 19.4 of 24.6 GB, 100 %; host memory 48 GB
+used, 12 GB available; disk 18 GB free.
+
+| Item | State (12-01 11:45) |
 |---|---|
-| E3.1 coverage-driven play | running, 17-18 workers, 107 190 transitions (all 1 206 combinations: min 72, median 84; 364 at layer 100), about 9.3 k per hour; stops by itself at layer 400 (about Thu 03:00); no failures, no oomd kills |
-| Pull of the workstation's Phase 6.1 data | running since 10:18 at lowest priority; stage 1 rec complete 11:05 (laptop rec 15 GB), stage 2 branch-store metadata running, then the per-tick arrays (about 75 GB) |
+| E3.1 coverage-driven play | running, 17-18 workers, 111 815 transitions (all 1 206 combinations: min 74, median 94; 486 at layer 100), 9 320 in the last hour; stops by itself at layer 400 (about Thu 03:00); no failures, no oomd kills |
+| Pull of the workstation's Phase 6.1 data | running at lowest priority; rec complete (11:05), stage 2 branch-store metadata since 11:05 (laptop br 36 GB), then the per-tick arrays |
 | Code E0.3 | curate62 (scan / plan), train62, l162 done and smoke-tested; next: H = 2 planner + --plan-seed + score62 (target Tue evening), then dp62, fm62, rank62, sel62 |
 | Disk / memory | 187 GB free; collection memory 6.9 GB; no failures, no oomd kills |
 
