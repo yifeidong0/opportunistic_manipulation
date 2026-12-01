@@ -5,7 +5,7 @@
     same roots); every sample of a kept root is used (the milestone label 62000 is only a directory name and is never reached per cell);
   * outputs: results/phase_6_2/l1data/L62000 and results/phase_6_2/models (Phase 6.1 directories untouched).
   python scripts/v62/l162.py data --step-subset K --part k --parts n      (resumable per cell)
-  python scripts/v62/l162.py merge --step-subset K
+  python scripts/v62/l162.py merge --step-subset K      (optional: without a merged npz, train merges the per-cell files in memory)
   OPLAY_DEVICE=cuda python scripts/v62/l162.py train --step-subset K --family dit|mlp --tag P62_l1dit_s0 --seed 0 --steps 80000
 """
 import glob, json, sys
@@ -46,10 +46,40 @@ def make_keep(k, versions):
     return keep_of
 
 
+def merge_mem(m):
+    """l161.merge without writing the merged npz (workstation disk at 100 %, 12-01): same two passes and preallocated arrays, returned in
+    memory to l161.train (peak host memory about the merged size, about 8-10 GB for the 0.94 M-sample subset)."""
+    import hashlib
+    import numpy as np, torch
+    fs = sorted((L.OUT / f"L{m}").glob("*.pt")); ne = nt = 0; spec = {}
+    for f in fs:
+        D = torch.load(f, weights_only=False); ne += len(D["pool"]); nt += len(D["S"])
+        for k, v in D.items():
+            if k not in ("checks", "cell"):
+                v = np.asarray(v); spec[k] = (v.shape[1:], v.dtype if v.dtype.kind != "U" else np.dtype("U32"))
+    TICK = ("S", "MODE", "LOST"); M = {k: np.empty(((nt if k in TICK else ne),) + sh, dt) for k, (sh, dt) in spec.items()}; M["cell"] = np.empty(ne, "U16")
+    e0 = t0 = 0
+    for f in fs:
+        D = torch.load(f, weights_only=False); n = len(D["pool"]); k_ = len(D["S"])
+        for k in spec:
+            v = np.asarray(D[k]) + t0 if k == "start" else np.asarray(D[k])
+            if k in TICK:
+                M[k][t0:t0 + k_] = v
+            else:
+                M[k][e0:e0 + n] = v
+        M["cell"][e0:e0 + n] = D["cell"]; e0 += n; t0 += k_; del D
+    M["split"] = np.array(["val" if int(hashlib.sha256(f"{c}|{t}|{r}".encode()).hexdigest(), 16) % 32 == 7 else "train" for c, t, r in zip(M["cell"], M["task"], M["root"])])
+    M["system"] = np.array([L.CELLS[c]["system"] for c in M["cell"]]); M["grasp"] = np.array([L.CELLS[c]["grasp"] for c in M["cell"]]); M["fix"] = np.where(M["fix"] == "none", "rail10", M["fix"])
+    print("[l162] merged in memory:", len(fs), "cells,", int(ne), "episodes,", int(nt), "ticks", flush=True)
+    return M
+
+
 if __name__ == "__main__":
     k = pop("--step-subset", None, int); versions = set(pop("--versions", "v3,v2").split(","))
     assert k is not None, "--step-subset K is required (see curate62 plan)"
     L.OUT = Path("results/phase_6_2/l1data"); L.MD = Path("results/phase_6_2/models"); L.keep_of = make_keep(k, versions)
+    if not (L.OUT / f"L{LABEL}.npz").exists():                                                    # no merged file on disk -> merge in memory for training
+        L.load_data = merge_mem
     if "--milestone" not in sys.argv:
         sys.argv += ["--milestone", str(LABEL)]
     import argparse
