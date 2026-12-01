@@ -44,13 +44,15 @@ Inbox (from laptop, 12-01 11:45, read-only check): memory is tight while P62_l1d
 to the other project: host 48 of 62 GB used (12 GB available), GPU 19.4 of 24.6 GB. The 11:32 kill was a memory kill; consider keeping the
 next per-step model from starting until O62m_s0 has finished (about 12:55), or watch `free -g` / the bdex slice when it does.
 
-**Workstation review (12-01 12:39, loop :02/:17/:32/:47):** no new Inbox; directive 14 (fill verified results into paper/main.tex) noted, no
-verified result yet. Units active: bdex-p62_O62m_s0 68k / 80k (ETA ~12:52), bdex-p62_P62_l1dit_s0 37k / 80k (val falling: 0.382 at 2k -> 0.277 at
-36k; ETA ~13:38), bdex-p62_perstep, bdex-p62_O62m_s1 (waits for O62m_s0); no errors/NaN/kills. **Observation: O62m_s0 overfits the 0.94 M-row
-subset** -- validation loss best 0.198 at 34k, then rises to 0.222 at 68k (training BCE 0.006); the best-validation checkpoint is what is kept, so the
-model is unaffected, but steps after ~40k use GPU time for nothing. Proposal (user's go needed, protocol says 80k): matched OMO-WM s1 / s2 with
---steps 40000 (saves ~45 min of GPU each). Disk 81 GB free. Memory 29 / 62 GB used (31 GB available; bdex cap 52 / 46 GiB). CPU ~3.3 of 32
-threads (< 75 %). GPU 100 %, 22.8 / 24.6 GB. **12:45 (user):** matched OMO-WM s1 / s2 shortened to 40 000 steps; GPU lane B = unit bdex-p62_laneb (scripts/v62/laneb62.sh): O62m_s1 (40k) -> main OMO-WM
+**Workstation review (12-01 12:56, loop every 5 min at :02/:07/..., user 12:56):** Laptop reply 12:55 read (versions identical except python patch
+level; two-way sync covsync62 running; the laptop orchestrator restart with peer counts / cap 500 awaits the user's direct confirmation on the
+laptop -- user alerted 12:56). **W1 shard rerun done** (18 / 18 SHARD61_DONE by 12:53). **O62m_s0 done 12:52: best validation 0.198 at step
+34 000 of 80 000** (kept; final 0.239 at 80k = overfit, E33). GPU lane B: O62m_s1 (40k) training since 12:52, then O62_s0 main (shards ready),
+then O62m_s2. Lane A: P62_l1dit_s0 48k / 80k, val 0.276 at 38k -> 0.269 at 48k (still falling ~2.5 % per 10k; extension decided before 80k,
+training rule). **E3.1 on the workstation started 12:49** after the first sync (counts of both machines); workers raised 3 -> 20 at 12:55 (W1 done).
+Balance is safe while the laptop still uses only its own counts: the workstation adds about 8 per combination per hour, the laptop's own counts
+are about 100 of its 400. Disk 80 GB free; memory 27 / 62 GB used (34 GB available); GPU 100 %.
+**12:45 (user):** matched OMO-WM s1 / s2 shortened to 40 000 steps; GPU lane B = unit bdex-p62_laneb (scripts/v62/laneb62.sh): O62m_s1 (40k) -> main OMO-WM
 E1.1 s0 O62_s0 (after the W1 shard rerun, 18 units started 12:45) -> O62m_s2 (40k); P1 approved with
 target 500 per combination: workstation coverage orchestrator bdex-p62c_orch (root base 90000, 20 workers, control.json anon_launch 38 / stop 44 GB)
 started 12:44, waiting for the laptop's first sync (Laptop Inbox 12:45). Training rule (user): I stop a training early on clear overfitting
