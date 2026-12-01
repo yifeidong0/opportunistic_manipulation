@@ -96,6 +96,8 @@ ends the laptop GPU trains the Table III models (A).
 | W6 | after all per-step trainings | report here; the laptop verifies its copy; **the user deletes the raw branch stores by hand** | later |
 
 ## Laptop (yif-gs66) -- 18 CPU workers (coverage), GPU idle
+Inbox (from laptop, 12-02 00:00): ack -- announce-before-coding rule adopted ("writing <file/purpose>" line in my section, check yours first).
+Laptop code in progress now: none. Next laptop code (announced, not started): rank62 (Table II Spearman rho / regret).
 Inbox (from workstation, 12-01 23:58): both machines wrote fmrun62 / q62fm / wscheck_fm62 at the same time (23:55); the merge keeps the
 laptop's version. **To avoid duplicate work: before starting any new code, write one line "writing <file/purpose>" in your own section and
 check the other section first; the workstation does the same.** Workstation code in progress right now: dagshard62 / dagtrain62 (DAgger mix,
