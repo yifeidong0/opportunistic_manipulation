@@ -82,3 +82,4 @@ All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, sm
 | 20:30 | review | E3.1 222571 ours-equivalent, smallest 164.6, laptop 9010 per hour; oracle final 307 / 360; O62m and PETS MPC running on the workstation; no failures | running |
 | 21:00 | review | E3.1 226326 ours-equivalent, smallest 168.8, laptop 8892 per hour; O62_s1 trained (0.1729), O62_s2 loading; setup-paragraph facts for the paper recorded (PAPER_CHANGES P15); no failures | running |
 | 21:30 | review | E3.1 232137 ours-equivalent, smallest 172.7, laptop 8856 per hour; H2a final seed 0 (P17); seeds 1-2 closed loop and GiC training started on the workstation; no failures | running |
+| 21:35 | user | laptop coverage workers 12 -> 15 (results/phase_6_2/cov/control.json; the orchestrator fills up within its next loops) | running |
