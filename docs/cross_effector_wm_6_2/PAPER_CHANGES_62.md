@@ -1,6 +1,6 @@
 # Paper changes collected during Phase 6.2 (to give to the user after all runs end, Fri 12-04 03:00)
 
-Started 2026-12-01 11:15 CET. Reference: paper/rss.pdf (11-30 23:32, committed 12-01 as the master plan). Each item: where, what the
+Started 2026-12-01 10:50 CET. Reference: paper/rss.pdf (11-30 23:32, committed 12-01 as the master plan). Each item: where, what the
 paper says now, what the experiments actually do, suggested change. Numbers are filled in only from verified results (RESULTS_62.md).
 
 | # | Where | Paper now | As run in Phase 6.2 | Suggested change |

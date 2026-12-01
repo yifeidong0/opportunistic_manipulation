@@ -1,6 +1,6 @@
 # Phase 6.2 execution plan: evaluation of H1-H3 (bold rows of paper Tables I-IV), numbered experiments, two machines
 
-Updated 2026-12-01 11:15 CET (laptop), following `paper/rss.pdf` (11-30) and the user's decisions of 12-01 (DECISIONS_62 E18-E25).
+Updated 2026-12-01 10:45 CET (laptop), following `paper/rss.pdf` (11-30) and the user's decisions of 12-01 (DECISIONS_62 E18-E25).
 **Live status and the next command for each machine: STATUS_62.md** (each machine updates its own section; git is the channel).
 
 **Master plan: `paper/rss.pdf`** (committed 12-01; Sections III-V define the hypotheses, tables and methods). Paper text that the experiments
