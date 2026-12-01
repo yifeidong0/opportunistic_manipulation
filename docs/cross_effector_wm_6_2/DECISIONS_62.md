@@ -120,3 +120,10 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
   matched OMO-WM on identical data), (2) Diffusion Policy (E1.4) on the executed skills, (3) later Table III models if the workstation GPU is
   busy. Code fm62 / dp62 written on the laptop first. Guard: one laptop GPU job at a time, nice 19; if the laptop's coverage rate drops by
   more than 15 % (11-29: laptop GPU training halved collection), pause the GPU job and tell the user.
+- **E40 (12-01 14:40, user) Ours first on the workstation (Tables I and II).** The main OMO-WM's numbers come first: model (E1.1 s0 O62_s0 done
+  14:41, best val 0.1744 at 72k), prediction errors (Table II rows of ours) and planning success on at least 300 trials across the in-domain
+  splits (in_domain, unseen_combination, heldout_physics) and the OOD splits (ood_tool, ood_object): **all of TEST62 (5 x 72 = 360 scored)**.
+  Until the H = 2 planner exists, the success rate is run with the existing Phase 6.1 Ours controller at **H = 1** (the planned H = 1 point of
+  E1.6; scripts/v61/wscheck61.py --method wm, v3 generator --contact3, 48 decisions, all 480 candidate trials so that 72 valid per split exist;
+  per-tick logs kept), run E16h1_O62_s0. The H = 2 row follows with the new planner. Workstation CPU: 8-12 MPC units for ours, coverage
+  reduced to 12 workers meanwhile.

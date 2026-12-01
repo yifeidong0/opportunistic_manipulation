@@ -44,6 +44,16 @@ Inbox (from laptop, 12-01 11:45, read-only check): memory is tight while P62_l1d
 to the other project: host 48 of 62 GB used (12 GB available), GPU 19.4 of 24.6 GB. The 11:32 kill was a memory kill; consider keeping the
 next per-step model from starting until O62m_s0 has finished (about 12:55), or watch `free -g` / the bdex slice when it does.
 
+**Workstation review (12-01 14:45) -- ours first (E40, user 14:40).** **E1.1 s0 main OMO-WM O62_s0 done 14:41: best validation 0.1744 at step
+72 000 of 80 000** (4 486 729 samples, 1 206 combinations; results/phase_6_2/models/O62_s0). Started for ours:
+(1) **E1.6 at H = 1, run E16h1_O62_s0**: TEST62, all 5 splits (480 candidate trials -> 72 valid per split = 360 scored), Phase 6.1 Ours controller
+(--arm wm, v3 generator, 48 decisions, per-tick logs), 8 units (12 after the PETS load); unit bdex-p62_E16h1_O62_s0, outputs
+results/phase_6_1/checks/E16h1_O62_s0/ (wscheck61's fixed root), resume = same command (finished trials are skipped).
+(2) **Table II offline prediction error of ours** (evalood61 on CPU: in-domain validation v3 / v1v2 + the four OOD splits of the E2.1 set,
+208 roots; settled rotation error, planar COM error, face-change AUROC / accuracy, loss AUROC, no-motion baseline) for O62_s0 and the matched
+O62m_s0, unit bdex-p62_E23_ours -> results/phase_6_2/evalood/. Spearman rho / regret (rank62) come with the laptop's code.
+GPU: per-step chain restarted 14:41:30 with E1.3 s0 PETS P62_l1mlp_s0; lane B O62m_s2 (40k). Coverage workers 12 (from 20) while ours runs.
+
 **Workstation review (12-01 14:07):** O62_s0 (E1.1 s0 main OMO-WM) resumed from 11k with the fast sampler: **about 40 s per 1 000 steps (was 88),
 GPU 100 %**; 18k / 80k, val 0.205 (10k) -> 0.196 (16k) -> 0.194 (18k), still falling; ETA about 14:50, then the per-step chain (PETS s0) starts.
 E3.1: both machines 145 515 transition-equivalents, min 99, 1 170 of 1 206 at layer 100; workstation 9-12 workers (memory guard), no failures.
