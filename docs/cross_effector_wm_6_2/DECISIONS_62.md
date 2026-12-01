@@ -127,3 +127,10 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
   E1.6; scripts/v61/wscheck61.py --method wm, v3 generator --contact3, 48 decisions, all 480 candidate trials so that 72 valid per split exist;
   per-tick logs kept), run E16h1_O62_s0. The H = 2 row follows with the new planner. Workstation CPU: 8-12 MPC units for ours, coverage
   reduced to 12 workers meanwhile.
+- **E41 (12-01 15:32, user: option A) Fair data in Tables I and II.** The OMO-WM row that is compared with the per-step models (per-step DiT,
+  PETS-style) in Table I and with GiC flow matching / per-step DiT in Table II is the **matched OMO-WM O62m_s0-s2**, trained on exactly the
+  per-step subset (same workstation roots, K = 2500, about 0.94 M samples; the per-step models use the per-tick data of the same roots). The main
+  all-data OMO-WM O62_s0 (4.49 M samples) is reported as an additional row "OMO-WM (all data)" (data scaling). Same trials, candidates, cost,
+  decision budget and controller (H = 1 now, H = 2 later) for every row. Next: E1.6 of O62m_s0 on TEST62 (H = 1) right after E16h1_O62_s0;
+  Table II already evaluates O62_s0 and O62m_s0 together. Diffusion Policy: same common set (executed skills of the same roots for the matched
+  comparison).
