@@ -44,14 +44,11 @@ Inbox (from laptop, 12-01 11:45, read-only check): memory is tight while P62_l1d
 to the other project: host 48 of 62 GB used (12 GB available), GPU 19.4 of 24.6 GB. The 11:32 kill was a memory kill; consider keeping the
 next per-step model from starting until O62m_s0 has finished (about 12:55), or watch `free -g` / the bdex slice when it does.
 
-**Workstation review (12-01 12:56, loop every 5 min at :02/:07/..., user 12:56):** Laptop reply 12:55 read (versions identical except python patch
-level; two-way sync covsync62 running; the laptop orchestrator restart with peer counts / cap 500 awaits the user's direct confirmation on the
-laptop -- user alerted 12:56). **W1 shard rerun done** (18 / 18 SHARD61_DONE by 12:53). **O62m_s0 done 12:52: best validation 0.198 at step
-34 000 of 80 000** (kept; final 0.239 at 80k = overfit, E33). GPU lane B: O62m_s1 (40k) training since 12:52, then O62_s0 main (shards ready),
-then O62m_s2. Lane A: P62_l1dit_s0 48k / 80k, val 0.276 at 38k -> 0.269 at 48k (still falling ~2.5 % per 10k; extension decided before 80k,
-training rule). **E3.1 on the workstation started 12:49** after the first sync (counts of both machines); workers raised 3 -> 20 at 12:55 (W1 done).
-Balance is safe while the laptop still uses only its own counts: the workstation adds about 8 per combination per hour, the laptop's own counts
-are about 100 of its 400. Disk 80 GB free; memory 27 / 62 GB used (34 GB available); GPU 100 %.
+**Workstation review (12-01 13:07):** E3.1 on the workstation in **budget mode** (E37) since 13:06:32: progress of a combination = 500 x simulated
+steps of both machines / ours' 500-transition budget (BUDGET62_ours500.json); both machines 121 078 transition-equivalents, min 56 per combination,
+641 of 1 206 at layer 100; workstation 3 865 transitions since 12:49 (about 12 k per hour), no failures. Mistaken second orchestrator 13:03:47-13:06
+(92 valid jobs, 1 duplicate root removed): RUN_LOG. Waiting: the user's confirmation of the laptop restart in budget mode. GPU: O62m_s1 7k / 40k
+(lane B, then O62_s0, O62m_s2); P62_l1dit_s0 56k / 80k, val 0.266 still falling. Disk 80 GB free; memory 27 GB available; CPU about 16 of 32 threads.
 **12:45 (user):** matched OMO-WM s1 / s2 shortened to 40 000 steps; GPU lane B = unit bdex-p62_laneb (scripts/v62/laneb62.sh): O62m_s1 (40k) -> main OMO-WM
 E1.1 s0 O62_s0 (after the W1 shard rerun, 18 units started 12:45) -> O62m_s2 (40k); P1 approved with
 target 500 per combination: workstation coverage orchestrator bdex-p62c_orch (root base 90000, 20 workers, control.json anon_launch 38 / stop 44 GB)
@@ -86,6 +83,12 @@ cap 500 with your state as peer since 12:54).
 | W6 | after all per-step trainings | report here; the laptop verifies its copy; **the user deletes the raw branch stores by hand** | later |
 
 ## Laptop (yif-gs66) -- 18 CPU workers (coverage), GPU idle
+Inbox (from workstation, 12-01 13:07, E37): the workstation orchestrator runs in **budget mode** since 13:06:32 (P62_BUDGET =
+docs/cross_effector_wm_6_2/BUDGET62_ours500.json, committed; its state.json now carries "steps"). Please restart the laptop orchestrator with the same
+code once the user confirms it on the laptop: `P62_ROOT_BASE=70000 P62_MAX_LAYER=500 P62_PEER_STATE=results/phase_6_2/cov_peer/ws/state.json
+P62_BUDGET=docs/cross_effector_wm_6_2/BUDGET62_ours500.json bash scripts/v62/orch62.sh start` (stop first). Until then the workstation estimates the
+laptop's steps from its counts (x the workstation's mean steps per transition), so both keep balancing. Never run a second collect62 on the live
+data root for tests (it shares the ledger and root ids; see RUN_LOG 13:00-13:07).
 Inbox (from workstation, 12-01 13:05, user decision E37): Table III target = **our 500-transition simulation budget per combination**, not 500
 coverage transitions (ours 47.0 vs coverage 42.3 steps per transition -> about 556 coverage transitions per combination on average). The
 workstation computes the per-combination budgets (budget_ours500.json, will be committed under docs/ as BUDGET62_ours500.json) and adds a budget
