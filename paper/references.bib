@@ -1,510 +1,249 @@
-% Merged manuscript bibliography, 2026-11-30.
-% Original records/comments are retained below; corrected entries replace them.
-% Only verified publication fields are included; omitted fields are not inferred.
-% References for RSS_Draft.md. Verified against primary sources on 2026-11-26.
-% Each entry records the source used for its identity and the supported claim.
-% Preprints are explicitly identified; unverified page numbers/DOIs are omitted.
-% This is a focused Stage 1 bibliography, not an exhaustive literature review.
+% Add only verified bibliographic records before submission.
+%
+% Priority references identified in source/RSS_Draft.md:
+% - PlayPolicy: Dexterity from Supervised Play
+% - PlayWorld
+% - OmniReset
+% - GROW2: Grounding Which and Where for Robot Tool Use
+% - Tactile-Driven Non-Prehensile Object Manipulation via Extrinsic Contact
+%   Mode Control
+% - Extrinsic Dexterity: In-Hand Manipulation with External Forces
+% - Manipulation with Shared Grasping
+%
+% RSS 2027 warns that hallucinated citations can lead to desk rejection.
+% Verify author names, title, venue, year, DOI, and URL against primary sources.
 
-% Verified: https://personalrobotics.cs.washington.edu/publications/chavandafle2014extrinsic/
-% Claim: external resources can augment simple-gripper in-hand manipulation.
-@inproceedings{chavandafle2014extrinsic,
-  author = {Chavan-Dafle, N. and Rodriguez, A. and Paolini, R. and Tang, B. and
-            Srinivasa, S. S. and Erdmann, M. and Mason, M. T. and Lundberg, I. and
-            Staab, H. and Fuhlbrigge, T.},
-  title = {Extrinsic Dexterity: In-Hand Manipulation with External Forces},
-  booktitle = {IEEE International Conference on Robotics and Automation},
-  year = {2014},
-  url = {https://personalrobotics.cs.washington.edu/publications/chavandafle2014extrinsic/}
+@inproceedings{yin2026playworld,
+  title={PlayWorld: Learning Robot World Models from Autonomous Play},
+  author={Yin, Tenny and Mei, Zhiting and Zheng, Zhonghe and Yamane, Miyu and Wang, David and Sceats, Jade and Bateman, Samuel M. and Zha, Lihan and Badithela, Apurva and Shorinwa, Ola and Majumdar, Anirudha},
+  booktitle={Conference on Robot Learning},
+  year={2026},
+  eprint={2603.09030},
+  archivePrefix={arXiv}
 }
 
-% Verified: https://www.roboticsproceedings.org/rss20/p135.html
-% Claim: tactile, force/contact-mode control of external objects using grasped
-% objects; planar sliding and pivoting. DOI copied from the RSS proceedings.
-@inproceedings{oller2024tactile,
-  author = {Oller, Miquel and Berenson, Dmitry and Fazeli, Nima},
-  title = {Tactile-Driven Non-Prehensile Object Manipulation via Extrinsic Contact Mode Control},
-  booktitle = {Proceedings of Robotics: Science and Systems},
-  year = {2024},
-  doi = {10.15607/RSS.2024.XX.135},
-  url = {https://www.roboticsproceedings.org/rss20/p135.html}
-}
-
-% Verified: https://arxiv.org/abs/2105.14431 (v3, revised 2022-06-03).
-% Cite the verified preprint identity/year; do not infer a publication venue.
-% Claim: contact-mode-guided search synthesizes and sequences manipulation
-% motions without requiring a pre-specified contact sequence.
-@article{cheng2021cmgmp,
-  author = {Cheng, Xianyi and Huang, Eric and Hou, Yifan and Mason, Matthew T.},
-  title = {Contact Mode Guided Motion Planning for Quasidynamic Dexterous Manipulation in {3D}},
-  journal = {arXiv preprint arXiv:2105.14431},
-  year = {2021},
-  url = {https://arxiv.org/abs/2105.14431}
-}
-
-% Verified authors/title/acceptance: https://magic-2024.github.io/
-% Mechanism checked in https://magic-2024.github.io/magic.pdf (Introduction).
-% Claim: one-shot strategy transfer using global shape and local contact
-% matching, followed by motion generation and simulator verification.
-@inproceedings{liu2025magic,
-  author = {Liu, Yuyao and Mao, Jiayuan and Tenenbaum, Joshua and
-            Lozano-P{\'e}rez, Tom{\'a}s and Kaelbling, Leslie Pack},
-  title = {One-Shot Manipulation Strategy Learning by Making Contact Analogies},
-  booktitle = {IEEE International Conference on Robotics and Automation},
-  year = {2025},
-  url = {https://arxiv.org/abs/2411.09627}
-}
-
-% Verified: https://arxiv.org/abs/2606.30632 and
-% https://www.yuhongdeng.com/grow2.html (both identify CoRL 2026).
-% Claim: semantic tool/part selection and geometric grounding from RGB-D.
-% No PMLR volume/pages were verified, so none are supplied.
-@inproceedings{deng2026grow2,
-  author = {Deng, Yuhong and Liu, Yuyao and Hsu, David},
-  title = {{GROW}$^2$: Grounding Which and Where for Robot Tool Use},
-  booktitle = {Conference on Robot Learning},
-  year = {2026},
-  url = {https://arxiv.org/abs/2606.30632}
-}
-
-% Verified: https://proceedings.neurips.cc/paper_files/paper/2018/file/3de568f8597b94bda53149c7d7f5958c-Paper.pdf
-% Claim: PETS combines probabilistic ensembles with trajectory sampling for
-% uncertainty-aware model-based control. Local ensembles are not automatically
-% faithful reproductions of PETS; label adaptations explicitly.
-@inproceedings{chua2018pets,
-  author = {Chua, Kurtland and Calandra, Roberto and McAllister, Rowan and Levine, Sergey},
-  title = {Deep Reinforcement Learning in a Handful of Trials using Probabilistic Dynamics Models},
-  booktitle = {Advances in Neural Information Processing Systems},
-  volume = {31},
-  year = {2018},
-  url = {https://proceedings.nips.cc/paper_files/paper/2018/hash/3de568f8597b94bda53149c7d7f5958c-Abstract.html}
-}
-
-% Verified: https://proceedings.mlr.press/v267/zhou25t.html
-% Claim: offline action-conditioned prediction of visual patch features,
-% enabling planning toward new goals without a task-specific reward model.
-@inproceedings{zhou2025dinowm,
-  author = {Zhou, Gaoyue and Pan, Hengkai and LeCun, Yann and Pinto, Lerrel},
-  title = {{DINO-WM}: World Models on Pre-trained Visual Features Enable Zero-shot Planning},
-  booktitle = {Proceedings of the 42nd International Conference on Machine Learning},
-  series = {Proceedings of Machine Learning Research},
-  volume = {267},
-  pages = {79115--79135},
-  year = {2025},
-  publisher = {PMLR},
-  url = {https://proceedings.mlr.press/v267/zhou25t.html}
-}
-
-% Verified: https://proceedings.mlr.press/v229/shi23a.html
-% Claim: point-cloud representations and GNN tool-object dynamics for
-% elasto-plastic manipulation with diverse tools; tool classification/planning.
-@inproceedings{shi2023robocook,
-  author = {Shi, Haochen and Xu, Huazhe and Clarke, Samuel and Li, Yunzhu and Wu, Jiajun},
-  title = {{RoboCook}: Long-Horizon Elasto-Plastic Object Manipulation with Diverse Tools},
-  booktitle = {Proceedings of The 7th Conference on Robot Learning},
-  series = {Proceedings of Machine Learning Research},
-  volume = {229},
-  pages = {642--660},
-  year = {2023},
-  publisher = {PMLR},
-  url = {https://proceedings.mlr.press/v229/shi23a.html}
-}
-
-% Verified: https://arxiv.org/abs/2607.25798 and author repository CITATION.cff:
-% https://github.com/real-stanford/transformer-transformer/blob/main/CITATION.cff
-% Claim: unified embodiment/state/action diffusion model for robot co-design
-% and control; this is not evidence for tool-mediated support-face changes.
-% Original entry type: article{ha2026transformer,
-%   author = {Ha, Huy and Liu, C. Karen and Song, Shuran},
-%   title = {Transformer Transformer: A Unified Model for Motion-Conditioned Robot Co-design},
-%   journal = {arXiv preprint arXiv:2607.25798},
-%   year = {2026},
-%   url = {https://arxiv.org/abs/2607.25798}
-% }
-% CoRL 2026 confirmed on author page https://www.cs.columbia.edu/~huy/
-@inproceedings{ha2026transformer,
-  author = {Ha, Huy and Liu, C. Karen and Song, Shuran},
-  title = {Transformer Transformer: A Unified Model for Motion-Conditioned Robot Co-design},
-  booktitle = {Conference on Robot Learning},
-  year = {2026},
-  eprint = {2607.25798},
-  archivePrefix = {arXiv},
-  url = {https://arxiv.org/abs/2607.25798}
-}
-
-% Verified: https://proceedings.mlr.press/v100/lynch20a.html
-% The conference took place in 2019; PMLR publication year is 2020. Use the
-% proceedings metadata rather than the conflicting RSS label on a lab page.
-% Claim: latent-plan and goal-conditioned policy learning from human play.
-@inproceedings{lynch2020play,
-  author = {Lynch, Corey and Khansari, Mohi and Xiao, Ted and Kumar, Vikash and
-            Tompson, Jonathan and Levine, Sergey and Sermanet, Pierre},
-  title = {Learning Latent Plans from Play},
-  booktitle = {Proceedings of the Conference on Robot Learning},
-  series = {Proceedings of Machine Learning Research},
-  volume = {100},
-  pages = {1113--1132},
-  year = {2020},
-  publisher = {PMLR},
-  url = {https://proceedings.mlr.press/v100/lynch20a.html}
-}
-
-% Verified: https://arxiv.org/abs/2206.11403 and the NeurIPS proceedings PDF:
-% https://proceedings.neurips.cc/paper_files/paper/2022/file/98ecdc722006c2959babbdbdeb22eb75-Paper-Conference.pdf
-% Claim: structured world models, epistemic uncertainty, intrinsic exploration,
-% and downstream model-based planning without task-specific retraining.
-@inproceedings{sancaktar2022ceeus,
-  author = {Sancaktar, Cansu and Blaes, Sebastian and Martius, Georg},
-  title = {Curious Exploration via Structured World Models Yields Zero-Shot Object Manipulation},
-  booktitle = {Advances in Neural Information Processing Systems},
-  volume = {35},
-  year = {2022},
-  url = {https://arxiv.org/abs/2206.11403}
-}
-
-% Verified: https://arxiv.org/abs/2610.22340 and
-% https://arxiv.org/html/2610.22340v2 (Sections III and IV-C1).
-% Claim: human-supervised play prior for autonomous data collection and MPC;
-% explicitly compares transition and orientation coverage. Do not claim the
-% general transition-versus-state-coverage distinction as new to this draft.
-% Original entry type: article{he2026playpolicy,
-%   author = {He, Botao and Dou, Yiming and Aloimonos, Yiannis and Malik, Jitendra and
-%             Sharma, Akash and Liu, Ruoshi},
-%   title = {{PlayPolicy}: Dexterity from Supervised Play},
-%   journal = {arXiv preprint arXiv:2610.22340},
-%   year = {2026},
-%   url = {https://arxiv.org/abs/2610.22340}
-% }
-% Canonical key/title follow the supplied draft and author project:
-% https://play-policy.github.io/ . arXiv versions also use the PlayPolicy prefix.
 @misc{he2026dexterity,
-  author = {He, Botao and Dou, Yiming and Aloimonos, Yiannis and Malik, Jitendra and Sharma, Akash and Liu, Ruoshi},
-  title = {Dexterity from Supervised Play},
-  year = {2026},
-  eprint = {2610.22340},
-  archivePrefix = {arXiv},
-  url = {https://arxiv.org/abs/2610.22340}
+  title={Dexterity from Supervised Play},
+  author={He, Botao and Dou, Yiming and Aloimonos, Yiannis and Malik, Jitendra and Sharma, Akash and Liu, Ruoshi},
+  year={2026},
+  eprint={2610.22340},
+  archivePrefix={arXiv}
 }
 
-% ---- Added 2026-11-28 by Claude (method / evaluation-plan update). Standard references entered from memory: please verify
-% ---- venue details and page numbers before submission.
-% Original entry type: inproceedings{chi2023diffusion,
-%   author = {Chi, Cheng and Feng, Siyuan and Du, Yilun and Xu, Zhenjia and Cousineau, Eric and Burchfiel, Benjamin and Song, Shuran},
-%   title = {Diffusion Policy: Visuomotor Policy Learning via Action Diffusion},
-%   booktitle = {Proceedings of Robotics: Science and Systems},
-%   year = {2023}
-% }
-% Checked 2026-11-30 against the primary URL below.
-@inproceedings{chi2023diffusion,
-  author = {Chi, Cheng and Feng, Siyuan and Du, Yilun and Xu, Zhenjia and Cousineau, Eric and Burchfiel, Benjamin CM and Song, Shuran},
-  title = {Diffusion Policy: Visuomotor Policy Learning via Action Diffusion},
-  booktitle = {Proceedings of Robotics: Science and Systems},
-  year = {2023},
-  doi = {10.15607/RSS.2023.XIX.026},
-  url = {https://www.roboticsproceedings.org/rss19/p026.html}
+@inproceedings{li2025pinwm,
+  title={{PIN-WM}: Learning Physics-INformed World Models for Non-Prehensile Manipulation},
+  author={Li, Wenxuan and Zhao, Hang and Yu, Zhiyuan and Du, Yu and Zou, Qin and Hu, Ruizhen and Xu, Kai},
+  booktitle={Robotics: Science and Systems},
+  year={2025},
+  doi={10.15607/RSS.2025.XXI.153}
 }
 
-% Original entry type: inproceedings{peebles2023dit,
-%   author = {Peebles, William and Xie, Saining},
-%   title = {Scalable Diffusion Models with Transformers},
-%   booktitle = {IEEE/CVF International Conference on Computer Vision},
-%   year = {2023}
-% }
-% Checked 2026-11-30 against the primary URL below.
-@inproceedings{peebles2023dit,
-  author = {Peebles, William and Xie, Saining},
-  title = {Scalable Diffusion Models with Transformers},
-  booktitle = {IEEE/CVF International Conference on Computer Vision},
-  year = {2023},
-  pages = {4195--4205},
-  url = {https://openaccess.thecvf.com/content/ICCV2023/html/Peebles_Scalable_Diffusion_Models_with_Transformers_ICCV_2023_paper.html}
+@inproceedings{zhu2026more,
+  title={{MoRE}: Mixture-of-Experts for Multi-Physics Robotic World Models},
+  author={Zhu, Ziyu and Liu, Shaowei and Zhai, Albert J. and Che, Henry and Ma, Wei-Chiu and Wang, Shenlong},
+  booktitle={Conference on Robot Learning},
+  year={2026},
+  eprint={2611.25336},
+  archivePrefix={arXiv}
 }
 
-% Original entry type: inproceedings{song2021ddim,
-%   author = {Song, Jiaming and Meng, Chenlin and Ermon, Stefano},
-%   title = {Denoising Diffusion Implicit Models},
-%   booktitle = {International Conference on Learning Representations},
-%   year = {2021}
-% }
-% Checked 2026-11-30 against the primary URL below.
-@inproceedings{song2021ddim,
-  author = {Song, Jiaming and Meng, Chenlin and Ermon, Stefano},
-  title = {Denoising Diffusion Implicit Models},
-  booktitle = {International Conference on Learning Representations},
-  year = {2021},
-  url = {https://openreview.net/forum?id=St1giarCHLP}
+@inproceedings{sathyanarayan2025behavior,
+  title={Behavior Synthesis via Contact-Aware Fisher Information Maximization},
+  author={Sathyanarayan, Hrishikesh and Abraham, Ian},
+  booktitle={Robotics: Science and Systems},
+  year={2025},
+  doi={10.15607/RSS.2025.XXI.118}
 }
 
-% Original entry type: inproceedings{qi2017pointnet,
-%   author = {Qi, Charles R. and Su, Hao and Mo, Kaichun and Guibas, Leonidas J.},
-%   title = {{PointNet}: Deep Learning on Point Sets for {3D} Classification and Segmentation},
-%   booktitle = {IEEE Conference on Computer Vision and Pattern Recognition},
-%   year = {2017}
-% }
-% Checked 2026-11-30 against the primary URL below.
-@inproceedings{qi2017pointnet,
-  author = {Qi, Charles R. and Su, Hao and Mo, Kaichun and Guibas, Leonidas J.},
-  title = {{PointNet}: Deep Learning on Point Sets for {3D} Classification and Segmentation},
-  booktitle = {IEEE Conference on Computer Vision and Pattern Recognition},
-  year = {2017},
-  pages = {652--660},
-  url = {https://openaccess.thecvf.com/content_cvpr_2017/html/Qi_PointNet_Deep_Learning_CVPR_2017_paper.html}
+
+
+
+@inproceedings{deng2026grow2,
+  title     = {{GROW$^2$}: Grounding Which and Where for Robot Tool Use},
+  author    = {Deng, Yuhong and Liu, Yuyao and Hsu, David},
+  booktitle = {Proceedings of the Conference on Robot Learning},
+  year      = {2026},
+  eprint    = {2606.30632},
+  archivePrefix = {arXiv}
 }
 
-% Original entry type: inproceedings{eppner2021acronym,
-%   author = {Eppner, Clemens and Mousavian, Arsalan and Fox, Dieter},
-%   title = {{ACRONYM}: A Large-Scale Grasp Dataset Based on Simulation},
-%   booktitle = {IEEE International Conference on Robotics and Automation},
-%   year = {2021}
-% }
-% Checked 2026-11-30 against the primary URL below.
+@inproceedings{oller2024tactile,
+  title     = {Tactile-Driven Non-Prehensile Object Manipulation via Extrinsic Contact Mode Control},
+  author    = {Oller, Miquel and Berenson, Dmitry and Fazeli, Nima},
+  booktitle = {Robotics: Science and Systems},
+  year      = {2024},
+  doi       = {10.15607/RSS.2024.XX.135}
+}
+
+@inproceedings{xie2019improvisation,
+  title     = {Improvisation through Physical Understanding: Using Novel Objects as Tools with Visual Foresight},
+  author    = {Xie, Annie and Ebert, Frederik and Levine, Sergey and Finn, Chelsea},
+  booktitle = {Robotics: Science and Systems},
+  year      = {2019},
+  doi       = {10.15607/RSS.2019.XV.001}
+}
+
+@inproceedings{huang2026pointworld,
+  title     = {{PointWorld}: Scaling 3D World Models for In-The-Wild Robotic Manipulation},
+  author    = {Huang, Wenlong and Chao, Yu-Wei and Mousavian, Arsalan and Liu, Ming-Yu and Fox, Dieter and Mo, Kaichun and Li, Fei-Fei},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
+  year      = {2026},
+  pages     = {20765--20779}
+}
+
+@inproceedings{chavandafle2014extrinsic,
+  title     = {Extrinsic Dexterity: In-Hand Manipulation with External Forces},
+  author    = {Chavan-Dafle, Nikhil and Rodriguez, Alberto and Paolini, Robert and Tang, Bowei and Srinivasa, Siddhartha S. and Erdmann, Michael and Mason, Matthew T. and Lundberg, Ivan and Staab, Harald and Fuhlbrigge, Thomas},
+  booktitle = {IEEE International Conference on Robotics and Automation},
+  year      = {2014},
+  doi       = {10.1109/ICRA.2014.6907062}
+}
+
+@inproceedings{hou2020shared,
+  title     = {Manipulation with Shared Grasping},
+  author    = {Hou, Yifan and Jia, Zhenzhong and Mason, Matthew T.},
+  booktitle = {Robotics: Science and Systems},
+  year      = {2020}
+}
+
+@inproceedings{ha2026transformer,
+  title     = {Transformer Transformer: A Unified Model for Motion-Conditioned Robot Co-design},
+  author    = {Ha, Huy and Liu, C. Karen and Song, Shuran},
+  booktitle = {Proceedings of the Conference on Robot Learning},
+  year      = {2026},
+  eprint    = {2607.25798},
+  archivePrefix = {arXiv}
+}
+
+
+
 @inproceedings{eppner2021acronym,
   author = {Eppner, Clemens and Mousavian, Arsalan and Fox, Dieter},
   title = {{ACRONYM}: A Large-Scale Grasp Dataset Based on Simulation},
   booktitle = {IEEE International Conference on Robotics and Automation},
-  year = {2021},
-  url = {https://research.nvidia.com/labs/srl/publication/eppner-2021-acronym/}
+  year = {2021}
 }
 
-% Original entry type: inproceedings{wen2024foundationpose,
-%   author = {Wen, Bowen and Yang, Wei and Kautz, Jan and Birchfield, Stan},
-%   title = {{FoundationPose}: Unified {6D} Pose Estimation and Tracking of Novel Objects},
-%   booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition},
-%   year = {2024}
-% }
-% Checked 2026-11-30 against the primary URL below.
-@inproceedings{wen2024foundationpose,
-  author = {Wen, Bowen and Yang, Wei and Kautz, Jan and Birchfield, Stan},
-  title = {{FoundationPose}: Unified {6D} Pose Estimation and Tracking of Novel Objects},
-  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition},
-  year = {2024},
-  pages = {17868--17879},
-  url = {https://openaccess.thecvf.com/content/CVPR2024/html/Wen_FoundationPose_Unified_6D_Pose_Estimation_and_Tracking_of_Novel_Objects_CVPR_2024_paper.html}
-}
-
-% Original entry type: inproceedings{kumar2021rma,
-%   author = {Kumar, Ashish and Fu, Zipeng and Pathak, Deepak and Malik, Jitendra},
-%   title = {{RMA}: Rapid Motor Adaptation for Legged Robots},
-%   booktitle = {Proceedings of Robotics: Science and Systems},
-%   year = {2021}
-% }
-% Checked 2026-11-30 against the primary URL below.
-@inproceedings{kumar2021rma,
-  author = {Kumar, Ashish and Fu, Zipeng and Pathak, Deepak and Malik, Jitendra},
-  title = {{RMA}: Rapid Motor Adaptation for Legged Robots},
-  booktitle = {Proceedings of Robotics: Science and Systems},
-  year = {2021},
-  doi = {10.15607/RSS.2021.XVII.011},
-  url = {https://www.roboticsproceedings.org/rss17/p011.html}
-}
-
-% Original entry type: inproceedings{chen2019lbc,
-%   author = {Chen, Dian and Zhou, Brady and Koltun, Vladlen and Kr{\"a}henb{\"u}hl, Philipp},
-%   title = {Learning by Cheating},
-%   booktitle = {Proceedings of the Conference on Robot Learning},
-%   year = {2019}
-% }
-% Key retained for compatibility; proceedings publication year corrected.
-@inproceedings{chen2019lbc,
-  author = {Chen, Dian and Zhou, Brady and Koltun, Vladlen and Kr{\"a}henb{\"u}hl, Philipp},
-  title = {Learning by Cheating},
-  booktitle = {Proceedings of the Conference on Robot Learning},
-  volume = {100},
-  pages = {66--75},
-  year = {2020},
-  url = {https://proceedings.mlr.press/v100/chen20a.html}
-}
-
-% Original entry type: article{tao2024maniskill3,
-%   author = {Tao, Stone and others},
-%   title = {{ManiSkill3}: {GPU} Parallelized Robotics Simulation and Rendering for Generalizable Embodied {AI}},
-%   journal = {arXiv preprint arXiv:2410.00425},
-%   year = {2024}
-% }
-% Preprint record verified against arXiv; RSS 2025 demonstration has a different title.
-@article{tao2024maniskill3,
-  author = {Tao, Stone and Xiang, Fanbo and Shukla, Arth and Qin, Yuzhe and
-    Hinrichsen, Xander and Yuan, Xiaodi and Bao, Chen and Lin, Xinsong and
-    Liu, Yulin and Chan, Tse-kai and Gao, Yuan and Li, Xuanlin and Mu, Tongzhou and
-    Xiao, Nan and Gurha, Arnav and Rajesh, Viswesh Nagaswamy and Choi, Yong Woo and
-    Chen, Yen-Ru and Huang, Zhiao and Calandra, Roberto and Chen, Rui and Luo, Shan and Su, Hao},
-  title = {{ManiSkill3}: {GPU} Parallelized Robotics Simulation and Rendering for Generalizable Embodied {AI}},
-  journal = {arXiv preprint arXiv:2410.00425},
-  year = {2024},
-  url = {https://arxiv.org/abs/2410.00425}
-}
-
-% ---- Added 2026-11-28 (second revision) by Claude; standard references entered from memory: please verify.
-% Original entry type: article{sutton1999options,
-%   author = {Sutton, Richard S. and Precup, Doina and Singh, Satinder},
-%   title = {Between {MDPs} and Semi-{MDPs}: A Framework for Temporal Abstraction in Reinforcement Learning},
-%   journal = {Artificial Intelligence},
-%   volume = {112},
-%   number = {1--2},
-%   pages = {181--211},
-%   year = {1999}
-% }
-% Checked 2026-11-30 against the primary URL below.
-@article{sutton1999options,
-  author = {Sutton, Richard S. and Precup, Doina and Singh, Satinder},
-  title = {Between {MDPs} and Semi-{MDPs}: A Framework for Temporal Abstraction in Reinforcement Learning},
-  journal = {Artificial Intelligence},
-  volume = {112},
-  number = {1--2},
-  pages = {181--211},
-  year = {1999},
-  doi = {10.1016/S0004-3702(99)00052-1},
-  url = {https://www.sciencedirect.com/science/article/pii/S0004370299000521}
-}
-
-% Original entry type: inproceedings{shi2022skimo,
-%   author = {Shi, Lucy Xiaoyang and Lim, Joseph J. and Lee, Youngwoon},
-%   title = {Skill-based Model-based Reinforcement Learning},
-%   booktitle = {Proceedings of the Conference on Robot Learning},
-%   year = {2022}
-% }
-% Primary proceedings: conference 2022, PMLR publication 2023.
-@inproceedings{shi2023skimo,
-  author = {Shi, Lucy Xiaoyang and Lim, Joseph J. and Lee, Youngwoon},
-  title = {Skill-based Model-based Reinforcement Learning},
-  booktitle = {Proceedings of the 6th Conference on Robot Learning},
-  series = {Proceedings of Machine Learning Research},
-  volume = {205},
-  pages = {2262--2272},
-  year = {2023},
-  publisher = {PMLR},
-  url = {https://proceedings.mlr.press/v205/shi23a.html}
-}
-
-% Original entry type: inproceedings{li2018pushnet,
-%   author = {Li, Jue Kun and Lee, Wee Sun and Hsu, David},
-%   title = {{Push-Net}: Deep Planar Pushing for Objects with Unknown Physical Properties},
-%   booktitle = {Proceedings of Robotics: Science and Systems},
-%   year = {2018}
-% }
-% Primary RSS proceedings; author's first name corrected.
-@inproceedings{li2018pushnet,
-  author = {Li, Juekun and Lee, Wee Sun and Hsu, David},
-  title = {{Push-Net}: Deep Planar Pushing for Objects with Unknown Physical Properties},
-  booktitle = {Proceedings of Robotics: Science and Systems},
-  year = {2018},
-  doi = {10.15607/RSS.2018.XIV.024},
-  url = {https://www.roboticsproceedings.org/rss14/p024.html}
-}
-
-
-% ---- Merged from the RSS PDF bibliography supplied by the author.
-% Checked 2026-11-30. Primary URLs identify each work; project/proceedings
-% sources additionally establish publication venue where stated.
-
-% Venue and authors: https://robot-playworld.github.io/
-@inproceedings{yin2026playworld,
-  title = {{PlayWorld}: Learning Robot World Models from Autonomous Play},
-  author = {Yin, Tenny and Mei, Zhiting and Zheng, Zhonghe and Yamane, Miyu and
-    Wang, David and Sceats, Jade and Bateman, Samuel M. and Zha, Lihan and
-    Badithela, Apurva and Shorinwa, Ola and Majumdar, Anirudha},
-  booktitle = {Conference on Robot Learning},
-  year = {2026},
-  eprint = {2603.09030},
-  archivePrefix = {arXiv},
-  url = {https://arxiv.org/abs/2603.09030}
-}
-
-@inproceedings{li2025pinwm,
-  title = {{PIN-WM}: Learning Physics-INformed World Models for Non-Prehensile Manipulation},
-  author = {Li, Wenxuan and Zhao, Hang and Yu, Zhiyuan and Du, Yu and Zou, Qin and Hu, Ruizhen and Xu, Kai},
-  booktitle = {Robotics: Science and Systems},
-  year = {2025},
-  doi = {10.15607/RSS.2025.XXI.153},
-  url = {https://www.roboticsproceedings.org/rss21/p153.html}
-}
-
-@inproceedings{zhu2026more,
-  title = {{MoRE}: Mixture-of-Experts for Multi-Physics Robotic World Models},
-  author = {Zhu, Ziyu and Liu, Shaowei and Zhai, Albert J. and Che, Henry and Ma, Wei-Chiu and Wang, Shenlong},
-  booktitle = {Conference on Robot Learning},
-  year = {2026},
-  eprint = {2611.25336},
-  archivePrefix = {arXiv},
-  url = {https://arxiv.org/abs/2611.25336}
-}
-
-@inproceedings{sathyanarayan2025behavior,
-  title = {Behavior Synthesis via Contact-Aware Fisher Information Maximization},
-  author = {Sathyanarayan, Hrishikesh and Abraham, Ian},
-  booktitle = {Robotics: Science and Systems},
-  year = {2025},
-  doi = {10.15607/RSS.2025.XXI.118},
-  url = {https://www.roboticsproceedings.org/rss21/p118.html}
-}
-
-@inproceedings{xie2019improvisation,
-  title = {Improvisation through Physical Understanding: Using Novel Objects as Tools with Visual Foresight},
-  author = {Xie, Annie and Ebert, Frederik and Levine, Sergey and Finn, Chelsea},
-  booktitle = {Robotics: Science and Systems},
-  year = {2019},
-  doi = {10.15607/RSS.2019.XV.001},
-  url = {https://www.roboticsproceedings.org/rss15/p001.html}
-}
-
-@inproceedings{huang2026pointworld,
-  title = {{PointWorld}: Scaling {3D} World Models for In-The-Wild Robotic Manipulation},
-  author = {Huang, Wenlong and Chao, Yu-Wei and Mousavian, Arsalan and Liu, Ming-Yu and Fox, Dieter and Mo, Kaichun and Fei-Fei, Li},
-  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
-  year = {2026},
-  pages = {20765--20779},
-  url = {https://openaccess.thecvf.com/content/CVPR2026/html/Huang_PointWorld_Scaling_3D_World_Models_for_In-The-Wild_Robotic_Manipulation_CVPR_2026_paper.html}
-}
-
-@inproceedings{hou2020shared,
-  title = {Manipulation with Shared Grasping},
-  author = {Hou, Yifan and Jia, Zhenzhong and Mason, Matthew T.},
-  booktitle = {Robotics: Science and Systems},
-  year = {2020},
-  doi = {10.15607/RSS.2020.XVI.086},
-  url = {https://www.roboticsproceedings.org/rss16/p086.html}
-}
-
-% Author project https://twist-sim2real.github.io/ and Oxford publication record:
-% https://ora.ox.ac.uk/objects/uuid:60cf65aa-acc3-4362-8edf-216dc22c32a4
 @inproceedings{yamada2024twist,
-  author = {Yamada, Jun and Rigter, Marc and Collins, Jack and Posner, Ingmar},
-  title = {{TWIST}: Teacher-Student World Model Distillation for Efficient Sim-to-Real Transfer},
-  booktitle = {IEEE International Conference on Robotics and Automation},
+  author = {Yamada, Jun and Rigter, Marc and
+            Collins, Jack and Posner, Ingmar},
+  title = {{TWIST}: Teacher-Student World Model
+           Distillation for Efficient Sim-to-Real Transfer},
+  booktitle = {2024 IEEE International Conference
+               on Robotics and Automation (ICRA)},
   pages = {9190--9196},
   year = {2024},
-  doi = {10.1109/ICRA57147.2024.10610450},
-  url = {https://arxiv.org/abs/2311.03622}
+  doi = {10.1109/ICRA57147.2024.10610450}
+}
+
+@inproceedings{wen2024foundationpose,
+  author = {Wen, Bowen and Yang, Wei and
+            Kautz, Jan and Birchfield, Stan},
+  title = {{FoundationPose}: Unified {6D} Pose
+           Estimation and Tracking of Novel Objects},
+  booktitle = {Proceedings of the IEEE/CVF Conference
+               on Computer Vision and Pattern Recognition
+               (CVPR)},
+  pages = {17868--17879},
+  year = {2024}
+}
+
+@inproceedings{chi2023diffusion,
+  title = {Diffusion Policy: Visuomotor Policy Learning via Action Diffusion},
+  author = {Chi, Cheng and Feng, Siyuan and Du, Yilun and
+            Xu, Zhenjia and Cousineau, Eric and
+            Burchfiel, Benjamin and Song, Shuran},
+  booktitle = {Robotics: Science and Systems (RSS)},
+  year = {2023},
+  doi = {10.15607/RSS.2023.XIX.026}
+}
+@inproceedings{chua2018pets,
+  title = {Deep Reinforcement Learning in a Handful of Trials using Probabilistic Dynamics Models},
+  author = {Chua, Kurtland and Calandra, Roberto and
+            McAllister, Rowan and Levine, Sergey},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume = {31},
+  year = {2018}
 }
 
 @misc{kim2026groundedcontact,
-  title = {Grounded in Contact: Reducing Floating and Interpenetration Artifacts with Multimodal Skill-Effect Models},
-  author = {Kim, Siyeon and Shanthi, Mohanraj Devendran and Liechty, Joseph C. and Hermans, Tucker},
-  year = {2026},
-  eprint = {2611.29662},
-  archivePrefix = {arXiv},
-  primaryClass = {cs.RO},
-  url = {https://arxiv.org/abs/2611.29662}
+  title={Grounded in Contact: Reducing Floating and
+         Interpenetration Artifacts with Multimodal
+         Skill-Effect Models},
+  author={Siyeon Kim and Mohanraj Devendran Shanthi
+          and Joseph C. Liechty and Tucker Hermans},
+  year={2026},
+  eprint={2611.29662},
+  archivePrefix={arXiv},
+  primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2611.29662}
 }
 
-% ICRA acceptance verified on arXiv. Supplied DOI/page range omitted because
-% their publisher metadata was not independently accessible during this edit.
+
+@inproceedings{shi2023skimo,
+  title     = {Skill-based Model-based Reinforcement Learning},
+  author    = {Shi, Lucy Xiaoyang and Lim, Joseph J. and Lee, Youngwoon},
+  booktitle = {Proceedings of the 6th Conference on Robot Learning},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {205},
+  pages     = {2262--2272},
+  year      = {2023},
+  publisher = {PMLR},
+  url       = {https://proceedings.mlr.press/v205/shi23a.html}
+}
+
 @inproceedings{huang2025points2plans,
-  title = {{Points2Plans}: From Point Clouds to Long-Horizon Plans with Composable Relational Dynamics},
-  author = {Huang, Yixuan and Agia, Christopher and Wu, Jimmy and Hermans, Tucker and Bohg, Jeannette},
-  booktitle = {IEEE International Conference on Robotics and Automation},
-  year = {2025},
-  url = {https://arxiv.org/abs/2408.14769}
+  title     = {{Points2Plans}: From Point Clouds to Long-Horizon Plans
+               with Composable Relational Dynamics},
+  author    = {Huang, Yixuan and Agia, Christopher and Wu, Jimmy
+               and Hermans, Tucker and Bohg, Jeannette},
+  booktitle = {IEEE International Conference on Robotics and Automation (ICRA)},
+  pages     = {1208--1216},
+  year      = {2025},
+  doi       = {10.1109/ICRA55743.2025.11127935},
+  url       = {https://arxiv.org/abs/2408.14769}
+}
+@inproceedings{lynch2020play,
+  title     = {Learning Latent Plans from Play},
+  author    = {Lynch, Corey and Khansari, Mohi and Xiao, Ted
+               and Kumar, Vikash and Tompson, Jonathan
+               and Levine, Sergey and Sermanet, Pierre},
+  booktitle = {Proceedings of the Conference on Robot Learning (CoRL)},
+  volume    = {100},
+  pages     = {1113--1132},
+  year      = {2020},
+  publisher = {PMLR}
 }
 
-% Introductory mechanics reference, verified against the publisher.
-@book{mason1985hands,
-  title = {Robot Hands and the Mechanics of Manipulation},
-  author = {Mason, Matthew T. and Salisbury, Jr., J. Kenneth},
-  publisher = {MIT Press},
-  year = {1985},
-  url = {https://mitpress.mit.edu/9780262132053/robot-hands-and-the-mechanics-of-manipulation/}
+@inproceedings{sancaktar2022ceeus,
+  title     = {Curious Exploration via Structured World Models
+               Yields Zero-Shot Object Manipulation},
+  author    = {Sancaktar, Cansu and Blaes, Sebastian
+               and Martius, Georg},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume    = {35},
+  pages     = {24170--24183},
+  year      = {2022}
 }
-
-% TODO: OmniReset was listed as a candidate in the earlier draft, but no
-% verified bibliographic record was supplied. Do not invent a citation.
+@inproceedings{shi2023robocook,
+  title     = {{RoboCook}: Long-Horizon Elasto-Plastic
+               Object Manipulation with Diverse Tools},
+  author    = {Shi, Haochen and Xu, Huazhe and Clarke, Samuel
+               and Li, Yunzhu and Wu, Jiajun},
+  booktitle = {Proceedings of the Conference on Robot Learning (CoRL)},
+  volume    = {229},
+  pages     = {642--660},
+  year      = {2023},
+  publisher = {PMLR}
+}
+@article{bicchi2000hands,
+  author  = {Bicchi, Antonio},
+  title   = {Hands for Dexterous Manipulation and Robust
+             Grasping: A Difficult Road Toward Simplicity},
+  journal = {IEEE Transactions on Robotics and Automation},
+  volume  = {16},
+  number  = {6},
+  pages   = {652--662},
+  year    = {2000},
+  doi     = {10.1109/70.897777}
+}
