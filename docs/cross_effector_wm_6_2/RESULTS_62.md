@@ -12,6 +12,8 @@ Models: results/phase_6_2/models/<tag> (train62 / l162; best-validation checkpoi
 | P62_l1dit_s0 | E1.2 s0 per-step diffusion WM | per-tick data of the same subset (924 926 episodes, 29.76 M ticks) | 80 000 | 0.2603 (78 000) (l162 metric; not comparable with the OMO-WM loss) |
 | P62_l1mlp_s0 | E1.3 s0 per-step PETS-style ensemble | same | 80 000 | 0.5664 (80 000) (l162 metric) |
 | P62_l1dit_s1 | E1.2 s1 per-step diffusion WM | same | 80 000 | 0.2582 (80 000) (l162 metric) |
+| P62_l1mlp_s1 | E1.3 s1 per-step PETS-style ensemble | same | 80 000 | 0.5677 (74 000) (l162 metric) |
+| P62_l1dit_s2 | E1.2 s2 per-step diffusion WM | same | 80 000 | 0.2601 (80 000) (l162 metric) |
 
 ## 2. Table II -- offline prediction error of O62_s0 (all-data OMO-WM), run results/phase_6_2/evalood (evalood61, 12-01 15:50)
 
@@ -90,7 +92,7 @@ interesting_results/62/E16h1_O62_s0_50trials.mp4.
 |---|---|---|---|
 | in_domain | 63 / 72 (87.5 %) final | 42 / 72 (58.3 %) final | 48 / 72 (66.7 %) |
 | unseen_combination | 57 / 72 (79.2 %) final | 38 / 72 (52.8 %) final | 43 / 72 (59.7 %) |
-| heldout_physics, ood_tool, ood_object | running | running | 48 / 36 / 45 of 72 |
+| heldout_physics, ood_object | running | running | 48 / 45 of 72 |
 
 The fair H2a row is the matched OMO-WM O62m_s0 (E41; queued after E17h1); the all-data row is shown for reference only. Single seed; no
 significance claimed.
