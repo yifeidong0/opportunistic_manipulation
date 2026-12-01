@@ -113,3 +113,10 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
 - **E38 (12-01 13:13, user, direct) Laptop coverage orchestrator in budget mode (E37)**, restarted 13:13:42 with P62_BUDGET, peer state and cap
   500. Resume command: `P62_ROOT_BASE=70000 P62_MAX_LAYER=500 P62_PEER_STATE=results/phase_6_2/cov_peer/ws/state.json
   P62_BUDGET=docs/cross_effector_wm_6_2/BUDGET62_ours500.json bash scripts/v62/orch62.sh start`. Data collected before count fully (by steps).
+- **E39 (12-01 13:32, user) Laptop GPU lane** (RTX 3080 Laptop, 8 GB): lower-priority trainings run on the laptop GPU instead of leaving it
+  idle; bold experiments keep priority. Data: all workstation data keep coming over ssh at the lowest priority (pull of the branch stores
+  about half done), plus the workstation's outcome shards (12 GB, 1 206 cells) into results/phase_6_2/shards_ws. Lane order: (1) GiC-style
+  flow matching (E2.2, Table II) on the matched per-step subset (K = 2500; fits 8 GB; Table II then compares GiC, per-step DiT and the
+  matched OMO-WM on identical data), (2) Diffusion Policy (E1.4) on the executed skills, (3) later Table III models if the workstation GPU is
+  busy. Code fm62 / dp62 written on the laptop first. Guard: one laptop GPU job at a time, nice 19; if the laptop's coverage rate drops by
+  more than 15 % (11-29: laptop GPU training halved collection), pause the GPU job and tell the user.
