@@ -27,7 +27,8 @@ Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
 - Frozen test set docs/cross_effector_wm_6_2/TEST62.json.
 
 ## Resume (laptop, after a reboot or power loss)
-`P62_ROOT_BASE=70000 P62_MAX_LAYER=500 bash scripts/v62/orch62.sh start` -- rebuilds the state from results/phase_6_2/cov/data and the
+`P62_ROOT_BASE=70000 P62_MAX_LAYER=300 P62_PEER_STATE=results/phase_6_2/cov_peer/ws/state.json P62_BUDGET=docs/cross_effector_wm_6_2/BUDGET62_ours500.json bash scripts/v62/orch62.sh start`
+(stop layer 300 = E46, budget mode = E37/E38; the orch62.sh default 500 is outdated, always pass these variables) -- rebuilds the state from results/phase_6_2/cov/data and the
 per-root count files; a killed job loses only its unfinished roots. Pause: `touch results/phase_6_2/cov/.pause`. Never relaunch the
 Phase 6.1 laptop collection (stopped on purpose by the user).
 
