@@ -1,6 +1,6 @@
 # Phase 6.2 handoff
 
-**Updated 2026-12-01 02:24 CET (laptop).** Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
+**Updated 2026-12-01 02:53 CET (laptop).** Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
 Decisions: DECISIONS_62.md (E1-E15). Smoke tests and runs: RUN_LOG_62.md.
 
 ## Current state
@@ -10,12 +10,10 @@ Decisions: DECISIONS_62.md (E1-E15). Smoke tests and runs: RUN_LOG_62.md.
   (scripts/v62/orch62.sh -> collect62.py): all 1 206 combinations, layers of 100 up to 500, root base 70000, 18 workers, 4 roots per job
   (results/phase_6_2/cov/control.json). Log results/logs/p62c_orch.log; state results/phase_6_2/cov/state.json; switch log
   results/logs/p62_switch.log.
-- **Latest watchdog (02:24)**: healthy. 12-18 coverage workers (refilling after a batch of finished jobs), 21 749 transitions (632 of 1 206
-  combinations started, layer 100 in progress), 9 742 in the last hour, no failed jobs, no oomd kills, memory 7.0 GB, disk 78 GB free,
-  GPU 75 C idle. Roots: DONE 2 462, NO_ROOT 54, NO_GOAL 11, NO_GOAL_RULE 32 (547 goal fallbacks). Git: the 00:00 and 02:00 syncs held
-  4 workstation commits for review (collect61.py DW12, gitsync61.sh retry, DECISIONS_61); none touches the coverage code, merged by hand
-  (origin preferred) and pushed at 02:23. Projection unchanged: layer 100 at about T0 + 12.5 h, layer 400 at about T0 + 50 h, layer 500
-  at about T0 + 63 h (stop rule T0 + 56 h -> layer 400 unless the user decides otherwise).
+- **Latest watchdog (02:53)**: healthy. 15-18 coverage workers, 26 459 transitions (768 of 1 206 combinations started, layer 100 in
+  progress), 9 707 in the last hour, no failed jobs, no oomd kills, memory 6.4 GB, disk 78 GB free, GPU 74 C idle; laptop = origin.
+  Roots: DONE 2 998, NO_ROOT 65, NO_GOAL_RULE 42, NO_GOAL 11 (662 goal fallbacks). Projection unchanged: layer 100 at about T0 + 12.5 h,
+  layer 400 at about T0 + 50 h, layer 500 at about T0 + 63 h (stop rule T0 + 56 h -> layer 400 unless the user decides otherwise).
 - **Nothing else runs.** All other experiments wait for the user's go by number, and those needing models wait for the workstation's
   final training data (E0.1).
 - Frozen test set docs/cross_effector_wm_6_2/TEST62.json.
