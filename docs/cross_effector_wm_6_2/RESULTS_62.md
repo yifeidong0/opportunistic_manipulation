@@ -95,14 +95,17 @@ interesting_results/62/E16h1_O62_s0_50trials.mp4.
 |---|---|---|---|---|
 | in_domain | 63 / 72 (87.5 %) | **50 / 72 (69.4 %)** | 42 / 72 (58.3 %) | 48 / 72 (66.7 %) |
 | unseen_combination | 57 / 72 (79.2 %) | **39 / 72 (54.2 %)** | 38 / 72 (52.8 %) | 43 / 72 (59.7 %) |
-| heldout_physics | 63 / 72 (87.5 %) | 27 / 38 so far (running) | 44 / 72 (61.1 %) | 48 / 72 (66.7 %) |
+| heldout_physics | 63 / 72 (87.5 %) | **47 / 72 (65.3 %)** | 44 / 72 (61.1 %) | 48 / 72 (66.7 %) |
 | ood_tool | 62 / 72 (86.1 %) | **39 / 72 (54.2 %)** | 35 / 72 (48.6 %) | 36 / 72 (50.0 %) |
 | ood_object | 62 / 72 (86.1 %) | **44 / 72 (61.1 %)** | 41 / 72 (56.9 %) | 45 / 72 (62.5 %) |
-| **all five** | **307 / 360 (85.3 %)** | running (172 / 288 on the four final splits) | **200 / 360 (55.6 %)** | 220 / 360 (61.1 %) |
+| **all five** | **307 / 360 (85.3 %)** | **219 / 360 (60.8 %)** | **200 / 360 (55.6 %)** | 220 / 360 (61.1 %) |
 | by task (all five) | reorient 94 / 107, reposition 125 / 134, repose 88 / 119 | | | reorient 67 / 107, reposition 99 / 134, repose 54 / 119 |
 
-On the four final splits the matched OMO-WM (identical training data to the per-step DiT) solves 172 / 288 vs 156 / 288 for the per-step DiT
-(+16 trials, +5.6 percentage points); single seed each, no significance claimed (paired test pending when all five splits are final).
+**H2a, closed loop, identical training data (all final, 12-01 21:16):** matched OMO-WM 219 / 360 (60.8 %) vs per-step DiT 200 / 360 (55.6 %),
++5.3 percentage points. Paired on the same 360 trials (exact two-sided McNemar test on discordant trials): OMO-WM-only successes 44, per-step-only
+25, p = 0.029. All-data OMO-WM vs per-step DiT: 41 vs 21, p = 0.015. Matched vs all-data OMO-WM: 26 vs 27, p = 1.0 (no difference). Oracle vs
+matched OMO-WM: 92 vs 4, p < 1e-20. **Caveat:** one training seed and one planning seed per method -- the test captures trial-to-trial variation
+only, not seed-to-seed variation; seeds 1-2 of the closed-loop runs are needed before the paper states significance.
 
 The fair H2a row is the matched OMO-WM O62m_s0 (E41; running since 19:27, run E16h1_O62m_s0); the all-data row is shown for reference only. Single seed; no
 significance claimed.
