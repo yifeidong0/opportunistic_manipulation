@@ -34,7 +34,11 @@ if [ "$n_in" -gt 0 ]; then
 fi
 n_out=$(git rev-list --count origin/$B..HEAD)
 if [ "$n_out" -gt 0 ] && [ "$(git rev-list --count HEAD..origin/$B)" -eq 0 ]; then
-  git push -q origin "$B" && log "pushed $n_out commits" || log "PUSH FAILED"
+  if git push -q origin "$B" 2>/dev/null; then log "pushed $n_out commits"
+  else                                                                                             # the other machine pushed meanwhile (both sync on the hour): one retry
+    sleep 20; git fetch -q origin; live=$(git diff --name-only HEAD...origin/$B | grep -E '^scripts/v61/(collect61|mpc61|q61|orch61|stats61_loop)\.(py|sh)$|^src/opportunistic_play/(phase38/prims38|envs/physical_tool)\.py$' || true)
+    if [ -z "$live" ] && git merge -q --no-edit "origin/$B" >/dev/null 2>&1 && git push -q origin "$B"; then log "pushed after retry"; else git merge --abort 2>/dev/null; log "PUSH FAILED (retry)"; fi
+  fi
 elif [ "$n_out" -gt 0 ]; then
   log "not pushed: $n_out local commits wait for the pending merge"
 else
