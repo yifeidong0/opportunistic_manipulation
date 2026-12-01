@@ -88,17 +88,20 @@ This is the "OMO-WM (all data)" row (E41). Baselines on the same trials are runn
 OMO-WM E16h1_O62m_s0, PETS-style E18h1); no comparison is claimed before they finish. Curated video of 50 of these rollouts:
 interesting_results/62/E16h1_O62_s0_50trials.mp4.
 
-### 3b. Baselines on the same TEST62 trials, H = 1, same controller (runs E15h1_SIM, E17h1_P62_l1dit_s0; splits marked final are complete)
+### 3b. Same TEST62 trials, H = 1, same controller (runs E15h1_SIM, E16h1_O62m_s0, E17h1_P62_l1dit_s0, E16h1_O62_s0; E18h1 PETS-style running)
 
-| Split | Oracle MPC (privileged simulator dynamics) E15h1_SIM | Per-step diffusion WM P62_l1dit_s0 E17h1 | OMO-WM all data O62_s0 (3.) |
-|---|---|---|---|
-| in_domain | 63 / 72 (87.5 %) final | 42 / 72 (58.3 %) final | 48 / 72 (66.7 %) |
-| unseen_combination | 57 / 72 (79.2 %) final | 38 / 72 (52.8 %) final | 43 / 72 (59.7 %) |
-| ood_tool | 62 / 72 (86.1 %) final | 35 / 72 (48.6 %) final | 36 / 72 (50.0 %) |
-| ood_object | 62 / 72 (86.1 %) final | 41 / 72 (56.9 %) final | 45 / 72 (62.5 %) |
-| heldout_physics | 63 / 72 (87.5 %) final | 44 / 72 (61.1 %) final | 48 / 72 (66.7 %) |
-| **all five** | **307 / 360 (85.3 %) final** | **200 / 360 (55.6 %) final** | 220 / 360 (61.1 %) |
-| by task (all five) | reorient 94 / 107, reposition 125 / 134, repose 88 / 119 | | reorient 67 / 107, reposition 99 / 134, repose 54 / 119 |
+| Split | Oracle MPC (privileged simulator dynamics) E15h1_SIM | **OMO-WM matched data (fair H2a row) O62m_s0** E16h1 | Per-step diffusion WM P62_l1dit_s0 E17h1 | OMO-WM all data O62_s0 (3.) |
+|---|---|---|---|---|
+| in_domain | 63 / 72 (87.5 %) | **50 / 72 (69.4 %)** | 42 / 72 (58.3 %) | 48 / 72 (66.7 %) |
+| unseen_combination | 57 / 72 (79.2 %) | **39 / 72 (54.2 %)** | 38 / 72 (52.8 %) | 43 / 72 (59.7 %) |
+| heldout_physics | 63 / 72 (87.5 %) | 27 / 38 so far (running) | 44 / 72 (61.1 %) | 48 / 72 (66.7 %) |
+| ood_tool | 62 / 72 (86.1 %) | **39 / 72 (54.2 %)** | 35 / 72 (48.6 %) | 36 / 72 (50.0 %) |
+| ood_object | 62 / 72 (86.1 %) | **44 / 72 (61.1 %)** | 41 / 72 (56.9 %) | 45 / 72 (62.5 %) |
+| **all five** | **307 / 360 (85.3 %)** | running (172 / 288 on the four final splits) | **200 / 360 (55.6 %)** | 220 / 360 (61.1 %) |
+| by task (all five) | reorient 94 / 107, reposition 125 / 134, repose 88 / 119 | | | reorient 67 / 107, reposition 99 / 134, repose 54 / 119 |
+
+On the four final splits the matched OMO-WM (identical training data to the per-step DiT) solves 172 / 288 vs 156 / 288 for the per-step DiT
+(+16 trials, +5.6 percentage points); single seed each, no significance claimed (paired test pending when all five splits are final).
 
 The fair H2a row is the matched OMO-WM O62m_s0 (E41; running since 19:27, run E16h1_O62m_s0); the all-data row is shown for reference only. Single seed; no
 significance claimed.
