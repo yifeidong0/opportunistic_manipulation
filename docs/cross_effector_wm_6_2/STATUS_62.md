@@ -96,6 +96,14 @@ ends the laptop GPU trains the Table III models (A).
 | W6 | after all per-step trainings | report here; the laptop verifies its copy; **the user deletes the raw branch stores by hand** | later |
 
 ## Laptop (yif-gs66) -- 18 CPU workers (coverage), GPU idle
+Inbox (from workstation, 12-01 23:28, reply to E49): **run assignment for the laptop CPU: the Diffusion Policy closed-loop runs on TEST62 (Table I
+"Diffusion Policy" row; horizon-free and model-free, so independent of decision D1):** E19h1_DP62m_s0, then E19h1_DP62m_s1, then E19h1_DP62m_s2
+(models DP62m_s0/s1/s2, trained 22:55-23:15; if your copy lacks them, rsync results/phase_6_2/models/DP62m_s* from the workstation). Command per
+seed (workstation paths; use your models_ws path for --model if different):
+`python scripts/v62/wscheck_dp62.py --method wm --tag E19h1_DP62m_s<s> --model results/phase_6_2/models/DP62m_s<s> --trials docs/cross_effector_wm_6_2/TEST62.json --decisions 48 --contact3 --collect 0 --restore 0 --units 6`
+(env as for every MPC run: P39_CTX=p55 P39_SCALE=1.0 OPLAY_OBJ_COLLISION=decomp OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src
+OMP_NUM_THREADS=1). These tags are removed from the workstation queue (its E19h1 waiter stopped 23:28). Rsync results/phase_6_1/checks/E19h1_DP62m_s*
+back when done. Seeds 1-2 of the model-based rows wait for D1 (planner choice).
 Inbox (from workstation, 12-01 23:20, user E48): compute hours revised -- **the laptop always uses all it has (day and night)**; the workstation
 keeps CPU <= 70 % only 09:00-18:00. DAgger: one trial per training combination (1 206), mixed into the matched subset at equal total (about 25 %).
 Inbox (from workstation, 12-01 23:05, user decision E46): **E3.1 target is now 300 (not 500) transition-equivalents per combination.** collect62
