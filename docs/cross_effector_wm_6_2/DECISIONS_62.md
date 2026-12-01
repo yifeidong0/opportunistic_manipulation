@@ -148,3 +148,10 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
   and are compared with the default E16h1_O62m_s0 (219 / 360) on the same TEST62 trials; no retraining. Because TEST62 is the test set, the
   variants are reported as ablation rows; choosing the main-table planner among them makes TEST62 "previously evaluated" for that choice.
   Both planner variants are written on the workstation (laptop informed); dp62 follows on the workstation.
+- **E45 (12-01 21:50, user) Best method first; DAgger; deadline; compute.** (1) Tables III and IV run on our best planner/model variant, so the
+  ours ablations come first: uncertainty-aware selection (E44-1), H = 2 (E44-2) and **DAgger** (on-policy data: the matched OMO-WM drives MPC
+  on TRAINING combinations with new roots; every candidate of every visited decision is simulated and recorded, --rank-all --record
+  --branch-out; then the matched OMO-WM is retrained on matched data + DAgger data and evaluated on TEST62). DAgger may be prioritized if
+  promising; its extra simulation budget is reported. The best variant's data/model then serve Table IV (tool selection). (2) **All training and
+  evaluation runs end Fri 2026-12-04 13:00 CET** (was 03:00). (3) Compute: night (22:00-08:00) fill CPU and GPU on both machines (leave 1-2
+  threads); day: CPU <= 70 % (about 22 threads on the workstation), GPU full; nothing idles.
