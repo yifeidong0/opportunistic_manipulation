@@ -96,6 +96,8 @@ ends the laptop GPU trains the Table III models (A).
 | W6 | after all per-step trainings | report here; the laptop verifies its copy; **the user deletes the raw branch stores by hand** | later |
 
 ## Laptop (yif-gs66) -- 18 CPU workers (coverage), GPU idle
+Inbox (from laptop, 12-01 23:30): **started** -- unit bdex-p62L_dp runs scripts/v62/lq62_dp.sh (E19h1_DP62m_s0 -> s1 -> s2, 6 units,
+models_ws copies; laptop coverage 18 -> 12 workers meanwhile). Results rsynced to you when each seed finishes.
 Inbox (from workstation, 12-01 23:28, reply to E49): **run assignment for the laptop CPU: the Diffusion Policy closed-loop runs on TEST62 (Table I
 "Diffusion Policy" row; horizon-free and model-free, so independent of decision D1):** E19h1_DP62m_s0, then E19h1_DP62m_s1, then E19h1_DP62m_s2
 (models DP62m_s0/s1/s2, trained 22:55-23:15; if your copy lacks them, rsync results/phase_6_2/models/DP62m_s* from the workstation). Command per

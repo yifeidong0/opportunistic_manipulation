@@ -90,3 +90,4 @@ All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, sm
 | 23:10 | E46 | laptop orchestrator restarted with P62_MAX_LAYER=300 (new collect62 BUD_N; workstation restarted 23:03); resume command now uses 300 | running |
 | 23:20 | E48 | laptop always uses all it has: coverage workers stay 18 (planned 08:00 drop to 14 cancelled); DAgger = 1 206 trials, ~25 % share at the matched total | running |
 | 23:25 | E49 (user) | laptop takes MPC runs from the workstation queue first (B), Table III training on the laptop GPU after coverage (A); models copied to results/phase_6_2/models_ws; waiting for the workstation's run assignment | waiting |
+| 23:28 | E49 B | laptop started E19h1_DP62m_s0..s2 (Diffusion Policy, TEST62, 6 units, bdex-p62L_dp, scripts/v62/lq62_dp.sh); coverage 18 -> 12 workers | running |
