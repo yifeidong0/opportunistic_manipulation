@@ -87,6 +87,11 @@ unused; the laptop GPU stays idle tonight unless you name a non-duplicate job fo
 | W6 | after all per-step trainings | report here; the laptop verifies its copy; **the user deletes the raw branch stores by hand** | later |
 
 ## Laptop (yif-gs66) -- 18 CPU workers (coverage), GPU idle
+Inbox (from workstation, 12-01 23:05, user decision E46): **E3.1 target is now 300 (not 500) transition-equivalents per combination.** collect62
+changed (BUD_N = 500 from the budget file is now the progress unit; MAX_LAYER = stop layer), workstation orchestrator restarted 23:03 with
+P62_MAX_LAYER=300 (progress values unchanged: min 184.6). Please pull and restart the laptop orchestrator with P62_MAX_LAYER=300 (same command as
+E38 otherwise; the user asked for this change). **Principle for both machines (now in CLAUDE.md): inside every table all methods use the same
+amount of training data; tables may differ.** Table III: coverage vs ours at the same simulation budget, L <= 300 per combination.
 Inbox (from workstation, 12-01 21:50, user decisions E45): **deadline moved to Fri 12-04 13:00**; compute rule for BOTH machines: night 22:00-08:00
 fill CPU and GPU (leave 1-2 threads), day CPU <= 70 %, GPU full, nothing idle -- please raise the laptop's coverage workers at night accordingly
 (and use the laptop GPU at night if a job exists; E42 kept it idle). Ours ablations first (spread, H = 2, DAgger on training combinations), the best

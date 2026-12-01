@@ -8,8 +8,8 @@ worker units and job script, so it never touches the Phase 6.1 collection:
             every layer / ordering decision, so both machines fill each combination to MAX_LAYER in total (user 12-01 12:45); the start
             waits until that file exists; this machine's state.json "counts" stay its own counts (no double counting at the peer),
             P62_BUDGET (E37, user 12-01 13:05): json {"budget": {cell: simulated steps}} (scripts/v62/budget500_62.py); progress of a cell =
-            MAX_LAYER x simulated steps of both machines / budget instead of the transition count, so every combination stops at ours'
-            500-transition simulation budget; the peer's state.json must carry "steps" (same code on both machines),
+            500 (the budget file's n) x simulated steps of both machines / budget, i.e. in units of ours' transitions; collection stops at
+            MAX_LAYER of these units (E46, user 12-01 23:05: 300); the peer's state.json must carry "steps" (same code on both machines),
             P62_CELLS (json list of cell ids, restricts the set further), P62_MAX_DEC (skills per root, default 10)
   bash scripts/guard/launch.sh p62c_orch 2G --env opman -- python scripts/v62/collect62.py"""
 import hashlib, json, os, random, subprocess, sys, time
@@ -134,7 +134,8 @@ def main():
         except Exception:                                                                              # partially synced file: keep the last good one
             return peer_counts.last
     peer_counts.last = {}; peer_counts.steps = {}
-    BUD = json.loads(Path(os.environ["P62_BUDGET"]).read_text())["budget"] if os.environ.get("P62_BUDGET") else {}   # E37: per-cell simulation budget = MAX_LAYER-equivalent
+    BJ = json.loads(Path(os.environ["P62_BUDGET"]).read_text()) if os.environ.get("P62_BUDGET") else {}; BUD = BJ.get("budget", {})   # E37: per-cell simulation budget of ours at BUD_N transitions
+    BUD_N = int(BJ.get("info", {}).get("n", 500))                                                     # progress unit = ours' transitions (budget file n = 500); MAX_LAYER is the stop layer (E46: 300)
     if BUD:
         missing = [c for c in active if c not in BUD]; assert not missing, f"no budget for {len(missing)} cells, e.g. {missing[:3]}"
     JST = {str(jd): job_steps(jd) for jd in map(Path, jobs)} if BUD else {}
@@ -184,7 +185,7 @@ def main():
             ps = peer_counts.steps if isinstance(getattr(peer_counts, "steps", None), dict) else {}
             if pc and not ps:                                                                          # peer still on the count-only code: estimate its steps at this machine's mean steps per transition
                 m = sum(stp.values()) / max(1, sum(cnt.get(c, 0) for c in stp)) or 45.0; ps = {c: v * m for c, v in pc.items()}
-            tot = {c: MAX_LAYER * (stp.get(c, 0) + int(ps.get(c, 0))) / max(1, BUD[c]) for c in active}
+            tot = {c: BUD_N * (stp.get(c, 0) + int(ps.get(c, 0))) / max(1, BUD[c]) for c in active}
         L = next((m for m in MILESTONES if any(tot[c] < m for c in active)), None)
         if L is None:
             log("all cells reached", MILESTONES[-1]); break

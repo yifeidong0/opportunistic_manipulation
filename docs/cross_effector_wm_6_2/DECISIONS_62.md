@@ -155,3 +155,11 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
   promising; its extra simulation budget is reported. The best variant's data/model then serve Table IV (tool selection). (2) **All training and
   evaluation runs end Fri 2026-12-04 13:00 CET** (was 03:00). (3) Compute: night (22:00-08:00) fill CPU and GPU on both machines (leave 1-2
   threads); day: CPU <= 70 % (about 22 threads on the workstation), GPU full; nothing idles.
+- **E46 (12-01 23:05, user) Coverage target 300 and equal data within every table.** (1) E3.1 coverage-driven play stops at **300**
+  transition-equivalents of ours per combination (budget mode, progress unit = ours' transitions via BUDGET62_ours500.json; collect62 BUD_N fix,
+  workstation orchestrator restarted 23:03 with P62_MAX_LAYER=300). Table III compares coverage play with ours (counterfactual play) at the same
+  per-combination simulation budget, L <= 300 (ours: its first 300 transitions per combination). (2) **Principle (written into CLAUDE.md for both
+  machines): inside each of Tables I-IV every method uses the same amount of training data; different tables may differ** (Table I / II: the
+  matched per-step subset K = 2500; Table III: equal simulation budget, 300 per combination; Table IV: the best ours variant for every row).
+  Consequence for DAgger (E45): a DAgger model enters Table I only at the same total data as the other rows (teacher subset reduced so that
+  teacher + DAgger = the matched amount), or every baseline gets the same extra amount; otherwise it is a separately labelled row.
