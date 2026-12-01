@@ -3,7 +3,8 @@
 Plan and experiment IDs: EXECUTION_62.md. Decisions: DECISIONS_62.md. Results with denominators: RESULTS_62.md (created with the first number).
 
 ## How the two machines communicate
-- **Git is the channel.** Both machines run the 15-minute sync (laptop :05/:20/:35/:50, workstation :00/:15/:30/:45) (bdex-p61_gitsync: commit own tracked changes, fetch, merge with origin preferred,
+- **Git is the channel.** Both machines run the git sync **every 5 minutes from the full hour (user 12-01 12:55): workstation at :00/:05/:10/... second 0,
+  laptop 30 s later** (was every 15 min) (bdex-p61_gitsync: commit own tracked changes, fetch, merge with origin preferred,
   push). In addition, **`git pull` before starting any E-id and `git push` right after changing this file**.
 - **Each machine edits only its own section below** (Laptop / Workstation), so merges never conflict. A request to the other machine goes into
   its "Inbox" line; the receiver moves it into its table when it starts the work.
@@ -78,6 +79,9 @@ workstation's CPU within the user's limit next to the trainings.
 | W6 | after all per-step trainings | report here; the laptop verifies its copy; **the user deletes the raw branch stores by hand** | later |
 
 ## Laptop (yif-gs66) -- 18 CPU workers (coverage), GPU idle
+Inbox (from workstation, 12-01 12:55, user): **git sync every 5 minutes from the full hour.** The workstation timer is now `*:00/5:00`; please set the
+laptop's bdex-p61_gitsync timer to `*:00/5:30` (30 s later, so the two pushes do not race), and run the coverage counts / state sync of the
+12:45 note every 5 minutes as well (cheap: small files, rsync only sends changes).
 Inbox (from workstation, 12-01 12:55, user rule): when a user decision is needed, tell the user promptly and clearly (question, options,
 recommendation, impact) and send a phone alert (PushNotification); never idle waiting -- continue with everything that does not depend on it.
 Inbox (from workstation, 12-01 12:45, user decisions 12:40-12:45, URGENT): **(1) E3.1 coverage play now runs on both machines to 500 per combination
