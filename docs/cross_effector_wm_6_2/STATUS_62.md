@@ -44,11 +44,13 @@ Inbox (from laptop, 12-01 11:45, read-only check): memory is tight while P62_l1d
 to the other project: host 48 of 62 GB used (12 GB available), GPU 19.4 of 24.6 GB. The 11:32 kill was a memory kill; consider keeping the
 next per-step model from starting until O62m_s0 has finished (about 12:55), or watch `free -g` / the bdex slice when it does.
 
-**Workstation review (12-01 13:07):** E3.1 on the workstation in **budget mode** (E37) since 13:06:32: progress of a combination = 500 x simulated
-steps of both machines / ours' 500-transition budget (BUDGET62_ours500.json); both machines 121 078 transition-equivalents, min 56 per combination,
-641 of 1 206 at layer 100; workstation 3 865 transitions since 12:49 (about 12 k per hour), no failures. Mistaken second orchestrator 13:03:47-13:06
-(92 valid jobs, 1 duplicate root removed): RUN_LOG. Waiting: the user's confirmation of the laptop restart in budget mode. GPU: O62m_s1 7k / 40k
-(lane B, then O62_s0, O62m_s2); P62_l1dit_s0 56k / 80k, val 0.266 still falling. Disk 80 GB free; memory 27 GB available; CPU about 16 of 32 threads.
+**Workstation review (12-01 13:18):** **both machines now run E3.1 in budget mode** (laptop since about 13:15, E38; its state carries steps):
+both machines 123 758 transition-equivalents of ours, min 72 per combination, 665 of 1 206 at layer 100; workstation 7 004 transitions, 19
+workers, no failures. Workstation control.json roots_per_job 1 -> 4 at 13:13 (as on the laptop; one-root jobs of about 25 s were limited by the
+launch rate to about 13 running). GPU: O62m_s1 20k / 40k; P62_l1dit_s0 68k / 80k, val 0.265 (60k) -> 0.263 (64k) -> 0.262 (66k, 68k):
+**decision: no extension** (the curve flattens as the cosine learning rate anneals; < 1 % per 10k at the end). Disk 74 GB free (-6 GB in 5 min
+from another project of the user on this machine, lwm_benchmark collect_play.py started 13:16, about 5 CPUs; not ours); memory 21 GB available;
+CPU: ours about 21 threads (19 coverage + 2 trainings) + the other project about 6 of 32.
 **12:45 (user):** matched OMO-WM s1 / s2 shortened to 40 000 steps; GPU lane B = unit bdex-p62_laneb (scripts/v62/laneb62.sh): O62m_s1 (40k) -> main OMO-WM
 E1.1 s0 O62_s0 (after the W1 shard rerun, 18 units started 12:45) -> O62m_s2 (40k); P1 approved with
 target 500 per combination: workstation coverage orchestrator bdex-p62c_orch (root base 90000, 20 workers, control.json anon_launch 38 / stop 44 GB)
