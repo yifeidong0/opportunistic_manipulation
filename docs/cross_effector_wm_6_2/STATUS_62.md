@@ -44,6 +44,13 @@ Inbox (from laptop, 12-01 11:45, read-only check): memory is tight while P62_l1d
 to the other project: host 48 of 62 GB used (12 GB available), GPU 19.4 of 24.6 GB. The 11:32 kill was a memory kill; consider keeping the
 next per-step model from starting until O62m_s0 has finished (about 12:55), or watch `free -g` / the bdex slice when it does.
 
+**Workstation review (12-01 13:44): memory.** The workstation uses **cgroup v1: the bdex slice cap (MemoryMax 52 GiB) is not enforced** and the
+orchestrator's memory gate (cgroup-v2 memory.stat) read 0; the 13:36 PETS kill was a **global OOM** (dmesg: anon-rss 23.7 GB, oom_score_adj 1000).
+The 52 GB limit is therefore kept by scheduling (big trainings never load at the same time) and by a new collect62 guard on host MemAvailable
+(no launch below 8 GB, stop the youngest worker below 4 GB; control.json min_avail_launch_gb / min_avail_stop_gb), orchestrator restarted 13:42:56.
+O62_s0 holds 29.3 GB host memory (40 GB unit limit not enforced either), so coverage workers are 12 (from 20) until it finishes (about 14:45).
+E1.1 s0 O62_s0 1k / 80k at 13:42 (429 s incl. loading).
+
 **Workstation review (12-01 13:38):** **E1.1m s1 O62m_s1 done 13:34 (best val 0.1996 at 26k of 40k). E1.3 s0 PETS-style P62_l1mlp_s0 was killed
 (SIGKILL) at 13:36:47 while loading**, because the main OMO-WM **E1.1 s0 O62_s0** (all v3 + v2: 4 486 729 samples = v3 3 632 616 + v2 854 113,
 80k steps) began loading next to it at 13:34 -- my scheduling error (RUN_LOG 13:29-13:37). A per-step model (14 GB GPU) and a main OMO-WM

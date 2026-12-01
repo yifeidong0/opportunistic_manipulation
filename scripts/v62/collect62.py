@@ -43,6 +43,14 @@ def anon_gb():
         return 0.0
 
 
+def avail_gb():
+    """Host MemAvailable (GB): the memory guard that works on cgroup-v1 hosts, where the bdex slice cap and memory.stat do not exist (workstation 12-01)."""
+    try:
+        return int(next(l.split()[1] for l in open("/proc/meminfo") if l.startswith("MemAvailable:"))) / 1e6
+    except Exception:
+        return 99.0
+
+
 def free_gb():
     s = os.statvfs("."); return s.f_bavail * s.f_frsize / 1e9
 
@@ -146,7 +154,7 @@ def main():
         if u not in run0:
             j["counted"] = True
     while True:
-        C = control(); run = running_units(); a = anon_gb(); fr = free_gb()
+        C = control(); run = running_units(); a = anon_gb(); fr = free_gb(); av = avail_gb()
         # finished units: recount their job dirs
         for u, j in list(meta.items()):
             if u not in run and not j.get("counted"):
@@ -186,10 +194,12 @@ def main():
             if all(tot[c] >= m for c in active) and not sp.exists():
                 atomic(sp, dict(milestone=m, time=time.strftime("%Y-%m-%d %H:%M:%S"), counts=cnt, peer_counts=pc, job_dirs={k: v for k, v in jobs.items() if v > 0})); log("SNAPSHOT", m)
         # stop the youngest worker if memory is critical
-        if a >= float(C["anon_stop_gb"]) and run:
-            young = sorted((j["t"], u) for u, j in meta.items() if u in run)[-1][1]; subprocess.run(["systemctl", "--user", "stop", f"bdex-{young}.service"]); log("MEMORY", round(a, 1), "GB: stopped", young)
+        if (a >= float(C["anon_stop_gb"]) or av < float(C.get("min_avail_stop_gb", 4))) and run:
+            ys = sorted((j["t"], u) for u, j in meta.items() if u in run)
+            if ys:
+                young = ys[-1][1]; subprocess.run(["systemctl", "--user", "stop", f"bdex-{young}.service"]); log("MEMORY", round(a, 1), "GB anon,", round(av, 1), "GB available: stopped", young)
         launched = 0
-        if not C["pause"] and fr > 30 and a < float(C["anon_launch_gb"]):
+        if not C["pause"] and fr > 30 and a < float(C["anon_launch_gb"]) and av >= float(C.get("min_avail_launch_gb", 8)):
             need = sorted([c for c in active if tot[c] < L and c not in busy], key=lambda c: (tot[c], rng.random()))
             if len(need) < int(C["workers"]) - len(run):                                                # DW3: layer tail -> also serve the next layer (cells differ by <= 2 layers; no idle workers)
                 L2 = next((m for m in MILESTONES if m > L), L); need += sorted([c for c in active if L <= tot[c] < L2 and c not in busy], key=lambda c: (tot[c], rng.random()))
@@ -220,7 +230,7 @@ def main():
                 launched += 1; busy.add(c); rd[c] = rd.get(c, 0) + len(roots)
         now = time.time(); rate = sum(n for t, n in hist if now - t < 3600)
         atomic(STATE, dict(time=time.strftime("%Y-%m-%d %H:%M:%S"), layer=L, cells=len(active), total=sum(cnt.values()), total_both=sum(tot.values()), min_cell=min((tot[c] for c in active), default=0), cells_at_layer=sum(tot[c] >= L for c in active),
-                           transitions_last_hour=rate, running=len(run), failed_last20=int(sum(fails)), anon_gb=round(a, 2), free_gb=round(fr, 1), pause=C["pause"], workers_target=C["workers"], sources=C["sources"], counts=cnt, steps=stp, budget_mode=bool(BUD)))
+                           transitions_last_hour=rate, running=len(run), failed_last20=int(sum(fails)), anon_gb=round(a, 2), avail_gb=round(av, 1), free_gb=round(fr, 1), pause=C["pause"], workers_target=C["workers"], sources=C["sources"], counts=cnt, steps=stp, budget_mode=bool(BUD)))
         time.sleep(10 if launched else 20)
 
 
