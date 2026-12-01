@@ -26,7 +26,7 @@ by hand after the per-step trainings.** Common environment prefix below: `ENV="P
 
 | Step | E-id | Command (repo root, after `git pull`) | State |
 |---|---|---|---|
-| W2 | E2.1 complete the OOD candidate set (107 of 208 roots exist; resumable) | `bash scripts/guard/launch.sh p61_oodset 1G --env opman -- env $ENV python scripts/v61/oodset61.py --units 4 --collect 0 --restore 0` | **running, launched by laptop 11:11** (107 / 208 at start, 4 units) |
+| W2 | E2.1 complete the OOD candidate set (107 of 208 roots exist; resumable) | `bash scripts/guard/launch.sh p61_oodset 1G --env opman -- env $ENV python scripts/v61/oodset61.py --units 4 --collect 0 --restore 0` | **running, launched by laptop 11:11** (109 / 208 at 11:12, 4 units) |
 | W1 | E0.1a shards of all cells (after the upload row says complete) | `mkdir -p results/phase_6_2/curate/parts && python3 -c "import json;C=sorted(json.load(open('docs/cross_effector_wm_6_1/CELLS_61.json'))['cells']);[open(f'results/phase_6_2/curate/parts/sh_{k}.txt','w').write(','.join(C[k::18])) for k in range(18)]" && for k in $(seq 0 17); do bash scripts/guard/launch.sh p62_shard_$k 3G --env opman -- env $ENV python scripts/v61/shard61.py --cells $(cat results/phase_6_2/curate/parts/sh_$k.txt); done` (18 units next to W2's 4) | waiting for upload |
 | W1b | geometry tables with all objects | `env $ENV python scripts/v61/geom61.py` | pending |
 | W3 | E0.1b scan + plan | `for k in $(seq 0 21); do bash scripts/guard/launch.sh p62_cur_$k 2G --env opman -- env $ENV python scripts/v62/curate62.py scan --part $k --parts 22; done`, then `env $ENV python scripts/v62/curate62.py plan --out results/phase_6_2/curate/plan.json` -> paste the JSON here (discarded_share must be <= 0.25; step_subset_k = K below) | after W1 |
@@ -35,17 +35,17 @@ by hand after the per-step trainings.** Common environment prefix below: `ENV="P
 | W6 | after all per-step trainings | report here; the laptop verifies its copy; **the user deletes the raw branch stores by hand** | later |
 
 ## Laptop (yif-gs66) -- 18 CPU workers (coverage), GPU idle
-| Item | State (12-01 10:55) |
+| Item | State (12-01 11:15) |
 |---|---|
-| E3.1 coverage-driven play | running, 14-18 workers, 103 952 transitions (all 1 206 combinations: min 71, median 80; 280 at layer 100), about 9.3 k per hour; stops by itself at layer 400 (about Thu 03:00); no failures, no oomd kills |
-| Pull of the workstation's Phase 6.1 data | running since 10:18 (bdex-p61_pull_ws), stage 1 rec nearly done (laptop rec 12 GB incl. its own 3.7 GB), then branch stores (80 GB, about 5-6 h) |
-| Code E0.3 | curate62 done; training-set construction under discussion with the user (12-01 10:50: no hard composition split, discard <= 25 %); next l162 + train62 rows / weights |
+| E3.1 coverage-driven play | running, 17-18 workers, 107 190 transitions (all 1 206 combinations: min 72, median 84; 364 at layer 100), about 9.3 k per hour; stops by itself at layer 400 (about Thu 03:00); no failures, no oomd kills |
+| Pull of the workstation's Phase 6.1 data | running since 10:18 at lowest priority; stage 1 rec complete 11:05 (laptop rec 15 GB), stage 2 branch-store metadata running, then the per-tick arrays (about 75 GB) |
+| Code E0.3 | curate62 (scan / plan), train62, l162 done and smoke-tested; next: H = 2 planner + --plan-seed + score62 (target Tue evening), then dp62, fm62, rank62, sel62 |
 | Disk / memory | 187 GB free; collection memory 6.9 GB; no failures, no oomd kills |
 
 ## Transfers
 | What | From -> to | Size | State |
 |---|---|---|---|
 | Phase 6.1 data (rec, branch stores, ledger, snapshots) | W -> L | 92 GB | running (10:18-), lowest CPU / IO priority (user: must not slow the coverage collection) |
-| laptop v3 rec (37 624 files, list results/phase_6_1/ws_side/laptop_v3_rec_files.txt) | L -> W | 1.8 GB | running since 11:07 (bdex-p62_push_lpv3, about 1 h); W1 starts when this row says complete |
+| laptop v3 rec (37 624 files, list results/phase_6_1/ws_side/laptop_v3_rec_files.txt) | L -> W | 1.8 GB | running since 11:07 (bdex-p62_push_lpv3): 4 153 of 37 624 files at 11:13, about 1 h; W1 starts when this row says complete |
 | coverage + laptop-v3 shards for Table III | L -> W | about 2 GB | Thu after E3.1 |
 | trained models for laptop-side evaluation (E3.5, Table I seeds) | W -> L | small | after training |
