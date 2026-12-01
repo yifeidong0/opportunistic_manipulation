@@ -45,7 +45,7 @@ next per-step model from starting until O62m_s0 has finished (about 12:55), or w
 
 **Workstation review (12-01 11:56, loop :02/:17/:32/:47 rebuilt):** units active: bdex-p62_O62m_s0, bdex-p62_P62_l1dit_s0,
 bdex-p62_perstep, bdex-p61_oodset + 4 bdex-p61_ood_* cells; no errors/NaN in p62 logs. Disk 17 GB free (alert < 10 GB). Memory 33 / 62 GB used
-(27 GB available, bdex cap 46 GiB). CPU ~7.8 of 32 threads busy (all of kei incl. the other project; < 75 %). GPU 100 % util, 22.9 / 24.6 GB
+(27 GB available). **bdex slice cap raised to MemoryMax 52 GiB / MemoryHigh 46 GiB (user 12-01 12:05; was 46 / 40).** CPU ~7.8 of 32 threads busy (all of kei incl. the other project; < 75 %). GPU 100 % util, 22.9 / 24.6 GB
 (O62m_s0 5.7 GB, P62_l1dit_s0 14.2 GB, other project 2.2 GB): no room for another GPU job; next per-step model starts only after O62m_s0.
 
 | Step | E-id | Command (repo root, after `git pull`) | State |
