@@ -1,6 +1,6 @@
 # Phase 6.2 handoff
 
-**Updated 2026-12-01 06:22 CET (laptop).** Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
+**Updated 2026-12-01 06:53 CET (laptop).** Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
 Decisions: DECISIONS_62.md (E1-E15). Smoke tests and runs: RUN_LOG_62.md.
 
 ## Current state
@@ -10,9 +10,9 @@ Decisions: DECISIONS_62.md (E1-E15). Smoke tests and runs: RUN_LOG_62.md.
   (scripts/v62/orch62.sh -> collect62.py): all 1 206 combinations, layers of 100 up to 500, root base 70000, 18 workers, 4 roots per job
   (results/phase_6_2/cov/control.json). Log results/logs/p62c_orch.log; state results/phase_6_2/cov/state.json; switch log
   results/logs/p62_switch.log.
-- **Latest watchdog (06:22)**: healthy. 16-18 coverage workers, 61 067 transitions (all 1 206 combinations: min 35, median 40, max 76;
-  layer 100 in progress), 9 773 in the last hour, no failed jobs, no deactivated combinations, no oomd kills, memory 6.8 GB, disk 77 GB
-  free, GPU 73 C idle; 06:00 sync pushed. Roots: DONE 6 876, NO_ROOT 177, NO_GOAL_RULE 100, NO_GOAL 14 (1 468 goal fallbacks).
+- **Latest watchdog (06:53)**: healthy. 17-18 coverage workers, 65 825 transitions (all 1 206 combinations: min 38, median 56, max 78;
+  layer 100 in progress, third pass of jobs started), 9 546 in the last hour, no failed jobs, no deactivated combinations, no oomd kills,
+  memory 8.1 GB, disk 77 GB free, GPU 73 C idle. Roots: DONE 7 406, NO_ROOT 186, NO_GOAL_RULE 100, NO_GOAL 14 (1 566 goal fallbacks).
   Projection unchanged: layer 100 at about T0 + 12.5 h, layer 400 at about T0 + 50 h, layer 500 at about T0 + 63 h (stop rule T0 + 56 h
   -> layer 400 unless the user decides otherwise).
 - **Nothing else runs.** All other experiments wait for the user's go by number, and those needing models wait for the workstation's
