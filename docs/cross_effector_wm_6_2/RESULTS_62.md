@@ -8,6 +8,7 @@ Models: results/phase_6_2/models/<tag> (train62 / l162; best-validation checkpoi
 | Tag | Experiment | Data | Steps | Best validation loss (step) |
 |---|---|---|---|---|
 | O62_s0 | E1.1 s0 OMO-WM, all data ("OMO-WM (all data)" row, E41) | all v3 + v2 of both machines, 4 486 729 samples (v3 3 632 616, v2 854 113), 1 206 combinations, input-side weights | 80 000 | 0.1744 (72 000) |
+| O62_s1 | E1.1 s1 OMO-WM, all data | as O62_s0 | 80 000 | 0.1729 (78 000) |
 | O62m_s0 / s1 / s2 | E1.1m matched OMO-WM (Table I / II OMO-WM row, E41) | per-step subset K = 2500 (workstation roots), about 0.94 M samples, train61 defaults (--plain) | 80 000 / 40 000 / 40 000 | 0.1983 (34 000) / 0.1996 (26 000) / 0.2027 (26 000) |
 | P62_l1dit_s0 | E1.2 s0 per-step diffusion WM | per-tick data of the same subset (924 926 episodes, 29.76 M ticks) | 80 000 | 0.2603 (78 000) (l162 metric; not comparable with the OMO-WM loss) |
 | P62_l1mlp_s0 | E1.3 s0 per-step PETS-style ensemble | same | 80 000 | 0.5664 (80 000) (l162 metric) |
