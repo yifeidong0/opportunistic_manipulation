@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, "scripts/v61"); sys.path.insert(0, "scripts/v55b"); sys.path.insert(0, "scripts/v57")
 from datavid61 import FONT, SB, VH, VW, color_box, wrap
 
-FPS = 20; SEP = 8; OUT = Path("results/phase_6_1/videos/wm")
+FPS = 20; SEP = 8; OUT = Path(os.environ.get("WMVID_OUT", "results/phase_6_1/videos/wm"))
 
 
 def selection(n_per=400):
@@ -29,7 +29,7 @@ def selection(n_per=400):
     fz = OUT / "shards_frozen"
     if not fz.exists():
         import shutil
-        tmp = OUT / "shards_frozen.tmp"; shutil.rmtree(tmp, ignore_errors=True); shutil.copytree("results/phase_6_1/shards", tmp); os.replace(tmp, fz)
+        tmp = OUT / "shards_frozen.tmp"; shutil.rmtree(tmp, ignore_errors=True); shutil.copytree("results/phase_6_1/shards", tmp, copy_function=os.link); os.replace(tmp, fz)   # hard links: no extra disk; shard61 replaces files atomically, so frozen links keep the old content
     out = _selection(n_per, fz); t = fo.with_suffix(".tmp"); t.write_text(json.dumps(out)); os.replace(t, fo)
     return out
 
@@ -153,7 +153,7 @@ def stack(a):
     for p in range(4):
         segs = sorted(OUT.glob(f"panel{p}_seg*.mp4")); lst = OUT / f"panel{p}.txt"; lst.write_text("".join(f"file '{x.name}'\n" for x in segs))
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(OUT / f"panel{p}.mp4")], check=True)
-    ins = sum([["-i", str(OUT / f"panel{p}.mp4")] for p in range(4)], []); out = Path("results/phase_6_1/videos/wm_error.mp4")
+    ins = sum([["-i", str(OUT / f"panel{p}.mp4")] for p in range(4)], []); out = Path(os.environ.get("WMVID_FINAL", "results/phase_6_1/videos/wm_error.mp4"))
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + ins + ["-filter_complex", "xstack=inputs=4:layout=0_0|w0_0|0_h0|w0_h0:fill=white:shortest=1", "-t", str(a.minutes * 60), "-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-threads", "4", str(out) + ".tmp.mp4"], check=True)
     os.replace(str(out) + ".tmp.mp4", out); print(out)
 
