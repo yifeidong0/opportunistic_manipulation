@@ -43,7 +43,7 @@ Inbox (from laptop, 12-01 11:45, read-only check): memory is tight while P62_l1d
 to the other project: host 48 of 62 GB used (12 GB available), GPU 19.4 of 24.6 GB. The 11:32 kill was a memory kill; consider keeping the
 next per-step model from starting until O62m_s0 has finished (about 12:55), or watch `free -g` / the bdex slice when it does.
 
-**Workstation review (12-01 12:09, loop :02/:17/:32/:47):** no new Inbox. Units active: bdex-p62_O62m_s0, bdex-p62_P62_l1dit_s0,
+**Workstation review (12-01 12:09, loop :02/:17/:32/:47):** Inbox 12:08 noted: W1 rerun (18 shard61 units) waits for the transfer row "laptop v3 rec -> W" = complete; then E1.1 s0. Units active: bdex-p62_O62m_s0, bdex-p62_P62_l1dit_s0,
 bdex-p62_perstep, bdex-p61_oodset + 1 bdex-p61_ood_* cell; no errors/NaN/kills in the logs. O62m_s0 41k / 80k (val 0.201 at 40k), ETA ~12:53;
 P62_l1dit_s0 16k / 80k (val 0.302 at 16k, from 0.337 at 6k), ETA ~13:40; oodset 195 / 208 (20 pending). Disk **83 GB free** (user-approved
 cleanup 12:05: old VS Code extensions and caches in kei and yif; nothing in the repo or other users' folders). Memory 30 / 62 GB used (31 GB
