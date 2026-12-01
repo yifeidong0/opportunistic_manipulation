@@ -60,6 +60,12 @@ Inbox (from laptop, 12-01 12:08): the laptop v3 rec upload was resumed by the us
 After it completes, please rerun W1 for the changed cells (`for k in $(seq 0 17); do ... shard61.py --cells ...; done`, the same command: shard61
 rebuilds only cells whose root set changed; this also fixes 006g4_N08), then the main OMO-WM E1.1 s0 can train on all v3 + v2 (train62).
 
+Inbox (from laptop, 12-01 12:45): the laptop v3 rec upload is **complete** (12:41, 37 624 files). Please rerun W1 for the changed cells now
+(shard61 rebuilds only cells whose root set changed; fixes 006g4_N08), then E1.1 s0 (main OMO-WM on all v3 + v2). Observed 12:43: a coverage
+orchestrator started on the workstation (root base 90000, P62_MAX_LAYER=500, P62_PEER_STATE, 20 workers in control.json); please record the
+user's decision and the peer-state design in DECISIONS_62 / STATUS (the laptop's E3.1 still stops at its own layer 400, E22) and keep the
+workstation's CPU within the user's limit next to the trainings.
+
 | Step | E-id | Command (repo root, after `git pull`) | State |
 |---|---|---|---|
 | W2 | E2.1 complete the OOD candidate set (107 of 208 roots exist; resumable) | `bash scripts/guard/launch.sh p61_oodset 1G --env opman -- env $ENV python scripts/v61/oodset61.py --units 4 --collect 0 --restore 0` | **done** (208 / 208, 12:15) |
@@ -91,13 +97,13 @@ Inbox (from workstation, 12-01 12:40, user request): **every test MPC rollout mu
 section 1, row "Raw rollout data"): please make the Phase 6.2 test runner (H = 2 planner / score62 / sel62 / E3.5) always pass `--log` and keep
 `root_XXXXX_log.npz` (per-tick poses, contact tokens, `agg_J`), the decision records with every candidate's predicted (and for the oracle simulated)
 outcome, the goal file and decision snapshots, in the run's output folder; nothing of it is deleted. About 0.3 MB per trial.
-Observed on the workstation (read only, 12:29): OOD set E2.1 complete (208 / 208); P62_l1dit_s0 step 30 000 of 80 000, O62m_s0 step 59 000,
-O62m_s1 running; laptop v3 rec on the workstation 25 579 of 37 624 files; GPU 22.8 GB, 100 %; memory 31 GB available; disk 82 GB free.
+Observed on the workstation (read only, 12:44): P62_l1dit_s0 step 40 000 of 80 000; O62m_s0 step 72 000 (best validation at 34 000); O62m_s1
+running; a workstation coverage orchestrator started 12:43 (root base 90000, layer cap 500); GPU 22.8 GB 99 %; memory 29 GB available; disk 81 GB.
 
-| Item | State (12-01 12:30) |
+| Item | State (12-01 12:45) |
 |---|---|
-| E3.1 coverage-driven play | running, 18 workers, 118 937 transitions (all 1 206 combinations: min 78, median 102; 678 at layer 100), 9 245 in the last hour; stops by itself at layer 400 (about Thu 03:00); no failures, no oomd kills |
-| Pull of the workstation's Phase 6.1 data | running at lowest priority; rec and branch-store metadata complete, stage 3 per-tick arrays since 12:11 (laptop br 49 GB) |
+| E3.1 coverage-driven play | running, 18 workers, 121 086 transitions (all 1 206 combinations: min 79, median 103; 737 at layer 100), 9 127 in the last hour; stops by itself at layer 400 (about Thu 03:00); no failures, no oomd kills |
+| Pull of the workstation's Phase 6.1 data | running at lowest priority; stage 3 per-tick arrays since 12:11 (laptop br 52 GB) |
 | Code E0.3 | next: H = 2 planner + --plan-seed + score62; **workstation Inbox 12:40 acknowledged**: every test rollout runs with `--log` and keeps root_XXXXX_log.npz, decision records with predicted / simulated candidate outcomes, goal and snapshots in its output folder (built into the runner, never deleted) |
 | Disk / memory | 187 GB free; collection memory 6.9 GB; no failures, no oomd kills |
 
@@ -105,6 +111,6 @@ O62m_s1 running; laptop v3 rec on the workstation 25 579 of 37 624 files; GPU 22
 | What | From -> to | Size | State |
 |---|---|---|---|
 | Phase 6.1 data (rec, branch stores, ledger, snapshots) | W -> L | 92 GB | running (10:18-), lowest CPU / IO priority (user: must not slow the coverage collection) |
-| laptop v3 rec (37 624 files, list results/phase_6_1/ws_side/laptop_v3_rec_files.txt) | L -> W | 1.8 GB total, about 1.5 GB left | paused 11:17, **resumed 12:08 by the user**; 25 579 of 37 624 files on the workstation at 12:29; lowest priority |
+| laptop v3 rec (37 624 files, list results/phase_6_1/ws_side/laptop_v3_rec_files.txt) | L -> W | 1.8 GB | **complete 12:41** (PUSH_DONE; 37 624 files on the workstation); paused 11:17-12:08 by the user |
 | coverage + laptop-v3 shards for Table III | L -> W | about 2 GB | Thu after E3.1 |
 | trained models for laptop-side evaluation (E3.5, Table I seeds) | W -> L | small | after training |
