@@ -137,3 +137,7 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
 - **E42 (12-01 15:35, user: option A) Laptop GPU idle until E3.1 coverage play ends** (about Wed morning): the GPU job lowered laptop
   collection by about 20 % (thermal throttling, 88 C, 525 MHz). Then F62m_s0 resumes from its checkpoint (step about 6 000), followed by the
   other laptop-GPU items (E39).
+- **E43 (12-01 15:58, user) Oracle and per-step models first** among the Table I baselines on TEST62 (H = 1, the same Phase 6.1 controller as
+  ours, 48 decisions, v3 generator, all 480 candidate trials, per-tick logs): scripts/v62/mpcq62.sh, lane sim = E1.5 oracle E15h1_SIM (6 units,
+  started 15:59) -> E1.8 PETS-style E18h1_P62_l1mlp_s0; lane wm = after ours (E16h1_O62_s0) -> E1.7 per-step DiT E17h1_P62_l1dit_s0 (12 units)
+  -> E1.6 matched OMO-WM E16h1_O62m_s0. Coverage on the workstation reduced to 2 workers for this (the laptop keeps its 18).
