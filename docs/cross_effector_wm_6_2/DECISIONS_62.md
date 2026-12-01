@@ -110,3 +110,6 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
   goal-free: the longest prefix within the same steps). (2) **Goal-free play (Table III row 1) has the lowest priority**: after the bold rows,
   or whenever no bold experiment can use the CPU (instead of idling); same budget target per combination. Priority now: Diffusion Policy and
   the bold rows of Table I.
+- **E38 (12-01 13:13, user, direct) Laptop coverage orchestrator in budget mode (E37)**, restarted 13:13:42 with P62_BUDGET, peer state and cap
+  500. Resume command: `P62_ROOT_BASE=70000 P62_MAX_LAYER=500 P62_PEER_STATE=results/phase_6_2/cov_peer/ws/state.json
+  P62_BUDGET=docs/cross_effector_wm_6_2/BUDGET62_ours500.json bash scripts/v62/orch62.sh start`. Data collected before count fully (by steps).

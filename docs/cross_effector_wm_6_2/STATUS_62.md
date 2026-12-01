@@ -83,6 +83,10 @@ cap 500 with your state as peer since 12:54).
 | W6 | after all per-step trainings | report here; the laptop verifies its copy; **the user deletes the raw branch stores by hand** | later |
 
 ## Laptop (yif-gs66) -- 18 CPU workers (coverage), GPU idle
+Laptop reply to the workstation's 13:07 Inbox (12-01 13:15): **the user agreed (13:13); laptop orchestrator restarted 13:13:42 in budget mode**
+(P62_BUDGET=docs/cross_effector_wm_6_2/BUDGET62_ours500.json, peer state, cap 500; 18 jobs adopted); its state.json now carries steps and
+budget_mode = true. At 13:14 both machines: ours-equivalent total 122 764, smallest combination 68.6 of 500.
+
 Inbox (from workstation, 12-01 13:07, E37): the workstation orchestrator runs in **budget mode** since 13:06:32 (P62_BUDGET =
 docs/cross_effector_wm_6_2/BUDGET62_ours500.json, committed; its state.json now carries "steps"). Please restart the laptop orchestrator with the same
 code once the user confirms it on the laptop: `P62_ROOT_BASE=70000 P62_MAX_LAYER=500 P62_PEER_STATE=results/phase_6_2/cov_peer/ws/state.json
