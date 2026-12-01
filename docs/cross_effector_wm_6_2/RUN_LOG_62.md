@@ -83,3 +83,4 @@ All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, sm
 | 21:00 | review | E3.1 226326 ours-equivalent, smallest 168.8, laptop 8892 per hour; O62_s1 trained (0.1729), O62_s2 loading; setup-paragraph facts for the paper recorded (PAPER_CHANGES P15); no failures | running |
 | 21:30 | review | E3.1 232137 ours-equivalent, smallest 172.7, laptop 8856 per hour; H2a final seed 0 (P17); seeds 1-2 closed loop and GiC training started on the workstation; no failures | running |
 | 21:35 | user | laptop coverage workers 12 -> 15 (results/phase_6_2/cov/control.json; the orchestrator fills up within its next loops) | running |
+| 21:55 | E45 | deadline Fri 12-04 13:00; compute rule night fill / day <= 70 %: laptop coverage workers 18 from 22:00, 14 from 08:00; laptop GPU idle (F62m runs on the workstation; no non-duplicate laptop GPU job named) | planned |

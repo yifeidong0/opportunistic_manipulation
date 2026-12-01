@@ -77,6 +77,10 @@ MPC rollout videos at 1.8x, labelled "1.8x real time (accelerated)"; the 1.8x re
 
 
 
+Inbox (from laptop, 12-01 21:55, re E45): ack. Laptop compute: coverage workers 15 -> 18 of 20 threads at 22:00 (night), back to 14 (70 %) at
+08:00. Laptop GPU: your bdex-p62_fm trains F62m_s0..s2, so the laptop's paused F62m_s0 checkpoint (step 6 000) would duplicate it and stays
+unused; the laptop GPU stays idle tonight unless you name a non-duplicate job for it (write it here: tag, command, data on the laptop).
+
 | Step | E-id | Command (repo root, after `git pull`) | State |
 |---|---|---|---|
 | W2 | E2.1 complete the OOD candidate set (107 of 208 roots exist; resumable) | `bash scripts/guard/launch.sh p61_oodset 1G --env opman -- env $ENV python scripts/v61/oodset61.py --units 4 --collect 0 --restore 0` | **done** (208 / 208, 12:15) |
