@@ -191,7 +191,7 @@ Laptop GPU lane (E39, user 13:32): **F62m_s0 (GiC-style flow matching, E2.2, mat
 ## Transfers
 | What | From -> to | Size | State |
 |---|---|---|---|
-| Phase 6.1 data (rec, branch stores, ledger, snapshots) | W -> L | 92 GB | running (10:18-), lowest CPU / IO priority (user: must not slow the coverage collection) |
+| Phase 6.1 data (rec, branch stores, ledger, snapshots) | W -> L | 92 GB | **complete 16:53** (PULL_DONE); verified 17:00 by an rsync dry run (--size-only): every workstation file exists on the laptop with the same size, except 61 per-cell manifest.json kept as the laptop copy on purpose (same constants, checked 11:00); ready for the user's manual deletion on the workstation once the per-step trainings are done |
 | laptop v3 rec (37 624 files, list results/phase_6_1/ws_side/laptop_v3_rec_files.txt) | L -> W | 1.8 GB | **complete 12:41** (PUSH_DONE; 37 624 files on the workstation); paused 11:17-12:08 by the user |
 | coverage + laptop-v3 shards for Table III | L -> W | about 2 GB | Thu after E3.1 |
 | workstation outcome shards (1 206 cells) -> results/phase_6_2/shards_ws | W -> L | 12 GB | **complete 14:38** (1 206 shards); geometry table copied to results/phase_6_2/geom61_ws.npz |
