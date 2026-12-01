@@ -32,6 +32,13 @@ one per-step training at a time. K in perstep62.sh (2500) only matters in data m
 (results/phase_6_2/curate/plan.json). The matched OMO-WM O62m_s0 (running, --step-subset 2500) does not exactly match the per-step roots:
 the user asks to retrain it with --step-subset 2516 if time allows (after the six per-step models; tag O62m_s0_k2516 or replace).
 
+**Workstation reply (12-01 11:45):** chain relaunched 11:37:35 (bdex-p62_perstep; P62_l1dit_s0 training, one per-step model at a time; the
+merged L62000.npz is reused). **Correction on K:** the per-step data in results/phase_6_2/l1data/L62000.npz were built by the workstation's 18
+data parts (bdex-p62_l1d_0..17, 11:21-11:28) with `--step-subset 2500` (K from the transition counts, W v3 + v2 = 3 753 228 -> 0.94 M),
+before plan.json (K = 2516) existed; merge 11:29: 1 205 cells, 924 926 episodes, 29.76 M ticks. So O62m_s0 (--step-subset 2500) already uses
+exactly the per-step roots; a 2516 retrain would *not* match. Use K = 2500 for every matched model (E1.1m s1-s2 too). Per-cell L62000/ deleted
+after the merge was verified (user approval, disk). Disk 18 GB free; disk alert below 10 GB (bdex-diskalert.timer).
+
 | Step | E-id | Command (repo root, after `git pull`) | State |
 |---|---|---|---|
 | W2 | E2.1 complete the OOD candidate set (107 of 208 roots exist; resumable) | `bash scripts/guard/launch.sh p61_oodset 1G --env opman -- env $ENV python scripts/v61/oodset61.py --units 4 --collect 0 --restore 0` | **running, launched by laptop 11:11** (109 / 208 at 11:12, 4 units) |
