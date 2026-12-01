@@ -1,9 +1,37 @@
 # Phase 6.2 forecast: when every bold row finishes (seed 0, three seeds), resource use, schedule to Friday
 
-**Updated 2026-12-01 12:30 CET (workstation).** Estimates, not results. They are built from rates measured today (below) and the cost
+**Updated 2026-12-01 22:05 CET (workstation).** Estimates, not results. They are built from rates measured today (below) and the cost
 estimates in EXECUTION_62 section 3; the E0.4 timing pilot replaces the CPU estimates once it has run. This file supersedes the timeline
 in EXECUTION_62 section 4 where they differ; the experiment IDs, protocol and scope stay in EXECUTION_62. Deadline: every training and
 evaluation run ends Fri 2026-12-04 03:00 CET.
+
+## 00. Plan from 12-01 22:00 to the deadline Fri 12-04 13:00 (user E45; supersedes the schedules below where they differ)
+
+**Principle:** fix the best variant of our method first (decision D1); experiments that depend on it wait; independent ones use idle compute now.
+
+| Depends on D1 (wait) | Independent (run now) |
+|---|---|
+| final Table I baseline settings (if H = 2 wins: oracle, per-step DiT, PETS-style rerun at H = 2; DP is horizon-free) | Table II offline metrics (GiC training + eval, PETS-style, rank62 rho / regret) |
+| Table I seeds 1-2 (under the final planner) | Diffusion Policy code + training (+ its TEST62 run) |
+| Table III planning success E3.5 (best planner) | Table III data E3.1 and model training E3.3 (offline part) |
+| Table IV tool selection (best model + planner) | sel62 / SEL62 code for Table IV |
+| final videos | goal-free play (lowest priority, idle CPU only) |
+
+**Decision D1 (Wed about 12:00):** best of default (O62m_s0, H = 1: 219 / 360), (1) spread, (2) H = 2, (3) DAgger model, and combinations
+(e.g. DAgger + H = 2). TEST62 then counts as used for this selection (stated in the paper).
+
+| When | Workstation CPU | GPU | Laptop |
+|---|---|---|---|
+| Tue 22-Wed 03 | (1) spread (ETA about 01:00), (2) H = 2 (ETA about 03:00), PETS-style end -> DAgger collection 12 units | GiC s1-s2 (to about 22:40) -> DP once dp62 exists | coverage, workers up at night |
+| Wed 03-06 | DAgger done -> shards; results of (1), (2) to RESULTS | train matched + DAgger OMO-WM | coverage |
+| Wed 06-12 | DAgger model on TEST62 (H = 1); if H = 2 helps also DAgger + H = 2 | Table II offline: GiC, PETS-style, DAgger model, rank62 | coverage |
+| Wed 12 | **D1** recorded in DECISIONS | | |
+| Wed pm-night | if H = 2: oracle / per-step DiT / PETS-style at H = 2 (about 250 CPU-h); write sel62 / SEL62 | DP training if not done | coverage |
+| Thu | **Table IV** (84 configurations x 24 selection tasks, selection, 360 execution trials; 60-80 CPU-h); Table III E3.3 on completed layers (L100-L300), L500 when E3.1 ends | Table III models (8 per seed) | coverage -> E3.2 subsets |
+| Thu night-Fri 13 | Table III E3.5 (best planner); Table I seeds 1-2 (ours and per-step DiT first, then PETS-style; oracle has no learned model) | seeds / leftovers | E3.5 share, seeds |
+
+Risks: E3.1 (about 10 k transition-equivalents per hour, 363 k left) may end Thu morning -> Table III starts on completed budgets; H = 2
+baselines are the largest CPU item if H = 2 wins; goal-free play and a second DAgger round only with spare compute after D1.
 
 ## 0. Update 12-01 12:45 (user decisions E33-E35)
 
