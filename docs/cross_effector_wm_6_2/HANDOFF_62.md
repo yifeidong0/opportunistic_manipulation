@@ -1,6 +1,6 @@
 # Phase 6.2 handoff
 
-**Updated 2026-12-01 21:00 CET (laptop).** Coordination with the workstation: STATUS_62.md. Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
+**Updated 2026-12-01 21:30 CET (laptop).** Coordination with the workstation: STATUS_62.md. Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
 Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
 
 ## Current state
@@ -10,11 +10,10 @@ Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
   (scripts/v62/orch62.sh -> collect62.py): all 1 206 combinations, layers of 100 up to 500, root base 70000, 18 workers, 4 roots per job
   (results/phase_6_2/cov/control.json). Log results/logs/p62c_orch.log; state results/phase_6_2/cov/state.json; switch log
   results/logs/p62_switch.log.
-- **Latest watchdog (21:00)**: E3.1 budget mode, 226326 ours-equivalent (smallest 168.8); laptop 12 workers (user),
-  GPU idle (E42). Workstation Table I seed 0, H = 1 (RESULTS_62 3b): oracle final 307 / 360, all-data OMO-WM 220 / 360, per-step DiT final
-  200 / 360; matched O62m MPC running since 19:27 (the fair H2a row); per-step chain done; O62_s1 / s2 training since 19:33. Workstation
-  raw-data deletion by the user: wait for O62_s1 / s2 (they train on those shards); laptop copy still complete (no workstation file under
-  results/phase_6_1/data newer than 16:53, checked 19:38).
+- **Latest watchdog (21:30)**: E3.1 budget mode, 232137 ours-equivalent (smallest 172.7); laptop 12 workers (user),
+  GPU idle (E42). Table I seed 0, H = 1, all final (RESULTS_62 3b): oracle 307, matched OMO-WM 219, all-data OMO-WM 220, per-step DiT 200 / 360;
+  H2a paired McNemar 44 vs 25, p = 0.029 (single seed; seeds 1-2 closed loop started 21:20, seedq62). Workstation also trains the GiC-style
+  flow-matching model (p62_fm) and runs the PETS-style MPC. Workstation raw-data deletion by the user: still waiting for O62_s2 training.
 - **Data transfer workstation -> laptop running since 10:18** (unit bdex-p61_pull_ws, scripts/v61/pull_ws61.sh, log
   results/logs/p61_pull_ws.log; resume = the same launch command): the workstation's results/phase_6_1/data (92 GB; its collection stopped
   10:00) into the laptop's results/phase_6_1/data, order rec -> branch-store metadata -> per-tick arrays -> ledger / state / snapshots
