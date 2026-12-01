@@ -88,3 +88,13 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
   Per-step subset: 1 205 combinations, 924 926 episodes, 29.76 M ticks (merged L62000.npz, 6.4 GB).
 - **E32 (12-01 12:08, user) Upload of the laptop v3 records resumed** (workstation disk 69-83 GB free). After completion the workstation reruns
   W1 for changed cells, then trains the main OMO-WM on all v3 + v2.
+- **E33 (12-01 12:40, user) Matched OMO-WM seeds 1-2 train 40 000 steps** (O62m_s0 reached its best validation loss at 34 000 of 80 000 steps and
+  then overfit; the best-validation checkpoint is kept either way). **Training rule (user 12:45):** the workstation Claude stops a training early on
+  clear overfitting and extends the steps when the validation loss still falls at the end; each decision is recorded in STATUS_62 with the curve.
+- **E34 (12-01 12:45, user) E3.1 coverage-driven play on both machines, target 500 per combination in total (replaces the layer-400 stop of E22).**
+  Identical method (same cov62 / mpc61 / q62 code and package versions, checked by the laptop) and balanced data: collect62 `P62_PEER_STATE` adds
+  the other machine's own per-cell counts to every layer / ordering decision, so each of the 1 206 combinations reaches 500 in total; coverage
+  visit counts are synced both ways every 10 min, so the coverage policy sees the visits of both machines (lag <= 10 min). Workstation: root
+  base 90000, up to 20 workers within the 24-thread limit (3 while the W1 shard rerun runs).
+- **E35 (12-01 12:45, user) After E3.1:** goal-free play (Table III row 1, not bold) if CPU remains; the laptop's coverage data move to the
+  workstation automatically for E3.2-E3.4.

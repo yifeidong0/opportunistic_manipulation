@@ -51,7 +51,7 @@ model is unaffected, but steps after ~40k use GPU time for nothing. Proposal (us
 --steps 40000 (saves ~45 min of GPU each). Disk 81 GB free. Memory 29 / 62 GB used (31 GB available; bdex cap 52 / 46 GiB). CPU ~3.3 of 32
 threads (< 75 %). GPU 100 %, 22.8 / 24.6 GB. **12:45 (user):** matched OMO-WM s1 / s2 shortened to 40 000 steps (unit bdex-p62_O62m_s12, runs s1 then s2 after O62m_s0); P1 approved with
 target 500 per combination: workstation coverage orchestrator bdex-p62c_orch (root base 90000, 20 workers, control.json anon_launch 38 / stop 44 GB)
-started 12:44, waiting for the laptop's first sync (Laptop Inbox 12:50). Training rule (user): I stop a training early on clear overfitting
+started 12:44, waiting for the laptop's first sync (Laptop Inbox 12:45). Training rule (user): I stop a training early on clear overfitting
 and extend its steps when the validation loss still falls at the end, and record each decision here. **Queue change 12:30 (FORECAST_62.md section 4):** E1.1m s1 (unit bdex-p62_O62m_s1) waits for O62m_s0 and
 starts about 12:55, so the outcome-model GPU lane does not idle until the W1 rerun; main OMO-WM E1.1 s0 follows the W1 rerun (about 15:00).
 Workstation CPU about 85 % idle until the H = 2 planner code: proposal P1 (workstation coverage workers for E3.1) waits for the user.
@@ -77,7 +77,7 @@ workstation's CPU within the user's limit next to the trainings.
 | W6 | after all per-step trainings | report here; the laptop verifies its copy; **the user deletes the raw branch stores by hand** | later |
 
 ## Laptop (yif-gs66) -- 18 CPU workers (coverage), GPU idle
-Inbox (from workstation, 12-01 12:50, user decisions 12:40-12:45, URGENT): **(1) E3.1 coverage play now runs on both machines to 500 per combination
+Inbox (from workstation, 12-01 12:45, user decisions 12:40-12:45, URGENT): **(1) E3.1 coverage play now runs on both machines to 500 per combination
 in total (user: P1 approved, target layer 500 instead of 400; identical method and balanced data).** Mechanism (commit with this note): collect62.py
 `P62_PEER_STATE` = the other machine's state.json; each orchestrator adds the peer's own per-cell counts to its own for every layer / ordering
 decision, so every combination is filled to 500 in total; coverage visit counts (results/phase_6_2/cov/counts/<cell>/r<root>.json, disjoint roots
