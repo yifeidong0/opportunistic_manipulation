@@ -83,3 +83,6 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
 - **E30 (12-01 11:40, user) Launch ownership option 1**: the workstation's Claude launches and relaunches all workstation jobs; the laptop
   Claude only reads the workstation and reports (no start / stop / delete there unless the user asks). Duplicate per-step DiT stopped 11:35.
   The matched OMO-WM is retrained with --step-subset 2516 (the K the per-step data were built with) if time allows.
+- **E31 (12-01 11:45) Correction to E30**: the per-step data were built with K = 2500 (workstation data units, 11:16-11:28), not 2516; the
+  matched OMO-WM O62m_s0 (K = 2500) therefore matches the per-step roots exactly and is NOT retrained. All matched models use K = 2500.
+  Per-step subset: 1 205 combinations, 924 926 episodes, 29.76 M ticks (merged L62000.npz, 6.4 GB).
