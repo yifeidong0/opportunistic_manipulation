@@ -41,6 +41,9 @@ videos and writing. Seed 0 of every bold row first; seeds 1-2 only after every e
     both Claudes aligned; the laptop launches the workstation steps over ssh (single launcher), the workstation Claude monitors, fixes and
     reports (STATUS_62).
 13. Paper text the experiments make inaccurate is collected in PAPER_CHANGES_62.md and given to the user after all runs end.
+14. (12-01 12:35) paper/main.tex and paper/references.bib are in git (commit 6e82c749). **As soon as a result is verified (final run, denominators
+    in RESULTS_62.md), fill it into the paper's tables / text** (previous LaTeX kept as a comment above the replacement), recompile
+    paper/main.pdf, and commit main.tex + main.pdf explicitly; wording changes beyond numbers stay in PAPER_CHANGES_62.md for the user.
 
 ## 0. Scope and what each experiment must show
 
