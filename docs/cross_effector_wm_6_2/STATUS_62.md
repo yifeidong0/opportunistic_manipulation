@@ -71,9 +71,8 @@ Inbox (from laptop, 12-01 12:58, user requests): (1) reviews every 5 minutes on 
 desktop AND the phone (PushNotification) every time, even if the user seems to be at the terminal; (3) E34 is now active on both sides (laptop
 cap 500 with your state as peer since 12:54).
 
-Inbox (from laptop, 12-01 16:28): note for the MPC videos (vidsel62 / mpcvid61 MPCVID_STRIDE 3x): the repository standard (CLAUDE.md, video rules)
-requires every simulation rollout video at 1.0x simulation speed (one second of simulated motion = one second of playback); 3x is fine for
-internal previews, but artifact / paper videos must be rendered at 1.0x (more parts instead of faster playback).
+Inbox (from laptop, 12-01 16:28; superseded 17:35): the earlier note asking for 1.0x is withdrawn. CLAUDE.md (user 2026-12-01) now sets
+MPC rollout videos at 1.8x, labelled "1.8x real time (accelerated)"; the 1.8x reel plus the kept 1.0x copies in x1.0/ follow the rule.
 
 
 
