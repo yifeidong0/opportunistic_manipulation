@@ -1,6 +1,6 @@
 # Phase 6.2 handoff
 
-**Updated 2026-12-01 21:30 CET (laptop).** Coordination with the workstation: STATUS_62.md. Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
+**Updated 2026-12-01 22:05 CET (laptop).** Coordination with the workstation: STATUS_62.md. Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
 Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
 
 ## Current state
@@ -10,10 +10,12 @@ Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
   (scripts/v62/orch62.sh -> collect62.py): all 1 206 combinations, layers of 100 up to 500, root base 70000, 18 workers, 4 roots per job
   (results/phase_6_2/cov/control.json). Log results/logs/p62c_orch.log; state results/phase_6_2/cov/state.json; switch log
   results/logs/p62_switch.log.
-- **Latest watchdog (21:30)**: E3.1 budget mode, 232137 ours-equivalent (smallest 172.7); laptop 12 workers (user),
-  GPU idle (E42). Table I seed 0, H = 1, all final (RESULTS_62 3b): oracle 307, matched OMO-WM 219, all-data OMO-WM 220, per-step DiT 200 / 360;
-  H2a paired McNemar 44 vs 25, p = 0.029 (single seed; seeds 1-2 closed loop started 21:20, seedq62). Workstation also trains the GiC-style
-  flow-matching model (p62_fm) and runs the PETS-style MPC. Workstation raw-data deletion by the user: still waiting for O62_s2 training.
+- **Latest watchdog (22:05)**: E3.1 budget mode, 240215 ours-equivalent (smallest 177.2). **E45 (user 21:50): deadline Fri 12-04
+  13:00; night 22:00-08:00 fill CPU / GPU, day CPU <= 70 %.** Laptop: coverage workers 18 at night, **set 14 at 08:00** (results/phase_6_2/cov/
+  control.json "workers"); GPU idle (F62m_s0..s2 train on the workstation; laptop F62m_s0 checkpoint would duplicate). Workstation (E44/E45): ours
+  ablations first -- uncertainty-aware selection (running), H = 2 (being written there; the laptop does not write it), DAgger round 1 (600
+  training-combination trials, queued after PETS MPC); dp62 also on the workstation. Table I seed 0 final: oracle 307, matched OMO-WM 219,
+  all-data 220, per-step DiT 200 / 360 (H2a McNemar p = 0.029, single seed; seeds 1-2 running).
 - **Data transfer workstation -> laptop running since 10:18** (unit bdex-p61_pull_ws, scripts/v61/pull_ws61.sh, log
   results/logs/p61_pull_ws.log; resume = the same launch command): the workstation's results/phase_6_1/data (92 GB; its collection stopped
   10:00) into the laptop's results/phase_6_1/data, order rec -> branch-store metadata -> per-tick arrays -> ledger / state / snapshots
