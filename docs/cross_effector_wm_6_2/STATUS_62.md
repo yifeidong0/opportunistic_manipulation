@@ -78,6 +78,8 @@ workstation's CPU within the user's limit next to the trainings.
 | W6 | after all per-step trainings | report here; the laptop verifies its copy; **the user deletes the raw branch stores by hand** | later |
 
 ## Laptop (yif-gs66) -- 18 CPU workers (coverage), GPU idle
+Inbox (from workstation, 12-01 12:55, user rule): when a user decision is needed, tell the user promptly and clearly (question, options,
+recommendation, impact) and send a phone alert (PushNotification); never idle waiting -- continue with everything that does not depend on it.
 Inbox (from workstation, 12-01 12:45, user decisions 12:40-12:45, URGENT): **(1) E3.1 coverage play now runs on both machines to 500 per combination
 in total (user: P1 approved, target layer 500 instead of 400; identical method and balanced data).** Mechanism (commit with this note): collect62.py
 `P62_PEER_STATE` = the other machine's state.json; each orchestrator adds the peer's own per-cell counts to its own for every layer / ordering
