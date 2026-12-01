@@ -129,7 +129,9 @@ Same simulator, scenes, fixtures, physics randomization, v3 candidate generator,
    `score = need(dimension the skill family changes) / sqrt(1 + uses of its skill bin)`, sampled with p ~ score^2. need(d) = visits of the
    current value of state dimension d / mean visits over d's values. Families -> dimensions: pivots and flips -> face, yaw arcs -> yaw,
    pushes and pokes -> position, fixture seat / push-to-edge -> context. Skill bin = family x push-direction octant and elevation x tool
-   contact kind. Feasibility checked in sampled order over the whole pool; the first feasible one is executed.
+   contact kind -- **as run, the contact-kind part is always 'other'** (the skill dictionaries carry no tool-contact field under that name;
+   DECISIONS_62 E17), so the novelty term uses family x direction octant x elevation. Feasibility checked in sampled order over the whole
+   pool; the first feasible one is executed.
 3. **Safety guard** (geometric): pushes and pokes whose nominal end leaves the workspace or reaches the table edge get weight 0.05.
 4. **Stuck rule**: after 2 consecutive decisions without a feasible skill, the rest of the root skips the checks; visits count only when a
    skill is executed.
