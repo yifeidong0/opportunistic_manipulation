@@ -122,8 +122,10 @@ def main():
         S = torch.load(ck, weights_only=False, map_location=dev); model.load_state_dict(S["net"]); ema.load_state_dict(S["ema"]); opt.load_state_dict(S["opt"]); brng.bit_generator.state = S["brng"]; gen.set_state(S["gen"].cpu()); log = S["log"]; step0 = S["step"]
         best = S.get("best", best)
     info = dict(n=int(N), n_train=int(len(tr)), n_val=int(val.sum()), n_val_eval=int(len(vt)), face=int(isf.sum()), lost=int(lost.sum()), cells=len({m[3] for m in meta}), milestone=a.milestone, subset=a.subset, steps=steps, family=a.family); print(a.tag, json.dumps(info), flush=True); win = []
+    cdf = w.cumsum(); cdf /= cdf[-1]                                                                 # = Generator.choice(N, 256, p=w) bit for bit (same cdf, same uniform stream), without recomputing the cdf of N weights every step (12-01: 47 ms -> 0.1 ms per step at N = 4.5 M)
+    draw = lambda: cdf.searchsorted(brng.random(256), side="right")
     for step in range(step0, steps):
-        b = torch.as_tensor(brng.choice(N, 256, p=w), device=dev) if a.family == "o_dit" else [torch.as_tensor(brng.choice(N, 256, p=w), device=dev) for _ in model.nets]; lr_ = 3e-4 * min(1.0, (step + 1) / 300) * (0.5 * (1 + np.cos(np.pi * step / steps)) * 0.95 + 0.05)
+        b = torch.as_tensor(draw(), device=dev) if a.family == "o_dit" else [torch.as_tensor(draw(), device=dev) for _ in model.nets]; lr_ = 3e-4 * min(1.0, (step + 1) / 300) * (0.5 * (1 + np.cos(np.pi * step / steps)) * 0.95 + 0.05)
         for gp in opt.param_groups:
             gp["lr"] = lr_
         model.train(); L, Ld, Lb = loss_of(model, b, gen); opt.zero_grad(); L.backward(); torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0); opt.step()
