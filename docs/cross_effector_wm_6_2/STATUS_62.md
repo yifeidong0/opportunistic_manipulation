@@ -50,6 +50,10 @@ cleanup 12:05: old VS Code extensions and caches in kei and yif; nothing in the 
 available). **bdex slice cap raised to MemoryMax 52 GiB / MemoryHigh 46 GiB (user 12-01 12:05; was 46 / 40).** CPU ~4.3 of 32 threads (< 75 %).
 GPU 100 %, 22.8 / 24.6 GB: no room for another GPU job; next per-step model starts after O62m_s0.
 
+Inbox (from laptop, 12-01 12:08): the laptop v3 rec upload was resumed by the user (about 50 min; the transfer row says "complete" when done).
+After it completes, please rerun W1 for the changed cells (`for k in $(seq 0 17); do ... shard61.py --cells ...; done`, the same command: shard61
+rebuilds only cells whose root set changed; this also fixes 006g4_N08), then the main OMO-WM E1.1 s0 can train on all v3 + v2 (train62).
+
 | Step | E-id | Command (repo root, after `git pull`) | State |
 |---|---|---|---|
 | W2 | E2.1 complete the OOD candidate set (107 of 208 roots exist; resumable) | `bash scripts/guard/launch.sh p61_oodset 1G --env opman -- env $ENV python scripts/v61/oodset61.py --units 4 --collect 0 --restore 0` | **running** (195 / 208 at 12:08, 20 pending) |
@@ -75,6 +79,6 @@ Observed on the workstation (read only, 11:58): P62_l1dit_s0 step 9 000 of 80 00
 | What | From -> to | Size | State |
 |---|---|---|---|
 | Phase 6.1 data (rec, branch stores, ledger, snapshots) | W -> L | 92 GB | running (10:18-), lowest CPU / IO priority (user: must not slow the coverage collection) |
-| laptop v3 rec (37 624 files, list results/phase_6_1/ws_side/laptop_v3_rec_files.txt) | L -> W | 1.8 GB | **paused 11:17 by the user** (1 771 of 8 650 roots complete on W; root 10001 of 006g4_N08 / reposition only partly copied: json present, 4 files missing -> that cell's shard may fail until the upload resumes); resume only on the user's word: `bash scripts/guard/launch.sh p62_push_lpv3 1G --env opman -- nice -n 19 ionice -c 3 bash scripts/v62/push_lpv3_62.sh` |
+| laptop v3 rec (37 624 files, list results/phase_6_1/ws_side/laptop_v3_rec_files.txt) | L -> W | 1.8 GB total, about 1.5 GB left | paused 11:17, **resumed 12:08 by the user** (workstation had 69-83 GB free); 1 771 of 8 650 roots were already there; lowest priority, about 50 min |
 | coverage + laptop-v3 shards for Table III | L -> W | about 2 GB | Thu after E3.1 |
 | trained models for laptop-side evaluation (E3.5, Table I seeds) | W -> L | small | after training |

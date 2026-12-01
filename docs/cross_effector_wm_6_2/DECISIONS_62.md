@@ -86,3 +86,5 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
 - **E31 (12-01 11:45) Correction to E30**: the per-step data were built with K = 2500 (workstation data units, 11:16-11:28), not 2516; the
   matched OMO-WM O62m_s0 (K = 2500) therefore matches the per-step roots exactly and is NOT retrained. All matched models use K = 2500.
   Per-step subset: 1 205 combinations, 924 926 episodes, 29.76 M ticks (merged L62000.npz, 6.4 GB).
+- **E32 (12-01 12:08, user) Upload of the laptop v3 records resumed** (workstation disk 69-83 GB free). After completion the workstation reruns
+  W1 for changed cells, then trains the main OMO-WM on all v3 + v2.
