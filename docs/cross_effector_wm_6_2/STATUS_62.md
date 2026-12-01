@@ -49,7 +49,8 @@ verified result yet. Units active: bdex-p62_O62m_s0 68k / 80k (ETA ~12:52), bdex
 subset** -- validation loss best 0.198 at 34k, then rises to 0.222 at 68k (training BCE 0.006); the best-validation checkpoint is what is kept, so the
 model is unaffected, but steps after ~40k use GPU time for nothing. Proposal (user's go needed, protocol says 80k): matched OMO-WM s1 / s2 with
 --steps 40000 (saves ~45 min of GPU each). Disk 81 GB free. Memory 29 / 62 GB used (31 GB available; bdex cap 52 / 46 GiB). CPU ~3.3 of 32
-threads (< 75 %). GPU 100 %, 22.8 / 24.6 GB. **12:45 (user):** matched OMO-WM s1 / s2 shortened to 40 000 steps (unit bdex-p62_O62m_s12, runs s1 then s2 after O62m_s0); P1 approved with
+threads (< 75 %). GPU 100 %, 22.8 / 24.6 GB. **12:45 (user):** matched OMO-WM s1 / s2 shortened to 40 000 steps; GPU lane B = unit bdex-p62_laneb (scripts/v62/laneb62.sh): O62m_s1 (40k) -> main OMO-WM
+E1.1 s0 O62_s0 (after the W1 shard rerun, 18 units started 12:45) -> O62m_s2 (40k); P1 approved with
 target 500 per combination: workstation coverage orchestrator bdex-p62c_orch (root base 90000, 20 workers, control.json anon_launch 38 / stop 44 GB)
 started 12:44, waiting for the laptop's first sync (Laptop Inbox 12:45). Training rule (user): I stop a training early on clear overfitting
 and extend its steps when the validation loss still falls at the end, and record each decision here. **Queue change 12:30 (FORECAST_62.md section 4):** E1.1m s1 (unit bdex-p62_O62m_s1) waits for O62m_s0 and

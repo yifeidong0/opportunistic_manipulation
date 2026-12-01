@@ -5,7 +5,18 @@ estimates in EXECUTION_62 section 3; the E0.4 timing pilot replaces the CPU esti
 in EXECUTION_62 section 4 where they differ; the experiment IDs, protocol and scope stay in EXECUTION_62. Deadline: every training and
 evaluation run ends Fri 2026-12-04 03:00 CET.
 
-## 1. Answer in short
+## 0. Update 12-01 12:45 (user decisions E33-E35)
+
+- E3.1 target raised to **500 per combination in total, collected on both machines** (603 000 transitions; about 121 000 done at 12:45, about
+  482 000 left). Rates: laptop 9.1-9.8 k/h (18 workers); workstation 20 workers assumed similar per worker (about 10 k/h; first measured hour
+  replaces this). **Both machines full-time: about 20 k/h -> E3.1 ends Wed 12-02 about 13:00.** If the workstation hands its CPU to Table I when
+  the H = 2 planner arrives (about Tue 23:00): about 280 000 left for the laptop alone -> Thu about 05:00.
+- CPU-hour budget, Tue 13:00 to Fri 03:00 (worker-hours): available about 1 400 (workstation, 22-24) + 1 100 (laptop, 18) = 2 500. Needed: E3.1
+  rest about 910, Table I s0 450, Table IV s0 55, Table III planning 3 seeds 135, Table I s1-2 900, Table IV s1-2 110 = **about 2 560** (no margin).
+  **Goal-free play (Table III row 1, not bold) adds about 1 140 to layer 500 or about 450 to layer 200: it does not fit next to three seeds of
+  every bold row**; options for the user in section 6.
+- Lane B GPU queue now: O62m_s1 (40k) -> E1.1 s0 main OMO-WM (after the W1 rerun) -> O62m_s2 (40k) (scripts/v62/laneb62.sh).
+
 
 | Milestone | Forecast (current plan) | Forecast if the workstation joins coverage play now (proposal P1) | Binding constraint |
 |---|---|---|---|
@@ -94,6 +105,9 @@ DP, E1.7 per-step DiT, E1.8 PETS, then E4.2-E4.4 s0, then seeds 1-2 in the order
   workers stop (pause file) when the H = 2 planner arrives, so Table I is not delayed. Equal-simulation-budget accounting is unchanged
   (budget62 counts control steps per combination, wherever simulated). Check before relying on it: same simulator/package versions on both
   machines (one short smoke job compared with a laptop job).
+- **P3 (user decision needed): goal-free play.** (a) layer 100-200 only, on the laptop after E3.1, at the cost of Table I seeds 1-2 for PETS-style
+  and DP; (b) layer 500, only if the user accepts two seeds instead of three for some Table I rows; (c) skip. Recommendation: (a) -- Table III is a
+  budget curve, the small budgets are where H2b predicts the largest gap, and the row is not bold.
 - **P2: no waiting for disk.** The raw branch stores need not be deleted on Wednesday for space (83 GB free); the user deletes them after the
   laptop copy is verified, at any time.
 
