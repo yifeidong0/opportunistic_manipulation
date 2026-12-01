@@ -14,6 +14,7 @@ Models: results/phase_6_2/models/<tag> (train62 / l162; best-validation checkpoi
 | P62_l1dit_s1 | E1.2 s1 per-step diffusion WM | same | 80 000 | 0.2582 (80 000) (l162 metric) |
 | P62_l1mlp_s1 | E1.3 s1 per-step PETS-style ensemble | same | 80 000 | 0.5677 (74 000) (l162 metric) |
 | P62_l1dit_s2 | E1.2 s2 per-step diffusion WM | same | 80 000 | 0.2601 (80 000) (l162 metric) |
+| P62_l1mlp_s2 | E1.3 s2 per-step PETS-style ensemble | same | 80 000 | 0.5681 (80 000) (l162 metric) |
 
 ## 2. Table II -- offline prediction error of O62_s0 (all-data OMO-WM), run results/phase_6_2/evalood (evalood61, 12-01 15:50)
 
