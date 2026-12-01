@@ -1,6 +1,6 @@
 # Phase 6.2 handoff
 
-**Updated 2026-12-01 14:20 CET (laptop).** Coordination with the workstation: STATUS_62.md. Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
+**Updated 2026-12-01 15:50 CET (laptop).** Coordination with the workstation: STATUS_62.md. Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
 Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
 
 ## Current state
@@ -10,10 +10,9 @@ Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
   (scripts/v62/orch62.sh -> collect62.py): all 1 206 combinations, layers of 100 up to 500, root base 70000, 18 workers, 4 roots per job
   (results/phase_6_2/cov/control.json). Log results/logs/p62c_orch.log; state results/phase_6_2/cov/state.json; switch log
   results/logs/p62_switch.log.
-- **Latest watchdog (14:20)**: E3.1 budget mode on both machines, 149 808 ours-equivalent transitions, every combination past layer 100
-  (L100 snapshot on the workstation 14:12). Laptop healthy (18 workers); pulls running (br 76 GB, shards 8.2 / 12 GB); disk 124 GB free.
-  Code: fm62 done (smoke-tested); next dp62, then the H = 2 planner. Laptop GPU lane (E39) starts with fm62 on the matched subset when the
-  shards are complete.
+- **Latest watchdog (15:50)**: E3.1 budget mode both machines, 176351 ours-equivalent (smallest 115.9); laptop
+  healthy; laptop GPU idle until E3.1 ends (E42; F62m_s0 checkpoint at about step 6 000 kept). Workstation: PETS s0 and matched O62m s0-s2 done,
+  E1.6 running (E41: matched OMO-WM row; all-data O62_s0 extra row). Next laptop code: dp62 (executed skills of the matched roots), H = 2 planner.
 - **Data transfer workstation -> laptop running since 10:18** (unit bdex-p61_pull_ws, scripts/v61/pull_ws61.sh, log
   results/logs/p61_pull_ws.log; resume = the same launch command): the workstation's results/phase_6_1/data (92 GB; its collection stopped
   10:00) into the laptop's results/phase_6_1/data, order rec -> branch-store metadata -> per-tick arrays -> ledger / state / snapshots
