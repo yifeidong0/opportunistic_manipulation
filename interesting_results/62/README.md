@@ -1,0 +1,8 @@
+# Phase 6.2 videos (workstation copies)
+
+| File | What | Source |
+|---|---|---|
+| wm_error_O62_s0.mp4 | World-model prediction error of the main OMO-WM (E1.1 s0, O62_s0; best val 0.1744 at 72k): render-only replay of 1 200 held-out validation transitions (sha256(cell\|task\|root) % 32 == 7, never trained on; face change / other motion / refinement, 400 each, round-robin), blue wireframe = the model's most likely settled pose (mode of 8 DDIM samples), sidebar = predicted vs simulated orientation, measured rotation / COM error after the last tick. 2 x 2 mosaic, 1880 x 960, **2x real time (accelerated, labelled; user 12-01 14:50 allowed acceleration)**, 0.4 s white separators, 10 min, x264 CRF 20 | results/phase_6_2/videos/wm_error_O62_s0.mp4; panels results/phase_6_2/videos/wm/panel{0..3}.mp4; scripts/v61/wmvid61.py (WMVID_OUT=results/phase_6_2/videos/wm), selection results/phase_6_2/videos/wm/selection.json |
+| wm_error_O62_s0_panel{0..3}.mp4 | the four full-resolution panels (940 x 480 each) | as above |
+
+Not yet on an artifact page. Commit of the renderer: e57a6b27 (+ stack without the xstack fill option, which this ffmpeg lacks).
