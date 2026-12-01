@@ -25,11 +25,12 @@ Inbox (from laptop, 12-01 11:20): please `git pull`, then run W1-W3 now, in this
 Do not delete anything under results/phase_6_1/data until the laptop's copy is verified and the per-step trainings are finished (Wed ~05:00).
 
 ## Laptop (yif-gs66) -- 18 CPU workers (coverage), GPU idle
-| Item | State (12-01 11:20) |
+| Item | State (12-01 10:50) |
 |---|---|
-| E3.1 coverage-driven play | running since 00:00, about 9.5 k transitions per hour, 99 k by 10:21; stops by itself at layer 400 (about Thu 03:00) |
-| Pull of the workstation's Phase 6.1 data | running since 10:18 (bdex-p61_pull_ws), stage 1 rec; about 6-7 h |
-| Code E0.3 | curate62 done (smoke-tested); next: l162 + train62 rows (Tue 13:30), H = 2 planner + plan-seed + score62 (Tue evening), dp62 / fm62 / rank62 (Wed morning), sel62 + SEL62, budget62 export (Wed) |
+| E3.1 coverage-driven play | running, 17-18 workers, 103 461 transitions (all 1 206 combinations: min 70, median 80; 267 at layer 100), about 9.3 k per hour; stops by itself at layer 400 (about Thu 03:00); orchestrator restarted 10:26 with the layer-400 cap |
+| Pull of the workstation's Phase 6.1 data | running since 10:18 (bdex-p61_pull_ws), stage 1 rec about two thirds done (laptop rec 11 GB incl. its own 3.7 GB), about 3.9 MB/s; then branch stores (80 GB, about 5-6 h) |
+| Code E0.3 | curate62 done; waiting for the user's choice on the composition (hard 50 / 25 / 25 split vs 50 / 25 / 25 sampling weights, see the chat of 12-01 10:45); next l162 + train62 rows |
+| Disk / memory | 187 GB free; collection memory 6.9 GB; no failures, no oomd kills |
 
 ## Transfers
 | What | From -> to | Size | State |

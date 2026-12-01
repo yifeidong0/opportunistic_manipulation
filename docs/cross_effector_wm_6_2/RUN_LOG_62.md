@@ -42,3 +42,4 @@ All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, sm
 | 09:52 | watchdog | E3.1 healthy: 94 593 transitions (9 428 in the last hour), min 65 / median 76 per combination, 79 at layer 100, 16-18 workers, no failures / kills / deactivations | running |
 | 10:18 | p61_pull_ws | workstation Phase 6.1 data (92 GB) -> laptop over Tailscale (5.2 MB/s raw test); pre-checks: 0 job-dir collisions, disjoint roots, identical manifests | running |
 | 10:23 | watchdog | E3.1 healthy: 99 255 transitions (9 328 in the last hour), min 68 / median 79 per combination, 169 at layer 100, 17-18 workers, no failures / kills / deactivations; data pull stage 1 running | running |
+| 10:50 | watchdog | E3.1 healthy: 103 461 transitions, min 70 / median 80, 267 combinations at layer 100, 17-18 workers, no failures / kills; pull stage 1 (rec) about two thirds done | running |
