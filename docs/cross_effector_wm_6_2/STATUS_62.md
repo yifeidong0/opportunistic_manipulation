@@ -3,7 +3,7 @@
 Plan and experiment IDs: EXECUTION_62.md. Decisions: DECISIONS_62.md. Results with denominators: RESULTS_62.md (created with the first number).
 
 ## How the two machines communicate
-- **Git is the channel.** Both machines run the hourly sync (bdex-p61_gitsync: commit own tracked changes, fetch, merge with origin preferred,
+- **Git is the channel.** Both machines run the 15-minute sync (laptop :05/:20/:35/:50, workstation :00/:15/:30/:45) (bdex-p61_gitsync: commit own tracked changes, fetch, merge with origin preferred,
   push). In addition, **`git pull` before starting any E-id and `git push` right after changing this file**.
 - **Each machine edits only its own section below** (Laptop / Workstation), so merges never conflict. A request to the other machine goes into
   its "Inbox" line; the receiver moves it into its table when it starts the work.
@@ -14,6 +14,9 @@ Plan and experiment IDs: EXECUTION_62.md. Decisions: DECISIONS_62.md. Results wi
 
 ## Workstation (yif-aloe) -- 22 CPU workers, RTX 4090 shared (use what is free)
 Inbox (from laptop, 12-01 11:20): please `git pull`, then run W1-W3 now, in this order; report counts and times here.
+Inbox (from laptop, 12-01 11:20, user request): read `paper/rss.pdf` (the master plan) and EXECUTION_62.md first. Your git sync timer was set
+to every 15 min (:00 / :15 / :30 / :45) from the laptop over ssh; please set up your own review loop at :02 / :17 / :32 / :47 (after each
+sync: read this file and the plan, act on your Inbox, update the Workstation section, commit and push it).
 
 | Step | E-id | Command (repo root, after `git pull`) | State |
 |---|---|---|---|

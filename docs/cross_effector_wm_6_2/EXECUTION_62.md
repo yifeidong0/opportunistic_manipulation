@@ -3,6 +3,16 @@
 Updated 2026-12-01 11:15 CET (laptop), following `paper/rss.pdf` (11-30) and the user's decisions of 12-01 (DECISIONS_62 E18-E25).
 **Live status and the next command for each machine: STATUS_62.md** (each machine updates its own section; git is the channel).
 
+**Master plan: `paper/rss.pdf`** (committed 12-01; Sections III-V define the hypotheses, tables and methods). Paper text that the experiments
+make inaccurate is collected in PAPER_CHANGES_62.md and given to the user after all runs end.
+
+**Coordination (user 12-01): both machines sync with git every 15 minutes** (systemd timer bdex-p61_gitsync running scripts/v61/gitsync61.sh:
+laptop at :05 / :20 / :35 / :50, workstation at :00 / :15 / :30 / :45, staggered to avoid push races). **After every sync, each machine's
+Claude reviews** what changed (STATUS_62.md: its own Inbox and the other machine's section; EXECUTION_62.md; DECISIONS_62.md), adjusts its
+queue if needed, and records the adjustment in its STATUS section (laptop review at :07 / :22 / :37 / :52, workstation at :02 / :17 / :32 / :47).
+Incoming changes to code that a running job executes are not merged automatically (gitsync REVIEW); the receiving Claude merges them by hand
+when its jobs allow.
+
 **Deadline: every training and evaluation run finishes by Friday 2026-12-04 03:00 CET**; Friday 03:00 to Saturday 13:00 is for figures,
 videos and writing. Seed 0 of every bold row first; seeds 1-2 only after every experiment has seed-0 numbers.
 
