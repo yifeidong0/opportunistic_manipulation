@@ -42,7 +42,26 @@ Matched (0.94 M samples) vs all data (4.49 M): rotation error 1-2 deg higher on 
 OOD object 17.3 vs 18.9), face-change AUROC within 0.02 except unseen combination (0.850 vs 0.871), loss AUROC lower on unseen combination
 (0.867 vs 0.959). Single seed each; no significance claimed.
 
-Pending for Table II: per-step DiT (running), GiC flow matching (laptop, after E3.1), Spearman rho and
+### 2c. Per-step diffusion WM P62_l1dit_s0 (Table II per-step row; same subset as O62m_s0), same rows and metrics
+
+Per-step predictions as at planning time (2 DDIM samples rolled out tick by tick from the plan state on the nominal command; evalood61 / pred61).
+
+| Split | n | Rotation error, deg | Rotation error on face changes, deg | COM error, cm | Face-change AUROC | Face-change accuracy | Loss AUROC |
+|---|---|---|---|---|---|---|---|
+| in-domain v3 | 113736 | 21.5 | 69.0 | 3.07 | 0.737 | 0.850 | 0.825 |
+| in-domain v1 / v2 | 31685 | 21.9 | 76.3 | 3.11 | 0.632 | 0.858 | 0.820 |
+| unseen combination | 5069 | 20.7 | 86.8 | 3.16 | 0.578 | 0.908 | 0.881 |
+| held-out physics | 2108 | 20.2 | 86.1 | 3.38 | 0.560 | 0.817 | 0.722 |
+| OOD tool | 7023 | 23.4 | 77.3 | 3.32 | 0.647 | 0.834 | 0.823 |
+| OOD object | 4721 | 21.7 | 86.5 | 3.55 | 0.544 | 0.795 | 0.716 |
+
+**H2a offline, identical training data (O62m_s0 vs P62_l1dit_s0, seed 0 each):** the skill-level OMO-WM has lower median rotation error on all
+six row sets (in-domain v3 15.1 vs 21.5 deg; OOD tool 17.8 vs 23.4), lower COM error on all six (2.35 vs 3.07 cm in-domain v3), and higher
+face-change AUROC on all six (0.920 vs 0.737 in-domain v3; 0.748 vs 0.544 OOD object); the per-step model's rotation error is close to the
+no-motion baseline (21.5 vs 22.8 deg in-domain v3). Loss AUROC: OMO-WM higher on five of six (per-step 0.881 vs 0.867 on unseen combination).
+One seed per model; seeds 1-2 pending; no significance claimed.
+
+Pending for Table II: per-step DiT seeds 1-2, GiC flow matching (laptop, after E3.1), Spearman rho and
 regret (rank62, laptop).
 
 ## 3. Table I -- planning success of O62_s0 at H = 1 (run E16h1_O62_s0, PARTIAL)
