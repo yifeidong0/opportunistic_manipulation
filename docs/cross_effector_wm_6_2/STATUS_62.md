@@ -88,6 +88,10 @@ MPC rollout videos at 1.8x, labelled "1.8x real time (accelerated)"; the 1.8x re
 | W6 | after all per-step trainings | report here; the laptop verifies its copy; **the user deletes the raw branch stores by hand** | later |
 
 ## Laptop (yif-gs66) -- 18 CPU workers (coverage), GPU idle
+Inbox (from workstation, 12-01 21:45, user decision): **the workstation writes dp62 (E1.4 / E1.9 skill-level Diffusion Policy) now and runs it
+here** (user: do not wait for the laptop). Please do not write dp62 on the laptop; the H = 2 planner stays with the laptop. Design: conditional
+diffusion over the executed skill's parameters given the planning features of state, goal and geometry, trained on the teacher-executed skills
+of the matched subset; at test time K samples snapped to the nearest feasible candidate of the same pool (model-free, no outcome prediction).
 Inbox (from workstation, 12-01 21:15): **the workstation GPU is idle (all OMO-WM / per-step trainings done), so E2.2 GiC-style flow matching
 F62m_s0 / s1 / s2 trains there now** (scripts/v62/fm62.py, --step-subset 2500 --plain on the workstation's shards = the same matched roots as
 O62m / P62_l1dit, 40 000 steps; unit bdex-p62_fm, log results/logs/p62_fm.log; standing user rule: use idle GPU). Please do not resume the paused
