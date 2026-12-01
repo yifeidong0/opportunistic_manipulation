@@ -21,4 +21,5 @@ paper says now, what the experiments actually do, suggested change. Numbers are 
 
 Fill policy (directive 14): numbers go into paper/main.tex when the table's main row for that experiment is final; Table II waits for the
 matched OMO-WM row (O62m_s0) and the Spearman / regret columns (rank62), Table I for the H = 2 protocol rows.
+| P14 | Sec. V H2 / Table II (finding, 12-01 16:13, RESULTS_62 2b-2c, seed 0) | -- | on identical data, the matched skill-level OMO-WM beats the per-step diffusion WM offline on all six row sets: rotation error 15.1 vs 21.5 deg in-domain (per-step close to the 22.8-deg no-motion baseline), COM error 2.35 vs 3.07 cm, face-change AUROC 0.920 vs 0.737 (OOD object 0.748 vs 0.544); loss AUROC higher on 5 of 6 | first direct support for H2 (temporal abstraction); state it as one seed until seeds 1-2 and the closed-loop rows exist |
 
