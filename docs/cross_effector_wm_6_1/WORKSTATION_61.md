@@ -78,6 +78,9 @@ python scripts/v61/shard61.py          # rebuild outcome-model shards (per-tick 
 Merged milestones for the data-size ablation: merged m per cell = the first m/4 transitions of the laptop (roots 10000-49999) and the first
 3m/4 of the workstation (roots 50000+), i.e. the final 500 : 1 500 proportion at every milestone.
 
+**Executed 12-01 10:18 on the laptop** with scripts/v61/pull_ws61.sh (pull over Tailscale, `ssh yif-aloe`; checks below passed: 0 job-dir
+collisions, disjoint roots, identical manifests; workstation variants.jsonl kept in results/phase_6_1/ws_side/variants).
+
 Before merging (checked on the laptop 11-30 21:30-22:00; the format is identical, but `--ignore-existing` alone is not enough):
 - **Shared per-(cell, task) files** exist on both machines under the same path: `rec/<cell>/<task>/T61/manifest.json` (run constants:
   com_b, system57 with assets_sha; compare assets_sha, then either copy is fine) and `rec/<cell>/<task>/T61/variants.jsonl` (one line per
