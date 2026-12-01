@@ -11,6 +11,7 @@ Models: results/phase_6_2/models/<tag> (train62 / l162; best-validation checkpoi
 | O62m_s0 / s1 / s2 | E1.1m matched OMO-WM (Table I / II OMO-WM row, E41) | per-step subset K = 2500 (workstation roots), about 0.94 M samples, train61 defaults (--plain) | 80 000 / 40 000 / 40 000 | 0.1983 (34 000) / 0.1996 (26 000) / 0.2027 (26 000) |
 | P62_l1dit_s0 | E1.2 s0 per-step diffusion WM | per-tick data of the same subset (924 926 episodes, 29.76 M ticks) | 80 000 | 0.2603 (78 000) (l162 metric; not comparable with the OMO-WM loss) |
 | P62_l1mlp_s0 | E1.3 s0 per-step PETS-style ensemble | same | 80 000 | 0.5664 (80 000) (l162 metric) |
+| P62_l1dit_s1 | E1.2 s1 per-step diffusion WM | same | 80 000 | 0.2582 (80 000) (l162 metric) |
 
 ## 2. Table II -- offline prediction error of O62_s0 (all-data OMO-WM), run results/phase_6_2/evalood (evalood61, 12-01 15:50)
 
@@ -64,18 +65,22 @@ One seed per model; seeds 1-2 pending; no significance claimed.
 Pending for Table II: per-step DiT seeds 1-2, GiC flow matching (laptop, after E3.1), Spearman rho and
 regret (rank62, laptop).
 
-## 3. Table I -- planning success of O62_s0 at H = 1 (run E16h1_O62_s0, PARTIAL)
+## 3. Table I -- planning success of O62_s0 (OMO-WM, all data) at H = 1 (run E16h1_O62_s0, FINAL 12-01 16:47)
 
 Phase 6.1 Ours controller (scripts/v61/wscheck61.py --method wm, v3 generator --contact3, 48 decisions, hinge selection, pool-mult 2,
-kin-check), TEST62 (frozen), scored = first 72 trials with a valid goal per split in TEST62 order (in-order prefix; invalid goals excluded);
-seed 0. Outputs results/phase_6_1/checks/E16h1_O62_s0/, per-tick logs kept.
+kin-check), TEST62 (frozen), scored = first 72 trials with a valid goal per split in TEST62 order (invalid goals excluded); seed 0 (training
+and planning). Outputs results/phase_6_1/checks/E16h1_O62_s0/, per-tick logs kept. 95 % Wilson intervals.
 
-| Split | Success (scored) | State |
-|---|---|---|
-| in_domain | 48 / 72 (66.7 %) | final |
-| unseen_combination | 43 / 72 (59.7 %) | final |
-| ood_tool | 24 / 47 so far | partial |
-| ood_object, heldout_physics | -- | pending |
+| Split | Success | 95 % CI | reorient | reposition | repose |
+|---|---|---|---|---|---|
+| in_domain | 48 / 72 (66.7 %) | 55-76 % | 17 / 21 | 20 / 28 | 11 / 23 |
+| unseen_combination | 43 / 72 (59.7 %) | 48-70 % | 14 / 22 | 20 / 27 | 9 / 23 |
+| heldout_physics | 48 / 72 (66.7 %) | 55-76 % | 12 / 19 | 23 / 27 | 13 / 26 |
+| ood_tool | 36 / 72 (50.0 %) | 39-61 % | 11 / 24 | 17 / 26 | 8 / 22 |
+| ood_object | 45 / 72 (62.5 %) | 51-73 % | 13 / 21 | 19 / 26 | 13 / 25 |
+| **all five** | **220 / 360 (61.1 %)** | | 67 / 107 | 99 / 134 | 54 / 119 |
 
-By task (in_domain + unseen_combination, all valid finished trials): reposition 48 / 63, reorient 34 / 49, repose 22 / 52. No baseline on
-TEST62 yet (matched O62m_s0 queued next; oracle, per-step DiT, PETS-style, DP pending), so no comparison is claimed.
+This is the "OMO-WM (all data)" row (E41). Baselines on the same trials are running (oracle E15h1_SIM) or queued (per-step DiT E17h1, matched
+OMO-WM E16h1_O62m_s0, PETS-style E18h1); no comparison is claimed before they finish. Curated video of 50 of these rollouts:
+interesting_results/62/E16h1_O62_s0_50trials.mp4.
+
