@@ -181,7 +181,7 @@ running; a workstation coverage orchestrator started 12:43 (root base 90000, lay
 | Code E0.3 | fm62 (E2.2 GiC-style flow matching) written and smoke-tested 14:10, will train on the laptop GPU once the shards are here; next dp62, then the H = 2 planner + plan seed + score62 (test rollouts keep raw logs, workstation request 12:40) |
 | Disk / memory | 187 GB free; collection memory 6.9 GB; no failures, no oomd kills |
 
-Laptop GPU lane (E39, user 13:32): **F62m_s0 (GiC-style flow matching, E2.2, matched subset K = 2500, 40 000 steps) PAUSED 15:24 at about step 6 000 (guard: laptop coverage -20 %, GPU thermal throttling); checkpoint kept; resume decision with the user**
+Laptop GPU lane (E39, user 13:32): **F62m_s0 (GiC-style flow matching, E2.2, matched subset K = 2500, 40 000 steps) PAUSED 15:24 at about step 6 000 (guard: laptop coverage -20 %, GPU thermal throttling); checkpoint kept; user 15:35 (E42): resume only after E3.1 ends**
 (unit bdex-p62_F62m_s0, log results/logs/p62_F62m_s0.log; restarted 14:54 on shards_ws_matched = the 1 205 combinations of the per-step data); then Diffusion Policy (E1.4) once dp62 exists; one job at a time; paused if the laptop coverage rate drops > 15 %. The workstation's queue keeps its jobs (no duplicates).
 
 ## Transfers

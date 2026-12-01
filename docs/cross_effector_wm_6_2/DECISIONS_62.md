@@ -134,3 +134,6 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
   decision budget and controller (H = 1 now, H = 2 later) for every row. Next: E1.6 of O62m_s0 on TEST62 (H = 1) right after E16h1_O62_s0;
   Table II already evaluates O62_s0 and O62m_s0 together. Diffusion Policy: same common set (executed skills of the same roots for the matched
   comparison).
+- **E42 (12-01 15:35, user: option A) Laptop GPU idle until E3.1 coverage play ends** (about Wed morning): the GPU job lowered laptop
+  collection by about 20 % (thermal throttling, 88 C, 525 MHz). Then F62m_s0 resumes from its checkpoint (step about 6 000), followed by the
+  other laptop-GPU items (E39).
