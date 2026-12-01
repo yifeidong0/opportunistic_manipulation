@@ -17,7 +17,8 @@ from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, "scripts/v61")
 from datavid61 import FONT, SB, SEP, VH, VW, FPS, color_box, wrap
 
-SPEED = 6; STRIDE = 2; OUT = Path("results/phase_6_1/videos/mpc"); SUITE = dict(in_domain="in-domain", unseen_combination="unseen tool-object combination", ood_tool="out-of-domain tool", ood_object="out-of-domain object", heldout_physics="out-of-domain physics")
+STRIDE = int(os.environ.get("MPCVID_STRIDE", "2")); SPEED = STRIDE * 3;   # one frame per STRIDE ticks of 0.1 s at 30 fps = 3 x STRIDE real time (labelled)
+OUT = Path("results/phase_6_1/videos/mpc"); SUITE = dict(in_domain="in-domain", unseen_combination="unseen tool-object combination", ood_tool="out-of-domain tool", ood_object="out-of-domain object", heldout_physics="out-of-domain physics")
 
 
 def trials(checks):
@@ -125,7 +126,7 @@ def reel(a):
             T.append(str(f))
         else:
             print("skip", f, r.get("status"), flush=True)
-    out = Path(f"results/phase_6_1/videos/mpc_{ck}.mp4"); out.parent.mkdir(parents=True, exist_ok=True); tmp = str(out) + ".tmp.mp4"
+    out = Path(a.out) if getattr(a, "out", None) else Path(f"results/phase_6_1/videos/mpc_{ck}.mp4"); out.parent.mkdir(parents=True, exist_ok=True); tmp = str(out) + ".tmp.mp4"
     w = imageio.get_writer(tmp, fps=FPS, codec="libx264", quality=8, macro_block_size=2, pixelformat="yuv420p")
     for f in T:
         try:
@@ -142,5 +143,5 @@ def stack(a):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["panel", "stack", "reel"]); ap.add_argument("--p", type=int, default=0); ap.add_argument("--checks", default="D61_c0"); ap.add_argument("--trials", default=None); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["panel", "stack", "reel"]); ap.add_argument("--p", type=int, default=0); ap.add_argument("--checks", default="D61_c0"); ap.add_argument("--trials", default=None); ap.add_argument("--out", default=None); a = ap.parse_args()
     dict(panel=panel, stack=stack, reel=reel)[a.mode](a)
