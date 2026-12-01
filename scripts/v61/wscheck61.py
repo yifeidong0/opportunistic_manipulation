@@ -16,7 +16,7 @@ import check61 as K
 SIM = "--arm sim --pool full --max-decisions 24 --stop-rot 12 --stop-pos 2.4 --kin-check --refine-multi --sel-cost hinge --pool-mult 2"
 
 
-def route(tag, method, model, units, subset=None, decisions=None, trials=None, contact3=False):
+def route(tag, method, model, units, subset=None, decisions=None, trials=None, contact3=False, extra=""):
     T = json.loads(Path(trials).read_text())["trials"] if trials else K.trials()
     if subset:                                                                                     # only the trials that ran with a valid goal and failed in <subset>
         F = {(x["suite"], x["cell"], x["task"], x["root"]) for x in json.loads((K.CK / subset / "summary.json").read_text())["rows"] if x.get("valid") and x.get("status") == "DONE" and not x["success"]}
@@ -33,6 +33,8 @@ def route(tag, method, model, units, subset=None, decisions=None, trials=None, c
             ctl = (K.CTL.split() + ["--model", f"g61:{model}|{e['system']}|{e['grasp']}"]) if method == "wm" else SIM.split()
             if contact3:                                                                               # v3 candidate generator (DW4)
                 ctl = ctl + ["--contact3"]
+            if extra:                                                                                  # Phase 6.2 planner variants (e.g. --risk spread), appended to the controller flags
+                ctl = ctl + extra.split()
             if decisions:
                 ctl[ctl.index("--max-decisions") + 1] = str(decisions); ctl += ["--tick-scale", str(decisions / 24)]   # tick cap scaled with the budget
             cmd = ["bash", "scripts/v61/q61.sh", "--cell", e["cell"], "--source", "teacher", "--phys", e["phys"], "--splits", json.dumps(dict(suite=e["suite"])),
