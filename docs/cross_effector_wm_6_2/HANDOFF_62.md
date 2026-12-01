@@ -1,6 +1,6 @@
 # Phase 6.2 handoff
 
-**Updated 2026-12-01 11:45 CET (laptop).** Coordination with the workstation: STATUS_62.md. Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
+**Updated 2026-12-01 12:00 CET (laptop).** Coordination with the workstation: STATUS_62.md. Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
 Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
 
 ## Current state
@@ -10,10 +10,10 @@ Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
   (scripts/v62/orch62.sh -> collect62.py): all 1 206 combinations, layers of 100 up to 500, root base 70000, 18 workers, 4 roots per job
   (results/phase_6_2/cov/control.json). Log results/logs/p62c_orch.log; state results/phase_6_2/cov/state.json; switch log
   results/logs/p62_switch.log.
-- **Latest watchdog (11:45)**: laptop healthy (E3.1 111 815 transitions, 486 combinations at layer 100, 9.3 k per hour; pull stage 2;
-  upload to the workstation paused by the user). Workstation (read only, ownership E30): per-step chain training P62_l1dit_s0 (relaunched
-  11:37 after a memory kill), O62m_s0 at step 17 000, W2 OOD set 150 / 208; memory tight (12 GB available) -> note in its Inbox.
-  Per-step subset K = 2500 (E31). Next laptop work: H = 2 planner, plan seed, score62.
+- **Latest watchdog (12:00)**: laptop healthy (E3.1 114 120 transitions, 548 combinations at layer 100, 9.1 k per hour; pull stage 2,
+  laptop br 41 GB; upload to the workstation paused by the user). Workstation (read only): P62_l1dit_s0 9 k / 80 k steps (about 14:35),
+  O62m_s0 31 k / 80 k (about 12:58), OOD set 175 / 208; memory 29 GB available; disk 17 GB free. Next laptop work: H = 2 planner, plan
+  seed, score62.
 - **Data transfer workstation -> laptop running since 10:18** (unit bdex-p61_pull_ws, scripts/v61/pull_ws61.sh, log
   results/logs/p61_pull_ws.log; resume = the same launch command): the workstation's results/phase_6_1/data (92 GB; its collection stopped
   10:00) into the laptop's results/phase_6_1/data, order rec -> branch-store metadata -> per-tick arrays -> ledger / state / snapshots

@@ -59,14 +59,13 @@ bdex-p62_perstep, bdex-p61_oodset + 4 bdex-p61_ood_* cells; no errors/NaN in p62
 | W6 | after all per-step trainings | report here; the laptop verifies its copy; **the user deletes the raw branch stores by hand** | later |
 
 ## Laptop (yif-gs66) -- 18 CPU workers (coverage), GPU idle
-Observed on the workstation (read only, 11:43): bdex-p62_perstep chain running P62_l1dit_s0 (27.8 M train / 0.99 M val transitions),
-O62m_s0 at step 17 000 (about 70 min for 80 000 on the shared GPU), W2 OOD set 150 / 208; GPU 19.4 of 24.6 GB, 100 %; host memory 48 GB
-used, 12 GB available; disk 18 GB free.
+Observed on the workstation (read only, 11:58): P62_l1dit_s0 step 9 000 of 80 000 (about 14:35 at this rate), O62m_s0 step 31 000 of 80 000
+(about 12:58), W2 OOD set 175 / 208; GPU 22.9 of 24.6 GB, 100 %; host memory 29 GB available; disk 17 GB free (100 %).
 
-| Item | State (12-01 11:45) |
+| Item | State (12-01 12:00) |
 |---|---|
-| E3.1 coverage-driven play | running, 17-18 workers, 111 815 transitions (all 1 206 combinations: min 74, median 94; 486 at layer 100), 9 320 in the last hour; stops by itself at layer 400 (about Thu 03:00); no failures, no oomd kills |
-| Pull of the workstation's Phase 6.1 data | running at lowest priority; rec complete (11:05), stage 2 branch-store metadata since 11:05 (laptop br 36 GB), then the per-tick arrays |
+| E3.1 coverage-driven play | running, 17-18 workers, 114 120 transitions (all 1 206 combinations: min 75, median 97; 548 at layer 100), 9 121 in the last hour; stops by itself at layer 400 (about Thu 03:00); no failures, no oomd kills |
+| Pull of the workstation's Phase 6.1 data | running at lowest priority; rec complete (11:05), stage 2 branch-store metadata (laptop br 41 GB), then the per-tick arrays |
 | Code E0.3 | curate62 (scan / plan), train62, l162 done and smoke-tested; next: H = 2 planner + --plan-seed + score62 (target Tue evening), then dp62, fm62, rank62, sel62 |
 | Disk / memory | 187 GB free; collection memory 6.9 GB; no failures, no oomd kills |
 
