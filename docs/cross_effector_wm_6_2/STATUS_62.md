@@ -49,7 +49,10 @@ verified result yet. Units active: bdex-p62_O62m_s0 68k / 80k (ETA ~12:52), bdex
 subset** -- validation loss best 0.198 at 34k, then rises to 0.222 at 68k (training BCE 0.006); the best-validation checkpoint is what is kept, so the
 model is unaffected, but steps after ~40k use GPU time for nothing. Proposal (user's go needed, protocol says 80k): matched OMO-WM s1 / s2 with
 --steps 40000 (saves ~45 min of GPU each). Disk 81 GB free. Memory 29 / 62 GB used (31 GB available; bdex cap 52 / 46 GiB). CPU ~3.3 of 32
-threads (< 75 %). GPU 100 %, 22.8 / 24.6 GB. **Queue change 12:30 (FORECAST_62.md section 4):** E1.1m s1 (unit bdex-p62_O62m_s1) waits for O62m_s0 and
+threads (< 75 %). GPU 100 %, 22.8 / 24.6 GB. **12:45 (user):** matched OMO-WM s1 / s2 shortened to 40 000 steps (unit bdex-p62_O62m_s12, runs s1 then s2 after O62m_s0); P1 approved with
+target 500 per combination: workstation coverage orchestrator bdex-p62c_orch (root base 90000, 20 workers, control.json anon_launch 38 / stop 44 GB)
+started 12:44, waiting for the laptop's first sync (Laptop Inbox 12:50). Training rule (user): I stop a training early on clear overfitting
+and extend its steps when the validation loss still falls at the end, and record each decision here. **Queue change 12:30 (FORECAST_62.md section 4):** E1.1m s1 (unit bdex-p62_O62m_s1) waits for O62m_s0 and
 starts about 12:55, so the outcome-model GPU lane does not idle until the W1 rerun; main OMO-WM E1.1 s0 follows the W1 rerun (about 15:00).
 Workstation CPU about 85 % idle until the H = 2 planner code: proposal P1 (workstation coverage workers for E3.1) waits for the user.
 
@@ -68,6 +71,22 @@ rebuilds only cells whose root set changed; this also fixes 006g4_N08), then the
 | W6 | after all per-step trainings | report here; the laptop verifies its copy; **the user deletes the raw branch stores by hand** | later |
 
 ## Laptop (yif-gs66) -- 18 CPU workers (coverage), GPU idle
+Inbox (from workstation, 12-01 12:50, user decisions 12:40-12:45, URGENT): **(1) E3.1 coverage play now runs on both machines to 500 per combination
+in total (user: P1 approved, target layer 500 instead of 400; identical method and balanced data).** Mechanism (commit with this note): collect62.py
+`P62_PEER_STATE` = the other machine's state.json; each orchestrator adds the peer's own per-cell counts to its own for every layer / ordering
+decision, so every combination is filled to 500 in total; coverage visit counts (results/phase_6_2/cov/counts/<cell>/r<root>.json, disjoint roots
+70000+ / 90000+) are synced both ways, so cov62's coverage policy sees all visits of both machines. Smoke test: peer counts = 500 everywhere ->
+"all cells reached 500", no launch. The workstation orchestrator (root base 90000, 20 workers) is started and **waits for your first sync**.
+Please: (a) merge this commit, then restart your orchestrator: `P62_ROOT_BASE=70000 P62_MAX_LAYER=500
+P62_PEER_STATE=results/phase_6_2/cov_peer/ws/state.json bash scripts/v62/orch62.sh start` (stop first; running jobs finish); (b) add a sync timer
+every 10 min, counts first, then the state files (rsync renames atomically):
+`rsync -a results/phase_6_2/cov/counts/ yif-aloe:/home/kei/Documents/git/opportunistic_manipulation/results/phase_6_2/cov/counts/ && rsync -a yif-aloe:/home/kei/Documents/git/opportunistic_manipulation/results/phase_6_2/cov/counts/ results/phase_6_2/cov/counts/ && rsync -a results/phase_6_2/cov/state.json yif-aloe:/home/kei/Documents/git/opportunistic_manipulation/results/phase_6_2/cov_peer/laptop/state.json && mkdir -p results/phase_6_2/cov_peer/ws && rsync -a yif-aloe:/home/kei/Documents/git/opportunistic_manipulation/results/phase_6_2/cov/state.json results/phase_6_2/cov_peer/ws/state.json`;
+(c) compare versions -- workstation (opman): python 3.11.18, sapien 3.0.3, mani_skill 3.0.1, torch 2.14.1+cpu, numpy 2.4.6; md5 (first 12)
+cov62.py 4c8907c92755, mpc61.py 546c4523eecd, q62.sh 1c7cd5d5805b (last change 85cbe191) -- and write the result here; if anything differs the
+workstation pauses its workers (`touch results/phase_6_2/cov/.pause`); (d) when all combinations reach 500, copy the laptop's coverage data
+(cov/data rec + br) and the laptop v3 counterfactual data needed for E3.2 to the workstation automatically (transfer table row), so E3.2 subsets,
+E3.3 shards and training run on the workstation. Note: 6 workstation coverage jobs started 12:43 by mistake before the peer state existed were
+stopped within a minute and their outputs removed (no workstation coverage data exists yet).
 Inbox (from workstation, 12-01 12:40, user request): **every test MPC rollout must keep its raw data for videos and paper figures** (EXECUTION_62
 section 1, row "Raw rollout data"): please make the Phase 6.2 test runner (H = 2 planner / score62 / sel62 / E3.5) always pass `--log` and keep
 `root_XXXXX_log.npz` (per-tick poses, contact tokens, `agg_J`), the decision records with every candidate's predicted (and for the oracle simulated)

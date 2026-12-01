@@ -4,6 +4,9 @@ worker units and job script, so it never touches the Phase 6.1 collection:
   data      results/phase_6_2/cov/{data/rec, data/br, ledger.jsonl, state.json, control.json, snapshots, counts, .pause}
   workers   units bdex-p62c_w_<cell>_<jid>, job script scripts/v62/q62.sh -> scripts/v62/cov62.py (coverage-driven play, no counterfactual branches)
   env       P62_ROOT_BASE (default 70000; workstation 90000), P62_MAX_LAYER (default 500), P62_SYSTEMS (object-system prefixes, e.g. N),
+            P62_PEER_STATE (the other machine's state.json, synced by the laptop): its own per-cell counts are added to this machine's for
+            every layer / ordering decision, so both machines fill each combination to MAX_LAYER in total (user 12-01 12:45); the start
+            waits until that file exists; this machine's state.json "counts" stay its own counts (no double counting at the peer),
             P62_CELLS (json list of cell ids, restricts the set further), P62_MAX_DEC (skills per root, default 10)
   bash scripts/guard/launch.sh p62c_orch 2G --env opman -- python scripts/v62/collect62.py"""
 import hashlib, json, os, random, subprocess, sys, time
@@ -96,6 +99,16 @@ def main():
             j = json.loads(l); meta[j["unit"]] = j
         except Exception:
             pass
+    PEER = os.environ.get("P62_PEER_STATE", "")
+    while PEER and not Path(PEER).exists():
+        log("waiting for the peer state", PEER); time.sleep(60)
+
+    def peer_counts():
+        try:
+            return json.loads(Path(PEER).read_text())["counts"] if PEER else {}
+        except Exception:                                                                              # partially synced file: keep the last good one
+            return peer_counts.last
+    peer_counts.last = {}
     rng = random.Random(int(time.time())); last_scan = time.time(); rd = {}; fails = []; last_jid = 0
     inact = json.loads((R61 / "inactive.json").read_text()) if (R61 / "inactive.json").exists() else {}
     for c in inact:
@@ -126,28 +139,29 @@ def main():
         if time.time() - last_scan > 3600:                                                               # hourly full rescan (self-healing)
             cnt, done, jobs = scan(active); last_scan = time.time()
         busy = {j["cell"] for u, j in meta.items() if u in run}
-        L = next((m for m in MILESTONES if any(cnt[c] < m for c in active)), None)
+        pc = peer_counts(); peer_counts.last = pc; tot = {c: cnt.get(c, 0) + int(pc.get(c, 0)) for c in active}   # decisions use both machines' counts
+        L = next((m for m in MILESTONES if any(tot[c] < m for c in active)), None)
         if L is None:
             log("all cells reached", MILESTONES[-1]); break
         # snapshot of completed layers
         for m in MILESTONES:
             sp = SNAP / f"L{m}.json"
-            if all(cnt[c] >= m for c in active) and not sp.exists():
-                atomic(sp, dict(milestone=m, time=time.strftime("%Y-%m-%d %H:%M:%S"), counts=cnt, job_dirs={k: v for k, v in jobs.items() if v > 0})); log("SNAPSHOT", m)
+            if all(tot[c] >= m for c in active) and not sp.exists():
+                atomic(sp, dict(milestone=m, time=time.strftime("%Y-%m-%d %H:%M:%S"), counts=cnt, peer_counts=pc, job_dirs={k: v for k, v in jobs.items() if v > 0})); log("SNAPSHOT", m)
         # stop the youngest worker if memory is critical
         if a >= float(C["anon_stop_gb"]) and run:
             young = sorted((j["t"], u) for u, j in meta.items() if u in run)[-1][1]; subprocess.run(["systemctl", "--user", "stop", f"bdex-{young}.service"]); log("MEMORY", round(a, 1), "GB: stopped", young)
         launched = 0
         if not C["pause"] and fr > 30 and a < float(C["anon_launch_gb"]):
-            need = sorted([c for c in active if cnt[c] < L and c not in busy], key=lambda c: (cnt[c], rng.random()))
+            need = sorted([c for c in active if tot[c] < L and c not in busy], key=lambda c: (tot[c], rng.random()))
             if len(need) < int(C["workers"]) - len(run):                                                # DW3: layer tail -> also serve the next layer (cells differ by <= 2 layers; no idle workers)
-                L2 = next((m for m in MILESTONES if m > L), L); need += sorted([c for c in active if L <= cnt[c] < L2 and c not in busy], key=lambda c: (cnt[c], rng.random()))
+                L2 = next((m for m in MILESTONES if m > L), L); need += sorted([c for c in active if L <= tot[c] < L2 and c not in busy], key=lambda c: (tot[c], rng.random()))
             if len(need) < int(C["workers"]) - len(run):                                                # DW6: few cells behind -> up to 3 concurrent jobs per lagging cell (distinct roots), never for cells ahead
                 bc = {}
                 for u, j in meta.items():
                     if u in run:
                         bc[j["cell"]] = bc.get(j["cell"], 0) + 1
-                L2 = next((m for m in MILESTONES if m > L), L); lag = sorted([c for c in active if cnt[c] < L2 and c in busy], key=lambda c: (cnt[c], rng.random()))
+                L2 = next((m for m in MILESTONES if m > L), L); lag = sorted([c for c in active if tot[c] < L2 and c in busy], key=lambda c: (tot[c], rng.random()))
                 for k in (2, 3):
                     need += [c for c in lag if bc.get(c, 0) < k]
             while len(run) + launched < int(C["workers"]) and need and launched < 6:
@@ -168,7 +182,7 @@ def main():
                     fh.write(json.dumps(j) + "\n")
                 launched += 1; busy.add(c); rd[c] = rd.get(c, 0) + len(roots)
         now = time.time(); rate = sum(n for t, n in hist if now - t < 3600)
-        atomic(STATE, dict(time=time.strftime("%Y-%m-%d %H:%M:%S"), layer=L, cells=len(active), total=sum(cnt.values()), min_cell=min((cnt[c] for c in active), default=0), cells_at_layer=sum(cnt[c] >= L for c in active),
+        atomic(STATE, dict(time=time.strftime("%Y-%m-%d %H:%M:%S"), layer=L, cells=len(active), total=sum(cnt.values()), total_both=sum(tot.values()), min_cell=min((tot[c] for c in active), default=0), cells_at_layer=sum(tot[c] >= L for c in active),
                            transitions_last_hour=rate, running=len(run), failed_last20=int(sum(fails)), anon_gb=round(a, 2), free_gb=round(fr, 1), pause=C["pause"], workers_target=C["workers"], sources=C["sources"], counts=cnt))
         time.sleep(10 if launched else 20)
 
