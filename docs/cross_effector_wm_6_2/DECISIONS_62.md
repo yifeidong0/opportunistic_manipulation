@@ -98,3 +98,7 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
   base 90000, up to 20 workers within the 24-thread limit (3 while the W1 shard rerun runs).
 - **E35 (12-01 12:45, user) After E3.1:** goal-free play (Table III row 1, not bold) if CPU remains; the laptop's coverage data move to the
   workstation automatically for E3.2-E3.4.
+- **E33 (12-01 12:50, user) The workstation also runs coverage-driven play for E3.1** (started 12:43; root base 90000, disjoint from the
+  laptop's 70000; layer cap 500; reads a copy of the laptop's state, P62_PEER_STATE). Both machines' coverage data are merged for Table III
+  (disjoint roots, no overwrite). The laptop's orchestrator keeps its own layer-400 cap; the stopping point of the combined set follows the
+  workstation's peer-state design (to be documented by the workstation).
