@@ -30,20 +30,20 @@ re-runs every 30 min so the 07:00 cutoff only builds the last few combinations) 
 number of random rows per combination + all DAgger rows = the matched total; composition in <model>/dagmix.json); smoke test passed (commit
 0506d2e1). 07:00: stop the DAgger controllers, run dagshard62 once more, train O62d_s0 (40k steps, GPU), then E16h1_O62d_s0 on TEST62.
 
-**Workstation state (updated in place, 12-01 23:38).** Plan to Fri 13:00: FORECAST_62 section 00 (D1 = best ours variant, now about Wed 11-12).
+**Workstation state (updated in place, 12-02 00:43).** Plan to Fri 13:00: FORECAST_62 section 00 (D1 = best ours variant, now about Wed 11-12).
 - **Trainings done (best val):** O62_s0/s1/s2 0.1744 / 0.1729 / 0.1735 (all data); O62m_s0/s1/s2 0.1983 / 0.1996 / 0.2027 (matched);
   P62_l1dit_s0/s1/s2 0.2603 / 0.2582 / 0.2601; P62_l1mlp_s0/s1/s2 0.5664 / 0.5677 / 0.5681; F62m_s0/s1/s2 (GiC flow matching, matched)
   0.6151 / 0.6122 / 0.6095; DP62m_s0/s1/s2 (skill-level Diffusion Policy, matched decisions) 0.1680 / 0.1697 / 0.1675.
 - **Table I at H = 1 on TEST62, seed 0, final:** oracle 307 / 360; matched OMO-WM 219 / 360; all-data OMO-WM 220 / 360; per-step DiT 200 / 360;
   PETS-style 199 / 360 (McNemar vs matched OMO-WM: p 0.029 / 0.017). Table II offline: GiC flow matching on par or better than the matched
   OMO-WM on most row sets (RESULTS_62 2d); seeds 1-2 of all Table II rows being evaluated on the GPU (bdex-p62_E23_seeds).
-- **Ours variants before D1 (E44-E48):** E16h1spread_O62m_s0 276 / 480 (so far no gain: 133 vs 139 of 228 common trials); E16h2_O62m_s0
-  123 / 480 (so far even: 69 vs 67 of 97); DAgger DAG62_R1 167 / 600 + part b 606 queued (one trial per combination, about 206 transitions
-  per trial), cutoff Wed 07:00, then the 3:7-style mix at the matched total (E48: uniform per-combination replacement), model O62d_s0.
+- **Ours variants before D1 (E44-E50):** E16h1spread_O62m_s0 441 / 480 (so far no gain vs default); E16h2_O62m_s0 186 / 480 (so far even);
+  E16h1_F62m_s0 (flow matching closed loop, E50) 35 / 480, 3 units -> 10 when spread ends; DAgger DAG62_R1 323 / 600 + part b 606 queued,
+  shards built every 30 min (bdex-p62_dagshard); 07:01 cutoff job scheduled (train O62d_s0, then E16h1_O62d_s0); 08:57 job: day CPU <= 70 %.
 - **Laptop (E49):** runs the Diffusion Policy TEST62 runs E19h1_DP62m_s0-s2 (removed from the workstation queue).
-- **Coverage E3.1:** stop at 300 (E46, both orchestrators restarted); about 252 k transition-equivalents, min 186; workstation 2 workers.
+- **Coverage E3.1:** stop at 300 (E46, both orchestrators restarted); about 264 k transition-equivalents, min 195; workstation 2 workers.
 - **Rules:** equal data within each table (CLAUDE.md, E46); compute: workstation CPU <= 70 % only 09-18, otherwise all (E48).
-- **Resources 23:37:** CPU 100 %, memory 24 GB available, disk 66 GB free.
+- **Resources 00:42:** CPU 100 %, GPU idle until 07:00 (no D1-independent GPU job left), memory 20 GB available, disk 66 GB free; no new OOM kill since 15:33.
 
 Inbox (from laptop, 12-01 11:40, URGENT): your per-step chain stopped. bdex-p62_P62_l1dit_s0 was killed with SIGKILL at 11:32:16 (most
 likely the bdex memory cap: a second per-step DiT training with the same tag, unit bdex-p62_l1dit_s0, started at 11:30:01 next to it and next
