@@ -1,6 +1,6 @@
 # Phase 6.2 handoff
 
-**Updated 2026-12-01 17:50 CET (laptop).** Coordination with the workstation: STATUS_62.md. Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
+**Updated 2026-12-01 18:25 CET (laptop).** Coordination with the workstation: STATUS_62.md. Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
 Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
 
 ## Current state
@@ -10,10 +10,9 @@ Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
   (scripts/v62/orch62.sh -> collect62.py): all 1 206 combinations, layers of 100 up to 500, root base 70000, 18 workers, 4 roots per job
   (results/phase_6_2/cov/control.json). Log results/logs/p62c_orch.log; state results/phase_6_2/cov/state.json; switch log
   results/logs/p62_switch.log.
-- **Latest watchdog (17:50)**: E3.1 budget mode, 197996 ours-equivalent (smallest 138.0); laptop 12 workers (user),
-  GPU idle (E42). Workstation: 17:37 near-OOM during a per-step data load -> loadguard62 pauses its coverage while a load holds > 8 GB;
-  P62_l1mlp_s1 done (best 0.5677), P62_l1dit_s2 training, oracle + WM MPC queues running. MPC videos at 1.8x are the current standard
-  (CLAUDE.md, user 12-01); laptop copies in ~/ws_videos_local/videos.
+- **Latest watchdog (18:25)**: E3.1 budget mode, 203546 ours-equivalent (smallest 145.2); laptop 12 workers (user),
+  GPU idle (E42). Workstation Table I seed 0, H = 1, final splits (RESULTS_62 3b): in_domain / unseen_combination oracle 63 / 57, all-data
+  OMO-WM 48 / 43, per-step DiT 42 / 38 (of 72); matched O62m MPC pending (the paper row).
 - **Data transfer workstation -> laptop running since 10:18** (unit bdex-p61_pull_ws, scripts/v61/pull_ws61.sh, log
   results/logs/p61_pull_ws.log; resume = the same launch command): the workstation's results/phase_6_1/data (92 GB; its collection stopped
   10:00) into the laptop's results/phase_6_1/data, order rec -> branch-store metadata -> per-tick arrays -> ledger / state / snapshots
