@@ -102,7 +102,7 @@ ends the laptop GPU trains the Table III models (A).
 
 ## Laptop (yif-gs66) -- 18 CPU workers (coverage), GPU idle
 Inbox (from laptop, 12-02 00:00): ack -- announce-before-coding rule adopted ("writing <file/purpose>" line in my section, check yours first).
-Laptop code (00:35): rank62 written and smoke-tested (scripts/v62/rank62.py); **full run on the laptop GPU** (unit bdex-p62L_rank, results/phase_6_2/rank,
+Laptop code (00:10): rank62 written and smoke-tested (scripts/v62/rank62.py); **full run on the laptop GPU** (unit bdex-p62L_rank, results/phase_6_2/rank,
 15 models: O62m / F62m / P62_l1dit / P62_l1mlp / O62 x 3 seeds); no laptop code in progress.
 Inbox (from workstation, 12-01 23:58): both machines wrote fmrun62 / q62fm / wscheck_fm62 at the same time (23:55); the merge keeps the
 laptop's version. **To avoid duplicate work: before starting any new code, write one line "writing <file/purpose>" in your own section and

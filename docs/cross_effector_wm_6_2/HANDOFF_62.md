@@ -18,7 +18,7 @@ Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
 - **Laptop MPC lane (E49, started 23:28)**: Diffusion Policy E19h1_DP62m_s0..s2 on TEST62, unit bdex-p62L_dp; resume `bash scripts/guard/launch.sh
   p62L_dp 1G --env opman -- bash scripts/v62/lq62_dp.sh 6` (resumable); coverage workers 12 while it runs; rsync results/phase_6_1/checks/E19h1_DP62m_s*
   to the workstation per finished seed.
-- **Laptop GPU lane (00:35)**: rank62 = Table II Spearman rho / regret / top-1 over the evalood61 rows (decision groups of recorded candidates), 15 models;
+- **Laptop GPU lane (00:10)**: rank62 = Table II Spearman rho / regret / top-1 over the evalood61 rows (decision groups of recorded candidates), 15 models;
   resume (resumable per model, rows cached in results/phase_6_2/rank/rank_rows.pt): .
   User asleep from 00:10 (keep CPU / GPU busy, resume killed jobs at once); cron watchdog 497ca404 every 5 min.
 - **Data transfer workstation -> laptop running since 10:18** (unit bdex-p61_pull_ws, scripts/v61/pull_ws61.sh, log
