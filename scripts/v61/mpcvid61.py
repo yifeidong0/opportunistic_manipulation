@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, "scripts/v61")
 from datavid61 import FONT, SB, SEP, VH, VW, FPS, color_box, wrap
 
-STRIDE = int(os.environ.get("MPCVID_STRIDE", "2")); SPEED = STRIDE * 3;   # one frame per STRIDE ticks of 0.1 s at 30 fps = 3 x STRIDE real time (labelled)
+FPS = int(os.environ.get("MPCVID_FPS", FPS)); SEP = round(0.4 * FPS); STRIDE = int(os.environ.get("MPCVID_STRIDE", "2")); SPEED = round(STRIDE * 0.1 * FPS, 2)   # one frame per STRIDE ticks of 0.1 s; MPCVID_FPS=10 MPCVID_STRIDE=1 -> 1.0x (CLAUDE.md video rule)
 OUT = Path("results/phase_6_1/videos/mpc"); SUITE = dict(in_domain="in-domain", unseen_combination="unseen tool-object combination", ood_tool="out-of-domain tool", ood_object="out-of-domain object", heldout_physics="out-of-domain physics")
 
 
@@ -85,7 +85,7 @@ def render_trial(ck, f, fonts, writer):
             u.tool.set_pose(Pose.create_from_pq(torch.as_tensor(np.asarray(L["tool_p"][i], np.float32))[None], torch.as_tensor(np.asarray(L["tool_q"][i], np.float32))[None]))
             im = env.render(); im = im[0].cpu().numpy() if torch.is_tensor(im) else np.asarray(im); can = Image.new("RGB", (VW + SB, VH), (250, 250, 250)); can.paste(Image.fromarray(np.asarray(im)[..., :3].astype(np.uint8)), (0, 0))
             d = ImageDraw.Draw(can); x0 = VW + 8; W = SB - 14; y = 6
-            y = wrap(d, "Ours: skill-level world model (DiT + PointNet) + MPC", x0, y, f1, (20, 60, 120), W, 20); y = wrap(d, f"{SPEED}x real time (accelerated)", x0, y, f2, (170, 40, 40), W)
+            y = wrap(d, "Ours: skill-level world model (DiT + PointNet) + MPC", x0, y, f1, (20, 60, 120), W, 20); y = wrap(d, "real time (1.0x)" if SPEED == 1 else f"{SPEED}x real time (accelerated)", x0, y, f2, (170, 40, 40), W)
             can.paste(gim, (x0, y + 2)); can.paste(color_box(wxyz_to_R(L["cube_q"][i]).as_matrix(), ext, 120, "current"), (x0 + 140, y + 2)); y += 128
             last = i >= n_end - 1
             for s, col in ((f"test: {SUITE.get(suite, suite)}", (150, 60, 0)), (f"tool: {tool_nm} ({grasp.get('family', '')})", (30, 30, 30)), (f"object: {obj_nm}", (30, 30, 30)), (f"fixture: {v['fixture']['kind']}", (60, 60, 60)),
