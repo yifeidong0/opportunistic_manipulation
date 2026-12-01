@@ -166,14 +166,14 @@ outcome, the goal file and decision snapshots, in the run's output folder; nothi
 Observed on the workstation (read only, 12:44): P62_l1dit_s0 step 40 000 of 80 000; O62m_s0 step 72 000 (best validation at 34 000); O62m_s1
 running; a workstation coverage orchestrator started 12:43 (root base 90000, layer cap 500); GPU 22.8 GB 99 %; memory 29 GB available; disk 81 GB.
 
-| Item | State (12-01 14:20) |
+| Item | State (12-01 15:25) |
 |---|---|
-| E3.1 coverage-driven play | budget mode (E38), 18 laptop workers; both machines 149 808 ours-equivalent transitions, layer 100 reached by every combination (workstation L100 snapshot 14:12; smallest 100.9 of 500); laptop 135 688 transitions; no failures, no oomd kills |
+| E3.1 coverage-driven play | budget mode, 16-18 laptop workers; both machines 171 139 ours-equivalent transitions (smallest 112.9 of 500); laptop rate 7 434 per hour while the GPU job ran (baseline 9 330) |
 | Pull of the workstation's Phase 6.1 data | running at lowest priority; stage 3 per-tick arrays (laptop br 76 GB); workstation shards 8.2 of 12 GB |
 | Code E0.3 | fm62 (E2.2 GiC-style flow matching) written and smoke-tested 14:10, will train on the laptop GPU once the shards are here; next dp62, then the H = 2 planner + plan seed + score62 (test rollouts keep raw logs, workstation request 12:40) |
 | Disk / memory | 187 GB free; collection memory 6.9 GB; no failures, no oomd kills |
 
-Laptop GPU lane (E39, user 13:32): **F62m_s0 (GiC-style flow matching, E2.2, matched subset K = 2500, 40 000 steps) running since 14:45**
+Laptop GPU lane (E39, user 13:32): **F62m_s0 (GiC-style flow matching, E2.2, matched subset K = 2500, 40 000 steps) PAUSED 15:24 at about step 6 000 (guard: laptop coverage -20 %, GPU thermal throttling); checkpoint kept; resume decision with the user**
 (unit bdex-p62_F62m_s0, log results/logs/p62_F62m_s0.log; restarted 14:54 on shards_ws_matched = the 1 205 combinations of the per-step data); then Diffusion Policy (E1.4) once dp62 exists; one job at a time; paused if the laptop coverage rate drops > 15 %. The workstation's queue keeps its jobs (no duplicates).
 
 ## Transfers
