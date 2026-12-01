@@ -1,6 +1,6 @@
 # Phase 6.2 forecast: when every bold row finishes (seed 0, three seeds), resource use, schedule to Friday
 
-**Updated 2026-12-01 22:05 CET (workstation).** Estimates, not results. They are built from rates measured today (below) and the cost
+**Updated 2026-12-01 21:58 CET (workstation).** Estimates, not results. They are built from rates measured today (below) and the cost
 estimates in EXECUTION_62 section 3; the E0.4 timing pilot replaces the CPU estimates once it has run. This file supersedes the timeline
 in EXECUTION_62 section 4 where they differ; the experiment IDs, protocol and scope stay in EXECUTION_62. Deadline: every training and
 evaluation run ends Fri 2026-12-04 03:00 CET.
