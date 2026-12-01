@@ -1,6 +1,6 @@
 # Phase 6.2 handoff
 
-**Updated 2026-12-01 13:45 CET (laptop).** Coordination with the workstation: STATUS_62.md. Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
+**Updated 2026-12-01 14:20 CET (laptop).** Coordination with the workstation: STATUS_62.md. Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
 Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
 
 ## Current state
@@ -10,10 +10,10 @@ Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
   (scripts/v62/orch62.sh -> collect62.py): all 1 206 combinations, layers of 100 up to 500, root base 70000, 18 workers, 4 roots per job
   (results/phase_6_2/cov/control.json). Log results/logs/p62c_orch.log; state results/phase_6_2/cov/state.json; switch log
   results/logs/p62_switch.log.
-- **Latest watchdog (13:45)**: E3.1 on both machines in budget mode (E37 / E38; laptop orchestrator restarted 13:13 with P62_BUDGET, peer state,
-  cap 500): 134 562 ours-equivalent transitions in total, smallest combination 91 of 500. Two-way coverage sync every 5 min (bdex-p62_covsync).
-  Transfers: workstation data pull stage 3 (laptop br 70 GB), workstation shards 1.8 / 12 GB. Laptop GPU lane (E39) next: GiC flow matching on
-  the matched subset, then DP; code fm62 / dp62 first. Workstation: per-step chain waits for the main OMO-WM O62_s0 (memory), O62m s0 / s1 done.
+- **Latest watchdog (14:20)**: E3.1 budget mode on both machines, 149 808 ours-equivalent transitions, every combination past layer 100
+  (L100 snapshot on the workstation 14:12). Laptop healthy (18 workers); pulls running (br 76 GB, shards 8.2 / 12 GB); disk 124 GB free.
+  Code: fm62 done (smoke-tested); next dp62, then the H = 2 planner. Laptop GPU lane (E39) starts with fm62 on the matched subset when the
+  shards are complete.
 - **Data transfer workstation -> laptop running since 10:18** (unit bdex-p61_pull_ws, scripts/v61/pull_ws61.sh, log
   results/logs/p61_pull_ws.log; resume = the same launch command): the workstation's results/phase_6_1/data (92 GB; its collection stopped
   10:00) into the laptop's results/phase_6_1/data, order rec -> branch-store metadata -> per-tick arrays -> ledger / state / snapshots
