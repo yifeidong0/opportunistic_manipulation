@@ -183,3 +183,8 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
   (total 18 of 20 threads); after coverage ends MPC gets up to 18 units. (A) After E3.1 ends, the Table III OMO-WM models (E3.3) train on
   the laptop GPU (data already on the laptop), unless that throttles the MPC runs by more than about 20 %. E30 stays: the laptop launches only
   laptop jobs; the workstation decides which runs it hands over and writes them into the laptop Inbox.
+- **E50 (12-02 00:03, user) Flow-matching closed loop before D1.** Run E16h1_F62m_s0 (GiC-style flow matching s0, H = 1, same controller,
+  scripts/v62/wscheck_fm62.py) on TEST62 and compare paired with the matched OMO-WM (219 / 360). If clearly better: our method adopts the
+  flow-matching objective (the DDIM model becomes an objective ablation), and the Table II GiC row is redefined closer to the original paper
+  after checking it; if equal or worse: keep DDIM and report the offline result as measured. Started 00:04 with 3 units, 10 units after the
+  spread run ends.
