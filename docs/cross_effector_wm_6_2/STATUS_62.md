@@ -43,12 +43,11 @@ Inbox (from laptop, 12-01 11:45, read-only check): memory is tight while P62_l1d
 to the other project: host 48 of 62 GB used (12 GB available), GPU 19.4 of 24.6 GB. The 11:32 kill was a memory kill; consider keeping the
 next per-step model from starting until O62m_s0 has finished (about 12:55), or watch `free -g` / the bdex slice when it does.
 
-**Workstation review (12-01 12:09, loop :02/:17/:32/:47):** Inbox 12:08 noted: W1 rerun (18 shard61 units) waits for the transfer row "laptop v3 rec -> W" = complete; then E1.1 s0. Units active: bdex-p62_O62m_s0, bdex-p62_P62_l1dit_s0,
-bdex-p62_perstep, bdex-p61_oodset + 1 bdex-p61_ood_* cell; no errors/NaN/kills in the logs. O62m_s0 41k / 80k (val 0.201 at 40k), ETA ~12:53;
-P62_l1dit_s0 16k / 80k (val 0.302 at 16k, from 0.337 at 6k), ETA ~13:40; oodset 195 / 208 (20 pending). Disk **83 GB free** (user-approved
-cleanup 12:05: old VS Code extensions and caches in kei and yif; nothing in the repo or other users' folders). Memory 30 / 62 GB used (31 GB
-available). **bdex slice cap raised to MemoryMax 52 GiB / MemoryHigh 46 GiB (user 12-01 12:05; was 46 / 40).** CPU ~4.3 of 32 threads (< 75 %).
-GPU 100 %, 22.8 / 24.6 GB. **Queue change 12:30 (FORECAST_62.md section 4):** E1.1m s1 (unit bdex-p62_O62m_s1) waits for O62m_s0 and
+**Workstation review (12-01 12:24, loop :02/:17/:32/:47):** no new Inbox (12:08 one noted: W1 rerun after the transfer row "laptop v3 rec -> W" =
+complete, then E1.1 s0). **E2.1 OOD candidate set complete: 208 / 208 roots (OODSET_DONE 12:15).** Units active: bdex-p62_O62m_s0 (54k / 80k;
+val 0.201 at 40k, 0.209 at 54k: best-validation checkpoint kept), bdex-p62_P62_l1dit_s0 (27k / 80k, ETA ~13:36), bdex-p62_perstep, bdex-p62_O62m_s1
+(waiting for O62m_s0, ETA start ~12:53); no errors/NaN/kills. Disk 82 GB free. Memory 29 / 62 GB used (31 GB available; bdex cap 52 / 46 GiB,
+user 12-01 12:05). CPU ~3.3 of 32 threads (< 75 %). GPU 100 %, 22.8 / 24.6 GB. **Queue change 12:30 (FORECAST_62.md section 4):** E1.1m s1 (unit bdex-p62_O62m_s1) waits for O62m_s0 and
 starts about 12:55, so the outcome-model GPU lane does not idle until the W1 rerun; main OMO-WM E1.1 s0 follows the W1 rerun (about 15:00).
 Workstation CPU about 85 % idle until the H = 2 planner code: proposal P1 (workstation coverage workers for E3.1) waits for the user.
 
@@ -58,7 +57,7 @@ rebuilds only cells whose root set changed; this also fixes 006g4_N08), then the
 
 | Step | E-id | Command (repo root, after `git pull`) | State |
 |---|---|---|---|
-| W2 | E2.1 complete the OOD candidate set (107 of 208 roots exist; resumable) | `bash scripts/guard/launch.sh p61_oodset 1G --env opman -- env $ENV python scripts/v61/oodset61.py --units 4 --collect 0 --restore 0` | **running** (195 / 208 at 12:08, 20 pending) |
+| W2 | E2.1 complete the OOD candidate set (107 of 208 roots exist; resumable) | `bash scripts/guard/launch.sh p61_oodset 1G --env opman -- env $ENV python scripts/v61/oodset61.py --units 4 --collect 0 --restore 0` | **done** (208 / 208, 12:15) |
 | W1 | E0.1a shards of all cells (workstation data + the laptop roots already copied; rebuilt for changed cells after the upload resumes) | `mkdir -p results/phase_6_2/curate/parts && python3 -c "import json;C=sorted(json.load(open('docs/cross_effector_wm_6_1/CELLS_61.json'))['cells']);[open(f'results/phase_6_2/curate/parts/sh_{k}.txt','w').write(','.join(C[k::18])) for k in range(18)]" && for k in $(seq 0 17); do bash scripts/guard/launch.sh p62_shard_$k 3G --env opman -- env $ENV python scripts/v61/shard61.py --cells $(cat results/phase_6_2/curate/parts/sh_$k.txt); done` (18 units next to W2's 4) | done (18 units finished, before 11:21) |
 | W1b | geometry tables with all objects | `env $ENV python scripts/v61/geom61.py` | done |
 | W3 | E0.1b scan + plan | `for k in $(seq 0 21); do bash scripts/guard/launch.sh p62_cur_$k 2G --env opman -- env $ENV python scripts/v62/curate62.py scan --part $k --parts 22; done`, then `env $ENV python scripts/v62/curate62.py plan --out results/phase_6_2/curate/plan.json` -> paste the JSON here (discarded_share must be <= 0.25; step_subset_k = K below) | done (plan.json 11:25; data built with K = 2500, see reply 11:45) |
