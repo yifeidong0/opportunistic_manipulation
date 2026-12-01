@@ -86,3 +86,4 @@ All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, sm
 | 21:55 | E45 | deadline Fri 12-04 13:00; compute rule night fill / day <= 70 %: laptop coverage workers 18 from 22:00, 14 from 08:00; laptop GPU idle (F62m runs on the workstation; no non-duplicate laptop GPU job named) | planned |
 | 21:59 | E45 | night rule: laptop coverage workers 15 -> 18 (control.json); back to 14 at 08:00 | running |
 | 22:05 | review | E3.1 240215 ours-equivalent, smallest 177.2, laptop 9150 per hour, 18 workers (night); no failures | running |
+| 22:40 | review | E3.1 246690 ours-equivalent, smallest 181.7, laptop 9468 per hour (18 workers); PETS-style final 199 / 360 (P18); dp62 ready on the workstation; no failures | running |
