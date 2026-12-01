@@ -88,3 +88,4 @@ All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, sm
 | 22:05 | review | E3.1 240215 ours-equivalent, smallest 177.2, laptop 9150 per hour, 18 workers (night); no failures | running |
 | 22:40 | review | E3.1 246690 ours-equivalent, smallest 181.7, laptop 9468 per hour (18 workers); PETS-style final 199 / 360 (P18); dp62 ready on the workstation; no failures | running |
 | 23:10 | E46 | laptop orchestrator restarted with P62_MAX_LAYER=300 (new collect62 BUD_N; workstation restarted 23:03); resume command now uses 300 | running |
+| 23:20 | E48 | laptop always uses all it has: coverage workers stay 18 (planned 08:00 drop to 14 cancelled); DAgger = 1 206 trials, ~25 % share at the matched total | running |

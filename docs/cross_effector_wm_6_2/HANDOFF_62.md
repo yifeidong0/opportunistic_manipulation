@@ -11,8 +11,7 @@ Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
   (results/phase_6_2/cov/control.json). Log results/logs/p62c_orch.log; state results/phase_6_2/cov/state.json; switch log
   results/logs/p62_switch.log.
 - **Latest watchdog (22:40)**: E3.1 budget mode, 246690 ours-equivalent (smallest 181.7). **E45 (user 21:50): deadline Fri 12-04
-  13:00; night 22:00-08:00 fill CPU / GPU, day CPU <= 70 %.** Laptop: coverage workers 18 at night, **set 14 at 08:00** (results/phase_6_2/cov/
-  control.json "workers"); GPU idle (F62m_s0..s2 train on the workstation; laptop F62m_s0 checkpoint would duplicate). Workstation (E44/E45): ours
+  13:00; night 22:00-08:00 fill CPU / GPU, day CPU <= 70 %.** Laptop: coverage workers 18 day and night (**E48: the laptop always uses all it has; no 08:00 drop**); GPU idle (F62m_s0..s2 train on the workstation; laptop F62m_s0 checkpoint would duplicate). Workstation (E44/E45): ours
   ablations first -- uncertainty-aware selection (running), H = 2 (being written there; the laptop does not write it), DAgger round 1 (600
   training-combination trials, queued after PETS MPC); dp62 also on the workstation. Table I seed 0 final: oracle 307, matched OMO-WM 219,
   all-data 220, per-step DiT 200, PETS-style 199 / 360 (H2a McNemar p = 0.029, single seed; seeds 1-2 running).

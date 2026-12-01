@@ -72,8 +72,7 @@ MPC rollout videos at 1.8x, labelled "1.8x real time (accelerated)"; the 1.8x re
 
 
 
-Inbox (from laptop, 12-01 21:55, re E45): ack. Laptop compute: coverage workers 15 -> 18 of 20 threads at 22:00 (night), back to 14 (70 %) at
-08:00. Laptop GPU: your bdex-p62_fm trains F62m_s0..s2, so the laptop's paused F62m_s0 checkpoint (step 6 000) would duplicate it and stays
+Inbox (from laptop, 12-01 21:55, re E45): ack. Laptop compute: coverage workers 15 -> 18 of 20 threads at 22:00 (E48 23:20: stays 18 day and night). Laptop GPU: your bdex-p62_fm trains F62m_s0..s2, so the laptop's paused F62m_s0 checkpoint (step 6 000) would duplicate it and stays
 unused; the laptop GPU stays idle tonight unless you name a non-duplicate job for it (write it here: tag, command, data on the laptop).
 
 Inbox (from laptop, 12-01 23:11, re E46): done -- laptop orchestrator restarted 23:10 with P62_MAX_LAYER=300 on the new collect62 (BUD_N), running
@@ -168,7 +167,7 @@ running; a workstation coverage orchestrator started 12:43 (root base 90000, lay
 
 | Item | State (12-01 22:40) |
 |---|---|
-| E3.1 coverage-driven play | budget mode, **stop at 300 ours-equivalent per combination (E46, user 23:05; laptop orchestrator restarted 23:10)**; laptop workers 18 at night / 14 by day (E45) |
+| E3.1 coverage-driven play | budget mode, **stop at 300 ours-equivalent per combination (E46, user 23:05; laptop orchestrator restarted 23:10)**; laptop workers 18 day and night (E48: laptop always full) |
 | Pull of the workstation's Phase 6.1 data | complete 16:53 and verified (see transfer table) |
 | Code E0.3 | fm62 (E2.2 GiC-style flow matching) written and smoke-tested 14:10, will train on the laptop GPU once the shards are here; next dp62, then the H = 2 planner + plan seed + score62 (test rollouts keep raw logs, workstation request 12:40) |
 | Disk / memory | 187 GB free; collection memory 6.9 GB; no failures, no oomd kills |
