@@ -1,6 +1,6 @@
 # Phase 6.2 handoff
 
-**Updated 2026-12-01 08:22 CET (laptop).** Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
+**Updated 2026-12-01 08:52 CET (laptop).** Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
 Decisions: DECISIONS_62.md (E1-E15). Smoke tests and runs: RUN_LOG_62.md.
 
 ## Current state
@@ -10,11 +10,11 @@ Decisions: DECISIONS_62.md (E1-E15). Smoke tests and runs: RUN_LOG_62.md.
   (scripts/v62/orch62.sh -> collect62.py): all 1 206 combinations, layers of 100 up to 500, root base 70000, 18 workers, 4 roots per job
   (results/phase_6_2/cov/control.json). Log results/logs/p62c_orch.log; state results/phase_6_2/cov/state.json; switch log
   results/logs/p62_switch.log.
-- **Latest watchdog (08:22)**: healthy. 16-18 coverage workers, 80 155 transitions (all 1 206 combinations: min 40, median 70, max 80;
-  layer 100 in progress), 9 773 in the last hour, no failed jobs, no deactivated combinations, no oomd kills, memory 6.8 GB, disk 76 GB
-  free, GPU 73 C idle; 08:00 sync pushed. Roots: DONE 8 986, NO_ROOT 213, NO_GOAL_RULE 109, NO_GOAL 16 (1 854 goal fallbacks).
-  Projection at 9.4-9.8 k per hour: layer 100 at about T0 + 12.5 h, layer 400 at about T0 + 51 h, layer 500 at about T0 + 64 h (stop
-  rule T0 + 56 h -> layer 400 unless the user decides otherwise).
+- **Latest watchdog (08:52)**: healthy. 17-18 coverage workers, 85 185 transitions (all 1 206 combinations: min 50, median 72, max 90;
+  layer 100 in progress), 9 820 in the last hour, no failed jobs, no deactivated combinations, no oomd kills, memory 7.1 GB, disk 76 GB
+  free, GPU 75 C idle. Roots: DONE 9 546, NO_ROOT 230, NO_GOAL_RULE 125, NO_GOAL 16 (1 971 goal fallbacks). Projection at 9.4-9.8 k
+  per hour: layer 100 at about T0 + 12.5 h, layer 400 at about T0 + 51 h, layer 500 at about T0 + 64 h (stop rule T0 + 56 h -> layer
+  400 unless the user decides otherwise).
 - **Nothing else runs.** All other experiments wait for the user's go by number, and those needing models wait for the workstation's
   final training data (E0.1).
 - Frozen test set docs/cross_effector_wm_6_2/TEST62.json.
