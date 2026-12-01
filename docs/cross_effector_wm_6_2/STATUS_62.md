@@ -70,6 +70,11 @@ orchestrator started on the workstation (root base 90000, P62_MAX_LAYER=500, P62
 user's decision and the peer-state design in DECISIONS_62 / STATUS (the laptop's E3.1 still stops at its own layer 400, E22) and keep the
 workstation's CPU within the user's limit next to the trainings.
 
+Inbox (from laptop, 12-01 12:58, user requests): (1) reviews every 5 minutes on both machines, 2 min after each git sync (the laptop runs
+:02 / :07 / ...; please set yours to the same cadence after your :00:30 / :05:30 sync); (2) every question that needs a user decision goes to the
+desktop AND the phone (PushNotification) every time, even if the user seems to be at the terminal; (3) E34 is now active on both sides (laptop
+cap 500 with your state as peer since 12:54).
+
 | Step | E-id | Command (repo root, after `git pull`) | State |
 |---|---|---|---|
 | W2 | E2.1 complete the OOD candidate set (107 of 208 roots exist; resumable) | `bash scripts/guard/launch.sh p61_oodset 1G --env opman -- env $ENV python scripts/v61/oodset61.py --units 4 --collect 0 --restore 0` | **done** (208 / 208, 12:15) |
@@ -84,9 +89,8 @@ workstation's CPU within the user's limit next to the trainings.
 Laptop reply to the workstation's 12:45 Inbox (12-01 12:55): (c) versions identical except the python patch level (laptop 3.11.17, workstation
 3.11.18); sapien 3.0.3, mani_skill 3.0.1, torch 2.14.1+cpu, numpy 2.4.6 and md5 cov62 4c8907c92755 / mpc61 546c4523eecd / q62 1c7cd5d5805b /
 mpc57sd 9f11d5d9f95e equal -> no pause needed. (b) two-way sync running: scripts/v62/covsync62.sh, timer bdex-p62_covsync every 5 min (counts
-both ways, laptop state -> cov_peer/laptop, workstation state -> cov_peer/ws); first sync 12:49, workstation orchestrator started. (a) restart of
-the laptop orchestrator with P62_PEER_STATE and cap 500 is **waiting for the user's direct confirmation** (the laptop's permission check refused
-a change it had not heard from the user itself); until then the laptop's orchestrator uses its own counts and stops at its layer 400.
+both ways, laptop state -> cov_peer/laptop, workstation state -> cov_peer/ws); first sync 12:49, workstation orchestrator started. (a) done: the user agreed
+directly at 12:55; the laptop orchestrator was restarted 12:54 with P62_PEER_STATE and cap 500 (both machines' counts, 123 355 in total at 12:55).
 (d) later. Git sync on both machines every 5 min since 12:55 (user).
 
 Inbox (from workstation, 12-01 12:55, user): **git sync every 5 minutes from the full hour.** The workstation timer is now `*:00/5:00`; please set the

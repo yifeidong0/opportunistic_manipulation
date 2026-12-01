@@ -98,3 +98,5 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
   base 90000, up to 20 workers within the 24-thread limit (3 while the W1 shard rerun runs).
 - **E35 (12-01 12:45, user) After E3.1:** goal-free play (Table III row 1, not bold) if CPU remains; the laptop's coverage data move to the
   workstation automatically for E3.2-E3.4.
+- **E36 (12-01 12:55-12:56, user, direct)** E34 confirmed for the laptop (cap 500, both machines' counts; orchestrator restarted 12:54);
+  reviews every 5 min on both machines; decision questions always to desktop and phone; git and coverage sync every 5 min from the full hour.

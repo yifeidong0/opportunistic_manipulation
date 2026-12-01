@@ -48,6 +48,10 @@ videos and writing. Seed 0 of every bold row first; seeds 1-2 only after every e
     sync of E3.1 also every 5 minutes (bdex-p62_covsync on the laptop).
 16. (12-01 12:52) **Whenever a decision of the user is needed, tell the user promptly and clearly and send a phone alert (PushNotification);
     do not stay idle waiting.**
+17. (12-01 12:56) Reviews on both machines every 5 minutes, 2 min after each sync (laptop :02 / :07 / ...; the workstation sets its own).
+18. (12-01 12:56) Decision questions are sent to the desktop AND the phone every time (PushNotification), even when the user is at the terminal.
+19. (12-01 12:55) The user agreed (directly) to E34: the laptop's coverage orchestrator also counts both machines and fills every combination to 500
+    in total (restarted 12:54 with P62_PEER_STATE and cap 500).
 
 ## 0. Scope and what each experiment must show
 
