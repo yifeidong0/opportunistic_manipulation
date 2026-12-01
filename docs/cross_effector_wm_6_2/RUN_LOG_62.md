@@ -1,6 +1,6 @@
 # Phase 6.2 run log (smoke tests only so far; no large run has been started)
 
-All times CET, laptop. Smoke outputs are under results/phase_6_2/cov_smoke* (not used for any result).
+All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, smoke_orch and subsets/*_smoke.json (not used for any result; deleted 12-01 09:18 at the user's request).
 
 | Time (11-30) | Unit | What | Outcome |
 |---|---|---|---|
@@ -37,3 +37,4 @@ All times CET, laptop. Smoke outputs are under results/phase_6_2/cov_smoke* (not
 | 07:52 | watchdog | E3.1 healthy: 75 226 transitions (9 520 in the last hour), min 40 / median 67 per combination, 14-18 workers, no failures / kills / deactivations | running |
 | 08:22 | watchdog | E3.1 healthy: 80 155 transitions (9 773 in the last hour), min 40 / median 70 per combination, 16-18 workers, no failures / kills / deactivations | running |
 | 08:52 | watchdog | E3.1 healthy: 85 185 transitions (9 820 in the last hour), min 50 / median 72 per combination, 17-18 workers, no failures / kills / deactivations | running |
+| 09:18 | cleanup (user) | removed: conda package cache (`conda clean --all`, 11.9 GB), trash (except about 100 KB owned by root), ~/.cache/vscode-cpptools, ~/.cache/genesis, ~/.cache/huggingface, Phase 6.1 data-video segment files (panels and data_overview.mp4 kept; datavid61 re-renders missing segments), datacard_cache.json, __pycache__, the 6.2 smoke outputs. Free disk 76 -> 194 GB. E3.1 unaffected (orchestrator active, 17-18 workers) | done |
