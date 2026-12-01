@@ -27,7 +27,22 @@ Baseline "no motion" = the object stays where it is. Errors are medians over non
 | OOD tool | 7 023 | 16.2 / 23.7 | 50.1 / 89.4 | 2.48 / 4.87 | 0.912 | 0.890 / 0.821 | 0.931 |
 | OOD object | 4 721 | 18.9 / 23.8 | 88.2 / 90.5 | 3.15 / 5.55 | 0.755 | 0.805 / 0.797 | 0.897 |
 
-Pending for Table II: O62m_s0 (matched, the Table II OMO-WM row), per-step DiT, GiC flow matching (laptop, after E3.1), Spearman rho and
+### 2b. Matched OMO-WM O62m_s0 (the Table II OMO-WM row, E41), same rows and metrics
+
+| Split | n | Rotation error, deg | Rotation error on face changes, deg | COM error, cm | Face-change AUROC | Face-change accuracy | Loss AUROC |
+|---|---|---|---|---|---|---|---|
+| in-domain v3 | 113 736 | 15.1 | 28.1 | 2.35 | 0.920 | 0.887 | 0.938 |
+| in-domain v1 / v2 | 31 685 | 17.4 | 59.2 | 2.53 | 0.881 | 0.885 | 0.939 |
+| unseen combination | 5 069 | 17.1 | 77.5 | 2.68 | 0.850 | 0.926 | 0.867 |
+| held-out physics | 2 108 | 16.0 | 68.7 | 2.67 | 0.850 | 0.850 | 0.918 |
+| OOD tool | 7 023 | 17.8 | 58.5 | 2.67 | 0.906 | 0.880 | 0.914 |
+| OOD object | 4 721 | 17.3 | 89.6 | 3.06 | 0.748 | 0.812 | 0.913 |
+
+Matched (0.94 M samples) vs all data (4.49 M): rotation error 1-2 deg higher on most splits (in-domain v3 15.1 vs 13.8; OOD tool 17.8 vs 16.2;
+OOD object 17.3 vs 18.9), face-change AUROC within 0.02 except unseen combination (0.850 vs 0.871), loss AUROC lower on unseen combination
+(0.867 vs 0.959). Single seed each; no significance claimed.
+
+Pending for Table II: per-step DiT (running), GiC flow matching (laptop, after E3.1), Spearman rho and
 regret (rank62, laptop).
 
 ## 3. Table I -- planning success of O62_s0 at H = 1 (run E16h1_O62_s0, PARTIAL)
