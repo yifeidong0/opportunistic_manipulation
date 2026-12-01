@@ -166,7 +166,7 @@ running; a workstation coverage orchestrator started 12:43 (root base 90000, lay
 | Disk / memory | 187 GB free; collection memory 6.9 GB; no failures, no oomd kills |
 
 Laptop GPU lane (E39, user 13:32): **F62m_s0 (GiC-style flow matching, E2.2, matched subset K = 2500, 40 000 steps) running since 14:45**
-(unit bdex-p62_F62m_s0, log results/logs/p62_F62m_s0.log); then Diffusion Policy (E1.4) once dp62 exists; one job at a time; paused if the laptop coverage rate drops > 15 %. The workstation's queue keeps its jobs (no duplicates).
+(unit bdex-p62_F62m_s0, log results/logs/p62_F62m_s0.log; restarted 14:54 on shards_ws_matched = the 1 205 combinations of the per-step data); then Diffusion Policy (E1.4) once dp62 exists; one job at a time; paused if the laptop coverage rate drops > 15 %. The workstation's queue keeps its jobs (no duplicates).
 
 ## Transfers
 | What | From -> to | Size | State |
