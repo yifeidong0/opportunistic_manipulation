@@ -97,7 +97,11 @@ def predict(tag, R, dev, chunk=1024):
                 if fam.startswith("o_mlp"):
                     P = PC.decode(torch.stack([model.member(k, xn, oid, gid, fid, T) for k in range(len(model.nets))]).cpu(), Yb, "face")
                     com_r[b] = P["com"]; R_r[b] = P["R"]; pl[b] = P["p_lost"]; fs[b] = [1.0 - P["face_prob"][i][PC.FACES.index(f0[i])] for i in range(n)]; continue
-                xf = torch.cat([xn, model.geo(oid, gid, fid, T)], -1); plb = D7.p_lost(model.dit, xf).cpu().numpy(); ys = D7.sample(model.dit, xf, 8, 10, 0)
+                xf = torch.cat([xn, model.geo(oid, gid, fid, T)], -1); plb = D7.p_lost(model.dit, xf).cpu().numpy()
+                if fam.startswith("o_fm"):                                                          # GiC-style flow matching (scripts/v62/fm62.py): Euler sampler, never DDIM
+                    sys.path.insert(0, "scripts/v62"); import fm62 as FM; ys = FM.fm_sample(model.dit, xf, 8, 10, 0)
+                else:
+                    ys = D7.sample(model.dit, xf, 8, 10, 0)
                 com, Rm = D7.decode_samples(ys.cpu() if torch.is_tensor(ys) else ys, Yb, B["y_mu"], B["y_sd"])
         P = D7.plan_dict(com, Rm, plb); com_r[b] = np.asarray(P["com"]); R_r[b] = np.asarray(P["R"]); pl[b] = plb
         fs[b] = np.mean([[PC.face_of(Rm[k, i]) != f0[i] for i in range(n)] for k in range(Rm.shape[0])], 0)
