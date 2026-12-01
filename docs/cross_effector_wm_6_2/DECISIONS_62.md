@@ -163,3 +163,10 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
   matched per-step subset K = 2500; Table III: equal simulation budget, 300 per combination; Table IV: the best ours variant for every row).
   Consequence for DAgger (E45): a DAgger model enters Table I only at the same total data as the other rows (teacher subset reduced so that
   teacher + DAgger = the matched amount), or every baseline gets the same extra amount; otherwise it is a separately labelled row.
+- **E47 (12-01 23:10, user) DAgger size and mix.** Measured: 9.1 decisions and about 206 simulated transitions per DAgger trial (105 trials).
+  Part a (600 trials, 600 combinations) gives only about 124 k transitions, so part b (DAGGER62_R1b.json, 800 trials: the 606 remaining
+  combinations, then 194 second roots round-robin over objects; roots 960600+) follows automatically: 1 400 trials, all 1 206 training
+  combinations covered, about 290 k transitions. **Training set of the DAgger model (user): resample DAgger : matched teacher subset = 3 : 7,
+  total = the matched amount (about 0.94 M samples, as O62m / per-step models / DP's roots)** so it enters Table I at equal data (E46). Cutoff
+  Wed 07:00: whatever DAgger data exist then are used; if they are fewer than 30 % of the total, the DAgger share is what exists (stated), the
+  total stays equal. D1 moves to about 11:00-12:00.
