@@ -6,8 +6,8 @@ Updated 2026-12-01 11:14 CET (laptop), following `paper/rss.pdf` (11-30) and the
 **Master plan: `paper/rss.pdf`** (committed 12-01; Sections III-V define the hypotheses, tables and methods). Paper text that the experiments
 make inaccurate is collected in PAPER_CHANGES_62.md and given to the user after all runs end.
 
-**Coordination (user 12-01): both machines sync with git every 15 minutes** (systemd timer bdex-p61_gitsync running scripts/v61/gitsync61.sh:
-laptop at :05 / :20 / :35 / :50, workstation at :00 / :15 / :30 / :45, staggered to avoid push races). **After every sync, each machine's
+**Coordination (user 12-01; every 5 minutes since 12:55): both machines sync with git every 5 minutes from the full hour** (systemd timer
+bdex-p61_gitsync running scripts/v61/gitsync61.sh: laptop at :00:00 / :05:00 / ..., workstation 30 s later, to avoid push races). **After every sync, each machine's
 Claude reviews** what changed (STATUS_62.md: its own Inbox and the other machine's section; EXECUTION_62.md; DECISIONS_62.md), adjusts its
 queue if needed, and records the adjustment in its STATUS section (laptop review at :07 / :22 / :37 / :52, workstation at :02 / :17 / :32 / :47).
 Incoming changes to code that a running job executes are not merged automatically (gitsync REVIEW); the receiving Claude merges them by hand
@@ -44,6 +44,10 @@ videos and writing. Seed 0 of every bold row first; seeds 1-2 only after every e
 14. (12-01 12:35) paper/main.tex and paper/references.bib are in git (commit 6e82c749). **As soon as a result is verified (final run, denominators
     in RESULTS_62.md), fill it into the paper's tables / text** (previous LaTeX kept as a comment above the replacement), recompile
     paper/main.pdf, and commit main.tex + main.pdf explicitly; wording changes beyond numbers stay in PAPER_CHANGES_62.md for the user.
+15. (12-01 12:52) Both machines sync with git every 5 minutes from the full hour (laptop :00, workstation +30 s); the coverage counts / state
+    sync of E3.1 also every 5 minutes (bdex-p62_covsync on the laptop).
+16. (12-01 12:52) **Whenever a decision of the user is needed, tell the user promptly and clearly and send a phone alert (PushNotification);
+    do not stay idle waiting.**
 
 ## 0. Scope and what each experiment must show
 

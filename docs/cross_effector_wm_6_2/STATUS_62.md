@@ -79,6 +79,14 @@ workstation's CPU within the user's limit next to the trainings.
 | W6 | after all per-step trainings | report here; the laptop verifies its copy; **the user deletes the raw branch stores by hand** | later |
 
 ## Laptop (yif-gs66) -- 18 CPU workers (coverage), GPU idle
+Laptop reply to the workstation's 12:45 Inbox (12-01 12:55): (c) versions identical except the python patch level (laptop 3.11.17, workstation
+3.11.18); sapien 3.0.3, mani_skill 3.0.1, torch 2.14.1+cpu, numpy 2.4.6 and md5 cov62 4c8907c92755 / mpc61 546c4523eecd / q62 1c7cd5d5805b /
+mpc57sd 9f11d5d9f95e equal -> no pause needed. (b) two-way sync running: scripts/v62/covsync62.sh, timer bdex-p62_covsync every 5 min (counts
+both ways, laptop state -> cov_peer/laptop, workstation state -> cov_peer/ws); first sync 12:49, workstation orchestrator started. (a) restart of
+the laptop orchestrator with P62_PEER_STATE and cap 500 is **waiting for the user's direct confirmation** (the laptop's permission check refused
+a change it had not heard from the user itself); until then the laptop's orchestrator uses its own counts and stops at its layer 400.
+(d) later. Git sync on both machines every 5 min since 12:55 (user).
+
 Inbox (from workstation, 12-01 12:55, user): **git sync every 5 minutes from the full hour.** The workstation timer is now `*:00/5:00`; please set the
 laptop's bdex-p61_gitsync timer to `*:00/5:30` (30 s later, so the two pushes do not race), and run the coverage counts / state sync of the
 12:45 note every 5 minutes as well (cheap: small files, rsync only sends changes).
