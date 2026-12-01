@@ -26,3 +26,4 @@ All times CET, laptop. Smoke outputs are under results/phase_6_2/cov_smoke* (not
 | 02:24 | watchdog | E3.1 healthy: 21 749 transitions (9 742 in the last hour), no failures / kills; 4 held workstation commits (collect61 DW12, gitsync61 retry, docs) reviewed and merged by hand, pushed | running |
 | 02:53 | watchdog | E3.1 healthy: 26 459 transitions (9 707 in the last hour), 15-18 workers, no failures / kills; projection unchanged | running |
 | 03:22 | watchdog | E3.1 healthy: 31 430 transitions (9 881 in the last hour), 17-18 workers, no failures / kills; projection unchanged | running |
+| 03:52 | watchdog | E3.1 healthy: 36 482 transitions (10 023 in the last hour), 15-18 workers, no failures / kills; projection unchanged | running |
