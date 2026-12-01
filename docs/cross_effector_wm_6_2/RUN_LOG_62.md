@@ -78,3 +78,4 @@ All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, sm
 | 18:55 | review | E3.1 208488 ours-equivalent, smallest 150.7, laptop 8954 per hour; no failures on either machine; no change since 18:25 | running |
 | 19:15 | correction | my 16:49 chat report mapped O62_s0's per-split counts to the wrong splits; correct (RESULTS_62 3.): in_domain 48, unseen_combination 43, heldout_physics 48, ood_tool 36, ood_object 45 of 72. ood_tool final: oracle 62, per-step DiT 35, O62_s0 36 / 72 | noted |
 | 19:30 | review | E3.1 213932 ours-equivalent, smallest 155.8, laptop 9038 per hour; no failures on either machine | running |
+| 20:00 | review | E3.1 218443 ours-equivalent, smallest 160.5, laptop 9186 per hour; no failures on either machine | running |
