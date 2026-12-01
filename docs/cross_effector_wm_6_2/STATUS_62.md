@@ -25,6 +25,11 @@ machines with input-side weights; per-step models on a subset. Run the steps bel
 records (transfer table: "laptop v3 rec -> W"); W2 can start now. **Never delete anything under results/phase_6_1/data: the user does that
 by hand after the per-step trainings.** Common environment prefix below: `ENV="P39_CTX=p55 P39_SCALE=1.0 OPLAY_OBJ_COLLISION=decomp OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=1"`.
 
+**DAgger pipeline (12-02 00:00):** scripts/v62/dagshard62.py (incremental DAgger shards -> results/phase_6_2/dagger/shards; unit bdex-p62_dagshard
+re-runs every 30 min so the 07:00 cutoff only builds the last few combinations) and scripts/v62/dagtrain62.py (matched subset minus an equal
+number of random rows per combination + all DAgger rows = the matched total; composition in <model>/dagmix.json); smoke test passed (commit
+0506d2e1). 07:00: stop the DAgger controllers, run dagshard62 once more, train O62d_s0 (40k steps, GPU), then E16h1_O62d_s0 on TEST62.
+
 **Workstation state (updated in place, 12-01 23:38).** Plan to Fri 13:00: FORECAST_62 section 00 (D1 = best ours variant, now about Wed 11-12).
 - **Trainings done (best val):** O62_s0/s1/s2 0.1744 / 0.1729 / 0.1735 (all data); O62m_s0/s1/s2 0.1983 / 0.1996 / 0.2027 (matched);
   P62_l1dit_s0/s1/s2 0.2603 / 0.2582 / 0.2601; P62_l1mlp_s0/s1/s2 0.5664 / 0.5677 / 0.5681; F62m_s0/s1/s2 (GiC flow matching, matched)
