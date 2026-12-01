@@ -80,3 +80,6 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
 - **E29 (12-01 11:17, user) Laptop -> workstation upload of the laptop v3 records paused, "do it later"**. The per-step pipeline does not
   need it (workstation roots only) and starts now (W1 at 11:18); the main OMO-WM (E1.1, all v3 + v2 of both machines) waits until the upload
   resumes and W1 is rerun for the changed cells. One laptop root (006g4_N08 / reposition / 10001) is only partly on the workstation.
+- **E30 (12-01 11:40, user) Launch ownership option 1**: the workstation's Claude launches and relaunches all workstation jobs; the laptop
+  Claude only reads the workstation and reports (no start / stop / delete there unless the user asks). Duplicate per-step DiT stopped 11:35.
+  The matched OMO-WM is retrained with --step-subset 2516 (the K the per-step data were built with) if time allows.

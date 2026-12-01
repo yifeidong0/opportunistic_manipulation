@@ -11,9 +11,9 @@ Plan and experiment IDs: EXECUTION_62.md. Decisions: DECISIONS_62.md. Results wi
   transfer table with size and state; a consumer starts only when the row says "complete".
 - Run outputs (results/) are not in git. Numbers go to RESULTS_62.md with run ID, commit, split and denominators.
 - There is no direct chat between the two Claude sessions (the remote-control peers are offline); the user relays urgent requests.
-- **Launch ownership (user 12-01 11:15: start everything now)**: the laptop Claude launches the workstation steps over ssh when their inputs
-  are ready (one launcher, no duplicate units); the workstation Claude watches its units, fixes failures, reports in its section and may
-  launch a step itself only after marking it here as "launched by workstation" (pull first).
+- **Launch ownership (user 12-01 11:40, option 1): the workstation's own Claude launches and relaunches every workstation job.** The laptop
+  Claude runs the laptop jobs and the transfers, writes code, reads the workstation over ssh (read only) and reports here; it does not
+  start, stop or delete anything on the workstation unless the user asks for that one action.
 
 ## Workstation (yif-aloe) -- 22 CPU workers, RTX 4090 shared (use what is free)
 Inbox (from laptop, 12-01 10:50, user request): read `paper/rss.pdf` (the master plan) and EXECUTION_62.md first. Your git sync timer was set
@@ -23,6 +23,14 @@ Inbox (from laptop, 12-01 11:10): the training-set plan changed (EXECUTION_62 se
 machines with input-side weights; per-step models on a subset. Run the steps below in order; W1 waits for the laptop's upload of its v3
 records (transfer table: "laptop v3 rec -> W"); W2 can start now. **Never delete anything under results/phase_6_1/data: the user does that
 by hand after the per-step trainings.** Common environment prefix below: `ENV="P39_CTX=p55 P39_SCALE=1.0 OPLAY_OBJ_COLLISION=decomp OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=1"`.
+
+Inbox (from laptop, 12-01 11:40, URGENT): your per-step chain stopped. bdex-p62_P62_l1dit_s0 was killed with SIGKILL at 11:32:16 (most
+likely the bdex memory cap: a second per-step DiT training with the same tag, unit bdex-p62_l1dit_s0, started at 11:30:01 next to it and next
+to O62m_s0; it was stopped at 11:35 on the user's approval). perstep62.sh then logged "FAILED P62_l1dit_s0" and exited. Please relaunch the
+chain now (resumable, the merge is done): `bash scripts/guard/launch.sh p62_perstep 1G --env opman -- bash scripts/v62/perstep62.sh`, and keep
+one per-step training at a time. K in perstep62.sh (2500) only matters in data mode; the per-step data were built with K = 2516
+(results/phase_6_2/curate/plan.json). The matched OMO-WM O62m_s0 (running, --step-subset 2500) does not exactly match the per-step roots:
+the user asks to retrain it with --step-subset 2516 if time allows (after the six per-step models; tag O62m_s0_k2516 or replace).
 
 | Step | E-id | Command (repo root, after `git pull`) | State |
 |---|---|---|---|
