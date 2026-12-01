@@ -1,6 +1,6 @@
 # Phase 6.2 handoff
 
-**Updated 2026-12-01 12:30 CET (laptop).** Coordination with the workstation: STATUS_62.md. Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
+**Updated 2026-12-01 12:45 CET (laptop).** Coordination with the workstation: STATUS_62.md. Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
 Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
 
 ## Current state
@@ -10,9 +10,10 @@ Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
   (scripts/v62/orch62.sh -> collect62.py): all 1 206 combinations, layers of 100 up to 500, root base 70000, 18 workers, 4 roots per job
   (results/phase_6_2/cov/control.json). Log results/logs/p62c_orch.log; state results/phase_6_2/cov/state.json; switch log
   results/logs/p62_switch.log.
-- **Latest watchdog (12:30)**: laptop healthy (E3.1 118 937 transitions, 678 combinations at layer 100; pull stage 3 arrays, laptop br
-  49 GB; upload of laptop v3 rec resumed 12:08, 68 % on the workstation). Workstation (read only): OOD set complete, P62_l1dit_s0 30 k / 80 k,
-  O62m_s0 59 k, O62m_s1 running. New requirement (workstation Inbox, user): every test rollout keeps its raw per-tick log and decision data.
+- **Latest watchdog (12:45)**: laptop healthy (E3.1 121 086 transitions, 737 combinations at layer 100; pull stage 3, laptop br 52 GB).
+  Laptop v3 rec upload **complete 12:41**; the workstation is asked to rerun W1 and then train the main OMO-WM. Workstation (read only):
+  P62_l1dit_s0 40 k / 80 k, O62m_s0 72 k (best at 34 k), O62m_s1 running, and its own coverage orchestrator since 12:43 (root base 90000,
+  cap 500; disjoint from the laptop's 70000).
 - **Data transfer workstation -> laptop running since 10:18** (unit bdex-p61_pull_ws, scripts/v61/pull_ws61.sh, log
   results/logs/p61_pull_ws.log; resume = the same launch command): the workstation's results/phase_6_1/data (92 GB; its collection stopped
   10:00) into the laptop's results/phase_6_1/data, order rec -> branch-store metadata -> per-tick arrays -> ledger / state / snapshots
