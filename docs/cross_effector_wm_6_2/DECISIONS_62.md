@@ -52,3 +52,19 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
   v3 skill dictionaries do not have, so the contact-kind component is 'other' for every skill (88 269 executed skills at 09:10). The skill
   novelty term therefore counts family x push-direction octant x elevation only. Not changed during E3.1 (a mid-run change would split the
   data set into two selection rules); EXECUTION_62 section 6 now describes the rule as run.
+- **E18 (12-01, user) Training data for Tables I, II, IV**: v3 first, part v2 (share <= 0.3), no v1; all 19 objects; combinations may differ
+  but stay balanced; as much data as the per-step models' memory and the deadline allow; composition A 50 % (ordinary push / slide / contact
+  approach), B 25 % (yaw, reposition, post-flip refinement), C 25 % (face change, table / fixture / edge pivot, second tip, recovery); one
+  explicit sample list ROWS62 for every model (scripts/v62/curate62.py; operational class rules in EXECUTION_62 section 2). Smoke on 3
+  combinations: class A is the scarcest (104 vs 856 / 1 247), so the total is about 2 x the available A.
+- **E19 (12-01, user) Data placement**: models are trained on the workstation (faster GPU) from its own data; per-step models first; the
+  workstation's data are copied to the laptop meanwhile (pull since 10:18); after the per-step trainings and a verified copy, the workstation's
+  raw branch stores are deleted to free its disk (32 GB free, 99 %). Laptop data are not copied to the workstation for Tables I / II / IV;
+  Table III uses the laptop's own v3 counterfactual data against coverage play (both on the laptop), only shards travel.
+- **E20 (12-01, user) Deadline**: all training and evaluation finish by Fri 2026-12-04 03:00 CET.
+- **E21 (12-01, user) Planner**: H = 2, plan A (step 1 = existing pool, K = 8; B = 3 expanded, N2 = 12, K2 = 4); OMO-WM also at H = 1.
+- **E22 (12-01, user) E3.1 stops at layer 400** (orchestrator restarted 10:26 with P62_MAX_LAYER=400; running jobs adopted).
+- **E23 (12-01, user) Seeds**: seed 0 of every row first, seeds 1-2 afterwards. **E24** Workstation evaluation uses 22 CPU workers; the GPU
+  is shared with another project (use what is free). **E25** Table IV uses training tools only; categories box / non-box.
+- **E26 (12-01) Coordination**: STATUS_62.md with one section per machine, git pull before / push after each step, transfers only by rsync
+  from the laptop over Tailscale (`ssh yif-aloe`); no direct session-to-session messaging is available.

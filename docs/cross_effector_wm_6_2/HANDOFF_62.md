@@ -1,7 +1,7 @@
 # Phase 6.2 handoff
 
-**Updated 2026-12-01 10:23 CET (laptop).** Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
-Decisions: DECISIONS_62.md (E1-E15). Smoke tests and runs: RUN_LOG_62.md.
+**Updated 2026-12-01 11:20 CET (laptop).** Coordination with the workstation: STATUS_62.md. Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
+Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
 
 ## Current state
 - **E3.1 coverage-driven play runs on the laptop since 12-01 00:00:11** (user; first 8 min 481 transitions, goal fallback E15 active from
