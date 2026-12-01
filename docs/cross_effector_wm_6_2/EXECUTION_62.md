@@ -1,6 +1,6 @@
 # Phase 6.2 execution plan: evaluation of H1-H3 (bold rows of paper Tables I-IV), numbered experiments, two machines
 
-Updated 2026-12-01 11:10 CET (laptop), following `paper/rss.pdf` (11-30) and the user's decisions of 12-01 (DECISIONS_62 E18-E25).
+Updated 2026-12-01 11:14 CET (laptop), following `paper/rss.pdf` (11-30) and the user's decisions of 12-01 (DECISIONS_62 E18-E25).
 **Live status and the next command for each machine: STATUS_62.md** (each machine updates its own section; git is the channel).
 
 **Master plan: `paper/rss.pdf`** (committed 12-01; Sections III-V define the hypotheses, tables and methods). Paper text that the experiments
@@ -15,6 +15,32 @@ when its jobs allow.
 
 **Deadline: every training and evaluation run finishes by Friday 2026-12-04 03:00 CET**; Friday 03:00 to Saturday 13:00 is for figures,
 videos and writing. Seed 0 of every bold row first; seeds 1-2 only after every experiment has seed-0 numbers.
+
+## U. User directives (thread of 11-30 / 12-01; binding, newest wins)
+
+1. Scope: only the bold rows of Tables I-IV of paper/rss.pdf; the goal is evidence for H1-H3 that supports the paper's front part.
+2. Deliverables: every number of those rows; useful curves and plots; qualitative results, especially which tools are selected; a 2D
+   visualization of data coverage (coverage vs counterfactual play) on the artifact page.
+3. Table III first (it needs new data): coverage-driven play compared with ours at **equal simulation budget, not equal transition count**;
+   coverage play on all 14 tools x 19 objects (1 206 combinations), originally 500 per combination, **stopped at layer 400** (12-01).
+4. 12-01 00:00: the laptop stopped the Phase 6.1 paper-data collection and switched to coverage play; never relaunch the 6.1 laptop
+   collection. The laptop's collection efficiency must not suffer from other work (transfers at lowest priority, no laptop GPU training).
+5. Number every experiment; **12-01 11:15: start all data transfers, collection, training and MPC rollouts as soon as possible**.
+6. Budget: about 80 h from 12-01 00:00 with the laptop and half of the workstation (CPU tests with 22 workers, GPU shared: use what is free).
+   **Every training and test run ends by Fri 2026-12-04 03:00 CET**; then 1 day 10 h for writing.
+7. Hyperparameters follow the paper where reasonable; planner H = 2 (plan A: step 1 as before, step 2 only decides among the good first
+   candidates, smaller pool and K there); OMO-WM also at H = 1.
+8. Seeds: seed 0 of every experiment first; seeds 1-2 after every experiment has data.
+9. Table IV: training tools only; per-category = box vs non-box.
+10. Training data: v3 mainly, some v2; all 19 objects; combinations may differ but balanced; as much high-quality data as possible; **never
+    discard more than 25 % of all training data**; the 50 / 25 / 25 class split was dropped for the input-side weighting of section 2 (E27).
+11. All main models train on the workstation (faster GPU), per-step models first; all workstation data are copied to the laptop over ssh (the
+    workstation's data are deleted after the paper is submitted); **any deletion on the workstation is done by the user by hand, after the
+    laptop says so**.
+12. Coordination: paper/rss.pdf is the master plan (in git); both machines sync with git every 15 min, review after each sync, and keep
+    both Claudes aligned; the laptop launches the workstation steps over ssh (single launcher), the workstation Claude monitors, fixes and
+    reports (STATUS_62).
+13. Paper text the experiments make inaccurate is collected in PAPER_CHANGES_62.md and given to the user after all runs end.
 
 ## 0. Scope and what each experiment must show
 

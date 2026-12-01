@@ -11,6 +11,9 @@ Plan and experiment IDs: EXECUTION_62.md. Decisions: DECISIONS_62.md. Results wi
   transfer table with size and state; a consumer starts only when the row says "complete".
 - Run outputs (results/) are not in git. Numbers go to RESULTS_62.md with run ID, commit, split and denominators.
 - There is no direct chat between the two Claude sessions (the remote-control peers are offline); the user relays urgent requests.
+- **Launch ownership (user 12-01 11:15: start everything now)**: the laptop Claude launches the workstation steps over ssh when their inputs
+  are ready (one launcher, no duplicate units); the workstation Claude watches its units, fixes failures, reports in its section and may
+  launch a step itself only after marking it here as "launched by workstation" (pull first).
 
 ## Workstation (yif-aloe) -- 22 CPU workers, RTX 4090 shared (use what is free)
 Inbox (from laptop, 12-01 10:50, user request): read `paper/rss.pdf` (the master plan) and EXECUTION_62.md first. Your git sync timer was set
@@ -23,7 +26,7 @@ by hand after the per-step trainings.** Common environment prefix below: `ENV="P
 
 | Step | E-id | Command (repo root, after `git pull`) | State |
 |---|---|---|---|
-| W2 | E2.1 complete the OOD candidate set (107 of 208 roots exist; resumable) | `bash scripts/guard/launch.sh p61_oodset 1G --env opman -- env $ENV python scripts/v61/oodset61.py --units 4 --collect 0 --restore 0` | pending (start now) |
+| W2 | E2.1 complete the OOD candidate set (107 of 208 roots exist; resumable) | `bash scripts/guard/launch.sh p61_oodset 1G --env opman -- env $ENV python scripts/v61/oodset61.py --units 4 --collect 0 --restore 0` | **running, launched by laptop 11:11** (107 / 208 at start, 4 units) |
 | W1 | E0.1a shards of all cells (after the upload row says complete) | `mkdir -p results/phase_6_2/curate/parts && python3 -c "import json;C=sorted(json.load(open('docs/cross_effector_wm_6_1/CELLS_61.json'))['cells']);[open(f'results/phase_6_2/curate/parts/sh_{k}.txt','w').write(','.join(C[k::18])) for k in range(18)]" && for k in $(seq 0 17); do bash scripts/guard/launch.sh p62_shard_$k 3G --env opman -- env $ENV python scripts/v61/shard61.py --cells $(cat results/phase_6_2/curate/parts/sh_$k.txt); done` (18 units next to W2's 4) | waiting for upload |
 | W1b | geometry tables with all objects | `env $ENV python scripts/v61/geom61.py` | pending |
 | W3 | E0.1b scan + plan | `for k in $(seq 0 21); do bash scripts/guard/launch.sh p62_cur_$k 2G --env opman -- env $ENV python scripts/v62/curate62.py scan --part $k --parts 22; done`, then `env $ENV python scripts/v62/curate62.py plan --out results/phase_6_2/curate/plan.json` -> paste the JSON here (discarded_share must be <= 0.25; step_subset_k = K below) | after W1 |
