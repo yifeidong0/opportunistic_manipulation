@@ -154,7 +154,7 @@ def stack(a):
         segs = sorted(OUT.glob(f"panel{p}_seg*.mp4")); lst = OUT / f"panel{p}.txt"; lst.write_text("".join(f"file '{x.name}'\n" for x in segs))
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(OUT / f"panel{p}.mp4")], check=True)
     ins = sum([["-i", str(OUT / f"panel{p}.mp4")] for p in range(4)], []); out = Path(os.environ.get("WMVID_FINAL", "results/phase_6_1/videos/wm_error.mp4"))
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + ins + ["-filter_complex", "xstack=inputs=4:layout=0_0|w0_0|0_h0|w0_h0:fill=white:shortest=1", "-t", str(a.minutes * 60), "-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-threads", "4", str(out) + ".tmp.mp4"], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + ins + ["-filter_complex", "xstack=inputs=4:layout=0_0|w0_0|0_h0|w0_h0:shortest=1", "-t", str(a.minutes * 60), "-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-threads", "4", str(out) + ".tmp.mp4"], check=True)
     os.replace(str(out) + ".tmp.mp4", out); print(out)
 
 
