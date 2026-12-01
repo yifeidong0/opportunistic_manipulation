@@ -14,3 +14,8 @@ All times CET, laptop. Smoke outputs are under results/phase_6_2/cov_smoke* (not
 | 21:13 | (python) | budget62 match on the smoke cell | coverage 18 transitions / 725 steps vs ours 15 / 714 steps |
 | 21:15 | p62_smoke5 | 043g0_T01 (screwdriver x wood block), reposition, 4 roots, whole-pool check | 31 transitions in 139 s, no object lost (guard: 208 candidates down-weighted); one root next to a fixture had no feasible skill for 9 decisions (252 rejected checks) -> stuck rule (E12) |
 | 21:18 | p62_smoke6 | same roots, stuck rule, visits counted on execution only | 29 transitions in 129 s (4.4 s per transition, single job while the 18 Phase 6.1 workers ran); no object lost; rejected checks 300 -> 136; the stuck root skipped 7 decisions; 40.3 simulated steps per transition. Families executed: slide, yaw arc, pivot, poke, fixture seat |
+| 12-01 00:00:06 | bdex-p62_switch | switch62.sh: Phase 6.1 laptop orchestrator and data-card loop stopped (last count 331 239 new-object transitions, min 471, median 535 per combination; running Phase 6.1 jobs finished their root), bdex-p62c_orch started (E3.1: 1 206 combinations, layers up to 500, 18 workers, 4 roots per job) | active at 00:00:11 |
+| 00:01 | bdex-p62c_orch | memory gate stopped one coverage job (14.9 GB while Phase 6.1 jobs were still finishing; transient) | 1 job lost |
+| 00:05-00:07 | p62_smoke7 | goal fallback (E15) on the four dropped face-goal roots of 005g3_N01 | 4 / 4 roots, 40 transitions, 4 fallbacks |
+| 00:08 | E3.1 | first 8 min: 481 transitions; roots DONE 79, NO_GOAL 9, NO_GOAL_RULE 14, NO_ROOT 4 (before the fallback took effect) | running |
+

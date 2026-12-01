@@ -30,3 +30,21 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
 - **E12 (11-30) Coverage stuck rule and visit counting**: after 2 consecutive decisions without a feasible skill the rest of the root skips
   the feasibility checks (time only; the object cannot move without an executed skill), and a state counts as visited only when a skill is
   executed from it. Reason: smoke 5 root 70002 spent 9 decisions and 252 rejected checks next to a fixture, and counted that state 9 times.
+- **E13 (11-30 23:35, user) Laptop switches at 12-01 00:00 from the Phase 6.1 paper-data collection to coverage-driven play (E3.1)**; the
+  workstation trains the final models first, and no other Phase 6.2 experiment starts before the user names it. Scale = the user's original
+  specification: all 1 206 combinations, layers of 100 up to 500 per combination (603 k transitions, about 40-46 h on the laptop); the
+  layered order keeps every combination at the same count, so the budget curve (L100-L500) is available as layers complete. Implemented by a
+  one-shot systemd timer (bdex-p62_switch -> scripts/v62/switch62.sh) and orch62.sh (Restart=always, like orch61.sh).
+- **E14 (11-30) Plan rewritten to the 11-30 paper (rss.pdf) with numbered experiments E0-E5 and an 80-hour schedule**; protocol for every
+  table: H = 1 (implemented), N = 24 feasible candidates (pool-mult 2 + seeded subsample; to implement), K = 8, 48-skill budget, success
+  15 deg / 3 cm / 3 s hold, TEST62, seed s = training and planning seed. Paper text items D-P1-D-P5 listed in EXECUTION_62 section 5.
+- **E15 (12-01 00:06) Goal fallback for coverage play**: in the first minutes of E3.1, 23 of the first 106 roots were dropped by the goal
+  rules (NO_GOAL 9, NO_GOAL_RULE 14; 4 more NO_ROOT), e.g. all four face-goal roots of 005g3_N01. Coverage play is goal-free, so a failed
+  goal draw now falls back to a reposition goal from the same stream (cov62.cov_goal; the goal only shapes the candidate pool, as for the
+  teacher, and never selects skills). Smoke 7 (005g3_N01, the four dropped roots): 4 / 4 roots run, 40 transitions. Jobs started before
+  00:07 ran without the fallback; nothing else changed (same data format, budget accounting unaffected: dropped roots cost no skill
+  simulation).
+- **E16 (12-01 00:15) One common training set for all models of Tables I-II**: the workstation's data at one milestone per combination
+  (default 1 200), because the per-step models need the per-tick branch stores, which exist only on the machine that collected them, and the
+  laptop's 25 GB of branch stores do not fit on the workstation (DW11: 24 GB disk threshold). Matched comparisons (H2a) require the
+  identical candidate set for outcome and per-step models (l161 rule). The user may change m or the version filter at E0.1.

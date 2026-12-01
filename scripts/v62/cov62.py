@@ -40,7 +40,7 @@ ROOT = Path(os.environ.get("P62_ROOT", "results/phase_6_2/cov")); COUNTS = ROOT 
 N_START = 8; NEAR_M = 0.03; BETA = 2.0; MAX_TRY = None; NEED_CLIP = (0.25, 4.0); GUARD_W = 0.05; GUARD_EDGE_M = 0.02; START_FAIL_W = 5; STUCK_N = 2
 FAM_DIM = dict(tpivot="face", hpivot="face", eflip5="face", seat="ctx", to_edge="ctx", yawarc="yaw", slide="pos", poke="pos")
 DIMS = ("face", "yaw", "pos", "ctx"); NVAL = dict(face=6, yaw=8, pos=9, ctx=3); CTX = ("free", "fixture", "edge")
-CUR = dict(cell=None, root=None, k=0); CNT = {}; DELTA = {}; STATS = dict(sims=0, cache_hits=0, kin_rejects=0, pools=0, guarded=0, stuck_skips=0)
+CUR = dict(cell=None, root=None, k=0); CNT = {}; DELTA = {}; STATS = dict(sims=0, cache_hits=0, kin_rejects=0, pools=0, guarded=0, stuck_skips=0, goal_fallbacks=0)
 
 
 def _empty():
@@ -191,6 +191,22 @@ def cached_run_prim(_rpf):
     return rpf
 
 
+def cov_goal(_draw_goal):
+    """Coverage play is goal-free: the drawn goal only shapes the candidate pool (as for the teacher) and never the choice of skill. A root
+    whose goal draw fails (NO_GOAL / NO_GOAL_RULE in mpc57sd) would be dropped although the start is usable, so the goal is redrawn as a
+    reposition goal from the same stream instead (DECISIONS_62 E15). Counted in COV62_STATS goal_fallbacks."""
+    def draw(task, r, g_rng, com0, R0, obj, bx, edge_y):
+        goal, info, rule_failed = _draw_goal(task, r, g_rng, com0, R0, obj, bx, edge_y)
+        if goal is not None and not rule_failed:
+            return goal, info, rule_failed
+        if task != "reposition":
+            g2, info2, rf2 = _draw_goal("reposition", r, g_rng, com0, R0, obj, bx, edge_y)
+            if g2 is not None and not rf2:
+                STATS["goal_fallbacks"] += 1; return g2, dict(info2 or {}, cov62_fallback_from=task), rf2
+        return goal, info, rule_failed
+    return draw
+
+
 def cov_run_root(_run):
     def run(a, C, models, r, out_dir, start=None):
         done = (Path(out_dir) / f"root_{int(r):03d}.json").exists(); CUR.update(root=int(r), k=0, start=None, stuck=0); DELTA.clear(); DELTA.update(_empty()); s0 = dict(STATS)
@@ -211,6 +227,7 @@ def main():
 
     def m7_main_cov():                                                                             # called by mpc61.main after its own hooks (v2 pool, contact3, run_root61)
         M7.make_pool = cov_make_pool(M7.make_pool); M7.run_root = cov_run_root(M7.run_root); M7.run_prim_full = cached_run_prim(M7.run_prim_full)
+        M7.draw_goal57 = cov_goal(M7.draw_goal57)                                                    # after mpc61 set it to draw_goal61
         return _m7_main()
     M7.main = m7_main_cov; X.draw_variant = cov_draw_variant(X.draw_variant)
     X.main(); print("COV62_STATS", json.dumps(STATS), flush=True)
