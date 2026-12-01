@@ -49,11 +49,11 @@ def route(tag, method, model, units, subset=None, decisions=None, trials=None, c
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--method", choices=["wm", "sim"], required=True); ap.add_argument("--tag", required=True)
     ap.add_argument("--model", default=None); ap.add_argument("--units", type=int, default=8); ap.add_argument("--collect", type=int, default=21); ap.add_argument("--restore", type=int, default=29)
-    ap.add_argument("--subset", default=None); ap.add_argument("--decisions", type=int, default=None); ap.add_argument("--trials", default=None); ap.add_argument("--contact3", action="store_true")
+    ap.add_argument("--subset", default=None); ap.add_argument("--decisions", type=int, default=None); ap.add_argument("--trials", default=None); ap.add_argument("--contact3", action="store_true"); ap.add_argument("--extra", default="", help="extra controller flags, e.g. \"--risk spread\"")
     a = ap.parse_args(); assert a.method == "sim" or (a.model and (Path(a.model) / "model.pt").exists()), "wm needs a trained model"
     started = time.strftime("%Y-%m-%d %H:%M:%S"); K.set_workers(a.collect)
     try:
-        T = route(a.tag, a.method, a.model, a.units, a.subset, a.decisions, a.trials, a.contact3)
+        T = route(a.tag, a.method, a.model, a.units, a.subset, a.decisions, a.trials, a.contact3, a.extra)
     finally:
         K.set_workers(a.restore)
     K.summarize(a.tag, T, started)
