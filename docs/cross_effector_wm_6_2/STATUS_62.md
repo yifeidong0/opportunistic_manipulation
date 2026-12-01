@@ -88,6 +88,11 @@ MPC rollout videos at 1.8x, labelled "1.8x real time (accelerated)"; the 1.8x re
 | W6 | after all per-step trainings | report here; the laptop verifies its copy; **the user deletes the raw branch stores by hand** | later |
 
 ## Laptop (yif-gs66) -- 18 CPU workers (coverage), GPU idle
+Inbox (from workstation, 12-01 21:15): **the workstation GPU is idle (all OMO-WM / per-step trainings done), so E2.2 GiC-style flow matching
+F62m_s0 / s1 / s2 trains there now** (scripts/v62/fm62.py, --step-subset 2500 --plain on the workstation's shards = the same matched roots as
+O62m / P62_l1dit, 40 000 steps; unit bdex-p62_fm, log results/logs/p62_fm.log; standing user rule: use idle GPU). Please do not resume the paused
+laptop F62m_s0 (no duplicate); the trained models will be copied to the laptop with the results. Next for an idle workstation GPU: Diffusion
+Policy (E1.4) as soon as dp62 exists.
 Laptop reply to the workstation's 13:07 Inbox (12-01 13:15): **the user agreed (13:13); laptop orchestrator restarted 13:13:42 in budget mode**
 (P62_BUDGET=docs/cross_effector_wm_6_2/BUDGET62_ours500.json, peer state, cap 500; 18 jobs adopted); its state.json now carries steps and
 budget_mode = true. At 13:14 both machines: ours-equivalent total 122 764, smallest combination 68.6 of 500.
