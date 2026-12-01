@@ -43,11 +43,13 @@ Inbox (from laptop, 12-01 11:45, read-only check): memory is tight while P62_l1d
 to the other project: host 48 of 62 GB used (12 GB available), GPU 19.4 of 24.6 GB. The 11:32 kill was a memory kill; consider keeping the
 next per-step model from starting until O62m_s0 has finished (about 12:55), or watch `free -g` / the bdex slice when it does.
 
-**Workstation review (12-01 12:24, loop :02/:17/:32/:47):** no new Inbox (12:08 one noted: W1 rerun after the transfer row "laptop v3 rec -> W" =
-complete, then E1.1 s0). **E2.1 OOD candidate set complete: 208 / 208 roots (OODSET_DONE 12:15).** Units active: bdex-p62_O62m_s0 (54k / 80k;
-val 0.201 at 40k, 0.209 at 54k: best-validation checkpoint kept), bdex-p62_P62_l1dit_s0 (27k / 80k, ETA ~13:36), bdex-p62_perstep, bdex-p62_O62m_s1
-(waiting for O62m_s0, ETA start ~12:53); no errors/NaN/kills. Disk 82 GB free. Memory 29 / 62 GB used (31 GB available; bdex cap 52 / 46 GiB,
-user 12-01 12:05). CPU ~3.3 of 32 threads (< 75 %). GPU 100 %, 22.8 / 24.6 GB. **Queue change 12:30 (FORECAST_62.md section 4):** E1.1m s1 (unit bdex-p62_O62m_s1) waits for O62m_s0 and
+**Workstation review (12-01 12:39, loop :02/:17/:32/:47):** no new Inbox; directive 14 (fill verified results into paper/main.tex) noted, no
+verified result yet. Units active: bdex-p62_O62m_s0 68k / 80k (ETA ~12:52), bdex-p62_P62_l1dit_s0 37k / 80k (val falling: 0.382 at 2k -> 0.277 at
+36k; ETA ~13:38), bdex-p62_perstep, bdex-p62_O62m_s1 (waits for O62m_s0); no errors/NaN/kills. **Observation: O62m_s0 overfits the 0.94 M-row
+subset** -- validation loss best 0.198 at 34k, then rises to 0.222 at 68k (training BCE 0.006); the best-validation checkpoint is what is kept, so the
+model is unaffected, but steps after ~40k use GPU time for nothing. Proposal (user's go needed, protocol says 80k): matched OMO-WM s1 / s2 with
+--steps 40000 (saves ~45 min of GPU each). Disk 81 GB free. Memory 29 / 62 GB used (31 GB available; bdex cap 52 / 46 GiB). CPU ~3.3 of 32
+threads (< 75 %). GPU 100 %, 22.8 / 24.6 GB. **Queue change 12:30 (FORECAST_62.md section 4):** E1.1m s1 (unit bdex-p62_O62m_s1) waits for O62m_s0 and
 starts about 12:55, so the outcome-model GPU lane does not idle until the W1 rerun; main OMO-WM E1.1 s0 follows the W1 rerun (about 15:00).
 Workstation CPU about 85 % idle until the H = 2 planner code: proposal P1 (workstation coverage workers for E3.1) waits for the user.
 
