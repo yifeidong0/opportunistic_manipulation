@@ -71,3 +71,4 @@ All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, sm
 | 16:30 | review | E3.1 185238 ours-equivalent, laptop 9572 per hour; workstation no failures; inbox note: artifact videos at 1.0x | running |
 | 16:45 | user | laptop coverage workers lowered 18 -> 12 (results/phase_6_2/cov/control.json; running jobs drain); workstation videos: snap VLC cannot read the sshfs mount ~/ws_videos (use totem / ffplay or remount with allow_other) | running |
 | 16:53-17:00 | transfer | workstation -> laptop pull complete (PULL_DONE 16:53, laptop br 108 GB); rsync dry-run verification: 0 missing or size-mismatched files except 61 shared manifest.json (laptop copy kept on purpose) | done |
+| 17:10 | review | E3.1 191827 ours-equivalent, smallest 130.9; laptop 12 workers, no failures; workstation no failures | running |
