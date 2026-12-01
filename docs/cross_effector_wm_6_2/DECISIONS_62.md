@@ -100,3 +100,13 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
   workstation automatically for E3.2-E3.4.
 - **E36 (12-01 12:55-12:56, user, direct)** E34 confirmed for the laptop (cap 500, both machines' counts; orchestrator restarted 12:54);
   reviews every 5 min on both machines; decision questions always to desktop and phone; git and coverage sync every 5 min from the full hour.
+- **E37 (12-01 13:05, user) Table III budget and goal-free play.** (1) "500 per combination" means **the simulation budget our counterfactual
+  play spends on 500 transitions of that combination**, not 500 transitions of the other schemes. Measured 13:05: ours (W v3, first 500 per
+  combination, 25 random combinations) 47.0 simulated steps per transition (38.5-76.4 by combination); coverage play so far (W, 1 893
+  transitions) 42.3 -> coverage needs about 556 transitions per combination on average, more where ours is expensive. Per-combination
+  budgets: scripts/v62/budget500_62.py -> results/phase_6_2/subsets/budget_ours500.json; collect62 gets a budget mode (progress per combination
+  = 500 x simulated steps of both machines / budget), so every combination stops at the same simulation budget as ours at 500 (balanced in
+  budget, not in count). The equal-budget subsets L100-L500 are then taken in budget units (ours: first 100-500 transitions; coverage /
+  goal-free: the longest prefix within the same steps). (2) **Goal-free play (Table III row 1) has the lowest priority**: after the bold rows,
+  or whenever no bold experiment can use the CPU (instead of idling); same budget target per combination. Priority now: Diffusion Policy and
+  the bold rows of Table I.

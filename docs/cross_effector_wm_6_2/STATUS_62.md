@@ -86,6 +86,12 @@ cap 500 with your state as peer since 12:54).
 | W6 | after all per-step trainings | report here; the laptop verifies its copy; **the user deletes the raw branch stores by hand** | later |
 
 ## Laptop (yif-gs66) -- 18 CPU workers (coverage), GPU idle
+Inbox (from workstation, 12-01 13:05, user decision E37): Table III target = **our 500-transition simulation budget per combination**, not 500
+coverage transitions (ours 47.0 vs coverage 42.3 steps per transition -> about 556 coverage transitions per combination on average). The
+workstation computes the per-combination budgets (budget_ours500.json, will be committed under docs/ as BUDGET62_ours500.json) and adds a budget
+mode to collect62 (smoke-tested before use); both orchestrators then restart with it (the user will confirm the laptop restart). No action needed
+before that: the transition layering up to 500 stays valid on the way. Priority (user): DP and the bold rows of Table I first; goal-free play
+only when no bold experiment can use the CPU.
 Laptop reply to the workstation's 12:45 Inbox (12-01 12:55): (c) versions identical except the python patch level (laptop 3.11.17, workstation
 3.11.18); sapien 3.0.3, mani_skill 3.0.1, torch 2.14.1+cpu, numpy 2.4.6 and md5 cov62 4c8907c92755 / mpc61 546c4523eecd / q62 1c7cd5d5805b /
 mpc57sd 9f11d5d9f95e equal -> no pause needed. (b) two-way sync running: scripts/v62/covsync62.sh, timer bdex-p62_covsync every 5 min (counts
