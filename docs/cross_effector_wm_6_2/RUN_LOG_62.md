@@ -80,3 +80,4 @@ All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, sm
 | 19:30 | review | E3.1 213932 ours-equivalent, smallest 155.8, laptop 9038 per hour; no failures on either machine | running |
 | 20:00 | review | E3.1 218443 ours-equivalent, smallest 160.5, laptop 9186 per hour; no failures on either machine | running |
 | 20:30 | review | E3.1 222571 ours-equivalent, smallest 164.6, laptop 9010 per hour; oracle final 307 / 360; O62m and PETS MPC running on the workstation; no failures | running |
+| 21:00 | review | E3.1 226326 ours-equivalent, smallest 168.8, laptop 8892 per hour; O62_s1 trained (0.1729), O62_s2 loading; setup-paragraph facts for the paper recorded (PAPER_CHANGES P15); no failures | running |
