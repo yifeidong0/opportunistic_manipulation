@@ -48,3 +48,7 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
   (default 1 200), because the per-step models need the per-tick branch stores, which exist only on the machine that collected them, and the
   laptop's 25 GB of branch stores do not fit on the workstation (DW11: 24 GB disk threshold). Matched comparisons (H2a) require the
   identical candidate set for outcome and per-step models (l161 rule). The user may change m or the version filter at E0.1.
+- **E17 (12-01 09:12) Documentation correction, no run change**: cov62.skill_bin reads the tool-contact kind from a key "face" that the
+  v3 skill dictionaries do not have, so the contact-kind component is 'other' for every skill (88 269 executed skills at 09:10). The skill
+  novelty term therefore counts family x push-direction octant x elevation only. Not changed during E3.1 (a mid-run change would split the
+  data set into two selection rules); EXECUTION_62 section 6 now describes the rule as run.
