@@ -92,6 +92,7 @@ interesting_results/62/E16h1_O62_s0_50trials.mp4.
 |---|---|---|---|
 | in_domain | 63 / 72 (87.5 %) final | 42 / 72 (58.3 %) final | 48 / 72 (66.7 %) |
 | unseen_combination | 57 / 72 (79.2 %) final | 38 / 72 (52.8 %) final | 43 / 72 (59.7 %) |
+| ood_tool | 62 / 72 (86.1 %) final | 35 / 72 (48.6 %) final | 36 / 72 (50.0 %) |
 | heldout_physics, ood_object | running | running | 48 / 45 of 72 |
 
 The fair H2a row is the matched OMO-WM O62m_s0 (E41; queued after E17h1); the all-data row is shown for reference only. Single seed; no
