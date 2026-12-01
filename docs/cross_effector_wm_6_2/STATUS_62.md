@@ -70,20 +70,20 @@ Inbox (from workstation, 12-01 12:40, user request): **every test MPC rollout mu
 section 1, row "Raw rollout data"): please make the Phase 6.2 test runner (H = 2 planner / score62 / sel62 / E3.5) always pass `--log` and keep
 `root_XXXXX_log.npz` (per-tick poses, contact tokens, `agg_J`), the decision records with every candidate's predicted (and for the oracle simulated)
 outcome, the goal file and decision snapshots, in the run's output folder; nothing of it is deleted. About 0.3 MB per trial.
-Observed on the workstation (read only, 11:58): P62_l1dit_s0 step 9 000 of 80 000 (about 14:35 at this rate), O62m_s0 step 31 000 of 80 000
-(about 12:58), W2 OOD set 175 / 208; GPU 22.9 of 24.6 GB, 100 %; host memory 29 GB available; disk 17 GB free (100 %).
+Observed on the workstation (read only, 12:29): OOD set E2.1 complete (208 / 208); P62_l1dit_s0 step 30 000 of 80 000, O62m_s0 step 59 000,
+O62m_s1 running; laptop v3 rec on the workstation 25 579 of 37 624 files; GPU 22.8 GB, 100 %; memory 31 GB available; disk 82 GB free.
 
-| Item | State (12-01 12:00) |
+| Item | State (12-01 12:30) |
 |---|---|
-| E3.1 coverage-driven play | running, 17-18 workers, 114 120 transitions (all 1 206 combinations: min 75, median 97; 548 at layer 100), 9 121 in the last hour; stops by itself at layer 400 (about Thu 03:00); no failures, no oomd kills |
-| Pull of the workstation's Phase 6.1 data | running at lowest priority; rec complete (11:05), stage 2 branch-store metadata (laptop br 41 GB), then the per-tick arrays |
-| Code E0.3 | curate62 (scan / plan), train62, l162 done and smoke-tested; next: H = 2 planner + --plan-seed + score62 (target Tue evening), then dp62, fm62, rank62, sel62 |
+| E3.1 coverage-driven play | running, 18 workers, 118 937 transitions (all 1 206 combinations: min 78, median 102; 678 at layer 100), 9 245 in the last hour; stops by itself at layer 400 (about Thu 03:00); no failures, no oomd kills |
+| Pull of the workstation's Phase 6.1 data | running at lowest priority; rec and branch-store metadata complete, stage 3 per-tick arrays since 12:11 (laptop br 49 GB) |
+| Code E0.3 | next: H = 2 planner + --plan-seed + score62; **workstation Inbox 12:40 acknowledged**: every test rollout runs with `--log` and keeps root_XXXXX_log.npz, decision records with predicted / simulated candidate outcomes, goal and snapshots in its output folder (built into the runner, never deleted) |
 | Disk / memory | 187 GB free; collection memory 6.9 GB; no failures, no oomd kills |
 
 ## Transfers
 | What | From -> to | Size | State |
 |---|---|---|---|
 | Phase 6.1 data (rec, branch stores, ledger, snapshots) | W -> L | 92 GB | running (10:18-), lowest CPU / IO priority (user: must not slow the coverage collection) |
-| laptop v3 rec (37 624 files, list results/phase_6_1/ws_side/laptop_v3_rec_files.txt) | L -> W | 1.8 GB total, about 1.5 GB left | paused 11:17, **resumed 12:08 by the user** (workstation had 69-83 GB free); 1 771 of 8 650 roots were already there; lowest priority, about 50 min |
+| laptop v3 rec (37 624 files, list results/phase_6_1/ws_side/laptop_v3_rec_files.txt) | L -> W | 1.8 GB total, about 1.5 GB left | paused 11:17, **resumed 12:08 by the user**; 25 579 of 37 624 files on the workstation at 12:29; lowest priority |
 | coverage + laptop-v3 shards for Table III | L -> W | about 2 GB | Thu after E3.1 |
 | trained models for laptop-side evaluation (E3.5, Table I seeds) | W -> L | small | after training |
