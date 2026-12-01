@@ -165,8 +165,8 @@ running; a workstation coverage orchestrator started 12:43 (root base 90000, lay
 | Code E0.3 | fm62 (E2.2 GiC-style flow matching) written and smoke-tested 14:10, will train on the laptop GPU once the shards are here; next dp62, then the H = 2 planner + plan seed + score62 (test rollouts keep raw logs, workstation request 12:40) |
 | Disk / memory | 187 GB free; collection memory 6.9 GB; no failures, no oomd kills |
 
-Laptop GPU lane (E39, user 13:32): next GiC-style flow matching (E2.2) on the matched subset, then Diffusion Policy (E1.4); code fm62 / dp62
-first; one job at a time; paused if the laptop coverage rate drops > 15 %. The workstation's queue keeps its jobs (no duplicates).
+Laptop GPU lane (E39, user 13:32): **F62m_s0 (GiC-style flow matching, E2.2, matched subset K = 2500, 40 000 steps) running since 14:45**
+(unit bdex-p62_F62m_s0, log results/logs/p62_F62m_s0.log); then Diffusion Policy (E1.4) once dp62 exists; one job at a time; paused if the laptop coverage rate drops > 15 %. The workstation's queue keeps its jobs (no duplicates).
 
 ## Transfers
 | What | From -> to | Size | State |
@@ -174,5 +174,5 @@ first; one job at a time; paused if the laptop coverage rate drops > 15 %. The w
 | Phase 6.1 data (rec, branch stores, ledger, snapshots) | W -> L | 92 GB | running (10:18-), lowest CPU / IO priority (user: must not slow the coverage collection) |
 | laptop v3 rec (37 624 files, list results/phase_6_1/ws_side/laptop_v3_rec_files.txt) | L -> W | 1.8 GB | **complete 12:41** (PUSH_DONE; 37 624 files on the workstation); paused 11:17-12:08 by the user |
 | coverage + laptop-v3 shards for Table III | L -> W | about 2 GB | Thu after E3.1 |
-| workstation outcome shards (1 206 cells) -> results/phase_6_2/shards_ws | W -> L | 12 GB | running since 13:31 (bdex-p62_pull_shards, lowest priority) |
+| workstation outcome shards (1 206 cells) -> results/phase_6_2/shards_ws | W -> L | 12 GB | **complete 14:38** (1 206 shards); geometry table copied to results/phase_6_2/geom61_ws.npz |
 | trained models for laptop-side evaluation (E3.5, Table I seeds) | W -> L | small | after training |
