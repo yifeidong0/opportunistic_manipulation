@@ -87,9 +87,11 @@ if __name__ == "__main__":
     versions = set(pop("--versions", "v3,v2").split(",")); k = pop("--step-subset", None, int); plain = "--plain" in sys.argv
     if plain:
         sys.argv.remove("--plain")
-    cell_exp = pop("--cell-exp", 0.5, float); v2w = pop("--v2-weight", 0.5, float); sh = pop("--shards", None)
+    cell_exp = pop("--cell-exp", 0.5, float); v2w = pop("--v2-weight", 0.5, float); sh = pop("--shards", None); geo = pop("--geo", None)
     if sh:
         T.SH = Path(sh)
+    if geo:                                                                                           # e.g. the workstation geometry table on the laptop
+        T.GEO = Path(geo)
     T.MD = Path("results/phase_6_2/models"); T.load_data = make_load(versions, k, plain, cell_exp, v2w)
     src = inspect.getsource(T.main); old = "w /= w.sum()"
     assert src.count(old) == 1, "train61.main changed; update train62"
