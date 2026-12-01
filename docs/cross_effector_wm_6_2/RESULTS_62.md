@@ -95,8 +95,9 @@ interesting_results/62/E16h1_O62_s0_50trials.mp4.
 | unseen_combination | 57 / 72 (79.2 %) final | 38 / 72 (52.8 %) final | 43 / 72 (59.7 %) |
 | ood_tool | 62 / 72 (86.1 %) final | 35 / 72 (48.6 %) final | 36 / 72 (50.0 %) |
 | ood_object | 62 / 72 (86.1 %) final | 41 / 72 (56.9 %) final | 45 / 72 (62.5 %) |
-| heldout_physics | 18 / 20 so far (running) | 44 / 72 (61.1 %) final | 48 / 72 (66.7 %) |
-| **all five** | running (244 / 288 on the four final splits = 84.7 %) | **200 / 360 (55.6 %) final** | 220 / 360 (61.1 %) |
+| heldout_physics | 63 / 72 (87.5 %) final | 44 / 72 (61.1 %) final | 48 / 72 (66.7 %) |
+| **all five** | **307 / 360 (85.3 %) final** | **200 / 360 (55.6 %) final** | 220 / 360 (61.1 %) |
+| by task (all five) | reorient 94 / 107, reposition 125 / 134, repose 88 / 119 | | reorient 67 / 107, reposition 99 / 134, repose 54 / 119 |
 
 The fair H2a row is the matched OMO-WM O62m_s0 (E41; running since 19:27, run E16h1_O62m_s0); the all-data row is shown for reference only. Single seed; no
 significance claimed.
