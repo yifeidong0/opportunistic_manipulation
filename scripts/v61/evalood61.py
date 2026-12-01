@@ -23,7 +23,7 @@ import pc55b as PC
 import pred58 as P58
 import train61 as T61
 
-OUT = Path("results/phase_6_1/evalood"); REC = Path("results/phase_6_1/data/rec"); OOD = Path("results/phase_6_1/oodeval/rec")
+OUT = Path(os.environ.get("EVALOOD_OUT", "results/phase_6_1/evalood")); REC = Path("results/phase_6_1/data/rec"); OOD = Path("results/phase_6_1/oodeval/rec")
 CF = json.loads(Path("docs/cross_effector_wm_6_1/CELLS_61.json").read_text()); CELL = dict(CF["cells"])
 for suite, L_ in CF["test"].items():
     for e in L_:
@@ -76,13 +76,13 @@ def ids_of(meta, ids, dev):
 
 
 def predict(tag, R, dev, chunk=1024):
-    B = torch.load(Path("results/phase_6_1/models") / tag / "model.pt", weights_only=False, map_location="cpu"); fam = B["family"]; T, ids = T61.tables(dev)
+    B = torch.load(Path(os.environ.get("EVALOOD_MODELS", "results/phase_6_1/models")) / tag / "model.pt", weights_only=False, map_location="cpu"); fam = B["family"]; T, ids = T61.tables(dev)
     X, Y, meta = R["X"], R["Y"], R["meta"]; N = len(Y); com_r = np.zeros((N, 3)); R_r = np.zeros((N, 3, 3)); fs = np.zeros(N); pl = np.zeros(N)
     if fam in ("mlp", "dit"):
         import l161 as L61
-        model, B = L61.load(Path("results/phase_6_1/models") / tag, dev); m0 = np.asarray(B["m0_prior"])
+        model, B = L61.load(Path(os.environ.get("EVALOOD_MODELS", "results/phase_6_1/models")) / tag, dev); m0 = np.asarray(B["m0_prior"])
     else:
-        model, B = T61.load(f"results/phase_6_1/models/{tag}", dev)
+        model, B = T61.load(str(Path(os.environ.get("EVALOOD_MODELS", "results/phase_6_1/models")) / tag), dev)
     for a in range(0, N, chunk):
         b = slice(a, min(N, a + chunk)); n = b.stop - b.start; oid, gid, fid = ids_of(meta[b], ids, dev)
         Yb = [dict(RF=np.asarray(y["RF"], float), R0=np.asarray(y["R0"], float), com0=np.asarray(y["com0"], float)) for y in Y[b]]; f0 = [PC.face_of(y["R0"]) for y in Yb]
