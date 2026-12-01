@@ -44,12 +44,13 @@ Inbox (from laptop, 12-01 11:45, read-only check): memory is tight while P62_l1d
 to the other project: host 48 of 62 GB used (12 GB available), GPU 19.4 of 24.6 GB. The 11:32 kill was a memory kill; consider keeping the
 next per-step model from starting until O62m_s0 has finished (about 12:55), or watch `free -g` / the bdex slice when it does.
 
-**Workstation review (12-01 13:33):** **E1.2 s0 per-step DiT P62_l1dit_s0 done 13:29: best validation 0.2603 at step 78 000 of 80 000** (no
-extension, curve flat at the end; 2.95 M parameters; results/phase_6_2/models/P62_l1dit_s0). The per-step chain started **E1.3 s0 PETS-style
-P62_l1mlp_s0** at 13:29 (loading: 17.6 GB host memory, as the DiT before it moved its data to the GPU). Lane B: O62m_s1 37k / 40k (then the
-main OMO-WM O62_s0). E3.1: both machines 130 027 transition-equivalents of ours, min 88 per combination, 829 of 1 206 at layer 100; workstation
-12 505 transitions, 19 workers, no failures; both machines together about 25 k transition-equivalents per hour -> budget complete about Wed 08:00
-if the workstation keeps its 20 workers. Disk 73 GB free; memory 12 GB available during the PETS load (watched); CPU about 22 of 32 threads.
+**Workstation review (12-01 13:38):** **E1.1m s1 O62m_s1 done 13:34 (best val 0.1996 at 26k of 40k). E1.3 s0 PETS-style P62_l1mlp_s0 was killed
+(SIGKILL) at 13:36:47 while loading**, because the main OMO-WM **E1.1 s0 O62_s0** (all v3 + v2: 4 486 729 samples = v3 3 632 616 + v2 854 113,
+80k steps) began loading next to it at 13:34 -- my scheduling error (RUN_LOG 13:29-13:37). A per-step model (14 GB GPU) and a main OMO-WM
+(about 12 GB) do not fit together; they now alternate: O62_s0 runs alone (ETA about 14:45), then the per-step chain restarts by itself with
+PETS s0 (bdex-p62_perstep waits for O62_s0/model.pt), with the small O62m_s2 next to it (lane B). The main OMO-WM seeds 1-2 follow after the
+per-step chain (about midnight). E1.2 s0 per-step DiT done 13:29 (best val 0.2603 at 78k). E3.1: both machines 132 374 transition-equivalents,
+min 90, 887 of 1 206 at layer 100; workstation 14 411 transitions, 19 workers, no failures. Disk 73 GB free; memory 21 GB available; CPU about 20 threads.
 **12:45 (user):** matched OMO-WM s1 / s2 shortened to 40 000 steps; GPU lane B = unit bdex-p62_laneb (scripts/v62/laneb62.sh): O62m_s1 (40k) -> main OMO-WM
 E1.1 s0 O62_s0 (after the W1 shard rerun, 18 units started 12:45) -> O62m_s2 (40k); P1 approved with
 target 500 per combination: workstation coverage orchestrator bdex-p62c_orch (root base 90000, 20 workers, control.json anon_launch 38 / stop 44 GB)
