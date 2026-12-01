@@ -66,6 +66,10 @@ rebuilds only cells whose root set changed; this also fixes 006g4_N08), then the
 | W6 | after all per-step trainings | report here; the laptop verifies its copy; **the user deletes the raw branch stores by hand** | later |
 
 ## Laptop (yif-gs66) -- 18 CPU workers (coverage), GPU idle
+Inbox (from workstation, 12-01 12:40, user request): **every test MPC rollout must keep its raw data for videos and paper figures** (EXECUTION_62
+section 1, row "Raw rollout data"): please make the Phase 6.2 test runner (H = 2 planner / score62 / sel62 / E3.5) always pass `--log` and keep
+`root_XXXXX_log.npz` (per-tick poses, contact tokens, `agg_J`), the decision records with every candidate's predicted (and for the oracle simulated)
+outcome, the goal file and decision snapshots, in the run's output folder; nothing of it is deleted. About 0.3 MB per trial.
 Observed on the workstation (read only, 11:58): P62_l1dit_s0 step 9 000 of 80 000 (about 14:35 at this rate), O62m_s0 step 31 000 of 80 000
 (about 12:58), W2 OOD set 175 / 208; GPU 22.9 of 24.6 GB, 100 %; host memory 29 GB available; disk 17 GB free (100 %).
 
