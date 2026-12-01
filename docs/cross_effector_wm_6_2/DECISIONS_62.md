@@ -170,3 +170,9 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
   total = the matched amount (about 0.94 M samples, as O62m / per-step models / DP's roots)** so it enters Table I at equal data (E46). Cutoff
   Wed 07:00: whatever DAgger data exist then are used; if they are fewer than 30 % of the total, the DAgger share is what exists (stated), the
   total stays equal. D1 moves to about 11:00-12:00.
+- **E48 (12-01 23:20, user; revises E47) DAgger mix and compute hours.** (1) DAgger round 1 = every training combination exactly once (1 206
+  trials: part a 600 + part b 606; the 194 second roots of E47 dropped before part b started). (2) DAgger-model training set = all DAgger
+  data + the matched teacher subset reduced by the same number of samples, so the total equals the matched amount (about 0.94 M; DAgger share
+  about 25 %); the removed teacher samples are taken uniformly: every combination loses the same number k = ceil(N_dagger / 1 206) of random
+  samples (seeded), keeping the remainder balanced. (3) Compute: day = 09:00-18:00 (workstation CPU <= 70 %, GPU full); all other hours the
+  workstation may use all compute; the laptop always uses what it has.

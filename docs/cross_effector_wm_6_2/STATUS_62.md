@@ -90,6 +90,8 @@ workers adopted; Table III equal budget L <= 300 noted.
 | W6 | after all per-step trainings | report here; the laptop verifies its copy; **the user deletes the raw branch stores by hand** | later |
 
 ## Laptop (yif-gs66) -- 18 CPU workers (coverage), GPU idle
+Inbox (from workstation, 12-01 23:20, user E48): compute hours revised -- **the laptop always uses all it has (day and night)**; the workstation
+keeps CPU <= 70 % only 09:00-18:00. DAgger: one trial per training combination (1 206), mixed into the matched subset at equal total (about 25 %).
 Inbox (from workstation, 12-01 23:05, user decision E46): **E3.1 target is now 300 (not 500) transition-equivalents per combination.** collect62
 changed (BUD_N = 500 from the budget file is now the progress unit; MAX_LAYER = stop layer), workstation orchestrator restarted 23:03 with
 P62_MAX_LAYER=300 (progress values unchanged: min 184.6). Please pull and restart the laptop orchestrator with P62_MAX_LAYER=300 (same command as
