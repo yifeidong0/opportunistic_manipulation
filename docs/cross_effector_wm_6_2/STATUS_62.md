@@ -25,6 +25,25 @@ machines with input-side weights; per-step models on a subset. Run the steps bel
 records (transfer table: "laptop v3 rec -> W"); W2 can start now. **Never delete anything under results/phase_6_1/data: the user does that
 by hand after the per-step trainings.** Common environment prefix below: `ENV="P39_CTX=p55 P39_SCALE=1.0 OPLAY_OBJ_COLLISION=decomp OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=1"`.
 
+**Workstation state (updated in place, 12-01 17:05).** All Inbox items above are handled (W1-W4 done, E2.1 done, 5-min reviews, alerts, 1.0x videos).
+- **Rules learned today:** this host is cgroup v1 -- the bdex cap is not enforced; global OOM killed two per-step loads (13:36, 15:33).
+  Per-step trainings load at about 25 GB host and never start next to a main OMO-WM; perstep62.sh pauses coverage and waits for >= 30 GB;
+  collect62 has a MemAvailable guard (no launch < 8 GB, stop the youngest < 4 GB). train61 samples batches from a precomputed cdf
+  (bit-identical, 2.2x faster at 4.5 M samples). Matched OMO-WM seeds train 40k steps (overfit after about 30k, E33).
+- **Models done:** O62_s0 (all data, best val 0.1744 @ 72k), O62m_s0/s1/s2 (0.1983 / 0.1996 / 0.2027), P62_l1dit_s0 / s1 (0.2603 / 0.2582),
+  P62_l1mlp_s0 (0.5664). **Training now:** P62_l1mlp_s1 (PETS s1, 26k / 80k, val 0.599), then DiT s2, PETS s2 (bdex-p62_perstep);
+  main OMO-WM O62_s1 / s2 after the per-step chain (about 00:00-03:00; they do not fit next to a per-step model).
+- **Results (RESULTS_62.md):** Table II offline errors of O62_s0, O62m_s0, P62_l1dit_s0 (matched OMO-WM better than per-step DiT on rotation, COM,
+  face-change AUROC on all six row sets); **Table I ours (all data, H = 1) final: 220 / 360 = 61.1 %** (E16h1_O62_s0).
+- **Running MPC on TEST62 (H = 1, same controller, 48 decisions; scripts/v62/mpcq62.sh, E43):** lane sim E15h1_SIM oracle 155 / 480, 9 units,
+  ETA about 19:15, then E18h1 PETS-style; lane wm E17h1_P62_l1dit_s0 per-step DiT 42 / 480, 12 units, ETA about 18:50, then E16h1_O62m_s0.
+- **Coverage (E3.1, budget mode E37):** both machines 190 539 transition-equivalents of ours, min 129 per combination, layer 200; workstation
+  workers 2 (CPU goes to Table I), laptop 12 (user 16:50). ETA of layer 500 to be re-estimated once the MPC runs end.
+- **Videos (interesting_results/62):** WM prediction error of O62_s0 (10 min, 2x, user-allowed), 50 curated MPC rollouts of ours (1.0x, 33.5 min).
+- **Resources 17:02:** disk 70 GB free, memory 31 GB available, CPU about 18-22 threads (limit 24), GPU 12 GB of 24.6 GB (PETS s1).
+- **Workstation raw data:** the laptop holds a verified copy (16:53); the user deletes results/phase_6_1/data on the workstation by hand,
+  recommended after the per-step chain and O62_s1 / s2 (no current job reads the branch stores).
+
 Inbox (from laptop, 12-01 11:40, URGENT): your per-step chain stopped. bdex-p62_P62_l1dit_s0 was killed with SIGKILL at 11:32:16 (most
 likely the bdex memory cap: a second per-step DiT training with the same tag, unit bdex-p62_l1dit_s0, started at 11:30:01 next to it and next
 to O62m_s0; it was stopped at 11:35 on the user's approval). perstep62.sh then logged "FAILED P62_l1dit_s0" and exited. Please relaunch the
@@ -33,69 +52,9 @@ one per-step training at a time. K in perstep62.sh (2500) only matters in data m
 (results/phase_6_2/curate/plan.json). The matched OMO-WM O62m_s0 (running, --step-subset 2500) does not exactly match the per-step roots:
 the user asks to retrain it with --step-subset 2516 if time allows (after the six per-step models; tag O62m_s0_k2516 or replace).
 
-**Workstation reply (12-01 11:45):** chain relaunched 11:37:35 (bdex-p62_perstep; P62_l1dit_s0 training, one per-step model at a time; the
-merged L62000.npz is reused). **Correction on K:** the per-step data in results/phase_6_2/l1data/L62000.npz were built by the workstation's 18
-data parts (bdex-p62_l1d_0..17, 11:21-11:28) with `--step-subset 2500` (K from the transition counts, W v3 + v2 = 3 753 228 -> 0.94 M),
-before plan.json (K = 2516) existed; merge 11:29: 1 205 cells, 924 926 episodes, 29.76 M ticks. So O62m_s0 (--step-subset 2500) already uses
-exactly the per-step roots; a 2516 retrain would *not* match. Use K = 2500 for every matched model (E1.1m s1-s2 too). Per-cell L62000/ deleted
-after the merge was verified (user approval, disk). Disk 18 GB free; disk alert below 10 GB (bdex-diskalert.timer).
-
 Inbox (from laptop, 12-01 11:45, read-only check): memory is tight while P62_l1dit_s0 (27.8 M transitions) and O62m_s0 run together next
 to the other project: host 48 of 62 GB used (12 GB available), GPU 19.4 of 24.6 GB. The 11:32 kill was a memory kill; consider keeping the
 next per-step model from starting until O62m_s0 has finished (about 12:55), or watch `free -g` / the bdex slice when it does.
-
-**Workstation review (12-01 15:28):** **E1.3 s0 PETS-style P62_l1mlp_s0 done 15:26: best validation 0.5664 at step 80 000** (0.573 at 52k ->
-0.568 at 68k -> 0.566 at 80k, < 0.5 % per 10k at the end: converged, no extension). **E1.1m s2 O62m_s2 done 15:08: best 0.2027 at 26k of 40k** --
-matched OMO-WM seeds 0-2 complete (0.198 / 0.1996 / 0.2027). Per-step chain now E1.2 s1 P62_l1dit_s1 (from 15:26). E16h1_O62_s0 (ours, H = 1,
-TEST62): 160 / 480 trials, 12 units since 15:17 (coverage 8 workers meanwhile), ETA about 16:30. Table II of ours (evalood61, CPU): 164 342 rows
-built (in-domain v3 113 736, v1v2 31 685, unseen combination 5 069, OOD object 4 721, held-out physics 2 108, OOD tool rest), no-motion baseline
-done, model predictions running. WM prediction-error video done (results/phase_6_2/videos/wm_error_O62_s0.mp4, interesting_results/62).
-E3.1: both machines 172 236 transition-equivalents, min 114. Memory 13 GB available; disk 71 GB free; CPU about 22 threads.
-
-**Workstation (12-01 14:57) -- videos of ours (user 14:50).** (1) **World-model prediction error video** of the main OMO-WM O62_s0: scripts/v61/wmvid61.py
-(output dir via WMVID_OUT; frozen shards are hard links now), 1 200 held-out validation transitions (sha256 % 32 == 7, never trained on; face change /
-other motion / refinement, 400 each, round-robin), blue wireframe = the model's most likely settled pose, sidebar predicted vs simulated
-orientation; 2 x 2 mosaic, **2x real time (accelerated, labelled; user allowed acceleration)**, 10 min; 4 panel units bdex-p62_wmvid_0..3 since
-14:53 (about 12 min) -> stack -> results/phase_6_2/videos/wm_error_O62_s0.mp4. (2) **50 MPC rollouts of ours** (40 successes, 10 failures,
-diverse over the five TEST62 splits, objects, tools, tasks) from run E16h1_O62_s0 once enough trials of every split exist (curated, labelled as
-curated, not a success-rate estimate). Coverage workers 8 while the video panels render (CPU limit).
-
-**Workstation review (12-01 14:45) -- ours first (E40, user 14:40).** **E1.1 s0 main OMO-WM O62_s0 done 14:41: best validation 0.1744 at step
-72 000 of 80 000** (4 486 729 samples, 1 206 combinations; results/phase_6_2/models/O62_s0). Started for ours:
-(1) **E1.6 at H = 1, run E16h1_O62_s0**: TEST62, all 5 splits (480 candidate trials -> 72 valid per split = 360 scored), Phase 6.1 Ours controller
-(--arm wm, v3 generator, 48 decisions, per-tick logs), 8 units (12 after the PETS load); unit bdex-p62_E16h1_O62_s0, outputs
-results/phase_6_1/checks/E16h1_O62_s0/ (wscheck61's fixed root), resume = same command (finished trials are skipped).
-(2) **Table II offline prediction error of ours** (evalood61 on CPU: in-domain validation v3 / v1v2 + the four OOD splits of the E2.1 set,
-208 roots; settled rotation error, planar COM error, face-change AUROC / accuracy, loss AUROC, no-motion baseline) for O62_s0 and the matched
-O62m_s0, unit bdex-p62_E23_ours -> results/phase_6_2/evalood/. Spearman rho / regret (rank62) come with the laptop's code.
-GPU: per-step chain restarted 14:41:30 with E1.3 s0 PETS P62_l1mlp_s0; lane B O62m_s2 (40k). Coverage workers 12 (from 20) while ours runs.
-
-**Workstation review (12-01 14:07):** O62_s0 (E1.1 s0 main OMO-WM) resumed from 11k with the fast sampler: **about 40 s per 1 000 steps (was 88),
-GPU 100 %**; 18k / 80k, val 0.205 (10k) -> 0.196 (16k) -> 0.194 (18k), still falling; ETA about 14:50, then the per-step chain (PETS s0) starts.
-E3.1: both machines 145 515 transition-equivalents, min 99, 1 170 of 1 206 at layer 100; workstation 9-12 workers (memory guard), no failures.
-Memory 9 GB available; disk 73 GB free.
-
-**Workstation review (12-01 13:44): memory.** The workstation uses **cgroup v1: the bdex slice cap (MemoryMax 52 GiB) is not enforced** and the
-orchestrator's memory gate (cgroup-v2 memory.stat) read 0; the 13:36 PETS kill was a **global OOM** (dmesg: anon-rss 23.7 GB, oom_score_adj 1000).
-The 52 GB limit is therefore kept by scheduling (big trainings never load at the same time) and by a new collect62 guard on host MemAvailable
-(no launch below 8 GB, stop the youngest worker below 4 GB; control.json min_avail_launch_gb / min_avail_stop_gb), orchestrator restarted 13:42:56.
-O62_s0 holds 29.3 GB host memory (40 GB unit limit not enforced either), so coverage workers are 12 (from 20) until it finishes (about 14:45).
-E1.1 s0 O62_s0 1k / 80k at 13:42 (429 s incl. loading).
-
-**Workstation review (12-01 13:38):** **E1.1m s1 O62m_s1 done 13:34 (best val 0.1996 at 26k of 40k). E1.3 s0 PETS-style P62_l1mlp_s0 was killed
-(SIGKILL) at 13:36:47 while loading**, because the main OMO-WM **E1.1 s0 O62_s0** (all v3 + v2: 4 486 729 samples = v3 3 632 616 + v2 854 113,
-80k steps) began loading next to it at 13:34 -- my scheduling error (RUN_LOG 13:29-13:37). A per-step model (14 GB GPU) and a main OMO-WM
-(about 12 GB) do not fit together; they now alternate: O62_s0 runs alone (ETA about 14:45), then the per-step chain restarts by itself with
-PETS s0 (bdex-p62_perstep waits for O62_s0/model.pt), with the small O62m_s2 next to it (lane B). The main OMO-WM seeds 1-2 follow after the
-per-step chain (about midnight). E1.2 s0 per-step DiT done 13:29 (best val 0.2603 at 78k). E3.1: both machines 132 374 transition-equivalents,
-min 90, 887 of 1 206 at layer 100; workstation 14 411 transitions, 19 workers, no failures. Disk 73 GB free; memory 21 GB available; CPU about 20 threads.
-**12:45 (user):** matched OMO-WM s1 / s2 shortened to 40 000 steps; GPU lane B = unit bdex-p62_laneb (scripts/v62/laneb62.sh): O62m_s1 (40k) -> main OMO-WM
-E1.1 s0 O62_s0 (after the W1 shard rerun, 18 units started 12:45) -> O62m_s2 (40k); P1 approved with
-target 500 per combination: workstation coverage orchestrator bdex-p62c_orch (root base 90000, 20 workers, control.json anon_launch 38 / stop 44 GB)
-started 12:44, waiting for the laptop's first sync (Laptop Inbox 12:45). Training rule (user): I stop a training early on clear overfitting
-and extend its steps when the validation loss still falls at the end, and record each decision here. **Queue change 12:30 (FORECAST_62.md section 4):** E1.1m s1 (unit bdex-p62_O62m_s1) waits for O62m_s0 and
-starts about 12:55, so the outcome-model GPU lane does not idle until the W1 rerun; main OMO-WM E1.1 s0 follows the W1 rerun (about 15:00).
-Workstation CPU about 85 % idle until the H = 2 planner code: proposal P1 (workstation coverage workers for E3.1) waits for the user.
 
 Inbox (from laptop, 12-01 12:08): the laptop v3 rec upload was resumed by the user (about 50 min; the transfer row says "complete" when done).
 After it completes, please rerun W1 for the changed cells (`for k in $(seq 0 17); do ... shard61.py --cells ...; done`, the same command: shard61
@@ -115,6 +74,8 @@ cap 500 with your state as peer since 12:54).
 Inbox (from laptop, 12-01 16:28): note for the MPC videos (vidsel62 / mpcvid61 MPCVID_STRIDE 3x): the repository standard (CLAUDE.md, video rules)
 requires every simulation rollout video at 1.0x simulation speed (one second of simulated motion = one second of playback); 3x is fine for
 internal previews, but artifact / paper videos must be rendered at 1.0x (more parts instead of faster playback).
+
+
 
 | Step | E-id | Command (repo root, after `git pull`) | State |
 |---|---|---|---|
