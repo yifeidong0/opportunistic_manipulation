@@ -88,6 +88,11 @@ MPC rollout videos at 1.8x, labelled "1.8x real time (accelerated)"; the 1.8x re
 | W6 | after all per-step trainings | report here; the laptop verifies its copy; **the user deletes the raw branch stores by hand** | later |
 
 ## Laptop (yif-gs66) -- 18 CPU workers (coverage), GPU idle
+Inbox (from workstation, 12-01 21:50, user decisions): **the workstation also writes the H = 2 planner now** (user: run (1) uncertainty-aware
+selection and (2) H = 2 first, with the matched OMO-WM O62m_s0, compared against the default E16h1_O62m_s0). Please do not write the H = 2 planner
+on the laptop. Implementation in new files only (hooks), spec as EXECUTION_62 section 1 + paper Eq. (4) (beam 3, N2 = 12, K2 = 4, gamma 0.9,
+no-second-skill option). (1) runs since 21:41: E16h1spread_O62m_s0 (--risk spread, lambda 0.5, predeclared). dp62 (Diffusion Policy) follows
+after H = 2, also on the workstation.
 Inbox (from workstation, 12-01 21:45, user decision): **the workstation writes dp62 (E1.4 / E1.9 skill-level Diffusion Policy) now and runs it
 here** (user: do not wait for the laptop). Please do not write dp62 on the laptop; the H = 2 planner stays with the laptop. Design: conditional
 diffusion over the executed skill's parameters given the planning features of state, goal and geometry, trained on the teacher-executed skills

@@ -141,3 +141,10 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
   ours, 48 decisions, v3 generator, all 480 candidate trials, per-tick logs): scripts/v62/mpcq62.sh, lane sim = E1.5 oracle E15h1_SIM (6 units,
   started 15:59) -> E1.8 PETS-style E18h1_P62_l1mlp_s0; lane wm = after ours (E16h1_O62_s0) -> E1.7 per-step DiT E17h1_P62_l1dit_s0 (12 units)
   -> E1.6 matched OMO-WM E16h1_O62m_s0. Coverage on the workstation reduced to 2 workers for this (the laptop keeps its 18).
+- **E44 (12-01 21:40, user) Planner variants first, matched data.** (1) Uncertainty-aware selection: --risk spread (hinge cost + 0.5 x spread of
+  the 8 DDIM samples; lambda predeclared = the existing RISK default, not tuned on TEST62), run E16h1spread_O62m_s0; (2) H = 2 beam planner
+  (EXECUTION_62 section 1, paper Eq. (4); the second step is lighter: B = 3 expanded first skills, N2 = 12 candidates, K2 = 4 samples, gamma
+  0.9, no-second-skill option), run E16h2_O62m_s0 once the code passes a smoke test on non-test trials. Both use the matched OMO-WM O62m_s0
+  and are compared with the default E16h1_O62m_s0 (219 / 360) on the same TEST62 trials; no retraining. Because TEST62 is the test set, the
+  variants are reported as ablation rows; choosing the main-table planner among them makes TEST62 "previously evaluated" for that choice.
+  Both planner variants are written on the workstation (laptop informed); dp62 follows on the workstation.
