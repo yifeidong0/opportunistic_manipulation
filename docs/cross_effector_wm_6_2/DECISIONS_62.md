@@ -68,3 +68,12 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
   is shared with another project (use what is free). **E25** Table IV uses training tools only; categories box / non-box.
 - **E26 (12-01) Coordination**: STATUS_62.md with one section per machine, git pull before / push after each step, transfers only by rsync
   from the laptop over Tailscale (`ssh yif-aloe`); no direct session-to-session messaging is available.
+- **E27 (12-01 11:00, user; replaces the training-set part of E18) Training set**: outcome models use every v3 and v2 sample of both
+  machines (about 90 % of all collected data; v1 left out); input-side batch weights only (train61's validated 25 % face-change share x
+  combination n_c^-0.5 x version v3 1.0 / v2 0.5); no outcome-class split or weighting (it would bias the predicted face-change and loss
+  probabilities the planner ranks with). Per-step models use the largest subset that fits (workstation roots, sha256 rule, about 0.94 M
+  samples / 22 M ticks; measured 8.4 KB per episode); a matched OMO-WM on the same subset carries the H2a comparison. Code: curate62 plan,
+  train62 (patched train61: data filter, weights, chunked normalization), l162 (patched l161: subset keep set). Smoke-tested on the laptop.
+- **E28 (12-01, user) Transfers and deletion**: all workstation data are copied to the laptop at the lowest CPU / IO priority (must not slow
+  the coverage collection); the workstation trains the per-step models first; **any deletion on the workstation is done by the user by hand**
+  after the laptop has verified its copy.

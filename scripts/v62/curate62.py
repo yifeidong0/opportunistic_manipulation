@@ -14,7 +14,8 @@ Versions: v3 first, v2 only where v3 runs out (share capped by --v2-max), v1 nev
 quota is water-filled over combinations (each combination gives min(available, level)), so combinations differ but stay as balanced as the
 data allow. Total = the largest value with the exact 50 / 25 / 25 split, v2 share <= --v2-max, and <= --max-total (training-time / memory cap).
   python scripts/v62/curate62.py scan  --out results/phase_6_2/curate/scan          (per-cell class / version counts; resumable, --part/--parts)
-  python scripts/v62/curate62.py select --scan results/phase_6_2/curate/scan --max-total 1500000 --v2-max 0.3 --out docs/cross_effector_wm_6_2/ROWS62.json
+  python scripts/v62/curate62.py select ...   (hard 50 / 25 / 25 split; superseded by E27, kept for reference)
+  python scripts/v62/curate62.py plan --scan results/phase_6_2/curate/scan --out results/phase_6_2/curate/plan.json   (E27: counts, discarded share, per-step subset k)
 """
 import argparse, glob, json, os, sys
 from pathlib import Path
@@ -138,9 +139,33 @@ def select(a):
     print(json.dumps(info, indent=1))
 
 
+def plan_set(a):
+    """E27 training set (user 12-01, replaces the hard 50 / 25 / 25 split): every v3 + v2 sample of both machines for the outcome models,
+    input-side weights at training time (train62); per-step subset = workstation roots with sha256(cell|task|root) % 10000 < k, k chosen so
+    that the subset has about --step-rows samples (per-step tick budget of the 11-29 run: 22 M ticks, about 0.85 M episodes)."""
+    import hashlib
+    tot = {}; ws = 0; per_obj = {}
+    for f in sorted(glob.glob(str(Path(a.scan) / "*.json"))):
+        D = json.loads(Path(f).read_text()); o = D.get("system") or D["cell"].split("_")[-1]
+        for t, r, d, j, v, cl in D["rows"]:
+            m = "W" if int(r) >= 50000 else "L"; tot[(m, v)] = tot.get((m, v), 0) + 1
+            if v in ("v3", "v2"):
+                per_obj[o] = per_obj.get(o, 0) + 1
+                if m == "W":
+                    ws += 1
+    used = sum(n for (m, v), n in tot.items() if v in ("v3", "v2")); allr = sum(tot.values())
+    k = int(round(min(10000, a.step_rows / max(1, ws) * 10000)))
+    info = dict(rows={f"{m}_{v}": n for (m, v), n in sorted(tot.items())}, used_v3_v2=used, all_rows=allr, discarded_share=round(1 - used / max(1, allr), 4),
+                workstation_v3_v2=ws, step_rows_target=a.step_rows, step_subset_k=k, step_rows_expected=int(ws * k / 10000), objects=len(per_obj),
+                min_object_rows=min(per_obj.values()) if per_obj else 0)
+    out = Path(a.out); out.parent.mkdir(parents=True, exist_ok=True); t = Path(str(out) + ".tmp"); t.write_text(json.dumps(info, indent=1)); os.replace(t, out)
+    print(json.dumps(info, indent=1))
+
+
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["scan", "select"]); ap.add_argument("--shards", default="results/phase_6_1/shards")
+    ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["scan", "select", "plan"]); ap.add_argument("--shards", default="results/phase_6_1/shards")
     ap.add_argument("--rec", default="results/phase_6_1/data/rec"); ap.add_argument("--out", default="results/phase_6_2/curate/scan"); ap.add_argument("--cells", default=None)
     ap.add_argument("--part", type=int, default=0); ap.add_argument("--parts", type=int, default=1); ap.add_argument("--scan", default="results/phase_6_2/curate/scan")
     ap.add_argument("--max-total", type=int, default=None); ap.add_argument("--v2-max", type=float, default=0.3); ap.add_argument("--versions", default="v3,v2")
-    a = ap.parse_args(); scan(a) if a.mode == "scan" else select(a)
+    ap.add_argument("--step-rows", type=int, default=940000)
+    a = ap.parse_args(); dict(scan=scan, select=select, plan=plan_set)[a.mode](a)

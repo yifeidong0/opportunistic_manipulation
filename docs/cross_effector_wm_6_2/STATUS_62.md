@@ -13,19 +13,23 @@ Plan and experiment IDs: EXECUTION_62.md. Decisions: DECISIONS_62.md. Results wi
 - There is no direct chat between the two Claude sessions (the remote-control peers are offline); the user relays urgent requests.
 
 ## Workstation (yif-aloe) -- 22 CPU workers, RTX 4090 shared (use what is free)
-Inbox (from laptop, 12-01 10:40): please `git pull`, then run W1-W3 now, in this order; report counts and times here.
 Inbox (from laptop, 12-01 10:50, user request): read `paper/rss.pdf` (the master plan) and EXECUTION_62.md first. Your git sync timer was set
 to every 15 min (:00 / :15 / :30 / :45) from the laptop over ssh; please set up your own review loop at :02 / :17 / :32 / :47 (after each
 sync: read this file and the plan, act on your Inbox, update the Workstation section, commit and push it).
+Inbox (from laptop, 12-01 11:10): the training-set plan changed (EXECUTION_62 section 2, DECISIONS_62 E27): all v3 + v2 samples of both
+machines with input-side weights; per-step models on a subset. Run the steps below in order; W1 waits for the laptop's upload of its v3
+records (transfer table: "laptop v3 rec -> W"); W2 can start now. **Never delete anything under results/phase_6_1/data: the user does that
+by hand after the per-step trainings.** Common environment prefix below: `ENV="P39_CTX=p55 P39_SCALE=1.0 OPLAY_OBJ_COLLISION=decomp OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=1"`.
 
 | Step | E-id | Command (repo root, after `git pull`) | State |
 |---|---|---|---|
-| W1 | E0.1a shards of all data (22 units) | `mkdir -p results/phase_6_2/curate/parts && python3 -c "import json;C=sorted(json.load(open('docs/cross_effector_wm_6_1/CELLS_61.json'))['cells']);[open(f'results/phase_6_2/curate/parts/sh_{k}.txt','w').write(','.join(C[k::22])) for k in range(22)]" && for k in $(seq 0 21); do bash scripts/guard/launch.sh p62_shard_$k 3G --env opman -- env P39_CTX=p55 P39_SCALE=1.0 OPLAY_OBJ_COLLISION=decomp OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=1 python scripts/v61/shard61.py --cells $(cat results/phase_6_2/curate/parts/sh_$k.txt); done` | pending |
-| W2 | E2.1 complete the OOD candidate set (107 of 208 roots exist; resumable) | `bash scripts/guard/launch.sh p61_oodset 1G --env opman -- env P39_CTX=p55 P39_SCALE=1.0 OPLAY_OBJ_COLLISION=decomp OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src python scripts/v61/oodset61.py --units 4 --collect 0 --restore 0` (runs next to W1; W1 has priority, so keep it at 4 units) | pending |
-| W3 | E0.1b class / version scan, then a dry-run selection (no size cap) | after W1: `for k in $(seq 0 21); do bash scripts/guard/launch.sh p62_cur_$k 2G --env opman -- env PYTHONPATH=src python scripts/v62/curate62.py scan --part $k --parts 22; done`, then `PYTHONPATH=src python scripts/v62/curate62.py select --versions v3,v2 --v2-max 0.3 --out results/phase_6_2/curate/rows_dry.json` -> paste the printed summary (total, classes, versions, objects, per_cell, available) here | pending |
-| W4 | E0.1c per-step data pilot and build; then GPU queue (EXECUTION_62 section 4) | commands follow when the laptop pushes scripts/v62/l162.py and train62 rows support (target Tue 13:30) | waiting for code |
-
-Do not delete anything under results/phase_6_1/data until the laptop's copy is verified and the per-step trainings are finished (Wed ~05:00).
+| W2 | E2.1 complete the OOD candidate set (107 of 208 roots exist; resumable) | `bash scripts/guard/launch.sh p61_oodset 1G --env opman -- env $ENV python scripts/v61/oodset61.py --units 4 --collect 0 --restore 0` | pending (start now) |
+| W1 | E0.1a shards of all cells (after the upload row says complete) | `mkdir -p results/phase_6_2/curate/parts && python3 -c "import json;C=sorted(json.load(open('docs/cross_effector_wm_6_1/CELLS_61.json'))['cells']);[open(f'results/phase_6_2/curate/parts/sh_{k}.txt','w').write(','.join(C[k::18])) for k in range(18)]" && for k in $(seq 0 17); do bash scripts/guard/launch.sh p62_shard_$k 3G --env opman -- env $ENV python scripts/v61/shard61.py --cells $(cat results/phase_6_2/curate/parts/sh_$k.txt); done` (18 units next to W2's 4) | waiting for upload |
+| W1b | geometry tables with all objects | `env $ENV python scripts/v61/geom61.py` | pending |
+| W3 | E0.1b scan + plan | `for k in $(seq 0 21); do bash scripts/guard/launch.sh p62_cur_$k 2G --env opman -- env $ENV python scripts/v62/curate62.py scan --part $k --parts 22; done`, then `env $ENV python scripts/v62/curate62.py plan --out results/phase_6_2/curate/plan.json` -> paste the JSON here (discarded_share must be <= 0.25; step_subset_k = K below) | after W1 |
+| W4 | E0.1c per-step data of the subset | `for k in $(seq 0 21); do bash scripts/guard/launch.sh p62_l1d_$k 4G --env opman -- env $ENV python scripts/v62/l162.py data --step-subset K --part $k --parts 22; done`, then `bash scripts/guard/launch.sh p62_l1merge 30G --env opman -- env $ENV python scripts/v62/l162.py merge --step-subset K` | after W3 |
+| W5 | GPU queue (one job at a time; per-step first, user) | while W4 builds: E1.1 s0 `bash scripts/guard/launch.sh p62_O62_s0 40G --env opman_gpu -- env $ENV OPLAY_DEVICE=cuda python scripts/v62/train62.py --tag O62_s0 --seed 0 --steps 80000`; after W4: E1.2 s0 `... python scripts/v62/l162.py train --step-subset K --family dit --tag P62_l1dit_s0 --seed 0 --steps 80000`, E1.3 s0 (`--family mlp --tag P62_l1mlp_s0`), then s1, s2 of both, then E1.1m s0-s2 (`train62.py --tag O62m_s<s> --seed <s> --steps 80000 --step-subset K --plain`), E1.1 s1-s2 | after W3 / W4 |
+| W6 | after all per-step trainings | report here; the laptop verifies its copy; **the user deletes the raw branch stores by hand** | later |
 
 ## Laptop (yif-gs66) -- 18 CPU workers (coverage), GPU idle
 | Item | State (12-01 10:55) |
@@ -38,6 +42,7 @@ Do not delete anything under results/phase_6_1/data until the laptop's copy is v
 ## Transfers
 | What | From -> to | Size | State |
 |---|---|---|---|
-| Phase 6.1 data (rec, branch stores, ledger, snapshots) | W -> L | 92 GB | running (10:18-) |
+| Phase 6.1 data (rec, branch stores, ledger, snapshots) | W -> L | 92 GB | running (10:18-), lowest CPU / IO priority (user: must not slow the coverage collection) |
+| laptop v3 rec (37 624 files, list results/phase_6_1/ws_side/laptop_v3_rec_files.txt) | L -> W | 1.8 GB | running since 11:07 (bdex-p62_push_lpv3, about 1 h); W1 starts when this row says complete |
 | coverage + laptop-v3 shards for Table III | L -> W | about 2 GB | Thu after E3.1 |
 | trained models for laptop-side evaluation (E3.5, Table I seeds) | W -> L | small | after training |

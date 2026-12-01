@@ -7,6 +7,7 @@ scripts/v61/train61.py unchanged except two run-time patches (its source is patc
     combination weight n_c^-cell_exp (default 0.5: each of the 1 206 combinations is learned, without fully flattening the data amounts) and
     version weight (default v2 0.5, v3 1.0). Input-side weights do not change the learned conditional outcome distribution. --plain: no
     input-side weights (the matched OMO-WM of the H2 comparison uses --step-subset k --plain, like the per-step models).
+  * memory: feature mean / std and the device copy are computed chunk by chunk (about 4.2 M samples x 705 features = 12 GB float32).
   OPLAY_DEVICE=cuda PYTHONPATH=src ... python scripts/v62/train62.py --tag O62_s0 --seed 0 --steps 80000 [--shards results/phase_6_1/shards]
 """
 import hashlib, json, sys
@@ -63,6 +64,24 @@ def make_load(versions, k, plain, cell_exp, v2w):
     return load_data
 
 
+def _ms62(X, tr, chunk=200000):
+    """mean / std over the training rows without copying X[tr] (float64 accumulation, chunked)."""
+    import numpy as np
+    s1 = np.zeros(X.shape[1]); s2 = np.zeros(X.shape[1]); n = 0
+    for i in range(0, len(tr), chunk):
+        b = X[np.sort(tr[i:i + chunk])].astype(np.float64); s1 += b.sum(0); s2 += (b * b).sum(0); n += len(b)
+    mu = s1 / n; sd = np.sqrt(np.maximum(s2 / n - mu * mu, 0.0)).clip(1e-2); return mu.astype(np.float32), sd.astype(np.float32)
+
+
+def _xt62(X, mu, sd, dev, chunk=200000):
+    """normalized feature tensor on the device, filled chunk by chunk (host peak about one chunk instead of 2-3 copies of X)."""
+    import torch
+    xt = torch.empty((X.shape[0], X.shape[1]), dtype=torch.float32, device=dev)
+    for i in range(0, X.shape[0], chunk):
+        xt[i:i + chunk] = torch.as_tensor(np.clip((X[i:i + chunk] - mu) / sd, -8, 8), dtype=torch.float32, device=dev)
+    return xt
+
+
 if __name__ == "__main__":
     import inspect
     versions = set(pop("--versions", "v3,v2").split(",")); k = pop("--step-subset", None, int); plain = "--plain" in sys.argv
@@ -74,5 +93,8 @@ if __name__ == "__main__":
     T.MD = Path("results/phase_6_2/models"); T.load_data = make_load(versions, k, plain, cell_exp, v2w)
     src = inspect.getsource(T.main); old = "w /= w.sum()"
     assert src.count(old) == 1, "train61.main changed; update train62"
-    ns = vars(T); ns["_W62"] = W62; exec(src.replace(old, "w = w * _W62['w']; w /= w.sum()"), ns); T.main = ns["main"]
+    old2 = "mu = X[tr].mean(0); sd = X[tr].std(0).clip(1e-2); xt = torch.as_tensor(np.clip((X - mu) / sd, -8, 8), dtype=torch.float32, device=dev)"
+    assert src.count(old2) == 1, "train61.main changed; update train62"
+    ns = vars(T); ns["_W62"] = W62; ns["_ms62"] = _ms62; ns["_xt62"] = _xt62
+    exec(src.replace(old, "w = w * _W62['w']; w /= w.sum()").replace(old2, "mu, sd = _ms62(X, tr); xt = _xt62(X, mu, sd, dev)"), ns); T.main = ns["main"]
     T.main()
