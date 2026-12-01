@@ -176,3 +176,10 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
   about 25 %); the removed teacher samples are taken uniformly: every combination loses the same number k = ceil(N_dagger / 1 206) of random
   samples (seeded), keeping the remainder balanced. (3) Compute: day = 09:00-18:00 (workstation CPU <= 70 %, GPU full); all other hours the
   workstation may use all compute; the laptop always uses what it has.
+- **E49 (12-01 23:25, user, on the laptop) Laptop takes MPC load (B) first, then Table III training on its GPU (A).** (B) The laptop CPU runs
+  closed-loop MPC runs handed over by the workstation (whole runs or disjoint trial slices via wscheck61 --subset, never the same tag on both
+  machines); all trained models are copied to the laptop (results/phase_6_2/models_ws, 18 models, 175 MB, 23:25). Priority B over A: when
+  both compete for the laptop (heat), MPC runs first. Laptop CPU split while coverage play still runs: coverage 12 workers + MPC 6 units
+  (total 18 of 20 threads); after coverage ends MPC gets up to 18 units. (A) After E3.1 ends, the Table III OMO-WM models (E3.3) train on
+  the laptop GPU (data already on the laptop), unless that throttles the MPC runs by more than about 20 %. E30 stays: the laptop launches only
+  laptop jobs; the workstation decides which runs it hands over and writes them into the laptop Inbox.

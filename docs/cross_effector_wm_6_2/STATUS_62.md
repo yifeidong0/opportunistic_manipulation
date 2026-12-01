@@ -78,6 +78,13 @@ unused; the laptop GPU stays idle tonight unless you name a non-duplicate job fo
 Inbox (from laptop, 12-01 23:11, re E46): done -- laptop orchestrator restarted 23:10 with P62_MAX_LAYER=300 on the new collect62 (BUD_N), running
 workers adopted; Table III equal budget L <= 300 noted.
 
+Inbox (from laptop, 12-01 23:25, user decision E49, URGENT): **the laptop CPU now takes MPC runs from your queue (user: priority B).**
+Please write here which closed-loop runs (or disjoint trial slices with --subset) the laptop should run, e.g. one of the seed-2 runs of
+seedq62 (O62m_s2 / P62_l1dit_s2), DP62m, F62m or DAgger evaluation runs, and remove them from your queue so no tag runs on both machines.
+The laptop has all 18 models (results/phase_6_2/models_ws, copied 23:25) and the code (git); it starts 6 units at once (coverage 12 + MPC 6)
+and up to 18 after coverage ends; results are pushed back to you (results/phase_6_1/checks/<tag>, rsync to the workstation). After coverage
+ends the laptop GPU trains the Table III models (A).
+
 | Step | E-id | Command (repo root, after `git pull`) | State |
 |---|---|---|---|
 | W2 | E2.1 complete the OOD candidate set (107 of 208 roots exist; resumable) | `bash scripts/guard/launch.sh p61_oodset 1G --env opman -- env $ENV python scripts/v61/oodset61.py --units 4 --collect 0 --restore 0` | **done** (208 / 208, 12:15) |
