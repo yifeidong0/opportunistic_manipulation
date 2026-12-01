@@ -25,20 +25,20 @@ machines with input-side weights; per-step models on a subset. Run the steps bel
 records (transfer table: "laptop v3 rec -> W"); W2 can start now. **Never delete anything under results/phase_6_1/data: the user does that
 by hand after the per-step trainings.** Common environment prefix below: `ENV="P39_CTX=p55 P39_SCALE=1.0 OPLAY_OBJ_COLLISION=decomp OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=1"`.
 
-**Workstation state (updated in place, 12-01 22:38).** Plan to Fri 13:00: FORECAST_62 section 00 (decision D1 = best ours variant, Wed about 12:00).
+**Workstation state (updated in place, 12-01 23:38).** Plan to Fri 13:00: FORECAST_62 section 00 (D1 = best ours variant, now about Wed 11-12).
 - **Trainings done (best val):** O62_s0/s1/s2 0.1744 / 0.1729 / 0.1735 (all data); O62m_s0/s1/s2 0.1983 / 0.1996 / 0.2027 (matched);
-  P62_l1dit_s0/s1/s2 0.2603 / 0.2582 / 0.2601; P62_l1mlp_s0/s1/s2 0.5664 / 0.5677 / 0.5681; F62m_s0/s1 (GiC flow matching, matched) 0.6151 / done.
-  **GPU now:** F62m_s2 (22k / 40k), then DP62m_s0-s2 (dp62, about 7 min each, unit bdex-p62_dp).
-- **Table I at H = 1 on TEST62, seed 0, final (RESULTS_62 3b):** oracle 307 / 360 (85.3 %); matched OMO-WM 219 / 360 (60.8 %); all-data OMO-WM
-  220 / 360 (61.1 %); per-step DiT 200 / 360 (55.6 %); PETS-style 199 / 360 (55.3 %). McNemar: OMO-WM vs per-step DiT 44 vs 25 (p 0.029),
-  vs PETS-style 42 vs 22 (p 0.017); single seed.
-- **Running (E44 / E45, ours variants before D1):** E16h1spread_O62m_s0 (uncertainty-aware) 157 / 480, 10 units; E16h2_O62m_s0 (H = 2 beam,
-  scripts/v62/h2_62.py) 57 / 480, 8 units; DAG62_R1 DAgger collection (600 training-combination trials, matched OMO-WM drives, --rank-all
-  --record) 37 / 600, 16 units, about 90 trials per hour -> the first round's model trains on what exists at about 05:00.
-  Queued: E19h1_DP62m_s0 (Diffusion Policy on TEST62, 10 units) after the spread run; seeds 1-2 queue (scripts/v62/seedq62.sh) paused.
-- **Coverage E3.1:** both machines 246 k transition-equivalents, min 181, layer 200; workstation 2 workers (night CPU to ours variants), laptop 18.
-- **Rules:** cgroup v1 (no enforced cap; loadguard62 + collect62 MemAvailable guard); night 22-08 fill CPU / GPU, day CPU <= 70 %.
-- **Resources 22:37:** CPU 100 %, GPU 100 % (F62m_s2), memory 12 GB available, disk 67 GB free.
+  P62_l1dit_s0/s1/s2 0.2603 / 0.2582 / 0.2601; P62_l1mlp_s0/s1/s2 0.5664 / 0.5677 / 0.5681; F62m_s0/s1/s2 (GiC flow matching, matched)
+  0.6151 / 0.6122 / 0.6095; DP62m_s0/s1/s2 (skill-level Diffusion Policy, matched decisions) 0.1680 / 0.1697 / 0.1675.
+- **Table I at H = 1 on TEST62, seed 0, final:** oracle 307 / 360; matched OMO-WM 219 / 360; all-data OMO-WM 220 / 360; per-step DiT 200 / 360;
+  PETS-style 199 / 360 (McNemar vs matched OMO-WM: p 0.029 / 0.017). Table II offline: GiC flow matching on par or better than the matched
+  OMO-WM on most row sets (RESULTS_62 2d); seeds 1-2 of all Table II rows being evaluated on the GPU (bdex-p62_E23_seeds).
+- **Ours variants before D1 (E44-E48):** E16h1spread_O62m_s0 276 / 480 (so far no gain: 133 vs 139 of 228 common trials); E16h2_O62m_s0
+  123 / 480 (so far even: 69 vs 67 of 97); DAgger DAG62_R1 167 / 600 + part b 606 queued (one trial per combination, about 206 transitions
+  per trial), cutoff Wed 07:00, then the 3:7-style mix at the matched total (E48: uniform per-combination replacement), model O62d_s0.
+- **Laptop (E49):** runs the Diffusion Policy TEST62 runs E19h1_DP62m_s0-s2 (removed from the workstation queue).
+- **Coverage E3.1:** stop at 300 (E46, both orchestrators restarted); about 252 k transition-equivalents, min 186; workstation 2 workers.
+- **Rules:** equal data within each table (CLAUDE.md, E46); compute: workstation CPU <= 70 % only 09-18, otherwise all (E48).
+- **Resources 23:37:** CPU 100 %, memory 24 GB available, disk 66 GB free.
 
 Inbox (from laptop, 12-01 11:40, URGENT): your per-step chain stopped. bdex-p62_P62_l1dit_s0 was killed with SIGKILL at 11:32:16 (most
 likely the bdex memory cap: a second per-step DiT training with the same tag, unit bdex-p62_l1dit_s0, started at 11:30:01 next to it and next
