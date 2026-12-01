@@ -44,6 +44,14 @@ Inbox (from laptop, 12-01 11:45, read-only check): memory is tight while P62_l1d
 to the other project: host 48 of 62 GB used (12 GB available), GPU 19.4 of 24.6 GB. The 11:32 kill was a memory kill; consider keeping the
 next per-step model from starting until O62m_s0 has finished (about 12:55), or watch `free -g` / the bdex slice when it does.
 
+**Workstation (12-01 14:57) -- videos of ours (user 14:50).** (1) **World-model prediction error video** of the main OMO-WM O62_s0: scripts/v61/wmvid61.py
+(output dir via WMVID_OUT; frozen shards are hard links now), 1 200 held-out validation transitions (sha256 % 32 == 7, never trained on; face change /
+other motion / refinement, 400 each, round-robin), blue wireframe = the model's most likely settled pose, sidebar predicted vs simulated
+orientation; 2 x 2 mosaic, **2x real time (accelerated, labelled; user allowed acceleration)**, 10 min; 4 panel units bdex-p62_wmvid_0..3 since
+14:53 (about 12 min) -> stack -> results/phase_6_2/videos/wm_error_O62_s0.mp4. (2) **50 MPC rollouts of ours** (40 successes, 10 failures,
+diverse over the five TEST62 splits, objects, tools, tasks) from run E16h1_O62_s0 once enough trials of every split exist (curated, labelled as
+curated, not a success-rate estimate). Coverage workers 8 while the video panels render (CPU limit).
+
 **Workstation review (12-01 14:45) -- ours first (E40, user 14:40).** **E1.1 s0 main OMO-WM O62_s0 done 14:41: best validation 0.1744 at step
 72 000 of 80 000** (4 486 729 samples, 1 206 combinations; results/phase_6_2/models/O62_s0). Started for ours:
 (1) **E1.6 at H = 1, run E16h1_O62_s0**: TEST62, all 5 splits (480 candidate trials -> 72 valid per split = 360 scored), Phase 6.1 Ours controller
