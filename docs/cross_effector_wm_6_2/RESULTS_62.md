@@ -84,6 +84,26 @@ in-domain v3 and 35.5 vs 58.5 deg OOD tool; face-change AUROC within +-0.01 exce
 Both remain far better than the per-step DiT. Closed-loop success of the GiC model is not measured yet (needs an fm-sampling planner adapter;
 pred61 would sample it with DDIM).
 
+### 2e. Table II over three training seeds (evalood61, results/phase_6_2/evalood/<tag>_s{0,1,2}.json, final 12-01 23:46)
+
+Each cell: median rotation error over all non-lost transitions, mean +- sd over seeds (deg) / median rotation error on face changes (deg, seed
+mean) / face-change AUROC (seed mean). Rows of the matched data (Table II) plus the all-data OMO-WM for reference.
+
+| Model | seeds | in_domain_v3 | unseen_combination | heldout_physics | ood_tool | ood_object |
+|---|---|---|---|---|---|---|
+| OMO-WM matched | 3 | 15.6±0.5 / 32 / 0.915 | 17.4±0.3 / 79 / 0.841 | 16.6±0.5 / 70 / 0.841 | 18.7±0.8 / 61 / 0.894 | 18.3±0.9 / 90 / 0.720 |
+| GiC flow matching | 3 | 14.1±0.1 / 20 / 0.925 | 16.3±0.2 / 70 / 0.856 | 15.6±0.0 / 66 / 0.848 | 16.7±0.3 / 37 / 0.916 | 18.0±0.1 / 89 / 0.734 |
+| per-step DiT | 3 | 21.4±0.3 / 67 / 0.739 | 20.3±0.4 / 86 / 0.591 | 20.0±0.2 / 81 / 0.606 | 23.3±0.1 / 76 / 0.649 | 22.1±0.8 / 86 / 0.555 |
+| PETS-style | 3 | 24.1±0.1 / 50 / 0.833 | 24.3±0.3 / 81 / 0.684 | 24.5±0.1 / 75 / 0.744 | 26.2±0.1 / 67 / 0.775 | 29.1±0.6 / 79 / 0.665 |
+| OMO-WM all data | 3 | 13.6±0.2 / 22 / 0.927 | 15.9±0.2 / 77 / 0.864 | 15.5±0.1 / 68 / 0.857 | 16.1±0.1 / 49 / 0.913 | 17.9±0.9 / 89 / 0.725 |
+
+**Findings (3 seeds):** (a) the skill-level models (OMO-WM, GiC-style flow matching) beat both per-step models on every split and metric
+(H2a offline holds over seeds). (b) **GiC-style flow matching (same architecture and data as the matched OMO-WM, rectified-flow objective) is
+better than the matched OMO-WM on all five splits**: rotation error 14.1 vs 15.6 deg in-domain, 16.7 vs 18.7 OOD tool; rotation error on face
+changes 20 vs 32 deg in-domain and 37 vs 61 deg OOD tool; face-change AUROC higher everywhere (OOD object 0.734 vs 0.720); seed spread of
+the flow-matching model is smaller. It is about as good as the all-data OMO-WM with 4.8x less data. Closed-loop success of the flow-matching
+model is not measured yet.
+
 Pending for Table II: per-step DiT seeds 1-2, GiC flow matching (laptop, after E3.1), Spearman rho and
 regret (rank62, laptop).
 
