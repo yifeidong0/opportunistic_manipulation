@@ -7,6 +7,9 @@ worker units and job script, so it never touches the Phase 6.1 collection:
             P62_PEER_STATE (the other machine's state.json, synced by the laptop): its own per-cell counts are added to this machine's for
             every layer / ordering decision, so both machines fill each combination to MAX_LAYER in total (user 12-01 12:45); the start
             waits until that file exists; this machine's state.json "counts" stay its own counts (no double counting at the peer),
+            P62_BUDGET (E37, user 12-01 13:05): json {"budget": {cell: simulated steps}} (scripts/v62/budget500_62.py); progress of a cell =
+            MAX_LAYER x simulated steps of both machines / budget instead of the transition count, so every combination stops at ours'
+            500-transition simulation budget; the peer's state.json must carry "steps" (same code on both machines),
             P62_CELLS (json list of cell ids, restricts the set further), P62_MAX_DEC (skills per root, default 10)
   bash scripts/guard/launch.sh p62c_orch 2G --env opman -- python scripts/v62/collect62.py"""
 import hashlib, json, os, random, subprocess, sys, time
@@ -69,6 +72,19 @@ def count_job(jdir):
     return n, roots
 
 
+def job_steps(jdir):
+    """Simulated control steps (ticks + settle ticks, budget62 accounting) of the completed roots of one job directory."""
+    s = 0
+    for ix in Path(jdir).glob("*/index.json") if not (Path(jdir) / "index.json").exists() else [Path(jdir) / "index.json"]:
+        try:
+            I = json.loads(ix.read_text())
+            for r, k in I["roots"].items():
+                s += sum(int(e.get("ticks") or 0) + int(e.get("settle_ticks") or 0) for e in json.loads((ix.parent / f"rec_{int(k):05d}.json").read_text()))
+        except Exception:
+            pass
+    return s
+
+
 def scan(cells):
     """Counts per cell and the set of completed (task, root) per cell, from disk only."""
     cnt = {c: 0 for c in cells}; done = {c: set() for c in cells}; jobs = {}
@@ -105,10 +121,21 @@ def main():
 
     def peer_counts():
         try:
-            return json.loads(Path(PEER).read_text())["counts"] if PEER else {}
+            D = json.loads(Path(PEER).read_text()) if PEER else {}
+            peer_counts.steps = D.get("steps", peer_counts.steps); return D.get("counts", {})
         except Exception:                                                                              # partially synced file: keep the last good one
             return peer_counts.last
-    peer_counts.last = {}
+    peer_counts.last = {}; peer_counts.steps = {}
+    BUD = json.loads(Path(os.environ["P62_BUDGET"]).read_text())["budget"] if os.environ.get("P62_BUDGET") else {}   # E37: per-cell simulation budget = MAX_LAYER-equivalent
+    if BUD:
+        missing = [c for c in active if c not in BUD]; assert not missing, f"no budget for {len(missing)} cells, e.g. {missing[:3]}"
+    JST = {str(jd): job_steps(jd) for jd in map(Path, jobs)} if BUD else {}
+
+    def cell_steps():
+        st = {}
+        for jd, v in JST.items():
+            c = Path(jd).parts[-3]; st[c] = st.get(c, 0) + v
+        return st
     rng = random.Random(int(time.time())); last_scan = time.time(); rd = {}; fails = []; last_jid = 0
     inact = json.loads((R61 / "inactive.json").read_text()) if (R61 / "inactive.json").exists() else {}
     for c in inact:
@@ -124,6 +151,8 @@ def main():
         for u, j in list(meta.items()):
             if u not in run and not j.get("counted"):
                 n, roots = count_job(j["jdir"]); cnt[j["cell"]] = cnt.get(j["cell"], 0) - jobs.get(j["jdir"], 0) + n; jobs[j["jdir"]] = n
+                if BUD:
+                    JST[j["jdir"]] = job_steps(j["jdir"])
                 done.setdefault(j["cell"], set()).update((j["task"], r) for r in roots); j["counted"] = True; j["n"] = n   # setdefault: jobs of cells outside P61_SYSTEMS (DW8) may still finish
                 try:
                     failed = "FAILED" in open(f"results/logs/{u}.log", errors="ignore").read()
@@ -138,8 +167,16 @@ def main():
                     log("LOW-YIELD cell deactivated", j["cell"], inact[j["cell"]])
         if time.time() - last_scan > 3600:                                                               # hourly full rescan (self-healing)
             cnt, done, jobs = scan(active); last_scan = time.time()
+            if BUD:
+                JST = {str(jd): job_steps(jd) for jd in map(Path, jobs)}
         busy = {j["cell"] for u, j in meta.items() if u in run}
         pc = peer_counts(); peer_counts.last = pc; tot = {c: cnt.get(c, 0) + int(pc.get(c, 0)) for c in active}   # decisions use both machines' counts
+        stp = cell_steps() if BUD else {}
+        if BUD:                                                                                        # E37: progress in units of ours' transitions = MAX_LAYER x steps of both machines / budget
+            ps = peer_counts.steps if isinstance(getattr(peer_counts, "steps", None), dict) else {}
+            if pc and not ps:                                                                          # peer still on the count-only code: estimate its steps at this machine's mean steps per transition
+                m = sum(stp.values()) / max(1, sum(cnt.get(c, 0) for c in stp)) or 45.0; ps = {c: v * m for c, v in pc.items()}
+            tot = {c: MAX_LAYER * (stp.get(c, 0) + int(ps.get(c, 0))) / max(1, BUD[c]) for c in active}
         L = next((m for m in MILESTONES if any(tot[c] < m for c in active)), None)
         if L is None:
             log("all cells reached", MILESTONES[-1]); break
@@ -183,7 +220,7 @@ def main():
                 launched += 1; busy.add(c); rd[c] = rd.get(c, 0) + len(roots)
         now = time.time(); rate = sum(n for t, n in hist if now - t < 3600)
         atomic(STATE, dict(time=time.strftime("%Y-%m-%d %H:%M:%S"), layer=L, cells=len(active), total=sum(cnt.values()), total_both=sum(tot.values()), min_cell=min((tot[c] for c in active), default=0), cells_at_layer=sum(tot[c] >= L for c in active),
-                           transitions_last_hour=rate, running=len(run), failed_last20=int(sum(fails)), anon_gb=round(a, 2), free_gb=round(fr, 1), pause=C["pause"], workers_target=C["workers"], sources=C["sources"], counts=cnt))
+                           transitions_last_hour=rate, running=len(run), failed_last20=int(sum(fails)), anon_gb=round(a, 2), free_gb=round(fr, 1), pause=C["pause"], workers_target=C["workers"], sources=C["sources"], counts=cnt, steps=stp, budget_mode=bool(BUD)))
         time.sleep(10 if launched else 20)
 
 

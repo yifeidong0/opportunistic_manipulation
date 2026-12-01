@@ -8,7 +8,7 @@ case "${1:-start}" in
          mkdir -p results/phase_6_2/cov results/logs
          systemd-run --user --quiet --unit=bdex-p62c_orch --slice=bdex.slice -p Restart=always -p RestartSec=20 -p MemoryMax=2G -p OOMScoreAdjust=200 "${OOMP[@]}" \
            --working-directory="$PWD" -E PYTHONPATH=src -E OMP_NUM_THREADS=1 -E P62_ROOT_BASE=${P62_ROOT_BASE:-70000} -E P62_MAX_LAYER=${P62_MAX_LAYER:-500} \
-           -E P62_SYSTEMS=${P62_SYSTEMS:-} -E P62_CELLS=${P62_CELLS:-} -E P62_PEER_STATE=${P62_PEER_STATE:-} \
+           -E P62_SYSTEMS=${P62_SYSTEMS:-} -E P62_CELLS=${P62_CELLS:-} -E P62_PEER_STATE=${P62_PEER_STATE:-} -E P62_BUDGET=${P62_BUDGET:-} \
            bash -c "source \$HOME/miniconda3/etc/profile.d/conda.sh && conda activate opman && exec python scripts/v62/collect62.py >> results/logs/p62c_orch.log 2>&1" ;;
   stop) systemctl --user stop bdex-p62c_orch.service ;;
   status) systemctl --user status bdex-p62c_orch.service --no-pager | head -5; head -c 600 results/phase_6_2/cov/state.json; echo ;;
