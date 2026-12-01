@@ -89,25 +89,25 @@ This is the "OMO-WM (all data)" row (E41). Baselines on the same trials are runn
 OMO-WM E16h1_O62m_s0, PETS-style E18h1); no comparison is claimed before they finish. Curated video of 50 of these rollouts:
 interesting_results/62/E16h1_O62_s0_50trials.mp4.
 
-### 3b. Same TEST62 trials, H = 1, same controller (runs E15h1_SIM, E16h1_O62m_s0, E17h1_P62_l1dit_s0, E16h1_O62_s0; E18h1 PETS-style running)
+### 3b. Same TEST62 trials, H = 1, same controller (runs E15h1_SIM, E16h1_O62m_s0, E17h1_P62_l1dit_s0, E18h1_P62_l1mlp_s0, E16h1_O62_s0; all final)
 
-| Split | Oracle MPC (privileged simulator dynamics) E15h1_SIM | **OMO-WM matched data (fair H2a row) O62m_s0** E16h1 | Per-step diffusion WM P62_l1dit_s0 E17h1 | OMO-WM all data O62_s0 (3.) |
-|---|---|---|---|---|
-| in_domain | 63 / 72 (87.5 %) | **50 / 72 (69.4 %)** | 42 / 72 (58.3 %) | 48 / 72 (66.7 %) |
-| unseen_combination | 57 / 72 (79.2 %) | **39 / 72 (54.2 %)** | 38 / 72 (52.8 %) | 43 / 72 (59.7 %) |
-| heldout_physics | 63 / 72 (87.5 %) | **47 / 72 (65.3 %)** | 44 / 72 (61.1 %) | 48 / 72 (66.7 %) |
-| ood_tool | 62 / 72 (86.1 %) | **39 / 72 (54.2 %)** | 35 / 72 (48.6 %) | 36 / 72 (50.0 %) |
-| ood_object | 62 / 72 (86.1 %) | **44 / 72 (61.1 %)** | 41 / 72 (56.9 %) | 45 / 72 (62.5 %) |
-| **all five** | **307 / 360 (85.3 %)** | **219 / 360 (60.8 %)** | **200 / 360 (55.6 %)** | 220 / 360 (61.1 %) |
-| by task (all five) | reorient 94 / 107, reposition 125 / 134, repose 88 / 119 | | | reorient 67 / 107, reposition 99 / 134, repose 54 / 119 |
+| Split | Oracle MPC (privileged simulator dynamics) E15h1_SIM | **OMO-WM matched data (fair H2a row) O62m_s0** E16h1 | Per-step diffusion WM P62_l1dit_s0 E17h1 | Per-step PETS-style P62_l1mlp_s0 E18h1 | OMO-WM all data O62_s0 (3.) |
+|---|---|---|---|---|---|
+| in_domain | 63 / 72 (87.5 %) | **50 / 72 (69.4 %)** | 42 / 72 (58.3 %) | 46 / 72 (63.9 %) | 48 / 72 (66.7 %) |
+| unseen_combination | 57 / 72 (79.2 %) | **39 / 72 (54.2 %)** | 38 / 72 (52.8 %) | 37 / 72 (51.4 %) | 43 / 72 (59.7 %) |
+| heldout_physics | 63 / 72 (87.5 %) | **47 / 72 (65.3 %)** | 44 / 72 (61.1 %) | 44 / 72 (61.1 %) | 48 / 72 (66.7 %) |
+| ood_tool | 62 / 72 (86.1 %) | **39 / 72 (54.2 %)** | 35 / 72 (48.6 %) | 34 / 72 (47.2 %) | 36 / 72 (50.0 %) |
+| ood_object | 62 / 72 (86.1 %) | **44 / 72 (61.1 %)** | 41 / 72 (56.9 %) | 38 / 72 (52.8 %) | 45 / 72 (62.5 %) |
+| **all five** | **307 / 360 (85.3 %)** | **219 / 360 (60.8 %)** | **200 / 360 (55.6 %)** | **199 / 360 (55.3 %)** | 220 / 360 (61.1 %) |
+| by task (all five) | reorient 94 / 107, reposition 125 / 134, repose 88 / 119 | | | | reorient 67 / 107, reposition 99 / 134, repose 54 / 119 |
 
 **H2a, closed loop, identical training data (all final, 12-01 21:16):** matched OMO-WM 219 / 360 (60.8 %) vs per-step DiT 200 / 360 (55.6 %),
 +5.3 percentage points. Paired on the same 360 trials (exact two-sided McNemar test on discordant trials): OMO-WM-only successes 44, per-step-only
 25, p = 0.029. All-data OMO-WM vs per-step DiT: 41 vs 21, p = 0.015. Matched vs all-data OMO-WM: 26 vs 27, p = 1.0 (no difference). Oracle vs
 matched OMO-WM: 92 vs 4, p < 1e-20. **Caveat:** one training seed and one planning seed per method -- the test captures trial-to-trial variation
 only, not seed-to-seed variation; seeds 1-2 of the closed-loop runs are needed before the paper states significance.
+PETS-style (final 22:15): 199 / 360 (55.3 %); matched OMO-WM vs PETS-style 42 vs 22 discordant, p = 0.017; per-step DiT vs PETS-style 31 vs 30, p = 1.0.
 
-The fair H2a row is the matched OMO-WM O62m_s0 (E41; running since 19:27, run E16h1_O62m_s0); the all-data row is shown for reference only. Single seed; no
-significance claimed.
+The fair H2a row is the matched OMO-WM O62m_s0 (E41); the all-data row is shown for reference only.
 
 
