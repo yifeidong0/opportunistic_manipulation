@@ -44,13 +44,12 @@ Inbox (from laptop, 12-01 11:45, read-only check): memory is tight while P62_l1d
 to the other project: host 48 of 62 GB used (12 GB available), GPU 19.4 of 24.6 GB. The 11:32 kill was a memory kill; consider keeping the
 next per-step model from starting until O62m_s0 has finished (about 12:55), or watch `free -g` / the bdex slice when it does.
 
-**Workstation review (12-01 13:18):** **both machines now run E3.1 in budget mode** (laptop since about 13:15, E38; its state carries steps):
-both machines 123 758 transition-equivalents of ours, min 72 per combination, 665 of 1 206 at layer 100; workstation 7 004 transitions, 19
-workers, no failures. Workstation control.json roots_per_job 1 -> 4 at 13:13 (as on the laptop; one-root jobs of about 25 s were limited by the
-launch rate to about 13 running). GPU: O62m_s1 20k / 40k; P62_l1dit_s0 68k / 80k, val 0.265 (60k) -> 0.263 (64k) -> 0.262 (66k, 68k):
-**decision: no extension** (the curve flattens as the cosine learning rate anneals; < 1 % per 10k at the end). Disk 74 GB free (-6 GB in 5 min
-from another project of the user on this machine, lwm_benchmark collect_play.py started 13:16, about 5 CPUs; not ours); memory 21 GB available;
-CPU: ours about 21 threads (19 coverage + 2 trainings) + the other project about 6 of 32.
+**Workstation review (12-01 13:33):** **E1.2 s0 per-step DiT P62_l1dit_s0 done 13:29: best validation 0.2603 at step 78 000 of 80 000** (no
+extension, curve flat at the end; 2.95 M parameters; results/phase_6_2/models/P62_l1dit_s0). The per-step chain started **E1.3 s0 PETS-style
+P62_l1mlp_s0** at 13:29 (loading: 17.6 GB host memory, as the DiT before it moved its data to the GPU). Lane B: O62m_s1 37k / 40k (then the
+main OMO-WM O62_s0). E3.1: both machines 130 027 transition-equivalents of ours, min 88 per combination, 829 of 1 206 at layer 100; workstation
+12 505 transitions, 19 workers, no failures; both machines together about 25 k transition-equivalents per hour -> budget complete about Wed 08:00
+if the workstation keeps its 20 workers. Disk 73 GB free; memory 12 GB available during the PETS load (watched); CPU about 22 of 32 threads.
 **12:45 (user):** matched OMO-WM s1 / s2 shortened to 40 000 steps; GPU lane B = unit bdex-p62_laneb (scripts/v62/laneb62.sh): O62m_s1 (40k) -> main OMO-WM
 E1.1 s0 O62_s0 (after the W1 shard rerun, 18 units started 12:45) -> O62m_s2 (40k); P1 approved with
 target 500 per combination: workstation coverage orchestrator bdex-p62c_orch (root base 90000, 20 workers, control.json anon_launch 38 / stop 44 GB)
