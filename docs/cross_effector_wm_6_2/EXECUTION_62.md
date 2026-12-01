@@ -122,6 +122,9 @@ another project: use what is free).
 
 ## 4. Timeline (CET; T0 = Tue 12-01 00:00)
 
+**Forecast with measured rates, resource use and the reordered workstation queue: FORECAST_62.md (12-01 12:30); it supersedes this table where they differ.**
+
+
 | When | Workstation | Laptop |
 |---|---|---|
 | Tue 11:00-13:00 | `git pull`; E0.1a shards; E2.1 completion on spare CPU | E3.1 running; pull of W data (to about 17:00); Claude writes l162 + train62 rows |

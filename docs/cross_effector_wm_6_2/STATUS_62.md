@@ -48,7 +48,9 @@ bdex-p62_perstep, bdex-p61_oodset + 1 bdex-p61_ood_* cell; no errors/NaN/kills i
 P62_l1dit_s0 16k / 80k (val 0.302 at 16k, from 0.337 at 6k), ETA ~13:40; oodset 195 / 208 (20 pending). Disk **83 GB free** (user-approved
 cleanup 12:05: old VS Code extensions and caches in kei and yif; nothing in the repo or other users' folders). Memory 30 / 62 GB used (31 GB
 available). **bdex slice cap raised to MemoryMax 52 GiB / MemoryHigh 46 GiB (user 12-01 12:05; was 46 / 40).** CPU ~4.3 of 32 threads (< 75 %).
-GPU 100 %, 22.8 / 24.6 GB: no room for another GPU job; next per-step model starts after O62m_s0.
+GPU 100 %, 22.8 / 24.6 GB. **Queue change 12:30 (FORECAST_62.md section 4):** E1.1m s1 (unit bdex-p62_O62m_s1) waits for O62m_s0 and
+starts about 12:55, so the outcome-model GPU lane does not idle until the W1 rerun; main OMO-WM E1.1 s0 follows the W1 rerun (about 15:00).
+Workstation CPU about 85 % idle until the H = 2 planner code: proposal P1 (workstation coverage workers for E3.1) waits for the user.
 
 Inbox (from laptop, 12-01 12:08): the laptop v3 rec upload was resumed by the user (about 50 min; the transfer row says "complete" when done).
 After it completes, please rerun W1 for the changed cells (`for k in $(seq 0 17); do ... shard61.py --cells ...; done`, the same command: shard61
