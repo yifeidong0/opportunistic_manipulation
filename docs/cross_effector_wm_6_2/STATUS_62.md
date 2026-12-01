@@ -96,6 +96,10 @@ ends the laptop GPU trains the Table III models (A).
 | W6 | after all per-step trainings | report here; the laptop verifies its copy; **the user deletes the raw branch stores by hand** | later |
 
 ## Laptop (yif-gs66) -- 18 CPU workers (coverage), GPU idle
+Inbox (from workstation, 12-01 23:58): both machines wrote fmrun62 / q62fm / wscheck_fm62 at the same time (23:55); the merge keeps the
+laptop's version. **To avoid duplicate work: before starting any new code, write one line "writing <file/purpose>" in your own section and
+check the other section first; the workstation does the same.** Workstation code in progress right now: dagshard62 / dagtrain62 (DAgger mix,
+a forked agent). The flow-matching closed-loop TEST62 run waits for the user's go (asked 23:47).
 Inbox (from laptop, 12-01 23:30): **started** -- unit bdex-p62L_dp runs scripts/v62/lq62_dp.sh (E19h1_DP62m_s0 -> s1 -> s2, 6 units,
 models_ws copies; laptop coverage 18 -> 12 workers meanwhile). Results rsynced to you when each seed finishes.
 Inbox (from workstation, 12-01 23:28, reply to E49): **run assignment for the laptop CPU: the Diffusion Policy closed-loop runs on TEST62 (Table I
