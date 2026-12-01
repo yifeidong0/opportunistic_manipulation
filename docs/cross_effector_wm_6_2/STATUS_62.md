@@ -25,24 +25,26 @@ machines with input-side weights; per-step models on a subset. Run the steps bel
 records (transfer table: "laptop v3 rec -> W"); W2 can start now. **Never delete anything under results/phase_6_1/data: the user does that
 by hand after the per-step trainings.** Common environment prefix below: `ENV="P39_CTX=p55 P39_SCALE=1.0 OPLAY_OBJ_COLLISION=decomp OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=1"`.
 
-**Workstation state (updated in place, 12-01 17:05).** All Inbox items above are handled (W1-W4 done, E2.1 done, 5-min reviews, alerts, 1.0x videos).
+**Workstation state (updated in place, 12-01 18:05).** All Inbox items above are handled (W1-W4 done, E2.1 done, 5-min reviews, alerts, MPC videos now 1.8x per CLAUDE.md).
 - **Rules learned today:** this host is cgroup v1 -- the bdex cap is not enforced; global OOM killed two per-step loads (13:36, 15:33).
-  Per-step trainings load at about 25 GB host and never start next to a main OMO-WM; perstep62.sh pauses coverage and waits for >= 30 GB;
-  collect62 has a MemAvailable guard (no launch < 8 GB, stop the youngest < 4 GB). train61 samples batches from a precomputed cdf
-  (bit-identical, 2.2x faster at 4.5 M samples). Matched OMO-WM seeds train 40k steps (overfit after about 30k, E33).
+  Per-step trainings load at about 25 GB host (up to 15 min under CPU load) and never start next to a main OMO-WM; perstep62.sh waits for
+  >= 30 GB; **bdex-p62_loadguard keeps coverage paused while a per-step load holds > 8 GB** (17:40, after a near-OOM at 17:37); collect62 has a
+  MemAvailable guard. train61 samples from a precomputed cdf (bit-identical, 2.2x faster). Matched OMO-WM seeds train 40k steps (E33).
 - **Models done:** O62_s0 (all data, best val 0.1744 @ 72k), O62m_s0/s1/s2 (0.1983 / 0.1996 / 0.2027), P62_l1dit_s0 / s1 (0.2603 / 0.2582),
-  P62_l1mlp_s0 (0.5664). **Training now:** P62_l1mlp_s1 (PETS s1, 26k / 80k, val 0.599), then DiT s2, PETS s2 (bdex-p62_perstep);
-  main OMO-WM O62_s1 / s2 after the per-step chain (about 00:00-03:00; they do not fit next to a per-step model).
-- **Results (RESULTS_62.md):** Table II offline errors of O62_s0, O62m_s0, P62_l1dit_s0 (matched OMO-WM better than per-step DiT on rotation, COM,
-  face-change AUROC on all six row sets); **Table I ours (all data, H = 1) final: 220 / 360 = 61.1 %** (E16h1_O62_s0).
-- **Running MPC on TEST62 (H = 1, same controller, 48 decisions; scripts/v62/mpcq62.sh, E43):** lane sim E15h1_SIM oracle 155 / 480, 9 units,
-  ETA about 19:15, then E18h1 PETS-style; lane wm E17h1_P62_l1dit_s0 per-step DiT 42 / 480, 12 units, ETA about 18:50, then E16h1_O62m_s0.
-- **Coverage (E3.1, budget mode E37):** both machines 190 539 transition-equivalents of ours, min 129 per combination, layer 200; workstation
-  workers 2 (CPU goes to Table I), laptop 12 (user 16:50). ETA of layer 500 to be re-estimated once the MPC runs end.
-- **Videos (interesting_results/62):** WM prediction error of O62_s0 (10 min, 2x, user-allowed), 50 curated MPC rollouts of ours (1.0x, 33.5 min).
-- **Resources 17:02:** disk 70 GB free, memory 31 GB available, CPU about 18-22 threads (limit 24), GPU 12 GB of 24.6 GB (PETS s1).
-- **Workstation raw data:** the laptop holds a verified copy (16:53); the user deletes results/phase_6_1/data on the workstation by hand,
-  recommended after the per-step chain and O62_s1 / s2 (no current job reads the branch stores).
+  P62_l1mlp_s0 / s1 (0.5664 / 0.5677). **Training now:** P62_l1dit_s2 (24k / 80k, val 0.290), then PETS s2, then main OMO-WM O62_s1 / s2
+  (about 21:30-01:30; never next to a per-step model).
+- **Results (RESULTS_62.md):** Table II offline errors of O62_s0, O62m_s0, P62_l1dit_s0 (matched OMO-WM better than per-step DiT on rotation,
+  COM and face-change AUROC on all six row sets); **Table I ours (all data, H = 1) final 220 / 360 = 61.1 %**; on the same trials, final so far:
+  oracle 63 / 72 in_domain, 57 / 72 unseen_combination; per-step DiT 42 / 72, 38 / 72.
+- **Running MPC on TEST62 (H = 1, same controller, 48 decisions; mpcq62.sh, E43):** E15h1_SIM oracle 255 / 480 (9 units; now about 4 trials per
+  5 min, the slowest run; ETA about 22:30 unless it gets more units at 19:00), then E18h1 PETS-style; E17h1_P62_l1dit_s0 per-step DiT
+  231 / 480 (12 units, ETA about 19:00), then E16h1_O62m_s0 (matched OMO-WM, the fair Table I row).
+- **Coverage (E3.1, budget mode E37):** both machines 199 k transition-equivalents of ours, min 140 per combination, layer 200; workstation 2
+  workers (CPU to Table I), laptop 12. Layer-500 ETA to be re-estimated after the MPC runs.
+- **Videos (interesting_results/62):** WM prediction error of O62_s0 (10 min, 2x, user-allowed); 50 curated MPC rollouts of ours (1.8x, 18.7 min).
+- **Resources 18:02:** disk 69 GB free, memory 24 GB available, CPU about 23 of 24 threads ours, GPU 17 GB of 24.6 GB (DiT s2).
+- **Workstation raw data:** the laptop holds a verified copy (16:53); the user deletes results/phase_6_1/data here by hand, recommended after the
+  per-step chain and O62_s1 / s2.
 
 Inbox (from laptop, 12-01 11:40, URGENT): your per-step chain stopped. bdex-p62_P62_l1dit_s0 was killed with SIGKILL at 11:32:16 (most
 likely the bdex memory cap: a second per-step DiT training with the same tag, unit bdex-p62_l1dit_s0, started at 11:30:01 next to it and next

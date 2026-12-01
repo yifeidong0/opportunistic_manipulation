@@ -84,3 +84,15 @@ This is the "OMO-WM (all data)" row (E41). Baselines on the same trials are runn
 OMO-WM E16h1_O62m_s0, PETS-style E18h1); no comparison is claimed before they finish. Curated video of 50 of these rollouts:
 interesting_results/62/E16h1_O62_s0_50trials.mp4.
 
+### 3b. Baselines on the same TEST62 trials, H = 1, same controller (runs E15h1_SIM, E17h1_P62_l1dit_s0; splits marked final are complete)
+
+| Split | Oracle MPC (privileged simulator dynamics) E15h1_SIM | Per-step diffusion WM P62_l1dit_s0 E17h1 | OMO-WM all data O62_s0 (3.) |
+|---|---|---|---|
+| in_domain | 63 / 72 (87.5 %) final | 42 / 72 (58.3 %) final | 48 / 72 (66.7 %) |
+| unseen_combination | 57 / 72 (79.2 %) final | 38 / 72 (52.8 %) final | 43 / 72 (59.7 %) |
+| heldout_physics, ood_tool, ood_object | running | running | 48 / 36 / 45 of 72 |
+
+The fair H2a row is the matched OMO-WM O62m_s0 (E41; queued after E17h1); the all-data row is shown for reference only. Single seed; no
+significance claimed.
+
+
