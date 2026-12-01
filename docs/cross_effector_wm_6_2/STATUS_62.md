@@ -25,24 +25,24 @@ machines with input-side weights; per-step models on a subset. Run the steps bel
 records (transfer table: "laptop v3 rec -> W"); W2 can start now. **Never delete anything under results/phase_6_1/data: the user does that
 by hand after the per-step trainings.** Common environment prefix below: `ENV="P39_CTX=p55 P39_SCALE=1.0 OPLAY_OBJ_COLLISION=decomp OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=1"`.
 
-**Workstation state (updated in place, 12-01 19:12).** All Inbox items above are handled (W1-W4 done, E2.1 done, 5-min reviews, alerts, MPC videos now 1.8x per CLAUDE.md).
+**Workstation state (updated in place, 12-01 20:08).** All Inbox items above are handled (W1-W4 done, E2.1 done, 5-min reviews, alerts, MPC videos now 1.8x per CLAUDE.md).
 - **Rules learned today:** this host is cgroup v1 -- the bdex cap is not enforced; global OOM killed two per-step loads (13:36, 15:33).
   Per-step trainings load at about 25 GB host (up to 15 min under CPU load) and never start next to a main OMO-WM; perstep62.sh waits for
   >= 30 GB; **bdex-p62_loadguard keeps coverage paused while a per-step load holds > 8 GB** (17:40, after a near-OOM at 17:37); collect62 has a
   MemAvailable guard. train61 samples from a precomputed cdf (bit-identical, 2.2x faster). Matched OMO-WM seeds train 40k steps (E33).
-- **Models done:** O62_s0 (all data, best val 0.1744 @ 72k), O62m_s0/s1/s2 (0.1983 / 0.1996 / 0.2027), **P62_l1dit_s0 / s1 / s2 (0.2603 / 0.2582 /
-  0.2601: per-step DiT seeds complete)**, P62_l1mlp_s0 / s1 (0.5664 / 0.5677). **Training now:** P62_l1mlp_s2 (PETS s2, 20k / 80k, val 0.609; loaded
-  19:03 with coverage paused by the load guard), then main OMO-WM O62_s1 / s2 (about 20:20-23:00; never next to a per-step model).
+- **Models done:** O62_s0 (all data, best val 0.1744 @ 72k); O62m_s0/s1/s2 (0.1983 / 0.1996 / 0.2027); P62_l1dit_s0/s1/s2 (0.2603 / 0.2582 / 0.2601);
+  P62_l1mlp_s0/s1/s2 (0.5664 / 0.5677 / 0.5681) -- **per-step chain complete 19:30**. **Training now:** main OMO-WM O62_s1 (53k / 80k, val 0.1742,
+  ETA about 20:45), then O62_s2 (laneb62, about 20:50-22:40). While a main OMO-WM trains it holds about 29 GB host memory: workstation coverage is
+  paused and the MPC lanes run 12 + 5 units.
 - **Results (RESULTS_62.md):** Table II offline errors of O62_s0, O62m_s0, P62_l1dit_s0 (matched OMO-WM better than per-step DiT on rotation,
   COM and face-change AUROC on all six row sets); **Table I ours (all data, H = 1) final 220 / 360 = 61.1 %**; on the same trials, final so far:
   oracle 63 / 72 in_domain, 57 / 72 unseen_combination; per-step DiT 42 / 72, 38 / 72.
-- **Running MPC on TEST62 (H = 1, same controller, 48 decisions; mpcq62.sh, E43):** E15h1_SIM oracle 394 / 480 (9 units, speeding up, ETA about
-  19:45), then E18h1 PETS-style (s0); E17h1_P62_l1dit_s0 per-step DiT 456 / 480 (ETA about 19:20), then E16h1_O62m_s0 (matched OMO-WM, the fair row).
-  Final so far: oracle in_domain 63 / 72, unseen 57 / 72, ood_tool 62 / 72; per-step DiT 42 / 72, 38 / 72, 35 / 72 (RESULTS_62 3b).
-- **Coverage (E3.1, budget mode E37):** both machines 211 k transition-equivalents of ours, min 153 per combination, layer 200; workstation 2
-  workers (CPU to Table I), laptop 12. Layer-500 ETA to be re-estimated after the MPC runs.
+- **MPC on TEST62 (H = 1, same controller, 48 decisions):** **final: oracle 307 / 360 (85.3 %), OMO-WM all data 220 / 360 (61.1 %), per-step DiT
+  200 / 360 (55.6 %)** (RESULTS_62 3b). Running: E16h1_O62m_s0 matched OMO-WM (the fair Table I row) 186 / 480, 12 units, ETA about 21:30;
+  E18h1_P62_l1mlp_s0 PETS-style 28 / 480, 5 units (memory-limited), ETA about 01:00 unless it gets more units after the main OMO-WM trainings.
+- **Coverage (E3.1, budget mode E37):** both machines 219 k transition-equivalents of ours, min 161 per combination, layer 200; workstation paused (memory, while the main OMO-WM trains), laptop 12. Layer-500 ETA to be re-estimated after the MPC runs.
 - **Videos (interesting_results/62):** WM prediction error of O62_s0 (10 min, 2x, user-allowed); 50 curated MPC rollouts of ours (1.8x, 18.7 min).
-- **Resources 19:12:** disk 69 GB free, memory 31 GB available, CPU about 23 of 24 threads ours, GPU 12 GB of 24.6 GB (PETS s2).
+- **Resources 20:07:** disk 68 GB free, memory 9 GB available (main OMO-WM 29 GB), CPU about 13 threads ours, GPU 16.6 GB of 24.6 GB.
 - **Workstation raw data:** the laptop holds a verified copy (16:53); the user deletes results/phase_6_1/data here by hand, recommended after the
   per-step chain and O62_s1 / s2.
 
