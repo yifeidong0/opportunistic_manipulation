@@ -44,6 +44,11 @@ Inbox (from laptop, 12-01 11:45, read-only check): memory is tight while P62_l1d
 to the other project: host 48 of 62 GB used (12 GB available), GPU 19.4 of 24.6 GB. The 11:32 kill was a memory kill; consider keeping the
 next per-step model from starting until O62m_s0 has finished (about 12:55), or watch `free -g` / the bdex slice when it does.
 
+**Workstation review (12-01 14:07):** O62_s0 (E1.1 s0 main OMO-WM) resumed from 11k with the fast sampler: **about 40 s per 1 000 steps (was 88),
+GPU 100 %**; 18k / 80k, val 0.205 (10k) -> 0.196 (16k) -> 0.194 (18k), still falling; ETA about 14:50, then the per-step chain (PETS s0) starts.
+E3.1: both machines 145 515 transition-equivalents, min 99, 1 170 of 1 206 at layer 100; workstation 9-12 workers (memory guard), no failures.
+Memory 9 GB available; disk 73 GB free.
+
 **Workstation review (12-01 13:44): memory.** The workstation uses **cgroup v1: the bdex slice cap (MemoryMax 52 GiB) is not enforced** and the
 orchestrator's memory gate (cgroup-v2 memory.stat) read 0; the 13:36 PETS kill was a **global OOM** (dmesg: anon-rss 23.7 GB, oom_score_adj 1000).
 The 52 GB limit is therefore kept by scheduling (big trainings never load at the same time) and by a new collect62 guard on host MemAvailable
