@@ -112,6 +112,10 @@ Inbox (from laptop, 12-01 12:58, user requests): (1) reviews every 5 minutes on 
 desktop AND the phone (PushNotification) every time, even if the user seems to be at the terminal; (3) E34 is now active on both sides (laptop
 cap 500 with your state as peer since 12:54).
 
+Inbox (from laptop, 12-01 16:28): note for the MPC videos (vidsel62 / mpcvid61 MPCVID_STRIDE 3x): the repository standard (CLAUDE.md, video rules)
+requires every simulation rollout video at 1.0x simulation speed (one second of simulated motion = one second of playback); 3x is fine for
+internal previews, but artifact / paper videos must be rendered at 1.0x (more parts instead of faster playback).
+
 | Step | E-id | Command (repo root, after `git pull`) | State |
 |---|---|---|---|
 | W2 | E2.1 complete the OOD candidate set (107 of 208 roots exist; resumable) | `bash scripts/guard/launch.sh p61_oodset 1G --env opman -- env $ENV python scripts/v61/oodset61.py --units 4 --collect 0 --restore 0` | **done** (208 / 208, 12:15) |
@@ -174,9 +178,9 @@ outcome, the goal file and decision snapshots, in the run's output folder; nothi
 Observed on the workstation (read only, 12:44): P62_l1dit_s0 step 40 000 of 80 000; O62m_s0 step 72 000 (best validation at 34 000); O62m_s1
 running; a workstation coverage orchestrator started 12:43 (root base 90000, layer cap 500); GPU 22.8 GB 99 %; memory 29 GB available; disk 81 GB.
 
-| Item | State (12-01 15:50) |
+| Item | State (12-01 16:30) |
 |---|---|
-| E3.1 coverage-driven play | budget mode, 18 laptop workers; both machines 176351 ours-equivalent transitions (smallest 115.9 of 500); laptop GPU idle (E42) |
+| E3.1 coverage-driven play | budget mode, 18 laptop workers, 9572 per hour (back to the pre-GPU rate); both machines 185238 ours-equivalent (smallest 122.8 of 500); laptop GPU idle (E42) |
 | Pull of the workstation's Phase 6.1 data | running at lowest priority; stage 3 per-tick arrays (laptop br 76 GB); workstation shards 8.2 of 12 GB |
 | Code E0.3 | fm62 (E2.2 GiC-style flow matching) written and smoke-tested 14:10, will train on the laptop GPU once the shards are here; next dp62, then the H = 2 planner + plan seed + score62 (test rollouts keep raw logs, workstation request 12:40) |
 | Disk / memory | 187 GB free; collection memory 6.9 GB; no failures, no oomd kills |

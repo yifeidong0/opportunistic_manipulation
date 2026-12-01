@@ -1,6 +1,6 @@
 # Phase 6.2 handoff
 
-**Updated 2026-12-01 15:50 CET (laptop).** Coordination with the workstation: STATUS_62.md. Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
+**Updated 2026-12-01 16:30 CET (laptop).** Coordination with the workstation: STATUS_62.md. Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
 Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
 
 ## Current state
@@ -10,9 +10,9 @@ Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
   (scripts/v62/orch62.sh -> collect62.py): all 1 206 combinations, layers of 100 up to 500, root base 70000, 18 workers, 4 roots per job
   (results/phase_6_2/cov/control.json). Log results/logs/p62c_orch.log; state results/phase_6_2/cov/state.json; switch log
   results/logs/p62_switch.log.
-- **Latest watchdog (15:50)**: E3.1 budget mode both machines, 176351 ours-equivalent (smallest 115.9); laptop
-  healthy; laptop GPU idle until E3.1 ends (E42; F62m_s0 checkpoint at about step 6 000 kept). Workstation: PETS s0 and matched O62m s0-s2 done,
-  E1.6 running (E41: matched OMO-WM row; all-data O62_s0 extra row). Next laptop code: dp62 (executed skills of the matched roots), H = 2 planner.
+- **Latest watchdog (16:30)**: E3.1 budget mode both machines, 185238 ours-equivalent (smallest 122.8); laptop rate
+  9572 per hour, GPU idle (E42). Workstation: Table II offline rows of O62_s0, O62m_s0 and per-step DiT verified (H2a
+  offline support, P14); oracle + per-step MPC lanes running (E43). Next laptop code: rank62 (Spearman / regret), dp62, H = 2 planner.
 - **Data transfer workstation -> laptop running since 10:18** (unit bdex-p61_pull_ws, scripts/v61/pull_ws61.sh, log
   results/logs/p61_pull_ws.log; resume = the same launch command): the workstation's results/phase_6_1/data (92 GB; its collection stopped
   10:00) into the laptop's results/phase_6_1/data, order rec -> branch-store metadata -> per-tick arrays -> ledger / state / snapshots
