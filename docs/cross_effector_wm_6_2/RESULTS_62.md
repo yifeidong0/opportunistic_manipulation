@@ -67,6 +67,23 @@ face-change AUROC on all six (0.920 vs 0.737 in-domain v3; 0.748 vs 0.544 OOD ob
 no-motion baseline (21.5 vs 22.8 deg in-domain v3). Loss AUROC: OMO-WM higher on five of six (per-step 0.881 vs 0.867 on unseen combination).
 One seed per model; seeds 1-2 pending; no significance claimed.
 
+### 2d. GiC-style flow matching F62m_s0 (Table II GiC row; our re-implementation: same DiT57 architecture, PointNet geometry, features and matched data as O62m_s0, only the generative objective differs -- rectified flow, Euler sampler), same rows and metrics
+
+| Split | n | Rotation error, deg | Rotation error on face changes, deg | COM error, cm | Face-change AUROC | Face-change accuracy | Loss AUROC |
+|---|---|---|---|---|---|---|---|
+| in-domain v3 | 113736 | 14.2 | 20.6 | 2.29 | 0.925 | 0.896 | 0.938 |
+| in-domain v1 / v2 | 31685 | 16.5 | 45.9 | 2.49 | 0.891 | 0.893 | 0.935 |
+| unseen combination | 5069 | 16.5 | 69.7 | 2.71 | 0.854 | 0.930 | 0.891 |
+| held-out physics | 2108 | 15.6 | 62.7 | 2.75 | 0.852 | 0.853 | 0.906 |
+| OOD tool | 7023 | 17.0 | 35.5 | 2.62 | 0.914 | 0.896 | 0.922 |
+| OOD object | 4721 | 17.9 | 89.6 | 3.12 | 0.707 | 0.806 | 0.880 |
+
+**Finding (offline, seed 0 each):** with identical data and architecture, the flow-matching objective is on par with or better than the OMO-WM
+diffusion (DDIM) objective on most row sets: median rotation error 14.2 vs 15.1 deg in-domain v3, rotation error on face changes 20.6 vs 28.1 deg
+in-domain v3 and 35.5 vs 58.5 deg OOD tool; face-change AUROC within +-0.01 except OOD object (0.707 vs 0.748, OMO-WM better); loss AUROC mixed.
+Both remain far better than the per-step DiT. Closed-loop success of the GiC model is not measured yet (needs an fm-sampling planner adapter;
+pred61 would sample it with DDIM).
+
 Pending for Table II: per-step DiT seeds 1-2, GiC flow matching (laptop, after E3.1), Spearman rho and
 regret (rank62, laptop).
 
