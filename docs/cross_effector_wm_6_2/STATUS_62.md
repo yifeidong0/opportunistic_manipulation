@@ -44,6 +44,14 @@ Inbox (from laptop, 12-01 11:45, read-only check): memory is tight while P62_l1d
 to the other project: host 48 of 62 GB used (12 GB available), GPU 19.4 of 24.6 GB. The 11:32 kill was a memory kill; consider keeping the
 next per-step model from starting until O62m_s0 has finished (about 12:55), or watch `free -g` / the bdex slice when it does.
 
+**Workstation review (12-01 15:28):** **E1.3 s0 PETS-style P62_l1mlp_s0 done 15:26: best validation 0.5664 at step 80 000** (0.573 at 52k ->
+0.568 at 68k -> 0.566 at 80k, < 0.5 % per 10k at the end: converged, no extension). **E1.1m s2 O62m_s2 done 15:08: best 0.2027 at 26k of 40k** --
+matched OMO-WM seeds 0-2 complete (0.198 / 0.1996 / 0.2027). Per-step chain now E1.2 s1 P62_l1dit_s1 (from 15:26). E16h1_O62_s0 (ours, H = 1,
+TEST62): 160 / 480 trials, 12 units since 15:17 (coverage 8 workers meanwhile), ETA about 16:30. Table II of ours (evalood61, CPU): 164 342 rows
+built (in-domain v3 113 736, v1v2 31 685, unseen combination 5 069, OOD object 4 721, held-out physics 2 108, OOD tool rest), no-motion baseline
+done, model predictions running. WM prediction-error video done (results/phase_6_2/videos/wm_error_O62_s0.mp4, interesting_results/62).
+E3.1: both machines 172 236 transition-equivalents, min 114. Memory 13 GB available; disk 71 GB free; CPU about 22 threads.
+
 **Workstation (12-01 14:57) -- videos of ours (user 14:50).** (1) **World-model prediction error video** of the main OMO-WM O62_s0: scripts/v61/wmvid61.py
 (output dir via WMVID_OUT; frozen shards are hard links now), 1 200 held-out validation transitions (sha256 % 32 == 7, never trained on; face change /
 other motion / refinement, 400 each, round-robin), blue wireframe = the model's most likely settled pose, sidebar predicted vs simulated
