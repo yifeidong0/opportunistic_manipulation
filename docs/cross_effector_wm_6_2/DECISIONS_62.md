@@ -77,3 +77,6 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
 - **E28 (12-01, user) Transfers and deletion**: all workstation data are copied to the laptop at the lowest CPU / IO priority (must not slow
   the coverage collection); the workstation trains the per-step models first; **any deletion on the workstation is done by the user by hand**
   after the laptop has verified its copy.
+- **E29 (12-01 11:17, user) Laptop -> workstation upload of the laptop v3 records paused, "do it later"**. The per-step pipeline does not
+  need it (workstation roots only) and starts now (W1 at 11:18); the main OMO-WM (E1.1, all v3 + v2 of both machines) waits until the upload
+  resumes and W1 is rerun for the changed cells. One laptop root (006g4_N08 / reposition / 10001) is only partly on the workstation.
