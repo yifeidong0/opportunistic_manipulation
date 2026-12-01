@@ -1,6 +1,6 @@
 # Phase 6.2 handoff
 
-**Updated 2026-12-01 18:25 CET (laptop).** Coordination with the workstation: STATUS_62.md. Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
+**Updated 2026-12-01 18:55 CET (laptop).** Coordination with the workstation: STATUS_62.md. Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
 Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
 
 ## Current state
@@ -10,7 +10,7 @@ Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
   (scripts/v62/orch62.sh -> collect62.py): all 1 206 combinations, layers of 100 up to 500, root base 70000, 18 workers, 4 roots per job
   (results/phase_6_2/cov/control.json). Log results/logs/p62c_orch.log; state results/phase_6_2/cov/state.json; switch log
   results/logs/p62_switch.log.
-- **Latest watchdog (18:25)**: E3.1 budget mode, 203546 ours-equivalent (smallest 145.2); laptop 12 workers (user),
+- **Latest watchdog (18:55)**: E3.1 budget mode, 208488 ours-equivalent (smallest 150.7); laptop 12 workers (user),
   GPU idle (E42). Workstation Table I seed 0, H = 1, final splits (RESULTS_62 3b): in_domain / unseen_combination oracle 63 / 57, all-data
   OMO-WM 48 / 43, per-step DiT 42 / 38 (of 72); matched O62m MPC pending (the paper row).
 - **Data transfer workstation -> laptop running since 10:18** (unit bdex-p61_pull_ws, scripts/v61/pull_ws61.sh, log
