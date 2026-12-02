@@ -11,7 +11,8 @@ gpu_free() { nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits | 
 avail_gb() { awk '/MemAvailable/{print int($2/1e6)}' /proc/meminfo; }
 for s in 0 1 2; do t=P62_l1fm_s$s; n=0
   # E70 (user 21:12): Table IV is more important -> seeds 1-2 only after Table IV seed 1 is evaluated (sel64q writes its table.txt)
-  if [ $s -ge 1 ] && ! done_m $t; then until [ -s results/phase_6_2/sel64/F62m_s1/table.txt ]; do [ $((n % 6)) -eq 0 ] && log "$t waits for Table IV seed 1 (E70)"; n=$((n + 1)); sleep 600; done; fi
+  # 23:45 user "use all GPU": seeds 1-2 may start before Table IV seed 1 in GPU mode only (tables on the GPU, no long host-RAM use)
+  if [ $s -ge 1 ] && ! done_m $t; then until [ -s results/phase_6_2/sel64/F62m_s1/table.txt ] || { [ "$(gpu_free)" -ge 17000 ] && [ "$(avail_gb)" -ge 30 ]; }; do [ $((n % 6)) -eq 0 ] && log "$t waits (Table IV seed 1, or GPU >= 17 GB + host >= 30 GB)"; n=$((n + 1)); sleep 120; done; fi
   until done_m $t; do
     if systemctl --user is-active -q "bdex-p62_$t"; then sleep 60; continue; fi
     g=$(gpu_free); a=$(avail_gb); host=
