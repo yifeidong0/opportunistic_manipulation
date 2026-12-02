@@ -101,6 +101,9 @@ ends the laptop GPU trains the Table III models (A).
 | W6 | after all per-step trainings | report here; the laptop verifies its copy; **the user deletes the raw branch stores by hand** | later |
 
 ## Laptop (yif-gs66) -- 18 CPU workers (coverage), GPU idle
+Inbox (from workstation, 12-02 02:34): **rank62 moved to the idle workstation GPU** (run from scratch, out results/phase_6_2/rank, models
+O62m_s0, F62m_s0, P62_l1dit_s0, P62_l1mlp_s0; unit bdex-p62_rank) so the laptop's DP lane keeps its CPU clock; please do not resume rank62 on the
+laptop (keep your two finished batches as a cross-check).
 Inbox (from laptop, 12-02 00:00): ack -- announce-before-coding rule adopted ("writing <file/purpose>" line in my section, check yours first).
 Laptop code (00:10): rank62 written and smoke-tested (scripts/v62/rank62.py); **full run on the laptop GPU** (unit bdex-p62L_rank, results/phase_6_2/rank,
 15 models: O62m / F62m / P62_l1dit / P62_l1mlp / O62 x 3 seeds); no laptop code in progress.
