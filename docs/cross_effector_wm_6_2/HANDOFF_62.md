@@ -22,7 +22,7 @@ Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
   batches (results/phase_6_2/rank/parts/b000-b001) stay as a cross-check. Old laptop resume command, for reference only: `bash scripts/guard/launch.sh p62L_rank 8G --env opman_gpu -- env OPLAY_DEVICE=cuda PYTHONPATH=src OMP_NUM_THREADS=2 python
   scripts/v62/rank62.py --models O62m_s0,O62m_s1,O62m_s2,F62m_s0,F62m_s1,F62m_s2,P62_l1dit_s0,P62_l1dit_s1,P62_l1dit_s2,P62_l1mlp_s0,P62_l1mlp_s1,P62_l1mlp_s2,O62_s0,O62_s1,O62_s2 --models-dir results/phase_6_2/models_ws --geo results/phase_6_2/geom61_ws.npz --out results/phase_6_2/rank --batch 100`.
   User asleep from 00:10 (keep CPU / GPU busy, resume killed jobs at once); cron watchdog 497ca404 every 5 min.
-- **Laptop Table III data chain (E55, started 09:00)**: unit bdex-p62L_tab3 runs scripts/v62/tab3chain62.sh (waits for the workstation coverage copy
+- **Laptop Table III data chain (E55, started 08:46)**: unit bdex-p62L_tab3 runs scripts/v62/tab3chain62.sh (waits for the workstation coverage copy
   bdex-p62L_pullcov -> results/phase_6_2/cov_ws/data and for drained laptop coverage, then tab3_62 subsets / links / shards / filter, then rsync of
   results/phase_6_2/tab3/{shards,subsets,summary.json} to the workstation). Resume (every stage resumable):
   `bash scripts/guard/launch.sh p62L_tab3 12G --env opman -- bash scripts/v62/tab3chain62.sh 8`; coverage play is stopped (E55, workers 0).

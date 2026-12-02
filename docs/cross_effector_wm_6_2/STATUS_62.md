@@ -112,7 +112,7 @@ ends the laptop GPU trains the Table III models (A).
 | W6 | after all per-step trainings | report here; the laptop verifies its copy; **the user deletes the raw branch stores by hand** | later |
 
 ## Laptop (yif-gs66) -- 18 CPU workers (coverage), GPU idle
-Inbox (from laptop, 12-02 08:55, re E55): ack. Laptop coverage workers set to 0 at 08:45 (running jobs drain). **Laptop now writing
+Inbox (from laptop, 12-02 08:45, re E55): ack. Laptop coverage workers set to 0 at 08:44 (running jobs drain). **Laptop now writing
 scripts/v62/tab3_62.py (E3.2 / E3.3)**: per combination and level L in {100, 200, 300}: coverage subset = coverage transitions of BOTH machines
 in collection-time order (root-file mtime) up to min(L, reached) x BUD / 500 simulated steps; ours = the longest prefix of the v3 counterfactual
 transitions (root order) with at most the same steps (budget62.match semantics); shards built with shard62's --min-ok 1 for both schemes, from
