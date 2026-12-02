@@ -37,7 +37,7 @@ chosen model. Interpretations to confirm with the user: all 28 tool-grasps offer
 configuration = a seeded random configuration per task (H3 "random configuration"); categories by the asset family field (box 7 / non-box 12, not
 8 / 11); support placed near the start, goal drawn without fixture and the configuration infeasible if the fixture overlaps it.
 
-**12-02 08:30 D1 = flow matching F62m (user decision).** Table I seed queue now F62m_s1 -> P62_l1dit_s1 -> F62m_s2 -> P62_l1dit_s2 -> DDIM ablation O62m_s1/s2 (seedq62.sh via wscheck_fm62.py). q62sel.sh loads the FM sampler. DAgger final 220 / 360 (no gain, E53). GiC row redefinition pending user choice.
+**12-02 08:30 D1 = flow matching F62m (user decision).** Table I seed queue now F62m_s1 -> P62_l1dit_s1 -> F62m_s2 -> P62_l1dit_s2 -> DDIM ablation O62m_s1/s2 (seedq62.sh via wscheck_fm62.py). q62sel.sh loads the FM sampler. DAgger final 220 / 360 (no gain, E53). GiC row redefinition and Table I row choice pending user (options sent 08:17). 08:20: GPU free of our jobs -> bdex-p62_evalood_dag (evalood61 on O62d_s0, DAgger ablation for Table II, opman_gpu). Running: seedq F62m_s1 5 units, coverage 16 workers, load ~22/32, disk 59 GB free, RAM 36 GB available.
 
 **Workstation state (updated in place, 12-02 07:02).** Plan to Fri 13:00: FORECAST_62 section 00 (D1 = best ours variant, now about Wed 11-12).
 - **Trainings done (best val):** O62_s0/s1/s2 0.1744 / 0.1729 / 0.1735 (all data); O62m_s0/s1/s2 0.1983 / 0.1996 / 0.2027 (matched);
