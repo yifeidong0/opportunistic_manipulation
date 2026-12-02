@@ -1,6 +1,6 @@
 # Phase 6.2 handoff
 
-**Updated 2026-12-02 07:29 CET (laptop).** Coordination with the workstation: STATUS_62.md. Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
+**Updated 2026-12-02 08:04 CET (laptop).** Coordination with the workstation: STATUS_62.md. Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
 Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
 
 ## Current state
@@ -10,14 +10,11 @@ Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
   (scripts/v62/orch62.sh -> collect62.py): all 1 206 combinations, layers of 100 up to 500, root base 70000, 18 workers, 4 roots per job
   (results/phase_6_2/cov/control.json). Log results/logs/p62c_orch.log; state results/phase_6_2/cov/state.json; switch log
   results/logs/p62_switch.log.
-- **Latest watchdog (07:29)**: E3.1 budget mode (stop 300), 341061 ours-equivalent (smallest 257.9). **E45 (user 21:50): deadline Fri 12-04
-  13:00; night 22:00-08:00 fill CPU / GPU, day CPU <= 70 %.** Laptop: coverage workers 18 day and night (**E48: the laptop always uses all it has; no 08:00 drop**); GPU idle (F62m_s0..s2 train on the workstation; laptop F62m_s0 checkpoint would duplicate). Workstation (E44/E45): ours
-  ablations first -- uncertainty-aware selection (running), H = 2 (being written there; the laptop does not write it), DAgger round 1 (600
-  training-combination trials, queued after PETS MPC); dp62 also on the workstation. Table I seed 0 final: oracle 307, matched OMO-WM 219,
-  all-data 220, per-step DiT 200, PETS-style 199 / 360 (H2a McNemar p = 0.029, single seed; seeds 1-2 running).
-- **Laptop MPC lane (E49, started 23:28; restarted 05:31 after the geometry-table fix -- results/phase_6_1/geom61.npz is now the workstation table)**: Diffusion Policy E19h1_DP62m_s0..s2 on TEST62, unit bdex-p62L_dp; resume `bash scripts/guard/launch.sh
-  p62L_dp 1G --env opman -- bash scripts/v62/lq62_dp.sh 6` (resumable); coverage workers 12 while it runs; rsync results/phase_6_1/checks/E19h1_DP62m_s*
-  to the workstation per finished seed.
+- **Latest watchdog (08:04)**: E3.1 budget mode (stop 300), 350811 ours-equivalent (smallest 264.2); laptop 12 coverage workers +
+  DP lane (6 units). Night results (seed 0, H = 1, TEST62 /360): matched OMO-WM 219; uncertainty-aware selection 202 (p 0.043, worse, P21);
+  flow-matching closed loop 220 (= DDIM, keep DDIM, E51, P22); H = 2 209 (p 0.24, no gain, E52, P24); Diffusion Policy 70 (P25, reconciled 07:58);
+  oracle 307; per-step DiT 200; PETS 199. Table II rank62 seed 0 (P23). DAgger round 1 done, DAgger model trained, E16h1_O62d_s0 running (D1 decision
+  between default and DAgger after it). Laptop DP seed 0 complete (07:45), seed 1 running, seed 2 next.
 - **Laptop GPU lane (rank62)**: Table II Spearman rho / regret / top-1, 15 models. First run OOM-killed 01:28 (all rows in memory, 8 GB cap at 733 / 1 258
   directories); rewritten 01:35 to batches of 100 directories with per-batch results in results/phase_6_2/rank/parts/bNNN.json (resumable, bounded memory),
   relaunched 01:37; **PAUSED 02:29 after batch 2 / 13** (GPU at 100 % heated the CPU to 97 C, clock 2.1 -> 1.3 GHz, Diffusion Policy lane fell to
