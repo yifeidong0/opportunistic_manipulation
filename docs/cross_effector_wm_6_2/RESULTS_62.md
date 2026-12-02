@@ -231,3 +231,20 @@ DAgger rows do not improve offline error either (slightly worse rotation / COM i
 | (2) H = 2 beam (B 3, N2 12, K2 4, gamma 0.9; scripts/v62/h2_62.py), E16h2_O62m_s0, all five 72-trial prefixes final 04:47 | 209 / 360 (58.1 %): in_domain 49, unseen 39, heldout 44, ood_tool 40, ood_object 37 of 72; reorient 65 / 107, reposition 98 / 134, repose 46 / 119 (H = 1: 66 / 101 / 52) | 24 / 34, p = 0.24 (no gain; slightly fewer successes, also on repose) |
 | flow-matching model F62m_s0 (GiC-style, matched data) at H = 1, E16h1_F62m_s0 (E50), final 03:47 | 220 / 360 (61.1 %): in_domain 45, unseen 43, heldout 48, ood_tool 41, ood_object 43 of 72; reorient 70 / 107, reposition 103 / 134, repose 47 / 119 | 29 / 28, p = 1.0 (no difference); vs per-step DiT 39 / 19, p = 0.012; oracle vs flow matching 91 / 4 |
 
+
+## 4. Table III seed 0 -- coverage-driven play vs our counterfactual play at equal simulation budget (flow matching, E3.5; workstation)
+
+Data: results/phase_6_2/tab3 (laptop tab3_62.py, 12-02 09:22-09:40): per combination the budget coverage actually reached (capped at L300 =
+300 of ours' transitions in simulated steps); coverage = both machines' coverage transitions in collection-time order, ours = the v3
+counterfactual-play prefix with at most the same steps. L300: coverage 385 647 samples / 16.38 M steps, ours 358 826 / 16.33 M steps, 1206
+combinations each. Models F62t3_{cov,ours}_L300_s0: fm62, 40k steps, --plain --versions all, best-validation checkpoint (cov 0.678 at 24k,
+ours 0.613 at 22k; each on its own held-out rows, not comparable). Closed loop: TEST62_T3.json = the TEST62 trials of in_domain and
+unseen_combination, scored as TEST62 (first 72 with a valid goal per split), H = 1, 48 decisions, same controller as Table I.
+
+| Split | Coverage-driven play (E31h1_F62t3_cov_L300_s0, final 11:32) | Counterfactual play, ours (E31h1_F62t3_ours_L300_s0) | Reference: ours on the matched Table I data (F62m_s0, about 0.94 M samples) |
+|---|---|---|---|
+| in_domain | 44 / 72 (61.1 %) | 45 / 72 (62.5 %) (final for this split) | 45 / 72 |
+| unseen_combination | 42 / 72 (58.3 %) | partial 25 / 34 at 11:32 | 43 / 72 |
+| both | **86 / 144 (59.7 %)** | pending | 88 / 144 |
+
+The reference column uses different (larger) training data and is not part of the Table III comparison.
