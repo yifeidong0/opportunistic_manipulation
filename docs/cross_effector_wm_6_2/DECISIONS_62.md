@@ -257,3 +257,9 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
   memory or (>= 6 GB GPU and >= 32 GB host RAM) is free -- in the latter case with the training tables in host memory (L1FM_HOST=1: same
   batches and arithmetic, only slower); its closed loop E21h1_P62_l1fm_s0 (TEST62, 10 units) starts automatically when the model exists.
   GPU queue: per-step Table II seeds (P62_l1dit / l1mlp s3, s4) only after P62_l1fm_s0.
+- **E67 (12-02 19:39, user) seeds:** oracle stays at ONE seed (its "seed" would only be the planner sampling seed); Table IV (E64 design)
+  seeds 1 and 2 have priority among the extra seeds (models F62m_s1 / s2, same tasks, same split of work: laptop tools 1-6); per-step flow
+  matching gets 3 training seeds (Table II, and seeds 1-2 also closed loop for Table I, before the per-step diffusion seeds). Workstation
+  queues: scripts/v62/sel64q.sh (Table IV seeds 0 -> 1 -> 2: own share, then help the laptop share from its end, select, evaluate),
+  gpuq62.sh (P62_l1fm_s0..s2 before every per-step diffusion / PETS job; offline metrics for s1-s2), seedq62.sh (... O62m_s1/s2,
+  P62_l1fm_s1/s2, then P62_l1dit_s1/s2 last; waits for each model).

@@ -28,11 +28,12 @@ t3; M3=$(python3 -c 'import json; print(",".join(t for t, s in json.load(open("r
 # 14:56 CUDA OOM: the per-step model needs about 16 GB of GPU memory and other users' jobs held 8 GB -> l1fm() runs only when >= 17 GB are
 # free (same recipe as P62_l1dit, batch unchanged); otherwise it is retried before every later job, which fill the GPU meanwhile.
 gpu_free() { nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits | head -1; }
-l1fm() { done_m P62_l1fm_s0 && return 0; local host=0
+l1fm() { local s; for s in 0 1 2; do done_m P62_l1fm_s$s || { l1fm1 $s; return 0; }; done; }   # E67: per-step FM seeds 0-2 (Table II: 3 seeds)
+l1fm1() { local s=$1 t=P62_l1fm_s$1; local host=0
   # 19:30 user: per-step FM before per-step diffusion -> if the GPU lacks 17 GB, run with the tables in host memory (L1FM_HOST=1, same recipe)
-  if [ "$(gpu_free)" -lt 17000 ]; then { [ "$(gpu_free)" -ge 6000 ] && [ "$(avail_gb)" -ge 32 ]; } || { log "P62_l1fm_s0 deferred: $(gpu_free) MiB GPU, $(avail_gb) GB host free"; return 0; }; host=1; fi
-  [ $host = 1 ] || gate; bash scripts/guard/launch.sh p62_P62_l1fm_s0 40G --env opman_gpu --wait -- "${E[@]}" L1FM_HOST=$host python scripts/v62/l1fm62.py train --step-subset $K --family dit --tag P62_l1fm_s0 --seed 0 --steps 80000
-  done_m P62_l1fm_s0 && log "done P62_l1fm_s0" || log "P62_l1fm_s0 not finished (retried later)"; }
+  if [ "$(gpu_free)" -lt 17000 ]; then { [ "$(gpu_free)" -ge 6000 ] && [ "$(avail_gb)" -ge 32 ]; } || { log "$t deferred: $(gpu_free) MiB GPU, $(avail_gb) GB host free"; return 0; }; host=1; fi
+  [ $host = 1 ] || gate; bash scripts/guard/launch.sh p62_$t 40G --env opman_gpu --wait -- "${E[@]}" L1FM_HOST=$host python scripts/v62/l1fm62.py train --step-subset $K --family dit --tag $t --seed $s --steps 80000
+  done_m $t && log "done $t" || log "$t not finished (retried later)"; }
 t3; l1fm
 done_m P62_l1fm_s0 && [ ! -f results/phase_6_2/evalood/P62_l1fm_s0.json ] && bash scripts/guard/launch.sh p62_evalood_l1fm 16G --env opman_gpu --wait -- env EVALOOD_OUT=results/phase_6_2/evalood EVALOOD_MODELS=results/phase_6_2/models "${E[@]}" python scripts/v61/evalood61.py --models P62_l1fm_s0
 done_m P62_l1fm_s0 && [ ! -f results/phase_6_2/rank_l1fm/P62_l1fm_s0.json ] && bash scripts/guard/launch.sh p62_rank_l1fm 16G --env opman_gpu --wait -- "${E[@]}" python scripts/v62/rank62.py --models P62_l1fm_s0 --out results/phase_6_2/rank_l1fm
@@ -42,7 +43,7 @@ for s in 1 2; do for sc in cov ours; do g F62t3_${sc}_L100_s$s python scripts/v6
 # 16:38: the small DDIM-ablation models first (fit next to other projects' GPU jobs), then the ~16 GB per-step ones
 for s in 3 4; do t3; l1fm; g O62m_s$s python scripts/v62/train62.py --tag O62m_s$s --seed $s --steps 40000 --step-subset $K --plain; done
 for s in 3 4; do for f in dit mlp; do t3; l1fm; t=P62_l1${f}_s$s; done_m "$t" && continue
-  done_m P62_l1fm_s0 || { log "$t waits: the per-step FM baseline (seed 0 of a new row) goes first"; while ! done_m P62_l1fm_s0; do sleep 300; l1fm; done; }
+  { done_m P62_l1fm_s0 && done_m P62_l1fm_s1 && done_m P62_l1fm_s2; } || { log "$t waits: per-step FM seeds 0-2 go first (E66/E67)"; while ! { done_m P62_l1fm_s0 && done_m P62_l1fm_s1 && done_m P62_l1fm_s2; }; do sleep 300; l1fm; done; }
   until [ "$(gpu_free)" -ge 17000 ]; do log "$t waits for GPU memory: $(gpu_free) MiB free"; sleep 300; done   # 16:37: per-step models need ~16 GB
   touch results/phase_6_2/cov/.pause; for i in $(seq 60); do [ "$(avail_gb)" -ge 30 ] && break; log "waits for memory: $(avail_gb) GB"; sleep 60; done
   ( sleep 600; rm -f results/phase_6_2/cov/.pause ) &
@@ -51,4 +52,7 @@ t3
 M=F62m_s3,F62m_s4,P62_l1dit_s3,P62_l1dit_s4,P62_l1mlp_s3,P62_l1mlp_s4,O62m_s3,O62m_s4
 [ -f results/phase_6_2/evalood/O62m_s4.json ] || bash scripts/guard/launch.sh p62_evalood_s34 16G --env opman_gpu --wait -- env EVALOOD_OUT=results/phase_6_2/evalood EVALOOD_MODELS=results/phase_6_2/models "${E[@]}" python scripts/v61/evalood61.py --models $M
 [ -f results/phase_6_2/rank_s34/O62m_s4.json ] || bash scripts/guard/launch.sh p62_rank_s34 16G --env opman_gpu --wait -- "${E[@]}" python scripts/v62/rank62.py --models $M --out results/phase_6_2/rank_s34
+L=P62_l1fm_s1,P62_l1fm_s2   # E67: offline metrics of per-step FM seeds 1-2
+[ -f results/phase_6_2/evalood/P62_l1fm_s2.json ] || bash scripts/guard/launch.sh p62_evalood_l1fm12 16G --env opman_gpu --wait -- env EVALOOD_OUT=results/phase_6_2/evalood EVALOOD_MODELS=results/phase_6_2/models "${E[@]}" python scripts/v61/evalood61.py --models $L
+[ -f results/phase_6_2/rank_l1fm/P62_l1fm_s2.json ] || bash scripts/guard/launch.sh p62_rank_l1fm12 16G --env opman_gpu --wait -- "${E[@]}" python scripts/v62/rank62.py --models $L --out results/phase_6_2/rank_l1fm12
 log "GPUQ62_DONE"
