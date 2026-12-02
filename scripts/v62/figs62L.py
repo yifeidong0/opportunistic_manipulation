@@ -201,7 +201,8 @@ def key_tick(L, di):
     return int(t[int(np.argmax(s))]) if s.max() > 0 else int(t[len(t) // 2])
 
 
-def render_eval_tick(S, r, L, i, path, style, src, extra=None, az=None, el=None, dist=None):
+def render_eval_tick(S, r, L, i, path, style, src, extra=None, az=None, el=None, dist=None, fixed=None):
+    """fixed = dict(tgt, slab, box): same camera target, table slab and crop for a frame sequence (key frames)."""
     if path.exists():
         return
     S.from_log(L, i); obj = np.asarray(L["cube_p"][i], float); tl = np.asarray(L["tool_p"][i], float); sc = r["scene"]
@@ -211,6 +212,8 @@ def render_eval_tick(S, r, L, i, path, style, src, extra=None, az=None, el=None,
     else:
         tgt = 0.65 * obj + 0.35 * tl; tgt[2] = max(float(tgt[2]), 0.02); el = el or 32; dist = dist or (0.55 if style == "close" else 0.42)
         azs = [az] if az is not None else [0, 25, 50, 75, 100]; slab = slab_around(obj, sc, 0.12 if style == "zoom" else 0.16, S.edge_y)
+    if fixed:
+        tgt, slab = np.asarray(fixed["tgt"], float), fixed["slab"]
     a_ = azs[0] if len(azs) == 1 else S.best_az(tgt, azs, el, dist)
     rgb, Pw, seg, cam = S.shoot(tgt, a_, el, dist)
     if style == "zoom":                                                          # interaction only: object + tool + gripper, crop on object + tool pixels within 12 cm of the object
@@ -220,6 +223,8 @@ def render_eval_tick(S, r, L, i, path, style, src, extra=None, az=None, el=None,
         alpha = S.mask(seg, Pw, ["robot", "tool", "cube", "fix"], slab); box = zoom_box(np.isin(seg, list(S.I["tool"] | S.I["cube"] | S.I["grip"])), 1.5, 1200)
     else:
         alpha = S.mask(seg, Pw, ["robot", "tool", "cube", "fix"], slab); box = None
+    if fixed:
+        box = fixed["box"]
     im = finish(rgb, alpha, box)
     if im is None:
         return
@@ -305,9 +310,14 @@ def part_flips(a):
             ticks = np.unique(np.linspace(s0, c["t1"], 10).round().astype(int))
             obj = np.asarray(L["cube_p"][c["tick"]], float); tl = np.asarray(L["tool_p"][c["tick"]], float); tgt = 0.65 * obj + 0.35 * tl; tgt[2] = max(float(tgt[2]), 0.02)
             S.from_log(L, c["tick"]); az = S.best_az(tgt, [0, 25, 50, 75, 100], 32, 0.55)
+            slab = slab_around(obj, r["scene"], 0.18, S.edge_y); ub = None                 # one camera, slab and crop for all key frames: union of the focus boxes
+            for i in ticks:
+                S.from_log(L, int(i)); _, _, seg, _ = S.shoot(tgt, az, 32, 0.55); b = zoom_box(np.isin(seg, list(S.I["tool"] | S.I["cube"] | S.I["grip"])), 1.25, 1200)
+                ub = b if ub is None else (min(ub[0], b[0]), min(ub[1], b[1]), max(ub[2], b[2]), max(ub[3], b[3]))
+            fixed = dict(tgt=tgt, slab=slab, box=ub)
             D = OUT / "2_flip_keyframes" / f"flip{n + 1}_{Path(c['j']).parents[2].name}_{c['what'].split('(')[-1].rstrip(')').replace(' ', '')}"
             for m, i in enumerate(ticks):
-                render_eval_tick(S, r, L, int(i), D / f"frame{m + 1:02d}_t{int(i)}.png", "close", c["j"], dict(part="flip keyframes", flip=n + 1, frame=m + 1, of=len(ticks), what=c["what"], tool_contact_share=round(c["tool"], 2)), az=az, el=32, dist=0.55)
+                render_eval_tick(S, r, L, int(i), D / f"frame{m + 1:02d}_t{int(i)}.png", "close", c["j"], dict(part="flip keyframes", flip=n + 1, frame=m + 1, of=len(ticks), what=c["what"], tool_contact_share=round(c["tool"], 2), camera_fixed_over_frames=True), az=az, el=32, dist=0.55, fixed=fixed)
         finally:
             S.close()
 
