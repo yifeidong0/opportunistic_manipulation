@@ -315,6 +315,16 @@ Same pattern as the L300 seed-0 result (laptop P27): ours has the lower overall 
 than the seed spread), coverage-driven play is better on face-change transitions (lower face-change error on all five splits, higher
 AUROC on 3 of 5). Ranking columns (rank62) for the three L100 seeds are running.
 
+### 4f. Table III L100 closed loop over training seeds (all five TEST62 splits, same scorer)
+
+| Seed | Counterfactual play (ours) | Coverage-driven play | Paired ours-only / coverage-only, exact McNemar p |
+|---|---|---|---|
+| 0 | 212 / 360 | 200 / 360 | 34 / 22, p = 0.14 |
+| 1 (final 00:12) | 207 / 360 (in_domain 45, unseen 40, heldout 44, ood_tool 36, ood_object 42) | 208 / 360 (40, 41, 46, 39, 42) | 30 / 30, p = 1.0 |
+| 2 | running | running | -- |
+
+Seeds 0 + 1 pooled (720 paired trials): 64 / 52, p = 0.31 -- no significant difference so far.
+
 ## 5. Table IV seed 0 -- configuration selection with ours (flow matching F62m_s0), run SEL62_EXEC_F62m_s0 (workstation, final 12:24)
 
 Protocol: scripts/v62/sel62.py (SEL62.json frozen: 84 configurations = 28 tool-grasps x 3 supports; 24 selection + 72 evaluation tasks,
