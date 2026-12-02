@@ -226,9 +226,9 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
   l158.L1DiT.sample gets an Euler branch used only when l161.load finds the model marker "l1fm62" (old models unchanged). Seed 0 on the
   workstation GPU after the six Table III models (gpuq62.sh), then evalood61 / rank62; closed loop E21h1_P62_l1fm_s0 on TEST62 (wscheck61,
   same controller as E17h1) after Table IV seed 0 and Table III seed 0 closed loop; further seeds follow the E56 order.
-- **E58 (12-02 10:12) Table IV selection: tasks without a valid goal under any configuration are excluded** from the selection means (2 of 24
+- **E58 (12-02 10:10) Table IV selection: tasks without a valid goal under any configuration are excluded** from the selection means (2 of 24
   selection tasks: N08 reorient 970003, T10 repose 971011 -- NO_GOAL for all 84 configurations, i.e. the task's goal draw itself fails,
   independent of tool, grasp and support). Same rule as TEST62 (only trials with a valid goal are scored); recorded in select.json
   "dropped_no_valid_goal". A configuration that cannot pose a valid goal for a kept task scores +inf for it (never selected). Also fixed
-  10:20-ish earlier: sel62 drew goals with an empty fixture list, which crashed the repose tilt-goal branch; it now passes mpc61's off-table
+  at 09:20: sel62 drew goals with an empty fixture list, which crashed the repose tilt-goal branch; it now passes mpc61's off-table
   "none" box (support-independent goal unchanged).
