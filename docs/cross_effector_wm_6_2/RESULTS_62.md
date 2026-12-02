@@ -148,3 +148,13 @@ PETS-style (final 22:15): 199 / 360 (55.3 %); matched OMO-WM vs PETS-style 42 vs
 The fair H2a row is the matched OMO-WM O62m_s0 (E41); the all-data row is shown for reference only.
 
 
+
+
+### 3c. Ours planner variants on TEST62 (matched OMO-WM O62m_s0, same trials; E44)
+
+| Variant | Success | Paired vs default E16h1_O62m_s0 (219 / 360): variant-only / default-only, exact McNemar p |
+|---|---|---|
+| (1) uncertainty-aware selection, --risk spread (lambda 0.5, predeclared), E16h1spread_O62m_s0, final 01:01 | 202 / 360 (56.1 %): in_domain 45, unseen 40, heldout 43, ood_tool 35, ood_object 39 of 72 | 23 / 40, p = 0.043 (worse) |
+| (2) H = 2 beam, E16h2_O62m_s0 | running | |
+| flow-matching model F62m_s0 at H = 1, E16h1_F62m_s0 (E50) | running | |
+
