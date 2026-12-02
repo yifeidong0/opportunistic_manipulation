@@ -30,7 +30,12 @@ re-runs every 30 min so the 07:00 cutoff only builds the last few combinations) 
 number of random rows per combination + all DAgger rows = the matched total; composition in <model>/dagmix.json); smoke test passed (commit
 0506d2e1). 07:00: stop the DAgger controllers, run dagshard62 once more, train O62d_s0 (40k steps, GPU), then E16h1_O62d_s0 on TEST62.
 
-**Writing (workstation, 12-02 05:08): sel62.py + SEL62.json (Table IV tool / configuration selection, E4.1-E4.4) -- laptop please do not write these.**
+**sel62 done (workstation, 12-02 05:30, commit 46d0416f):** scripts/v62/sel62.py, wscheck_sel62.py, q62sel.sh, SEL62.json (frozen: 2 categories
+x (12 selection + 36 evaluation) tasks, roots 970000+ / 975000+). 84 configurations (14 training tools x 2 grasps x {none, rail15, step8});
+scoring 2016 + 216 one-decision trials (about 60-70 CPU-h), execution 360 trials at 48 decisions (about 16-20 CPU-h); runs after D1 with the
+chosen model. Interpretations to confirm with the user: all 28 tool-grasps offered for every training object (some unseen pairs); given
+configuration = a seeded random configuration per task (H3 "random configuration"); categories by the asset family field (box 7 / non-box 12, not
+8 / 11); support placed near the start, goal drawn without fixture and the configuration infeasible if the fixture overlaps it.
 
 **Workstation state (updated in place, 12-02 04:07).** Plan to Fri 13:00: FORECAST_62 section 00 (D1 = best ours variant, now about Wed 11-12).
 - **Trainings done (best val):** O62_s0/s1/s2 0.1744 / 0.1729 / 0.1735 (all data); O62m_s0/s1/s2 0.1983 / 0.1996 / 0.2027 (matched);
