@@ -1,6 +1,6 @@
 # Phase 6.2 handoff
 
-**Updated 2026-12-02 13:32 CET (laptop).** Coordination with the workstation: STATUS_62.md. Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
+**Updated 2026-12-02 14:08 CET (laptop).** Coordination with the workstation: STATUS_62.md. Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
 Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
 
 ## Current state
@@ -10,10 +10,10 @@ Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
   (scripts/v62/orch62.sh -> collect62.py): all 1 206 combinations, layers of 100 up to 500, root base 70000, 18 workers, 4 roots per job
   (results/phase_6_2/cov/control.json). Log results/logs/p62c_orch.log; state results/phase_6_2/cov/state.json; switch log
   results/logs/p62_switch.log.
-- **Latest watchdog (13:32)**: USER REQUEST E59 (13:28): Table III L300 pair on all five TEST62 splits + L100 pair. Laptop lanes since 13:30:
-  `bash scripts/guard/launch.sh p62L_t3cov 1G --env opman -- bash scripts/v62/lq62_t3.sh cov 5` and (>= 20 s later) `... p62L_t3ours ... lq62_t3.sh ours 4`
-  (resume the workstation tags E31h1_F62t3_{cov,ours}_L300_s0, 192 / 480 copied, models in results/phase_6_2/models_ws); PETS s2 continues (9 units);
-  DP s2 lane PAUSED at 114 / 480 (resume with lq62_dp.sh 9 when units are free). L100 pair asked of the workstation (Inbox 13:28).
+- **Latest watchdog (14:08)**: laptop runs only Table III L300 (E59), 9 units each: E31h1_F62t3_cov_L300_s0 done 239 / 480 live 9 pending 232; E31h1_F62t3_ours_L300_s0 done 242 / 480 live 9 pending 229.
+  Relaunch: `bash scripts/guard/launch.sh p62L_t3cov 1G --env opman -- bash scripts/v62/lq62_t3.sh cov 9`, >= 20 s later the same with p62L_t3ours / ours.
+  PAUSED (resume after Table III): PETS s2 at 224 / 480 (lq62_pets.sh 9), DP s2 at 114 / 480 (lq62_dp.sh 9). Table IV seed-0 backup in
+  results/phase_6_2/sel62_backup_ws (E61). Workstation: L100 pair (E59) and Table IV extension (E60) running there.
 - **Laptop GPU lane (rank62)**: Table II Spearman rho / regret / top-1, 15 models. First run OOM-killed 01:28 (all rows in memory, 8 GB cap at 733 / 1 258
   directories); rewritten 01:35 to batches of 100 directories with per-batch results in results/phase_6_2/rank/parts/bNNN.json (resumable, bounded memory),
   relaunched 01:37; **PAUSED 02:29 after batch 2 / 13** (GPU at 100 % heated the CPU to 97 C, clock 2.1 -> 1.3 GHz, Diffusion Policy lane fell to
