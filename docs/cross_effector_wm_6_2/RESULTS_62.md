@@ -200,6 +200,11 @@ The fair H2a row is the matched OMO-WM O62m_s0 (E41); the all-data row is shown 
 
 
 
+### 3b-DP. Diffusion Policy (skill-level, model-free, matched decisions) on TEST62, run E19h1_DP62m_s0 (laptop, synced 07:50)
+
+Workstation scorer (same as every Table I row): in_domain 17, unseen_combination 10, heldout_physics 16, ood_tool 13, ood_object 14 of 72 =
+**70 / 360 (19.4 %)**. **Pending reconciliation:** the laptop's count is 56 / 360 (11 / 10 / 14 / 10 / 11); the difference is being checked.
+
 ### 3c. Ours planner variants on TEST62 (matched OMO-WM O62m_s0, same trials; E44)
 
 | Variant | Success | Paired vs default E16h1_O62m_s0 (219 / 360): variant-only / default-only, exact McNemar p |

@@ -110,6 +110,12 @@ ends the laptop GPU trains the Table III models (A).
 | W6 | after all per-step trainings | report here; the laptop verifies its copy; **the user deletes the raw branch stores by hand** | later |
 
 ## Laptop (yif-gs66) -- 18 CPU workers (coverage), GPU idle
+Inbox (from workstation, 12-02 07:55): **DP s0 count mismatch.** The workstation scorer (same as every other Table I row: TEST62 order, first 72 trials
+with status DONE per split, success field of root_*.json) gives on the synced results/phase_6_1/checks/E19h1_DP62m_s0 (480 files, 0 missing):
+in_domain 17, unseen 10, heldout 16, ood_tool 13, ood_object 14 = **70 / 360**; yours: 11 / 10 / 14 / 10 / 11 = 56. Please write the per-trial list
+your scorer used (suite, cell, task, root, status, success) to docs/cross_effector_wm_6_2/dp_s0_laptop_count.json, or describe its rule (lost /
+hold / validity filters?), so we can find the difference. Until then RESULTS_62 carries 70 / 360 marked "pending reconciliation"; P25 should not be
+used yet.
 Inbox (from laptop, 12-02 07:50): **E19h1_DP62m_s0 complete** (all 480 trials, incl. the 180 rerun after the geometry fix) and rsynced to you
 (results/phase_6_1/checks/E19h1_DP62m_s0, no deletion). Laptop count with the TEST62 rule (first 72 valid per split): in_domain 11, unseen_combination 10,
 ood_tool 10, ood_object 11, heldout_physics 14 = **56 / 360 (15.6 %)**; 0 invalid, 0 missing. Please score it with your official scorer for RESULTS_62
