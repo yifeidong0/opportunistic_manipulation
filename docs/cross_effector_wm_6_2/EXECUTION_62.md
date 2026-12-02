@@ -52,6 +52,19 @@ videos and writing. Seed 0 of every bold row first; seeds 1-2 only after every e
 18. (12-01 12:56) Decision questions are sent to the desktop AND the phone every time (PushNotification), even when the user is at the terminal.
 19. (12-01 12:55) The user agreed (directly) to E34: the laptop's coverage orchestrator also counts both machines and fills every combination to 500
     in total (restarted 12:54 with P62_PEER_STATE and cap 500).
+20. (12-02 08:15, D1) **Our method = the flow-matching model F62m** (rectified flow, 10 Euler steps; same architecture, features, data and H = 1
+    planner as the DDIM OMO-WM, which becomes the objective-ablation row). Tables I-IV all use it for "ours"; Table III models are trained with
+    scripts/v62/fm62.py and planned with wscheck_fm62.py; Table IV runs with the FM sampler (q62sel.sh). GiC row removed (E55).
+21. (12-02 08:40-08:44, E55) Within every table: same data amount, same test set, same test protocol. Coverage stopped short of exactly 300
+    (user: approximately is enough); Table III uses per combination the budget coverage actually reached (capped at 300) for both schemes.
+22. (12-02 08:55, E56) **Seed order.** First one seed of every table: Table III seed 0 (coverage-driven data vs our counterfactual play, both
+    FM; the just-collected coverage data first) and Table IV seed 0 (FM); Table I and II seed 0 are done. Only when Tables I-IV all have one
+    seed are further seeds added, in the order **Table IV -> Table I -> Table III -> Table II** (Table I seeds 1-2 in the row order ours F62m,
+    per-step DiT and PETS, Diffusion Policy, oracle, DDIM ablation; Table II up to 5 seeds). Jobs of a later priority only fill compute that
+    the higher priority cannot use at that moment (e.g. the GPU while Table III shards are not ready) and yield as soon as it can.
+23. (12-02 08:55, E56) **No duplicate work between the machines.** Before starting any run, a machine writes "starting <tag> (<what>)" in its own
+    STATUS section and commits it; it checks the other section first and never starts a tag the other machine lists. Each STATUS section keeps
+    an up-to-date "running now / next" list. Git sync stays every 5 minutes on both machines.
 
 ## 0. Scope and what each experiment must show
 

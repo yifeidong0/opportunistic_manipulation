@@ -215,3 +215,8 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
   (3) Table I rows "uncertainty-aware selection" and "H = 2 beam" dropped (kept in RESULTS as measured). (4) Coverage need not reach exactly
   300 per combination: stopped 08:42 (min 275.4, 593 / 1206 combinations at 300); E3.2 uses per combination the budget coverage actually
   reached (capped at 300) for both schemes, so the comparison stays at equal simulation budget per combination.
+- **E56 (12-02 08:55, user) seed order and machine coordination** (EXECUTION_62 U.22-23). One seed of every table first (Table III seed 0 with
+  FM on coverage vs counterfactual-play data, Table IV seed 0 with FM); afterwards extra seeds in the order Table IV -> I -> III -> II (Table II
+  to 5 seeds). Lower-priority jobs only fill idle compute and yield. Before any run each machine announces "starting <tag>" in its STATUS
+  section and checks the other's; sync every 5 minutes. Workstation consequence 08:56: Table I seed queue reduced to filler (2 units) next to
+  Table IV seed 0; the GPU queue for Table II seeds 3-4 yields to Table III seed-0 training when the laptop's shards arrive.

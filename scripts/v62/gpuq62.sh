@@ -11,13 +11,20 @@ done_m() { [ -f "results/phase_6_2/models/$1/model.pt" ]; }
 g() { local t=$1; shift; done_m "$t" && { log "skip $t"; return 0; }
   log "train $t $*"; bash scripts/guard/launch.sh "p62_$t" 40G --env opman_gpu --wait -- "${E[@]}" "$@"
   done_m "$t" && log "done $t" || { log "FAILED $t"; exit 1; }; }
-while systemctl --user is-active -q bdex-p62_rank_s12; do sleep 60; done
-for s in 3 4; do g F62m_s$s python scripts/v62/fm62.py --tag F62m_s$s --seed $s --steps 40000 --step-subset $K --plain; done
-for s in 3 4; do for f in dit mlp; do t=P62_l1${f}_s$s; done_m "$t" && continue
+# E56 (user 08:55): Table III seed 0 comes first. When the laptop's shards are complete it writes results/phase_6_2/tab3/READY.json
+# {"models": [[tag, shard dir], ...] in training order, "args": "<extra fm62 flags, e.g. --versions>"}; t3() trains every listed model that is
+# not done before the next Table II job (Table II seeds 3-4 only fill the GPU meanwhile).
+t3() { [ -f results/phase_6_2/tab3/READY.json ] || return 0
+  python3 -c 'import json; d=json.load(open("results/phase_6_2/tab3/READY.json")); [print(t, s, d.get("args", "")) for t, s in d["models"]]' |
+  while read -r t sh args; do g "$t" python scripts/v62/fm62.py --tag "$t" --seed 0 --steps 40000 --plain --shards "$sh" $args </dev/null; done; }
+while systemctl --user is-active -q bdex-p62_rank_s12; do sleep 60; t3; done
+for s in 3 4; do t3; g F62m_s$s python scripts/v62/fm62.py --tag F62m_s$s --seed $s --steps 40000 --step-subset $K --plain; done
+for s in 3 4; do for f in dit mlp; do t3; t=P62_l1${f}_s$s; done_m "$t" && continue
   touch results/phase_6_2/cov/.pause; for i in $(seq 60); do [ "$(avail_gb)" -ge 30 ] && break; log "waits for memory: $(avail_gb) GB"; sleep 60; done
   ( sleep 600; rm -f results/phase_6_2/cov/.pause ) &
   g "$t" python scripts/v62/l162.py train --step-subset $K --family $f --tag "$t" --seed $s --steps 80000; done; done
-for s in 3 4; do g O62m_s$s python scripts/v62/train62.py --tag O62m_s$s --seed $s --steps 40000 --step-subset $K --plain; done
+for s in 3 4; do t3; g O62m_s$s python scripts/v62/train62.py --tag O62m_s$s --seed $s --steps 40000 --step-subset $K --plain; done
+t3
 M=F62m_s3,F62m_s4,P62_l1dit_s3,P62_l1dit_s4,P62_l1mlp_s3,P62_l1mlp_s4,O62m_s3,O62m_s4
 [ -f results/phase_6_2/evalood/O62m_s4.json ] || bash scripts/guard/launch.sh p62_evalood_s34 16G --env opman_gpu --wait -- env EVALOOD_OUT=results/phase_6_2/evalood EVALOOD_MODELS=results/phase_6_2/models "${E[@]}" python scripts/v61/evalood61.py --models $M
 [ -f results/phase_6_2/rank_s34/O62m_s4.json ] || bash scripts/guard/launch.sh p62_rank_s34 16G --env opman_gpu --wait -- "${E[@]}" python scripts/v62/rank62.py --models $M --out results/phase_6_2/rank_s34
