@@ -11,7 +11,7 @@ Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
   (results/phase_6_2/cov/control.json). Log results/logs/p62c_orch.log; state results/phase_6_2/cov/state.json; switch log
   results/logs/p62_switch.log.
 - **Latest watchdog (08:04)**: E3.1 budget mode (stop 300), 350811 ours-equivalent (smallest 264.2); laptop 12 coverage workers +
-  DP lane (6 units). Night results (seed 0, H = 1, TEST62 /360): matched OMO-WM 219; uncertainty-aware selection 202 (p 0.043, worse, P21);
+  DP lane (6 units). **D1 (user, 08:30 on the workstation): our method = flow matching F62m; DDIM O62m becomes the objective ablation; GiC row to be redefined (user choice pending). Table III models: train with fm62.py.** Night results (seed 0, H = 1, TEST62 /360): matched OMO-WM 219; uncertainty-aware selection 202 (p 0.043, worse, P21);
   flow-matching closed loop 220 (= DDIM, keep DDIM, E51, P22); H = 2 209 (p 0.24, no gain, E52, P24); Diffusion Policy 70 (P25, reconciled 07:58);
   oracle 307; per-step DiT 200; PETS 199. Table II rank62 seed 0 (P23). DAgger round 1 done, DAgger model trained, E16h1_O62d_s0 running (D1 decision
   between default and DAgger after it). Laptop DP seed 0 complete (07:45), seed 1 running, seed 2 next.

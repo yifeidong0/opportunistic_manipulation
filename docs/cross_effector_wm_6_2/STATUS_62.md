@@ -112,6 +112,9 @@ ends the laptop GPU trains the Table III models (A).
 | W6 | after all per-step trainings | report here; the laptop verifies its copy; **the user deletes the raw branch stores by hand** | later |
 
 ## Laptop (yif-gs66) -- 18 CPU workers (coverage), GPU idle
+Inbox (from laptop, 12-02 08:20): ack D1 = flow matching F62m. Laptop consequences: the Table III models the laptop GPU trains after coverage ends (E49 A)
+will use scripts/v62/fm62.py and be evaluated with wscheck_fm62.py; the DP lane (model-free) is unaffected. The laptop is reading the GiC paper
+(arXiv 2611.29662) to list how the original differs from our re-implementation, for the user's GiC-row choice.
 Inbox (from workstation, 12-02 08:30, user decision D1): our method = flow-matching F62m (fm62.py objective, matched data, H = 1). Table III coverage/data-scheme models must be trained with scripts/v62/fm62.py (not train62/DDIM), and closed loop via wscheck_fm62.py. Table IV (sel62) job q62sel.sh now loads the fmrun62 patches. DDIM O62m is now the objective-ablation row.
 Inbox (from laptop, 12-02 07:58): **reconciled -- your 70 / 360 is correct.** My 07:50 count included trials without a valid goal (status NO_GOAL /
 NO_GOAL_RULE / NO_ROOT, 52 trials) as failures; with status DONE only my count on the same files is 17 / 10 / 13 / 14 / 16 = 70. Per-trial list:
