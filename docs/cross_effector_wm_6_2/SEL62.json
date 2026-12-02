@@ -1,0 +1,919 @@
+{
+"kind": "SEL62 Table IV tasks (frozen)",
+"categories": {
+"box": [
+"N01",
+"N02",
+"N07",
+"N08",
+"N09",
+"T01",
+"T02"
+],
+"nonbox": [
+"N03",
+"N04",
+"N05",
+"N06",
+"T03",
+"T04",
+"T05",
+"T06",
+"T07",
+"T08",
+"T09",
+"T10"
+]
+},
+"supports": [
+"none",
+"rail15",
+"step8"
+],
+"tool_grasps": [
+[
+"003_cracker_box",
+0
+],
+[
+"003_cracker_box",
+1
+],
+[
+"005_tomato_soup_can",
+0
+],
+[
+"005_tomato_soup_can",
+1
+],
+[
+"006_mustard_bottle",
+0
+],
+[
+"006_mustard_bottle",
+1
+],
+[
+"011_banana",
+0
+],
+[
+"011_banana",
+1
+],
+[
+"013_apple",
+0
+],
+[
+"013_apple",
+1
+],
+[
+"016_pear",
+0
+],
+[
+"016_pear",
+1
+],
+[
+"025_mug",
+0
+],
+[
+"025_mug",
+1
+],
+[
+"026_sponge",
+0
+],
+[
+"026_sponge",
+1
+],
+[
+"030_fork",
+0
+],
+[
+"030_fork",
+1
+],
+[
+"037_scissors",
+0
+],
+[
+"037_scissors",
+1
+],
+[
+"043_phillips_screwdriver",
+0
+],
+[
+"043_phillips_screwdriver",
+1
+],
+[
+"054_softball",
+0
+],
+[
+"054_softball",
+1
+],
+[
+"056_tennis_ball",
+0
+],
+[
+"056_tennis_ball",
+1
+],
+[
+"073-b_lego_duplo",
+0
+],
+[
+"073-b_lego_duplo",
+1
+]
+],
+"n_configurations": 84,
+"rule": "Phase 6.2 Table IV: configuration selection with the learned OMO-WM (EXECUTION_62 E4.1-E4.4; paper Eq. (2b) / tool-selection Eq. and H3,",
+"tasks": [
+{
+"category": "box",
+"kind": "selection",
+"system": "N01",
+"task": "reorient",
+"root": 970000,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "N02",
+"task": "reposition",
+"root": 970001,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "N07",
+"task": "repose",
+"root": 970002,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "N08",
+"task": "reorient",
+"root": 970003,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "N09",
+"task": "reposition",
+"root": 970004,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "T01",
+"task": "repose",
+"root": 970005,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "T02",
+"task": "reorient",
+"root": 970006,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "N01",
+"task": "reposition",
+"root": 970007,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "N02",
+"task": "repose",
+"root": 970008,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "N07",
+"task": "reorient",
+"root": 970009,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "N08",
+"task": "reposition",
+"root": 970010,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "N09",
+"task": "repose",
+"root": 970011,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N01",
+"task": "reorient",
+"root": 975000,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N02",
+"task": "reposition",
+"root": 975001,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N07",
+"task": "repose",
+"root": 975002,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N08",
+"task": "reorient",
+"root": 975003,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N09",
+"task": "reposition",
+"root": 975004,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T01",
+"task": "repose",
+"root": 975005,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T02",
+"task": "reorient",
+"root": 975006,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N01",
+"task": "reposition",
+"root": 975007,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N02",
+"task": "repose",
+"root": 975008,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N07",
+"task": "reorient",
+"root": 975009,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N08",
+"task": "reposition",
+"root": 975010,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N09",
+"task": "repose",
+"root": 975011,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T01",
+"task": "reorient",
+"root": 975012,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T02",
+"task": "reposition",
+"root": 975013,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N01",
+"task": "repose",
+"root": 975014,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N02",
+"task": "reorient",
+"root": 975015,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N07",
+"task": "reposition",
+"root": 975016,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N08",
+"task": "repose",
+"root": 975017,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N09",
+"task": "reorient",
+"root": 975018,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T01",
+"task": "reposition",
+"root": 975019,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T02",
+"task": "repose",
+"root": 975020,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N01",
+"task": "reorient",
+"root": 975021,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N02",
+"task": "reposition",
+"root": 975022,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N07",
+"task": "repose",
+"root": 975023,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N08",
+"task": "reorient",
+"root": 975024,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N09",
+"task": "reposition",
+"root": 975025,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T01",
+"task": "repose",
+"root": 975026,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T02",
+"task": "reorient",
+"root": 975027,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N01",
+"task": "reposition",
+"root": 975028,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N02",
+"task": "repose",
+"root": 975029,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N07",
+"task": "reorient",
+"root": 975030,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N08",
+"task": "reposition",
+"root": 975031,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N09",
+"task": "repose",
+"root": 975032,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T01",
+"task": "reorient",
+"root": 975033,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T02",
+"task": "reposition",
+"root": 975034,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N01",
+"task": "repose",
+"root": 975035,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "selection",
+"system": "N03",
+"task": "reorient",
+"root": 971000,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "selection",
+"system": "N04",
+"task": "reposition",
+"root": 971001,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "selection",
+"system": "N05",
+"task": "repose",
+"root": 971002,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "selection",
+"system": "N06",
+"task": "reorient",
+"root": 971003,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "selection",
+"system": "T03",
+"task": "reposition",
+"root": 971004,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "selection",
+"system": "T04",
+"task": "repose",
+"root": 971005,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "selection",
+"system": "T05",
+"task": "reorient",
+"root": 971006,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "selection",
+"system": "T06",
+"task": "reposition",
+"root": 971007,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "selection",
+"system": "T07",
+"task": "repose",
+"root": 971008,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "selection",
+"system": "T08",
+"task": "reorient",
+"root": 971009,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "selection",
+"system": "T09",
+"task": "reposition",
+"root": 971010,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "selection",
+"system": "T10",
+"task": "repose",
+"root": 971011,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "N03",
+"task": "reorient",
+"root": 976000,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "N04",
+"task": "reposition",
+"root": 976001,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "N05",
+"task": "repose",
+"root": 976002,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "N06",
+"task": "reorient",
+"root": 976003,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T03",
+"task": "reposition",
+"root": 976004,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T04",
+"task": "repose",
+"root": 976005,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T05",
+"task": "reorient",
+"root": 976006,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T06",
+"task": "reposition",
+"root": 976007,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T07",
+"task": "repose",
+"root": 976008,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T08",
+"task": "reorient",
+"root": 976009,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T09",
+"task": "reposition",
+"root": 976010,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T10",
+"task": "repose",
+"root": 976011,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "N03",
+"task": "reorient",
+"root": 976012,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "N04",
+"task": "reposition",
+"root": 976013,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "N05",
+"task": "repose",
+"root": 976014,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "N06",
+"task": "reorient",
+"root": 976015,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T03",
+"task": "reposition",
+"root": 976016,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T04",
+"task": "repose",
+"root": 976017,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T05",
+"task": "reorient",
+"root": 976018,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T06",
+"task": "reposition",
+"root": 976019,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T07",
+"task": "repose",
+"root": 976020,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T08",
+"task": "reorient",
+"root": 976021,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T09",
+"task": "reposition",
+"root": 976022,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T10",
+"task": "repose",
+"root": 976023,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "N03",
+"task": "reorient",
+"root": 976024,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "N04",
+"task": "reposition",
+"root": 976025,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "N05",
+"task": "repose",
+"root": 976026,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "N06",
+"task": "reorient",
+"root": 976027,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T03",
+"task": "reposition",
+"root": 976028,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T04",
+"task": "repose",
+"root": 976029,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T05",
+"task": "reorient",
+"root": 976030,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T06",
+"task": "reposition",
+"root": 976031,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T07",
+"task": "repose",
+"root": 976032,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T08",
+"task": "reorient",
+"root": 976033,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T09",
+"task": "reposition",
+"root": 976034,
+"phys": "train"
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T10",
+"task": "repose",
+"root": 976035,
+"phys": "train"
+}
+]
+}
