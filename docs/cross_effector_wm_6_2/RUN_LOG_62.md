@@ -146,3 +146,4 @@ All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, sm
 | 19:43-19:48 | laptop | E67: sel64 lane replaced by the seed chain lq62_sel64.sh (s0 resumed, then s1, s2; F62m_s1 / s2 md5-identical to the workstation's); SEL64_SEL_F62m_s0 done 737 / 4050 live 18 pending 3300 | running |
 | 20:18 | review | laptop SEL64 chain SEL64_SEL_F62m_s0 done 989 / 4050 live 18 pending 3053 (18 units, synced 20:18); no failures | running |
 | 20:48 | review | laptop SEL64 chain SEL64_SEL_F62m_s0 done 1258 / 4050 live 18 pending 2790 (18 units, synced 20:48); no failures | running |
+| 21:18 | review | laptop SEL64 chain SEL64_SEL_F62m_s0 done 1486 / 4050 live 18 pending 2547 (18 units, synced 21:18); no failures | running |
