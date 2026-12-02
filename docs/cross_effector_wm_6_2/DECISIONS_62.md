@@ -271,3 +271,6 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
   L100: the last model + offline metrics of seeds 1-2) and l1fmq62.sh (per-step flow matching s0-s2, polls every minute and starts as soon
   as GPU >= 17 GB or GPU >= 6 GB + host >= 32 GB are free, in parallel with gpuq2; then its offline metrics). gpuq62.sh retired.
   P62_l1fm_s0 started 20:13 in host-memory mode.
+- **E70 (12-02 21:12, user) Table IV is more important than the per-step FM seeds:** P62_l1fm_s1 / s2 (training, and therefore their Table I
+  closed loops) start only after Table IV seed 1 is evaluated (l1fmq62.sh waits for results/phase_6_2/sel64/F62m_s1/table.txt); P62_l1fm_s0
+  continues (step 8000 of 80 000 at 21:07). This keeps host RAM free for the E64 MPC trials.
