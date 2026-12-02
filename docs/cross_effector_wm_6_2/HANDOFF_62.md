@@ -1,6 +1,6 @@
 # Phase 6.2 handoff
 
-**Updated 2026-12-02 08:34 CET (laptop).** Coordination with the workstation: STATUS_62.md. Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
+**Updated 2026-12-02 10:18 CET (laptop).** Coordination with the workstation: STATUS_62.md. Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
 Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
 
 ## Current state
@@ -10,11 +10,8 @@ Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
   (scripts/v62/orch62.sh -> collect62.py): all 1 206 combinations, layers of 100 up to 500, root base 70000, 18 workers, 4 roots per job
   (results/phase_6_2/cov/control.json). Log results/logs/p62c_orch.log; state results/phase_6_2/cov/state.json; switch log
   results/logs/p62_switch.log.
-- **Latest watchdog (08:34)**: E3.1 budget mode (stop 300), 361169 ours-equivalent (smallest 272.3); laptop 12 coverage workers +
-  DP lane (6 units). **D1 (user, 08:30 on the workstation): our method = flow matching F62m; DDIM O62m becomes the objective ablation; GiC row to be redefined (user choice pending). Table III models: train with fm62.py.** Night results (seed 0, H = 1, TEST62 /360): matched OMO-WM 219; uncertainty-aware selection 202 (p 0.043, worse, P21);
-  flow-matching closed loop 220 (= DDIM, keep DDIM, E51, P22); H = 2 209 (p 0.24, no gain, E52, P24); Diffusion Policy 70 (P25, reconciled 07:58);
-  oracle 307; per-step DiT 200; PETS 199. Table II rank62 seed 0 (P23). DAgger round 1 done, DAgger model trained, E16h1_O62d_s0 running (D1 decision
-  between default and DAgger after it). Laptop DP seed 0 complete (07:45), seed 1 running, seed 2 next.
+- **Latest watchdog (10:18)**: coverage stopped (E55); Table III data done 09:40 (workstation trains F62t3_*); laptop CPU: DP lane E19h1_DP62m_s1 done 245 / 480 live 9 pending 226 and PETS lane
+  E18h1_P62_l1mlp_s1 done 193 / 480 live 9 pending 278 (9 units each); laptop GPU idle (no non-duplicate job); no failures, no kills.
 - **Laptop GPU lane (rank62)**: Table II Spearman rho / regret / top-1, 15 models. First run OOM-killed 01:28 (all rows in memory, 8 GB cap at 733 / 1 258
   directories); rewritten 01:35 to batches of 100 directories with per-batch results in results/phase_6_2/rank/parts/bNNN.json (resumable, bounded memory),
   relaunched 01:37; **PAUSED 02:29 after batch 2 / 13** (GPU at 100 % heated the CPU to 97 C, clock 2.1 -> 1.3 GHz, Diffusion Policy lane fell to
