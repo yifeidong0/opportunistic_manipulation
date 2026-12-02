@@ -252,6 +252,20 @@ Paired on the same 144 trials (exact McNemar): ours-only successes 9, coverage-o
 L300 for seed 0.** The reference column uses different (larger) training data and is not part of the Table III comparison. Offline metrics
 (E3.4, common rows) and L200 / L100 follow; the closed loop is planned for the L300 pair only (EXECUTION E3.5).
 
+### 4b. Table III seed 0 ranking columns (E3.4, rank62 on the same decision groups as Table II 2f; results/phase_6_2/rank_tab3, final 14:38)
+
+Spearman rho mean, ours (counterfactual play) / coverage-driven play:
+
+| Level | in_domain_v3 | unseen_combination | heldout_physics | ood_tool | ood_object |
+|---|---|---|---|---|---|
+| L300 | 0.466 / 0.445 | 0.442 / 0.430 | 0.500 / 0.520 | 0.446 / 0.428 | 0.418 / 0.399 |
+| L200 | 0.448 / 0.433 | 0.426 / 0.424 | 0.509 / 0.501 | 0.423 / 0.408 | 0.391 / 0.366 |
+| L100 | 0.431 / 0.417 | 0.429 / 0.400 | 0.502 / 0.488 | 0.410 / 0.411 | 0.393 / 0.350 |
+
+Ours ranks candidates better in 13 of 15 level x split cells (exceptions: heldout_physics L300, ood_tool L100); mean regret is mixed
+(rank_tab3/summary.md). Together with the offline errors (laptop P27: ours lower overall rotation error, coverage better on face changes)
+and the tied closed loop at L300, the data schemes trade strengths; no uniform advantage.
+
 ## 5. Table IV seed 0 -- configuration selection with ours (flow matching F62m_s0), run SEL62_EXEC_F62m_s0 (workstation, final 12:24)
 
 Protocol: scripts/v62/sel62.py (SEL62.json frozen: 84 configurations = 28 tool-grasps x 3 supports; 24 selection + 72 evaluation tasks,
