@@ -1,0 +1,337 @@
+{
+ "1": {
+  "k": 1,
+  "root": "results/phase_6_1/checks/E16h1_F62m_s0/ood_object/025g0_X02/repose/W61/root_943047.json",
+  "tick": 156,
+  "sim_time_s": 15.6,
+  "phase": "PIVOT",
+  "family": "hpivot",
+  "decision": 2,
+  "agg_J_tool_table_fixture": [
+   33.54,
+   1.14,
+   34.68
+  ],
+  "fixture_center_rendered": [
+   [
+    -0.0702,
+    -0.0352,
+    0.004
+   ]
+  ],
+  "fixture_center_logged": [
+   [
+    -0.07015025331507538,
+    -0.035178025220288775,
+    0.004
+   ]
+  ],
+  "object": "SCHOOL_BUS",
+  "system": "X02",
+  "tool": "ycb:025_mug",
+  "grasp": "025_mug:g61_0",
+  "fixture": "step8",
+  "suite": "ood_object",
+  "task": "repose",
+  "success": true,
+  "cam": {
+   "eye": [
+    0.853,
+    -0.504,
+    0.992
+   ],
+   "target": [
+    -0.298,
+    0.033,
+    0.103
+   ],
+   "fov_rad": 0.85,
+   "render": [
+    5200,
+    3900
+   ],
+   "crop": [
+    1595,
+    441,
+    3922,
+    3591
+   ],
+   "out": [
+    1551,
+    2100
+   ],
+   "az_deg": 65,
+   "el_deg": 35,
+   "dist_m": 1.55
+  },
+  "what": "object pivoting on the edge of the 8 mm step (step8)"
+ },
+ "2": {
+  "k": 2,
+  "root": "results/phase_6_1/checks/E31h1_F62t3_ours_L300_s0/unseen_combination/003g0_T02/repose/W61/root_941083.json",
+  "tick": 155,
+  "sim_time_s": 15.5,
+  "phase": "PIVOT",
+  "family": "hpivot",
+  "decision": 3,
+  "agg_J_tool_table_fixture": [
+   58.5,
+   0.0,
+   56.7
+  ],
+  "fixture_center_rendered": [
+   [
+    -0.1285,
+    0.0875,
+    0.0075
+   ]
+  ],
+  "fixture_center_logged": [
+   [
+    -0.12845323775576345,
+    0.08749714918296383,
+    0.0075
+   ]
+  ],
+  "object": "061_foam_brick",
+  "system": "T02",
+  "tool": "ycb:003_cracker_box",
+  "grasp": "003_cracker_box:g61_0",
+  "fixture": "rail15",
+  "suite": "unseen_combination",
+  "task": "repose",
+  "success": true,
+  "cam": {
+   "eye": [
+    0.85,
+    -0.435,
+    1.009
+   ],
+   "target": [
+    -0.301,
+    0.102,
+    0.12
+   ],
+   "fov_rad": 0.85,
+   "render": [
+    5200,
+    3900
+   ],
+   "crop": [
+    1440,
+    391,
+    3722,
+    3715
+   ],
+   "out": [
+    1521,
+    2216
+   ],
+   "az_deg": 65,
+   "el_deg": 35,
+   "dist_m": 1.55
+  },
+  "what": "object pivoting against the 15 mm rail (rail15)"
+ },
+ "3": {
+  "k": 3,
+  "root": "results/phase_6_1/checks/E16h1_F62m_s1/in_domain/030g0_N09/repose/W61/root_940065.json",
+  "tick": 396,
+  "sim_time_s": 39.6,
+  "phase": "PIVOT",
+  "family": "hpivot",
+  "decision": 13,
+  "agg_J_tool_table_fixture": [
+   51.47,
+   0.0,
+   61.36
+  ],
+  "fixture_center_rendered": [
+   [
+    -0.0384,
+    0.1543,
+    0.0075
+   ]
+  ],
+  "fixture_center_logged": [
+   [
+    -0.03840943644457426,
+    0.1543417949556829,
+    0.0075
+   ]
+  ],
+  "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+  "system": "N09",
+  "tool": "ycb:030_fork",
+  "grasp": "030_fork:g61_0",
+  "fixture": "ledge15",
+  "suite": "in_domain",
+  "task": "repose",
+  "success": true,
+  "cam": {
+   "eye": [
+    0.849,
+    -0.473,
+    1.02
+   ],
+   "target": [
+    -0.302,
+    0.064,
+    0.131
+   ],
+   "fov_rad": 0.85,
+   "render": [
+    5200,
+    3900
+   ],
+   "crop": [
+    1535,
+    979,
+    3828,
+    3699
+   ],
+   "out": [
+    1529,
+    1813
+   ],
+   "az_deg": 65,
+   "el_deg": 35,
+   "dist_m": 1.55
+  },
+  "what": "object pivoting against the 15 mm ledge (ledge15)"
+ },
+ "4": {
+  "k": 4,
+  "root": "results/phase_6_1/checks/E16h1_F62m_s1/ood_object/005g0_X01/repose/W61/root_943086.json",
+  "tick": 268,
+  "sim_time_s": 26.8,
+  "phase": "PIVOT",
+  "family": "hpivot",
+  "decision": 7,
+  "agg_J_tool_table_fixture": [
+   45.61,
+   27.45,
+   38.59
+  ],
+  "fixture_center_rendered": [
+   [
+    0.0663,
+    0.0017,
+    0.005
+   ]
+  ],
+  "fixture_center_logged": [
+   [
+    0.06634016872421586,
+    0.001729736252811401,
+    0.005
+   ]
+  ],
+  "object": "Crayola_Crayons_Washable_24_crayons",
+  "system": "X01",
+  "tool": "ycb:005_tomato_soup_can",
+  "grasp": "005_tomato_soup_can:g61_0",
+  "fixture": "rail10",
+  "suite": "ood_object",
+  "task": "repose",
+  "success": true,
+  "cam": {
+   "eye": [
+    0.863,
+    -0.559,
+    0.997
+   ],
+   "target": [
+    -0.288,
+    -0.022,
+    0.108
+   ],
+   "fov_rad": 0.85,
+   "render": [
+    5200,
+    3900
+   ],
+   "crop": [
+    1717,
+    660,
+    4275,
+    3807
+   ],
+   "out": [
+    1705,
+    2098
+   ],
+   "az_deg": 65,
+   "el_deg": 35,
+   "dist_m": 1.55
+  },
+  "what": "object pivoting against the 10 mm rail (rail10)"
+ },
+ "5": {
+  "k": 5,
+  "root": "results/phase_6_1/checks/E16h1_F62m_s1/ood_tool/007g0_T10/reorient/W61/root_942069.json",
+  "tick": 1438,
+  "sim_time_s": 143.8,
+  "phase": "LIFT",
+  "family": "eflip5",
+  "decision": 5,
+  "agg_J_tool_table_fixture": [
+   0.94,
+   2.35,
+   0.0
+  ],
+  "fixture_center_rendered": [
+   [
+    0.0323,
+    -0.1416,
+    0.004
+   ]
+  ],
+  "fixture_center_logged": [
+   [
+    0.03231814854163041,
+    -0.14158892195624156,
+    0.004
+   ]
+  ],
+  "object": "BlackBlack_Nintendo_3DSXL",
+  "system": "T10",
+  "tool": "ycb:007_tuna_fish_can",
+  "grasp": "007_tuna_fish_can:g61_0",
+  "fixture": "step8",
+  "suite": "ood_tool",
+  "task": "reorient",
+  "success": true,
+  "cam": {
+   "eye": [
+    0.794,
+    -0.601,
+    1.012
+   ],
+   "target": [
+    -0.357,
+    -0.064,
+    0.123
+   ],
+   "fov_rad": 0.85,
+   "render": [
+    5200,
+    3900
+   ],
+   "crop": [
+    1541,
+    862,
+    4460,
+    3888
+   ],
+   "out": [
+    1946,
+    2017
+   ],
+   "az_deg": 65,
+   "el_deg": 35,
+   "dist_m": 1.55
+  },
+  "what": "object tipped over the table edge (edge flip, lift phase)"
+ }
+}
