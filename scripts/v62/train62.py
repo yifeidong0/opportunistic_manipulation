@@ -1,6 +1,7 @@
 """Phase 6.2 outcome-model training on the common training set (docs/cross_effector_wm_6_2/EXECUTION_62.md section 2; DECISIONS_62 E27).
 scripts/v61/train61.py unchanged except two run-time patches (its source is patched in memory, the file is not edited):
-  * data: every shard sample whose root has collection version in --versions (default v3,v2; v1 never), optionally only the per-step subset
+  * data: every shard sample whose root has collection version in --versions (default v3,v2; v1 never; 'all' = no version filter, for shards that
+    are already exact subsets, e.g. Table III results/phase_6_2/tab3/shards), optionally only the per-step subset
     (--step-subset k: workstation roots with sha256(cell|task|root) % 10000 < k, the rule of scripts/v62/curate62.py, so the matched OMO-WM
     sees exactly the per-step models' roots);
   * batch weights: train61's default (face changes 25 % of each batch, validated in Phase 6.1) multiplied by an input-side weight per sample,
@@ -49,7 +50,7 @@ def make_load(versions, k, plain, cell_exp, v2w):
         X, Y, meta, wl = [], [], [], []
         for f in sorted(T.SH.glob("*.pt")):
             S = torch.load(f, weights_only=False); c = S["cell"]
-            sel = [i for i, y in enumerate(S["Y"]) if version_of(c, y["task"], y["root"]) in versions and (k is None or in_step_subset(c, y["task"], y["root"], k))]
+            sel = [i for i, y in enumerate(S["Y"]) if ("all" in versions or version_of(c, y["task"], y["root"]) in versions) and (k is None or in_step_subset(c, y["task"], y["root"], k))]
             if not sel:
                 continue
             n_c = len(sel); X.append(S["X"][sel]); Y += [S["Y"][i] for i in sel]
