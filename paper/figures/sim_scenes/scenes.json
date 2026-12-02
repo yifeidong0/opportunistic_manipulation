@@ -933,5 +933,155 @@
    "dist_m": 0.75
   },
   "what": "face flip over the 8 mm step (step8)"
+ },
+ "14": {
+  "k": 14,
+  "root": "results/phase_6_1/checks/E16h1_O62_s0/in_domain/016g4_N05/reorient/W61/root_940042.json",
+  "tick": 443,
+  "sim_time_s": 44.3,
+  "phase": "PIVOT",
+  "family": "tpivot",
+  "decision": 9,
+  "agg_J_tool_table_fixture": [
+   8.95,
+   0.13,
+   10.51
+  ],
+  "fixture_center_rendered": [
+   [
+    0.0119,
+    0.201,
+    0.005
+   ]
+  ],
+  "fixture_center_logged": [
+   [
+    0.011878770584829598,
+    0.20095557549028087,
+    0.005
+   ]
+  ],
+  "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+  "system": "N05",
+  "tool": "ycb:016_pear",
+  "grasp": "016_pear:g61_4",
+  "fixture": "rail10",
+  "suite": "in_domain",
+  "task": "reorient",
+  "success": true,
+  "cam": {
+   "eye": [
+    0.484,
+    0.145,
+    0.496
+   ],
+   "target": [
+    -0.098,
+    0.043,
+    0.034
+   ],
+   "fov_rad": 0.85,
+   "render": [
+    5200,
+    3900
+   ],
+   "crop": [
+    1198,
+    572,
+    4216,
+    2835
+   ],
+   "out": [
+    2012,
+    1509
+   ],
+   "style": "close",
+   "az_candidates_object_px": {
+    "0": 40244,
+    "25": 151615,
+    "50": 236626,
+    "75": 341037,
+    "100": 362664
+   },
+   "az_deg": 100,
+   "el_deg": 38,
+   "dist_m": 0.75
+  },
+  "what": "face flip against the 10 mm rail (rail10)"
+ },
+ "15": {
+  "k": 15,
+  "root": "results/phase_6_1/checks/SEL62_EXEC_F62m_s0/tool_cross@rail15/005g1_N08/reorient/W61/root_975024.json",
+  "tick": 31,
+  "sim_time_s": 3.1,
+  "phase": "PIVOT",
+  "family": "yawarc",
+  "decision": 1,
+  "agg_J_tool_table_fixture": [
+   0.91,
+   0.59,
+   1.2
+  ],
+  "fixture_center_rendered": [
+   [
+    -0.1034,
+    -0.1652,
+    0.0075
+   ]
+  ],
+  "fixture_center_logged": [
+   [
+    -0.10339035168469624,
+    -0.16523051852149329,
+    0.0075
+   ]
+  ],
+  "object": "009_gelatin_box",
+  "system": "N08",
+  "tool": "ycb:005_tomato_soup_can",
+  "grasp": "005_tomato_soup_can:g61_1",
+  "fixture": "rail15",
+  "suite": "tool_cross@rail15",
+  "task": "reorient",
+  "success": true,
+  "cam": {
+   "eye": [
+    -0.152,
+    -0.691,
+    0.512
+   ],
+   "target": [
+    -0.152,
+    -0.1,
+    0.05
+   ],
+   "fov_rad": 0.85,
+   "render": [
+    5200,
+    3900
+   ],
+   "crop": [
+    1302,
+    440,
+    4270,
+    2666
+   ],
+   "out": [
+    1979,
+    1484
+   ],
+   "style": "close",
+   "az_candidates_object_px": {
+    "0": 161989,
+    "25": 113937,
+    "50": 131699,
+    "75": 133541,
+    "100": 76454
+   },
+   "az_deg": 0,
+   "el_deg": 38,
+   "dist_m": 0.75
+  },
+  "what": "face flip against the 15 mm rail (rail15)"
  }
 }
