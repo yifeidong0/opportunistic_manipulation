@@ -104,6 +104,56 @@ changes 20 vs 32 deg in-domain and 37 vs 61 deg OOD tool; face-change AUROC high
 the flow-matching model is smaller. It is about as good as the all-data OMO-WM with 4.8x less data. Closed-loop success of the flow-matching
 model is not measured yet.
 
+### 2f. Table II ranking columns (rank62, seed 0 models, workstation GPU, final 12-02 04:26)
+
+Decision groups = all simulated candidates of one recorded decision (same rows as 2a-2e). Spearman rho between predicted and true goal cost; regret = true cost of the model's choice minus the best (deg / weighted cm); top-1 = choice within 5 of the best; random-choice regret = expected regret of a uniform choice.
+
+### in_domain_v3: 2836 decision groups (random-choice regret 34.6494)
+
+| Model | Spearman rho mean | median | Regret mean | median | Top-1 (within 5) |
+|---|---|---|---|---|---|
+| O62m_s0 | 0.4563 | 0.4864 | 20.3565 | 6.6036 | 0.4545 |
+| F62m_s0 | 0.4848 | 0.5125 | 18.1316 | 5.3674 | 0.4866 |
+| P62_l1dit_s0 | 0.3706 | 0.3848 | 22.8126 | 8.127 | 0.4136 |
+| P62_l1mlp_s0 | 0.3725 | 0.3965 | 20.8785 | 7.8926 | 0.4076 |
+
+### unseen_combination: 129 decision groups (random-choice regret 38.6792)
+
+| Model | Spearman rho mean | median | Regret mean | median | Top-1 (within 5) |
+|---|---|---|---|---|---|
+| O62m_s0 | 0.4377 | 0.4756 | 23.4288 | 8.9305 | 0.3721 |
+| F62m_s0 | 0.4643 | 0.4878 | 23.1162 | 9.4254 | 0.3411 |
+| P62_l1dit_s0 | 0.3861 | 0.4088 | 27.7128 | 12.8316 | 0.2481 |
+| P62_l1mlp_s0 | 0.3678 | 0.3809 | 25.5576 | 11.4257 | 0.2791 |
+
+### heldout_physics: 55 decision groups (random-choice regret 35.1416)
+
+| Model | Spearman rho mean | median | Regret mean | median | Top-1 (within 5) |
+|---|---|---|---|---|---|
+| O62m_s0 | 0.5037 | 0.5308 | 19.5637 | 6.3775 | 0.4182 |
+| F62m_s0 | 0.5229 | 0.5992 | 15.4355 | 3.5172 | 0.5818 |
+| P62_l1dit_s0 | 0.4825 | 0.5511 | 24.051 | 6.4636 | 0.4545 |
+| P62_l1mlp_s0 | 0.4859 | 0.5085 | 23.288 | 6.7523 | 0.4182 |
+
+### ood_tool: 165 decision groups (random-choice regret 38.1594)
+
+| Model | Spearman rho mean | median | Regret mean | median | Top-1 (within 5) |
+|---|---|---|---|---|---|
+| O62m_s0 | 0.44 | 0.4824 | 22.2848 | 8.5372 | 0.3939 |
+| F62m_s0 | 0.465 | 0.5253 | 20.6637 | 11.1721 | 0.3515 |
+| P62_l1dit_s0 | 0.3929 | 0.4095 | 22.0756 | 9.8773 | 0.3697 |
+| P62_l1mlp_s0 | 0.3699 | 0.3976 | 23.7662 | 12.2823 | 0.3333 |
+
+### ood_object: 124 decision groups (random-choice regret 41.6452)
+
+| Model | Spearman rho mean | median | Regret mean | median | Top-1 (within 5) |
+|---|---|---|---|---|---|
+| O62m_s0 | 0.4173 | 0.4092 | 31.7242 | 16.9328 | 0.3629 |
+| F62m_s0 | 0.4317 | 0.4597 | 28.6646 | 11.9253 | 0.3468 |
+| P62_l1dit_s0 | 0.3866 | 0.384 | 22.7342 | 9.4617 | 0.4274 |
+| P62_l1mlp_s0 | 0.3574 | 0.3704 | 23.4768 | 8.581 | 0.3871 |
+
+
 Pending for Table II: per-step DiT seeds 1-2, GiC flow matching (laptop, after E3.1), Spearman rho and
 regret (rank62, laptop).
 
