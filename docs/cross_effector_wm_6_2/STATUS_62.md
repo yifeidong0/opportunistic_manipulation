@@ -118,6 +118,7 @@ ends the laptop GPU trains the Table III models (A).
 | W6 | after all per-step trainings | report here; the laptop verifies its copy; **the user deletes the raw branch stores by hand** | later |
 
 ## Laptop (yif-gs66) -- 18 CPU workers (coverage), GPU idle
+**23:44 starting p62L_figs2 (figs62L.py flips: re-render of the flip key frames with one fixed camera, GPU render, local only). User 23:43: use CPU and GPU fully but avoid overheating -- CPU package already at 95 C, so no extra CPU lanes; GPU work only.**
 **23:38 starting (resuming) E19h1_DP62m_s2 with 3 units (5-min load 6.9 < 10 with SEL64 at 14 units; total stays <= 17 units).**
 **23:01 starting p62L_figs (scripts/v62/figs62L.py all: laptop-only method-figure image library, render-only replay, 1 process, 6G cap, nice 15; images in ~/Documents/KTH/method_figs_62, not in git).**
 **22:55 writing scripts/v62/figs62L.py (laptop only, user request: method-figure image library from real logged rollouts / play data / encoder point clouds, built on stills62.render; images stay local in ~/Documents/KTH/method_figs_62, not in git). Workstation: no action needed.**
