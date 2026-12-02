@@ -241,10 +241,13 @@ combinations each. Models F62t3_{cov,ours}_L300_s0: fm62, 40k steps, --plain --v
 ours 0.613 at 22k; each on its own held-out rows, not comparable). Closed loop: TEST62_T3.json = the TEST62 trials of in_domain and
 unseen_combination, scored as TEST62 (first 72 with a valid goal per split), H = 1, 48 decisions, same controller as Table I.
 
-| Split | Coverage-driven play (E31h1_F62t3_cov_L300_s0, final 11:32) | Counterfactual play, ours (E31h1_F62t3_ours_L300_s0) | Reference: ours on the matched Table I data (F62m_s0, about 0.94 M samples) |
+| Split | Coverage-driven play (E31h1_F62t3_cov_L300_s0, final 11:32) | Counterfactual play, ours (E31h1_F62t3_ours_L300_s0, final 11:56) | Reference: ours on the matched Table I data (F62m_s0, about 0.94 M samples) |
 |---|---|---|---|
-| in_domain | 44 / 72 (61.1 %) | 45 / 72 (62.5 %) (final for this split) | 45 / 72 |
-| unseen_combination | 42 / 72 (58.3 %) | partial 25 / 34 at 11:32 | 43 / 72 |
-| both | **86 / 144 (59.7 %)** | pending | 88 / 144 |
+| in_domain | 44 / 72 (61.1 %) | 45 / 72 (62.5 %) | 45 / 72 |
+| unseen_combination | 42 / 72 (58.3 %) | 42 / 72 (58.3 %) | 43 / 72 |
+| both | 86 / 144 (59.7 %) | 87 / 144 (60.4 %) | 88 / 144 |
+| by task (both splits) | reorient 26 / 43, reposition 40 / 55, repose 20 / 46 | reorient 27 / 43, reposition 41 / 55, repose 19 / 46 | |
 
-The reference column uses different (larger) training data and is not part of the Table III comparison.
+Paired on the same 144 trials (exact McNemar): ours-only successes 9, coverage-only 8, p = 1.0 -- **no difference in planning success at
+L300 for seed 0.** The reference column uses different (larger) training data and is not part of the Table III comparison. Offline metrics
+(E3.4, common rows) and L200 / L100 follow; the closed loop is planned for the L300 pair only (EXECUTION E3.5).
