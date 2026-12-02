@@ -139,8 +139,33 @@ def select(a):
     print("per-category", {c: (v["tool"], v["grasp"], round(v["mean_J"], 2)) for c, v in res["per_category"].items()}, "cross", (res["cross_category"]["tool"], res["cross_category"]["grasp"]), "missing J*", res["missing"])
 
 
+EXT = Path("docs/cross_effector_wm_6_2/SEL62_EVAL_EXT.json"); N_EXT, ROOT_EXT = 54, 977000
+
+
+def tasks_ext(a):
+    """E60 (user 12-02 13:32): >= 150 scored trials per Table IV row -> 54 more evaluation tasks per category, drawn by the SAME rule as the
+    frozen ones (object = objs[i % n], task = TASKS[i % 3], continuing i = 36..89, phys train) in a new root range (977000 + 1000 x category
+    index + i; the frozen ranges are 975000+ / 976000+). The given configuration of each new task comes from a separately seeded generator
+    (6205), so the frozen tasks' given configurations are unchanged. Frozen once written."""
+    if EXT.exists():
+        raise SystemExit(f"{EXT} exists (frozen)")
+    cat = load_sel()["categories"]; T = []
+    for ci, (c, objs) in enumerate(sorted(cat.items())):
+        for i in range(N_EVAL, N_EVAL + N_EXT):
+            T.append(dict(category=c, kind="evaluation", system=objs[i % len(objs)], task=TASKS[i % 3], root=ROOT_EXT + 1000 * ci + i, phys="train", ext=True))
+    rng = random.Random(6205); opts = [(tool, g, s) for (tool, g) in tool_grasps() for s in SUPPORTS]
+    given = {f"{t['system']}|{t['task']}|{t['root']}": list(rng.choice(opts)) for t in T}
+    EXT.write_text(json.dumps(dict(kind="SEL62 Table IV evaluation extension (E60, frozen)", rule=tasks_ext.__doc__, tasks=T, given=given), indent=0))
+    print(EXT, len(T), "tasks")
+
+
 def evals():
-    return [t for t in load_sel()["tasks"] if t["kind"] == "evaluation"]
+    T = [t for t in load_sel()["tasks"] if t["kind"] == "evaluation"]
+    return T + (json.loads(EXT.read_text())["tasks"] if EXT.exists() else [])
+
+
+def given_of(R, key):
+    return R["given"][key] if key in R["given"] else json.loads(EXT.read_text())["given"][key]
 
 
 def chosen(R, col, t):
@@ -162,7 +187,7 @@ def joint_trials(a):
 def exec_trials(a):
     R = json.loads(Path(a.select).read_text()); T = []
     for t in evals():
-        key = f"{t['system']}|{t['task']}|{t['root']}"; gt, gg, gs = R["given"][key]
+        key = f"{t['system']}|{t['task']}|{t['root']}"; gt, gg, gs = given_of(R, key)
         T.append(trial(t, gt, gg, gs, "given"))
         for col in ("percat", "cross"):
             tool, g = chosen(R, col, t)
@@ -244,12 +269,12 @@ if __name__ == "__main__":
     import argparse
     if len(sys.argv) > 1 and sys.argv[1] == "run":
         run(); raise SystemExit
-    ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["tasks", "score-trials", "select", "joint-trials", "exec-trials", "table", "selftest"])
+    ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["tasks", "tasks-ext", "score-trials", "select", "joint-trials", "exec-trials", "table", "selftest"])
     ap.add_argument("--out"); ap.add_argument("--limit", type=int, default=0); ap.add_argument("--score-tag"); ap.add_argument("--select"); ap.add_argument("--joint-tag")
     ap.add_argument("--exec-tag"); ap.add_argument("--trials"); a = ap.parse_args()
     if a.mode == "selftest":                                                                        # counts the paper / EXECUTION rely on
         cat = categories(); assert len(tool_grasps()) * len(SUPPORTS) == 84, len(tool_grasps()); assert sum(map(len, cat.values())) == 19
         print("selftest ok:", len(tool_grasps()), "tool-grasps,", {c: len(v) for c, v in cat.items()})
     else:
-        dict(tasks=lambda: tasks(), **{"score-trials": lambda: score_trials(a), "select": lambda: select(a), "joint-trials": lambda: joint_trials(a),
+        dict(tasks=lambda: tasks(), **{"tasks-ext": lambda: tasks_ext(a), "score-trials": lambda: score_trials(a), "select": lambda: select(a), "joint-trials": lambda: joint_trials(a),
                                        "exec-trials": lambda: exec_trials(a), "table": lambda: table(a)})[a.mode]()

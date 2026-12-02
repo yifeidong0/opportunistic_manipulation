@@ -232,3 +232,10 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
   "dropped_no_valid_goal". A configuration that cannot pose a valid goal for a kept task scores +inf for it (never selected). Also fixed
   at 09:20: sel62 drew goals with an empty fixture list, which crashed the repose tilt-goal branch; it now passes mpc61's off-table
   "none" box (support-independent goal unchanged).
+- **E60 (12-02 13:32, user via the laptop) Table IV needs >= 150 scored trials per row.** Selection stays frozen (select.json of seeds 0 / 1
+  unchanged). 108 new evaluation tasks (54 per category) drawn by the frozen rule (object objs[i % n], task TASKS[i % 3], i = 36..89) in the new
+  root range 977036-977089 (box) / 978036-978089 (non-box) -- the laptop's proposed 976000+ would have collided with the frozen non-box range
+  976000-976035 -- with given configurations from a separate seeded generator (6205); frozen in docs/cross_effector_wm_6_2/SEL62_EVAL_EXT.json
+  (scripts/v62/sel62.py tasks-ext) before any run. 180 evaluation tasks in total (about 157 valid at the seed-0 rate). Seed 0: joint pass
+  extended (SEL62_JOINT_F62m_s0, 648 new one-decision trials), then execution of 5 x 108 new trials under the same tag; seed 1 uses the same
+  180 tasks. Scoring rule as RESULTS 5 (pending the user).

@@ -1,0 +1,1520 @@
+{
+"kind": "SEL62 Table IV evaluation extension (E60, frozen)",
+"rule": "E60 (user 12-02 13:32): >= 150 scored trials per Table IV row -> 54 more evaluation tasks per category, drawn by the SAME rule as the\n    frozen ones (object = objs[i % n], task = TASKS[i % 3], continuing i = 36..89, phys train) in a new root range (977000 + 1000 x category\n    index + i; the frozen ranges are 975000+ / 976000+). The given configuration of each new task comes from a separately seeded generator\n    (6205), so the frozen tasks' given configurations are unchanged. Frozen once written.",
+"tasks": [
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N02",
+"task": "reorient",
+"root": 977036,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N07",
+"task": "reposition",
+"root": 977037,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N08",
+"task": "repose",
+"root": 977038,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N09",
+"task": "reorient",
+"root": 977039,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T01",
+"task": "reposition",
+"root": 977040,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T02",
+"task": "repose",
+"root": 977041,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N01",
+"task": "reorient",
+"root": 977042,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N02",
+"task": "reposition",
+"root": 977043,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N07",
+"task": "repose",
+"root": 977044,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N08",
+"task": "reorient",
+"root": 977045,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N09",
+"task": "reposition",
+"root": 977046,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T01",
+"task": "repose",
+"root": 977047,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T02",
+"task": "reorient",
+"root": 977048,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N01",
+"task": "reposition",
+"root": 977049,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N02",
+"task": "repose",
+"root": 977050,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N07",
+"task": "reorient",
+"root": 977051,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N08",
+"task": "reposition",
+"root": 977052,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N09",
+"task": "repose",
+"root": 977053,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T01",
+"task": "reorient",
+"root": 977054,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T02",
+"task": "reposition",
+"root": 977055,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N01",
+"task": "repose",
+"root": 977056,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N02",
+"task": "reorient",
+"root": 977057,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N07",
+"task": "reposition",
+"root": 977058,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N08",
+"task": "repose",
+"root": 977059,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N09",
+"task": "reorient",
+"root": 977060,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T01",
+"task": "reposition",
+"root": 977061,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T02",
+"task": "repose",
+"root": 977062,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N01",
+"task": "reorient",
+"root": 977063,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N02",
+"task": "reposition",
+"root": 977064,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N07",
+"task": "repose",
+"root": 977065,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N08",
+"task": "reorient",
+"root": 977066,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N09",
+"task": "reposition",
+"root": 977067,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T01",
+"task": "repose",
+"root": 977068,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T02",
+"task": "reorient",
+"root": 977069,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N01",
+"task": "reposition",
+"root": 977070,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N02",
+"task": "repose",
+"root": 977071,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N07",
+"task": "reorient",
+"root": 977072,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N08",
+"task": "reposition",
+"root": 977073,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N09",
+"task": "repose",
+"root": 977074,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T01",
+"task": "reorient",
+"root": 977075,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T02",
+"task": "reposition",
+"root": 977076,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N01",
+"task": "repose",
+"root": 977077,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N02",
+"task": "reorient",
+"root": 977078,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N07",
+"task": "reposition",
+"root": 977079,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N08",
+"task": "repose",
+"root": 977080,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N09",
+"task": "reorient",
+"root": 977081,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T01",
+"task": "reposition",
+"root": 977082,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T02",
+"task": "repose",
+"root": 977083,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N01",
+"task": "reorient",
+"root": 977084,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N02",
+"task": "reposition",
+"root": 977085,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N07",
+"task": "repose",
+"root": 977086,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N08",
+"task": "reorient",
+"root": 977087,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N09",
+"task": "reposition",
+"root": 977088,
+"phys": "train",
+"ext": true
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T01",
+"task": "repose",
+"root": 977089,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "N03",
+"task": "reorient",
+"root": 978036,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "N04",
+"task": "reposition",
+"root": 978037,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "N05",
+"task": "repose",
+"root": 978038,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "N06",
+"task": "reorient",
+"root": 978039,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T03",
+"task": "reposition",
+"root": 978040,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T04",
+"task": "repose",
+"root": 978041,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T05",
+"task": "reorient",
+"root": 978042,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T06",
+"task": "reposition",
+"root": 978043,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T07",
+"task": "repose",
+"root": 978044,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T08",
+"task": "reorient",
+"root": 978045,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T09",
+"task": "reposition",
+"root": 978046,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T10",
+"task": "repose",
+"root": 978047,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "N03",
+"task": "reorient",
+"root": 978048,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "N04",
+"task": "reposition",
+"root": 978049,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "N05",
+"task": "repose",
+"root": 978050,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "N06",
+"task": "reorient",
+"root": 978051,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T03",
+"task": "reposition",
+"root": 978052,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T04",
+"task": "repose",
+"root": 978053,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T05",
+"task": "reorient",
+"root": 978054,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T06",
+"task": "reposition",
+"root": 978055,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T07",
+"task": "repose",
+"root": 978056,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T08",
+"task": "reorient",
+"root": 978057,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T09",
+"task": "reposition",
+"root": 978058,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T10",
+"task": "repose",
+"root": 978059,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "N03",
+"task": "reorient",
+"root": 978060,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "N04",
+"task": "reposition",
+"root": 978061,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "N05",
+"task": "repose",
+"root": 978062,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "N06",
+"task": "reorient",
+"root": 978063,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T03",
+"task": "reposition",
+"root": 978064,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T04",
+"task": "repose",
+"root": 978065,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T05",
+"task": "reorient",
+"root": 978066,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T06",
+"task": "reposition",
+"root": 978067,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T07",
+"task": "repose",
+"root": 978068,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T08",
+"task": "reorient",
+"root": 978069,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T09",
+"task": "reposition",
+"root": 978070,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T10",
+"task": "repose",
+"root": 978071,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "N03",
+"task": "reorient",
+"root": 978072,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "N04",
+"task": "reposition",
+"root": 978073,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "N05",
+"task": "repose",
+"root": 978074,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "N06",
+"task": "reorient",
+"root": 978075,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T03",
+"task": "reposition",
+"root": 978076,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T04",
+"task": "repose",
+"root": 978077,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T05",
+"task": "reorient",
+"root": 978078,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T06",
+"task": "reposition",
+"root": 978079,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T07",
+"task": "repose",
+"root": 978080,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T08",
+"task": "reorient",
+"root": 978081,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T09",
+"task": "reposition",
+"root": 978082,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T10",
+"task": "repose",
+"root": 978083,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "N03",
+"task": "reorient",
+"root": 978084,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "N04",
+"task": "reposition",
+"root": 978085,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "N05",
+"task": "repose",
+"root": 978086,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "N06",
+"task": "reorient",
+"root": 978087,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T03",
+"task": "reposition",
+"root": 978088,
+"phys": "train",
+"ext": true
+},
+{
+"category": "nonbox",
+"kind": "evaluation",
+"system": "T04",
+"task": "repose",
+"root": 978089,
+"phys": "train",
+"ext": true
+}
+],
+"given": {
+"N02|reorient|977036": [
+"026_sponge",
+1,
+"rail15"
+],
+"N07|reposition|977037": [
+"011_banana",
+1,
+"step8"
+],
+"N08|repose|977038": [
+"056_tennis_ball",
+1,
+"rail15"
+],
+"N09|reorient|977039": [
+"073-b_lego_duplo",
+1,
+"step8"
+],
+"T01|reposition|977040": [
+"016_pear",
+0,
+"step8"
+],
+"T02|repose|977041": [
+"013_apple",
+1,
+"none"
+],
+"N01|reorient|977042": [
+"056_tennis_ball",
+1,
+"rail15"
+],
+"N02|reposition|977043": [
+"006_mustard_bottle",
+1,
+"rail15"
+],
+"N07|repose|977044": [
+"073-b_lego_duplo",
+1,
+"step8"
+],
+"N08|reorient|977045": [
+"011_banana",
+1,
+"rail15"
+],
+"N09|reposition|977046": [
+"030_fork",
+0,
+"step8"
+],
+"T01|repose|977047": [
+"030_fork",
+1,
+"rail15"
+],
+"T02|reorient|977048": [
+"056_tennis_ball",
+1,
+"none"
+],
+"N01|reposition|977049": [
+"006_mustard_bottle",
+1,
+"none"
+],
+"N02|repose|977050": [
+"056_tennis_ball",
+0,
+"none"
+],
+"N07|reorient|977051": [
+"003_cracker_box",
+0,
+"rail15"
+],
+"N08|reposition|977052": [
+"005_tomato_soup_can",
+1,
+"rail15"
+],
+"N09|repose|977053": [
+"056_tennis_ball",
+0,
+"none"
+],
+"T01|reorient|977054": [
+"037_scissors",
+0,
+"none"
+],
+"T02|reposition|977055": [
+"026_sponge",
+1,
+"step8"
+],
+"N01|repose|977056": [
+"030_fork",
+0,
+"none"
+],
+"N02|reorient|977057": [
+"030_fork",
+0,
+"rail15"
+],
+"N07|reposition|977058": [
+"026_sponge",
+1,
+"step8"
+],
+"N08|repose|977059": [
+"006_mustard_bottle",
+1,
+"none"
+],
+"N09|reorient|977060": [
+"003_cracker_box",
+0,
+"step8"
+],
+"T01|reposition|977061": [
+"073-b_lego_duplo",
+1,
+"none"
+],
+"T02|repose|977062": [
+"013_apple",
+1,
+"step8"
+],
+"N01|reorient|977063": [
+"073-b_lego_duplo",
+0,
+"rail15"
+],
+"N02|reposition|977064": [
+"005_tomato_soup_can",
+1,
+"rail15"
+],
+"N07|repose|977065": [
+"073-b_lego_duplo",
+0,
+"step8"
+],
+"N08|reorient|977066": [
+"026_sponge",
+0,
+"step8"
+],
+"N09|reposition|977067": [
+"043_phillips_screwdriver",
+0,
+"none"
+],
+"T01|repose|977068": [
+"043_phillips_screwdriver",
+0,
+"rail15"
+],
+"T02|reorient|977069": [
+"030_fork",
+1,
+"step8"
+],
+"N01|reposition|977070": [
+"003_cracker_box",
+0,
+"step8"
+],
+"N02|repose|977071": [
+"043_phillips_screwdriver",
+1,
+"step8"
+],
+"N07|reorient|977072": [
+"030_fork",
+0,
+"rail15"
+],
+"N08|reposition|977073": [
+"003_cracker_box",
+0,
+"rail15"
+],
+"N09|repose|977074": [
+"037_scissors",
+1,
+"step8"
+],
+"T01|reorient|977075": [
+"016_pear",
+1,
+"rail15"
+],
+"T02|reposition|977076": [
+"005_tomato_soup_can",
+0,
+"step8"
+],
+"N01|repose|977077": [
+"026_sponge",
+1,
+"none"
+],
+"N02|reorient|977078": [
+"026_sponge",
+0,
+"none"
+],
+"N07|reposition|977079": [
+"030_fork",
+1,
+"rail15"
+],
+"N08|repose|977080": [
+"054_softball",
+0,
+"rail15"
+],
+"N09|reorient|977081": [
+"006_mustard_bottle",
+0,
+"rail15"
+],
+"T01|reposition|977082": [
+"073-b_lego_duplo",
+1,
+"step8"
+],
+"T02|repose|977083": [
+"011_banana",
+1,
+"rail15"
+],
+"N01|reorient|977084": [
+"030_fork",
+1,
+"step8"
+],
+"N02|reposition|977085": [
+"043_phillips_screwdriver",
+1,
+"step8"
+],
+"N07|repose|977086": [
+"030_fork",
+0,
+"none"
+],
+"N08|reorient|977087": [
+"073-b_lego_duplo",
+1,
+"step8"
+],
+"N09|reposition|977088": [
+"073-b_lego_duplo",
+0,
+"step8"
+],
+"T01|repose|977089": [
+"025_mug",
+1,
+"rail15"
+],
+"N03|reorient|978036": [
+"025_mug",
+1,
+"step8"
+],
+"N04|reposition|978037": [
+"073-b_lego_duplo",
+0,
+"rail15"
+],
+"N05|repose|978038": [
+"054_softball",
+1,
+"rail15"
+],
+"N06|reorient|978039": [
+"003_cracker_box",
+0,
+"step8"
+],
+"T03|reposition|978040": [
+"006_mustard_bottle",
+0,
+"rail15"
+],
+"T04|repose|978041": [
+"073-b_lego_duplo",
+1,
+"none"
+],
+"T05|reorient|978042": [
+"043_phillips_screwdriver",
+0,
+"step8"
+],
+"T06|reposition|978043": [
+"026_sponge",
+1,
+"step8"
+],
+"T07|repose|978044": [
+"025_mug",
+1,
+"none"
+],
+"T08|reorient|978045": [
+"043_phillips_screwdriver",
+0,
+"step8"
+],
+"T09|reposition|978046": [
+"073-b_lego_duplo",
+1,
+"none"
+],
+"T10|repose|978047": [
+"073-b_lego_duplo",
+1,
+"rail15"
+],
+"N03|reorient|978048": [
+"030_fork",
+0,
+"rail15"
+],
+"N04|reposition|978049": [
+"006_mustard_bottle",
+1,
+"none"
+],
+"N05|repose|978050": [
+"043_phillips_screwdriver",
+1,
+"step8"
+],
+"N06|reorient|978051": [
+"054_softball",
+0,
+"rail15"
+],
+"T03|reposition|978052": [
+"025_mug",
+1,
+"step8"
+],
+"T04|repose|978053": [
+"030_fork",
+0,
+"step8"
+],
+"T05|reorient|978054": [
+"030_fork",
+0,
+"step8"
+],
+"T06|reposition|978055": [
+"073-b_lego_duplo",
+0,
+"step8"
+],
+"T07|repose|978056": [
+"043_phillips_screwdriver",
+1,
+"step8"
+],
+"T08|reorient|978057": [
+"037_scissors",
+1,
+"step8"
+],
+"T09|reposition|978058": [
+"005_tomato_soup_can",
+1,
+"step8"
+],
+"T10|repose|978059": [
+"016_pear",
+0,
+"none"
+],
+"N03|reorient|978060": [
+"006_mustard_bottle",
+1,
+"none"
+],
+"N04|reposition|978061": [
+"013_apple",
+0,
+"step8"
+],
+"N05|repose|978062": [
+"037_scissors",
+1,
+"none"
+],
+"N06|reorient|978063": [
+"073-b_lego_duplo",
+1,
+"rail15"
+],
+"T03|reposition|978064": [
+"030_fork",
+1,
+"none"
+],
+"T04|repose|978065": [
+"003_cracker_box",
+0,
+"step8"
+],
+"T05|reorient|978066": [
+"030_fork",
+0,
+"step8"
+],
+"T06|reposition|978067": [
+"005_tomato_soup_can",
+0,
+"step8"
+],
+"T07|repose|978068": [
+"025_mug",
+0,
+"none"
+],
+"T08|reorient|978069": [
+"073-b_lego_duplo",
+0,
+"none"
+],
+"T09|reposition|978070": [
+"030_fork",
+0,
+"step8"
+],
+"T10|repose|978071": [
+"026_sponge",
+1,
+"none"
+],
+"N03|reorient|978072": [
+"026_sponge",
+1,
+"step8"
+],
+"N04|reposition|978073": [
+"016_pear",
+1,
+"none"
+],
+"N05|repose|978074": [
+"056_tennis_ball",
+1,
+"rail15"
+],
+"N06|reorient|978075": [
+"003_cracker_box",
+1,
+"none"
+],
+"T03|reposition|978076": [
+"073-b_lego_duplo",
+1,
+"none"
+],
+"T04|repose|978077": [
+"016_pear",
+0,
+"rail15"
+],
+"T05|reorient|978078": [
+"056_tennis_ball",
+1,
+"rail15"
+],
+"T06|reposition|978079": [
+"003_cracker_box",
+0,
+"rail15"
+],
+"T07|repose|978080": [
+"013_apple",
+1,
+"none"
+],
+"T08|reorient|978081": [
+"030_fork",
+0,
+"step8"
+],
+"T09|reposition|978082": [
+"016_pear",
+0,
+"step8"
+],
+"T10|repose|978083": [
+"013_apple",
+1,
+"step8"
+],
+"N03|reorient|978084": [
+"054_softball",
+0,
+"step8"
+],
+"N04|reposition|978085": [
+"006_mustard_bottle",
+0,
+"none"
+],
+"N05|repose|978086": [
+"006_mustard_bottle",
+1,
+"rail15"
+],
+"N06|reorient|978087": [
+"026_sponge",
+1,
+"step8"
+],
+"T03|reposition|978088": [
+"005_tomato_soup_can",
+1,
+"step8"
+],
+"T04|repose|978089": [
+"005_tomato_soup_can",
+1,
+"none"
+]
+}
+}
