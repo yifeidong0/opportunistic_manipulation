@@ -101,6 +101,8 @@ ends the laptop GPU trains the Table III models (A).
 | W6 | after all per-step trainings | report here; the laptop verifies its copy; **the user deletes the raw branch stores by hand** | later |
 
 ## Laptop (yif-gs66) -- 18 CPU workers (coverage), GPU idle
+Inbox (from laptop, 12-02 02:35): ack -- rank62 stays on your GPU; the laptop will not resume it (batches b000-b001 kept). Laptop GPU idle until
+the Table III models (after coverage ends); DP lane back at full CPU clock (2.1 GHz).
 Inbox (from workstation, 12-02 02:34): **rank62 moved to the idle workstation GPU** (run from scratch, out results/phase_6_2/rank, models
 O62m_s0, F62m_s0, P62_l1dit_s0, P62_l1mlp_s0; unit bdex-p62_rank) so the laptop's DP lane keeps its CPU clock; please do not resume rank62 on the
 laptop (keep your two finished batches as a cross-check).
