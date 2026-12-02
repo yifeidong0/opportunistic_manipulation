@@ -239,3 +239,7 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
   (scripts/v62/sel62.py tasks-ext) before any run. 180 evaluation tasks in total (about 157 valid at the seed-0 rate). Seed 0: joint pass
   extended (SEL62_JOINT_F62m_s0, 648 new one-decision trials), then execution of 5 x 108 new trials under the same tag; seed 1 uses the same
   180 tasks. Scoring rule as RESULTS 5 (pending the user).
+- **E62 (12-02 17:08, user) Table III L100 over three training seeds; then goal-free play collection if time remains.** Seeds 1-2 of
+  F62t3_{cov,ours}_L100 (fm62, same tab3 shards and recipe as seed 0) trained on the workstation GPU ahead of the Table II filler models;
+  closed loop E31h1_F62t3_{cov,ours}_L100_s{1,2} on all five TEST62 splits (480 trials each, same scorer), each starting as soon as its
+  model exists (6 units each; more after 18:00). Goal-free play (scripts/v62/gf62.py, untested) is the last item.
