@@ -20,7 +20,8 @@ Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
   to the workstation per finished seed.
 - **Laptop GPU lane (rank62)**: Table II Spearman rho / regret / top-1, 15 models. First run OOM-killed 01:28 (all rows in memory, 8 GB cap at 733 / 1 258
   directories); rewritten 01:35 to batches of 100 directories with per-batch results in results/phase_6_2/rank/parts/bNNN.json (resumable, bounded memory),
-  relaunched 01:37. Resume: `bash scripts/guard/launch.sh p62L_rank 8G --env opman_gpu -- env OPLAY_DEVICE=cuda PYTHONPATH=src OMP_NUM_THREADS=2 python
+  relaunched 01:37; **PAUSED 02:29 after batch 2 / 13** (GPU at 100 % heated the CPU to 97 C, clock 2.1 -> 1.3 GHz, Diffusion Policy lane fell to
+  about 24 trials per hour; E49 B priority). Resume when coverage play ends or the DP lane is done (the run skips the saved batches): `bash scripts/guard/launch.sh p62L_rank 8G --env opman_gpu -- env OPLAY_DEVICE=cuda PYTHONPATH=src OMP_NUM_THREADS=2 python
   scripts/v62/rank62.py --models O62m_s0,O62m_s1,O62m_s2,F62m_s0,F62m_s1,F62m_s2,P62_l1dit_s0,P62_l1dit_s1,P62_l1dit_s2,P62_l1mlp_s0,P62_l1mlp_s1,P62_l1mlp_s2,O62_s0,O62_s1,O62_s2 --models-dir results/phase_6_2/models_ws --geo results/phase_6_2/geom61_ws.npz --out results/phase_6_2/rank --batch 100`.
   User asleep from 00:10 (keep CPU / GPU busy, resume killed jobs at once); cron watchdog 497ca404 every 5 min.
 - **Data transfer workstation -> laptop running since 10:18** (unit bdex-p61_pull_ws, scripts/v61/pull_ws61.sh, log
