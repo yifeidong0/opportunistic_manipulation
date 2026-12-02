@@ -1,6 +1,6 @@
 # Paper stills from real simulation rollouts (how they are made)
 
-Updated 12-02 22:50 (workstation). Code: `scripts/v62/stills62.py`. Outputs: `paper/figures/sim_scenes/` (README.md and scenes.json there
+Updated 12-02 22:45 (workstation). Code: `scripts/v62/stills62.py`. Outputs: `paper/figures/sim_scenes/` (README.md and scenes.json there
 list every image with its source). Every image is a **render-only replay of a real logged rollout**: nothing is posed, re-simulated or
 edited by hand.
 
