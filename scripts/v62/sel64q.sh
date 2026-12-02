@@ -14,7 +14,8 @@ nrec() { find "results/phase_6_1/checks/$1" -name 'root_*.json' 2>/dev/null | wc
 for s in 0 1 2; do
   m=F62m_s$s; ST=SEL64_SEL_$m; ET=SEL64_EVAL_$m; O=results/phase_6_2/sel64/$m
   log "seed $s: selection, workstation share"
-  ws $ST $m $D/SEL64_SEL_TRIALS_ws.json 16 $U & ws $ST $m $D/SEL64_SEL_TRIALS_ws_rev.json 16 $((U / 2)) & wait
+  # 00:33: start the two controllers 10 s apart -- started together they race on results/phase_6_1/control.json (shared control.tmp) and one dies
+  ws $ST $m $D/SEL64_SEL_TRIALS_ws.json 16 $U & sleep 10; ws $ST $m $D/SEL64_SEL_TRIALS_ws_rev.json 16 $((U / 2)) & wait
   log "seed $s: helping with the laptop share from its end"
   ws $ST $m $D/SEL64_SEL_TRIALS_laptop_rev.json 16 $U
   until [ "$(nrec $ST)" -ge 10050 ]; do log "seed $s waits for the laptop records: $(nrec $ST) / 10050"; sleep 600; ws $ST $m $D/SEL64_SEL_TRIALS_laptop_rev.json 16 $U; done
