@@ -1,4 +1,4 @@
-"""Phase 6.2 per-step flow-matching baseline (user 12-02 09:49: new Table I / II row "per-step flow-matching WM"): identical to the per-step
+"""Phase 6.2 per-step flow-matching baseline (user 12-02 09:44: new Table I / II row "per-step flow-matching WM"): identical to the per-step
 diffusion WM P62_l1dit (scripts/v62/l162.py --family dit: same L1DiT network, PointNet geometry, per-tick data of the matched subset K = 2500,
 discrete heads, plan-start mix, 80k steps, best-validation checkpoint) except the continuous objective, as ours (fm62) differs from DDIM:
   training   rectified flow on the standardized 24-d delta: s ~ U(0, 1), e ~ N(0, I), y_s = (1 - s) e + s y; the network output (L1DiT.x0, time

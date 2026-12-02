@@ -220,7 +220,7 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
   to 5 seeds). Lower-priority jobs only fill idle compute and yield. Before any run each machine announces "starting <tag>" in its STATUS
   section and checks the other's; sync every 5 minutes. Workstation consequence 08:56: Table I seed queue reduced to filler (2 units) next to
   Table IV seed 0; the GPU queue for Table II seeds 3-4 yields to Table III seed-0 training when the laptop's shards arrive.
-- **E57 (12-02 09:49, user) new baseline row "per-step flow-matching WM"** (Tables I and II), scheduled after Tables III / IV seed 0. Same
+- **E57 (12-02 09:44, user) new baseline row "per-step flow-matching WM"** (Tables I and II), scheduled after Tables III / IV seed 0. Same
   network, data, heads and training budget as the per-step diffusion WM P62_l1dit; only the continuous objective is rectified flow and the
   sampler Euler with the same number of network calls (4 at planning), mirroring ours (FM) vs the DDIM ablation. Code: scripts/v62/l1fm62.py;
   l158.L1DiT.sample gets an Euler branch used only when l161.load finds the model marker "l1fm62" (old models unchanged). Seed 0 on the

@@ -65,7 +65,7 @@ videos and writing. Seed 0 of every bold row first; seeds 1-2 only after every e
 23. (12-02 08:55, E56) **No duplicate work between the machines.** Before starting any run, a machine writes "starting <tag> (<what>)" in its own
     STATUS section and commits it; it checks the other section first and never starts a tag the other machine lists. Each STATUS section keeps
     an up-to-date "running now / next" list. Git sync stays every 5 minutes on both machines.
-24. (12-02 09:49, E57) New Table I / II baseline row **per-step flow-matching WM** (P62_l1fm, scripts/v62/l1fm62.py), after Tables III / IV
+24. (12-02 09:44, E57) New Table I / II baseline row **per-step flow-matching WM** (P62_l1fm, scripts/v62/l1fm62.py), after Tables III / IV
     seed 0; its extra seeds follow U.22 like the other rows of Tables I and II.
 
 ## 0. Scope and what each experiment must show
