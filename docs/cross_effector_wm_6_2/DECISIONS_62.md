@@ -263,3 +263,6 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
   queues: scripts/v62/sel64q.sh (Table IV seeds 0 -> 1 -> 2: own share, then help the laptop share from its end, select, evaluate),
   gpuq62.sh (P62_l1fm_s0..s2 before every per-step diffusion / PETS job; offline metrics for s1-s2), seedq62.sh (... O62m_s1/s2,
   P62_l1fm_s1/s2, then P62_l1dit_s1/s2 last; waits for each model).
+- **E68 (12-02 20:08, user) Table III scope:** L200 and L300 are not extended further (seed 0 results stay as measured); L100 gets three
+  training seeds with BOTH offline metrics (evalood61 + rank62, results/phase_6_2/evalood_tab3, rank_tab3_l100) and closed-loop planning on
+  all five TEST62 splits; goal-free play only if time remains at the end.

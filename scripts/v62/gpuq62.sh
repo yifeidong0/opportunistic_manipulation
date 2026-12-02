@@ -40,6 +40,10 @@ done_m P62_l1fm_s0 && [ ! -f results/phase_6_2/rank_l1fm/P62_l1fm_s0.json ] && b
 for s in 3 4; do t3; l1fm; g F62m_s$s python scripts/v62/fm62.py --tag F62m_s$s --seed $s --steps 40000 --step-subset $K --plain; done
 # E62 (user 12-02 17:08): Table III L100 pair over three training seeds -> seeds 1-2 of F62t3_{cov,ours}_L100 (same recipe and shards as seed 0)
 for s in 1 2; do for sc in cov ours; do g F62t3_${sc}_L100_s$s python scripts/v62/fm62.py --tag F62t3_${sc}_L100_s$s --seed $s --steps 40000 --plain --shards results/phase_6_2/tab3/shards/${sc}_L100 --versions all; done; done
+# E68 (user 20:08): Table III = L100 only, three seeds, offline metrics + closed loop -> offline metrics of the L100 seeds 1-2 right away
+M100=F62t3_cov_L100_s1,F62t3_ours_L100_s1,F62t3_cov_L100_s2,F62t3_ours_L100_s2
+[ -f results/phase_6_2/evalood_tab3/F62t3_ours_L100_s2.json ] || bash scripts/guard/launch.sh p62_evalood_t3l100 16G --env opman_gpu --wait -- env EVALOOD_OUT=results/phase_6_2/evalood_tab3 EVALOOD_MODELS=results/phase_6_2/models "${E[@]}" python scripts/v61/evalood61.py --models $M100
+[ -f results/phase_6_2/rank_tab3_l100/F62t3_ours_L100_s2.json ] || bash scripts/guard/launch.sh p62_rank_t3l100 16G --env opman_gpu --wait -- "${E[@]}" python scripts/v62/rank62.py --models $M100 --out results/phase_6_2/rank_tab3_l100
 # 16:38: the small DDIM-ablation models first (fit next to other projects' GPU jobs), then the ~16 GB per-step ones
 for s in 3 4; do t3; l1fm; g O62m_s$s python scripts/v62/train62.py --tag O62m_s$s --seed $s --steps 40000 --step-subset $K --plain; done
 for s in 3 4; do for f in dit mlp; do t3; l1fm; t=P62_l1${f}_s$s; done_m "$t" && continue
