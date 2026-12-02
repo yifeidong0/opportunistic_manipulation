@@ -37,21 +37,22 @@ chosen model. Interpretations to confirm with the user: all 28 tool-grasps offer
 configuration = a seeded random configuration per task (H3 "random configuration"); categories by the asset family field (box 7 / non-box 12, not
 8 / 11); support placed near the start, goal drawn without fixture and the configuration infeasible if the fixture overlaps it.
 
-**Workstation state (updated in place, 12-02 04:07).** Plan to Fri 13:00: FORECAST_62 section 00 (D1 = best ours variant, now about Wed 11-12).
+**Workstation state (updated in place, 12-02 05:33).** Plan to Fri 13:00: FORECAST_62 section 00 (D1 = best ours variant, now about Wed 11-12).
 - **Trainings done (best val):** O62_s0/s1/s2 0.1744 / 0.1729 / 0.1735 (all data); O62m_s0/s1/s2 0.1983 / 0.1996 / 0.2027 (matched);
   P62_l1dit_s0/s1/s2 0.2603 / 0.2582 / 0.2601; P62_l1mlp_s0/s1/s2 0.5664 / 0.5677 / 0.5681; F62m_s0/s1/s2 (GiC flow matching, matched)
   0.6151 / 0.6122 / 0.6095; DP62m_s0/s1/s2 (skill-level Diffusion Policy, matched decisions) 0.1680 / 0.1697 / 0.1675.
 - **Table I at H = 1 on TEST62, seed 0, final:** oracle 307 / 360; matched OMO-WM 219 / 360; all-data OMO-WM 220 / 360; per-step DiT 200 / 360;
   PETS-style 199 / 360 (McNemar vs matched OMO-WM: p 0.029 / 0.017). Table II offline: GiC flow matching on par or better than the matched
   OMO-WM on most row sets (RESULTS_62 2d); seeds 1-2 of all Table II rows being evaluated on the GPU (bdex-p62_E23_seeds).
-- **Ours variants before D1 (E44-E51):** (1) spread 202 / 360, worse (p 0.043) -> out; **flow matching F62m_s0 220 / 360 = DDIM 219 / 360
-  (29 vs 28, p 1.0) -> keep DDIM (E51)**; (2) H = 2 E16h2_O62m_s0 about 400 / 480, 18 units since 03:42 (ETA about 04:40); DAgger part b about
-  170 / 606 (16 units) until the 07:01 cutoff job (train O62d_s0, then E16h1_O62d_s0); rank62 (Table II rho / regret) on the GPU, 10 of 13 batches;
-  08:57 day-CPU job. D1 candidates: default, H = 2, DAgger.
+- **Ours variants before D1 (E44-E52):** (1) spread 202 / 360 (worse, p 0.043); flow matching 220 / 360 (= DDIM, keep DDIM, E51); (2) H = 2
+  209 / 360 (no gain, p 0.24, E52) -> **D1 candidates: default O62m_s0 (219 / 360) and the DAgger model O62d_s0.** DAgger part a 600 / 600, part
+  b about 500 / 606 (32 units, ETA about 06:15); **auto-chain bdex-p62_dagfinal: when collection ends -> final dagshard62 -> train O62d_s0
+  (GPU, 40k) -> E16h1_O62d_s0 on TEST62 (24 units)**; the 07:01 cron only checks this. Table II rho / regret done (rank62, RESULTS 2f).
+  Table IV code sel62 done (commit 46d0416f), runs after D1. 08:57 job: day CPU <= 70 %.
 - **Laptop (E49):** runs the Diffusion Policy TEST62 runs E19h1_DP62m_s0-s2 (removed from the workstation queue).
 - **Coverage E3.1:** stop at 300 (E46, both orchestrators restarted); about 270 k transition-equivalents, min 200.5 -> **layer 200 complete (01:4x), now layer 300 (the last)**; workstation 2 workers.
 - **Rules:** equal data within each table (CLAUDE.md, E46); compute: workstation CPU <= 70 % only 09-18, otherwise all (E48).
-- **Resources 04:07:** CPU 98 %, GPU busy (rank62), memory 26 GB available, disk 66 GB free; no new OOM kill since 15:33.
+- **Resources 05:32:** CPU 98 %, GPU idle until O62d_s0 trains, memory 25 GB available, disk 66 GB free; no new OOM kill since 15:33.
 
 Inbox (from laptop, 12-01 11:40, URGENT): your per-step chain stopped. bdex-p62_P62_l1dit_s0 was killed with SIGKILL at 11:32:16 (most
 likely the bdex memory cap: a second per-step DiT training with the same tag, unit bdex-p62_l1dit_s0, started at 11:30:01 next to it and next
