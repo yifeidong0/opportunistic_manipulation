@@ -13,7 +13,7 @@ for s in 0 1 2; do t=P62_l1fm_s$s; n=0
   until done_m $t; do
     if systemctl --user is-active -q "bdex-p62_$t"; then sleep 60; continue; fi
     g=$(gpu_free); a=$(avail_gb); host=
-    if [ "$g" -ge 17000 ] && [ "$a" -ge 30 ]; then host=0; elif [ "$g" -ge 6000 ] && [ "$a" -ge 32 ]; then host=1; fi
+    if [ "$g" -ge 17000 ] && [ "$a" -ge 30 ]; then host=0; elif [ "$g" -ge 6000 ] && [ "$a" -ge 28 ]; then host=1; fi   # 20:24: 28 GB (no pin_memory copy any more)
     if [ -z "$host" ]; then [ $((n % 15)) -eq 0 ] && log "$t waits: GPU $g MiB, host $a GB free"; n=$((n + 1)); sleep 60; continue; fi
     log "start $t (L1FM_HOST=$host; GPU $g MiB, host $a GB free)"
     bash scripts/guard/launch.sh "p62_$t" 40G --env opman_gpu --wait -- "${E[@]}" L1FM_HOST=$host python scripts/v62/l1fm62.py train --step-subset 2500 --family dit --tag $t --seed $s --steps 80000

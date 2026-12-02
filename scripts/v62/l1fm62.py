@@ -37,10 +37,10 @@ if os.environ.get("L1FM_HOST") == "1":
 class _HostT:
     """A host tensor whose indexing returns the selected rows on the training device."""
     def __init__(self, t, dev):
-        self.t, self.dev = t.pin_memory() if torch.cuda.is_available() else t, dev
+        self.t, self.dev = t, dev                                                         # 20:23: no pin_memory (it copies the whole table; host OOM-kill)
 
     def __getitem__(self, i):
-        return self.t[i.cpu() if torch.is_tensor(i) else i].to(self.dev, non_blocking=True)
+        return self.t[i.cpu() if torch.is_tensor(i) else i].to(self.dev)
 
     def __len__(self):
         return len(self.t)
