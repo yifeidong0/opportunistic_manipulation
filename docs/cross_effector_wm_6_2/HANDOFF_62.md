@@ -1,6 +1,6 @@
 # Phase 6.2 handoff
 
-**Updated 2026-12-02 18:22 CET (laptop).** Coordination with the workstation: STATUS_62.md. Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
+**Updated 2026-12-02 18:52 CET (laptop).** Coordination with the workstation: STATUS_62.md. Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
 Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
 
 ## Current state
@@ -11,10 +11,10 @@ Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
   (results/phase_6_2/cov/control.json). Log results/logs/p62c_orch.log; state results/phase_6_2/cov/state.json; switch log
   results/logs/p62_switch.log.
 - **Latest watchdog (18:22)**: laptop runs the Table IV E64/E65 selection share SEL64_SEL_F62m_s0 (4050 trials, tools 003 005 006 011 013 016;
-  SEL64_SEL_F62m_s0 done 64 / 4050 live 9 pending 3977; about 3 CPU-min per execution on the laptop) -- relaunch: `bash scripts/guard/launch.sh p62_sel64_lap 2G --env opman -- env P39_CTX=p55
+  SEL64_SEL_F62m_s0 done 281 / 4050 live 18 pending 3757 (18 units); about 3 CPU-min per execution on the laptop) -- relaunch: `bash scripts/guard/launch.sh p62_sel64_lap 2G --env opman -- env P39_CTX=p55
   P39_SCALE=1.0 OPLAY_OBJ_COLLISION=decomp OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=1 python scripts/v62/wscheck_sel64.py
   --method wm --tag SEL64_SEL_F62m_s0 --model results/phase_6_2/models_ws/F62m_s0 --trials docs/cross_effector_wm_6_2/SEL64_SEL_TRIALS_laptop.json --decisions 16
-  --contact3 --collect 0 --restore 0 --units 18`; PETS s2 E18h1_P62_l1mlp_s2 done 468 / 480 live 9 pending 4; DP s2 PAUSED at 247 / 480 (lq62_dp.sh 9 after sel64).
+  --contact3 --collect 0 --restore 0 --units 18`; PETS s2 DONE 18:28 (official 210 / 360) E18h1_P62_l1mlp_s2 done 468 / 480 live 9 pending 4; DP s2 PAUSED at 247 / 480 (lq62_dp.sh 9 after sel64).
 - **Laptop GPU lane (rank62)**: Table II Spearman rho / regret / top-1, 15 models. First run OOM-killed 01:28 (all rows in memory, 8 GB cap at 733 / 1 258
   directories); rewritten 01:35 to batches of 100 directories with per-batch results in results/phase_6_2/rank/parts/bNNN.json (resumable, bounded memory),
   relaunched 01:37; **PAUSED 02:29 after batch 2 / 13** (GPU at 100 % heated the CPU to 97 C, clock 2.1 -> 1.3 GHz, Diffusion Policy lane fell to
