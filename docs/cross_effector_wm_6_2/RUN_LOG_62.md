@@ -123,3 +123,4 @@ All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, sm
 | 09:40-09:47 | laptop | Table III chain done (shards 6 x 1206 copied, summary.json); workstation wrote READY.json and trains F62t3_* (laptop GPU none); lanes raised to 9 units each (DP s1, PETS s1); PETS s1 controller crashed on a control.json write race (both controllers started 09:44:58), relaunched 09:46 | running |
 | 10:18 | review | laptop DP lane E19h1_DP62m_s1 done 245 / 480 live 9 pending 226; PETS lane E18h1_P62_l1mlp_s1 done 193 / 480 live 9 pending 278; no failures, no kills | running |
 | 10:48 | review | laptop DP lane E19h1_DP62m_s1 done 294 / 480 live 9 pending 178; PETS lane E18h1_P62_l1mlp_s1 done 259 / 480 live 9 pending 212; no failures, no kills | running |
+| 11:18 | review | laptop DP lane E19h1_DP62m_s1 done 347 / 480 live 9 pending 124; PETS lane E18h1_P62_l1mlp_s1 done 322 / 480 live 9 pending 150; no failures, no kills | running |
