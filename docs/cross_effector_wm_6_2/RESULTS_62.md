@@ -251,3 +251,26 @@ unseen_combination, scored as TEST62 (first 72 with a valid goal per split), H =
 Paired on the same 144 trials (exact McNemar): ours-only successes 9, coverage-only 8, p = 1.0 -- **no difference in planning success at
 L300 for seed 0.** The reference column uses different (larger) training data and is not part of the Table III comparison. Offline metrics
 (E3.4, common rows) and L200 / L100 follow; the closed loop is planned for the L300 pair only (EXECUTION E3.5).
+
+## 5. Table IV seed 0 -- configuration selection with ours (flow matching F62m_s0), run SEL62_EXEC_F62m_s0 (workstation, final 12:24)
+
+Protocol: scripts/v62/sel62.py (SEL62.json frozen: 84 configurations = 28 tool-grasps x 3 supports; 24 selection + 72 evaluation tasks,
+categories box / non-box). Selection by predicted best cost J* from the score pass (2016 trials) -> select.json (box: 043_phillips_screwdriver
+g61_1, non-box: 037_scissors g61_0, cross-category: 005_tomato_soup_can g61_1; 2 selection tasks without any valid goal dropped, E58);
+joint support choice per evaluation task from the joint pass (432 trials). Execution: 360 trials (5 rows x 72), H = 1, 48 decisions, --log.
+9 of 72 evaluation tasks had no valid goal in any configuration tried in this experiment (the given one and the selected tool-grasps with
+all 3 supports); they are excluded from every row. "Config-invalid" = the row's configuration gives no valid goal for that task (mostly the
+goal overlaps the chosen support).
+
+| Row | Success, config-invalid counted as failure (n = 63) | Success over valid trials only | Config-invalid |
+|---|---|---|---|
+| (a) Given configuration (random, seeded) | 28 / 63 (44.4 %) | 28 / 41 (68.3 %) | 22 |
+| (b) Tool selection only, per-category | 24 / 63 (38.1 %) | 24 / 41 (58.5 %) | 22 |
+| (b) Tool selection only, cross-category | 31 / 63 (49.2 %) | 31 / 41 (75.6 %) | 22 |
+| (c) Joint selection, per-category | 42 / 63 (66.7 %) | 42 / 63 (66.7 %) | 0 |
+| (c) Joint selection, cross-category | 44 / 63 (69.8 %) | 44 / 63 (69.8 %) | 0 |
+
+Paired (same 63 tasks, exact McNemar, config-invalid = failure): joint per-category vs given 16 / 2, p = 0.0013; joint cross vs given 18 / 2,
+p = 0.0004; tool per-category vs given 2 / 6, p = 0.29; tool cross vs given 5 / 2, p = 0.45; joint vs tool per-category 18 / 0, p < 1e-4;
+joint vs tool cross 15 / 2, p = 0.0023. Rows (a) and (b) share the given support, so their config-invalid trials coincide. **Scoring rule
+pending user confirmation** (proposed: config-invalid = failure, task-level invalid excluded; valid-only shown for reference).
