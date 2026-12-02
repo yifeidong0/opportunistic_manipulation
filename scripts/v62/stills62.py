@@ -6,7 +6,8 @@ Ticks were chosen by a fixed rule (README): fixture pivots = tick of a successfu
 contact impulse > 0 whose rotation since the skill started is closest to 45 deg; table edge = LIFT phase of the edge-flip skill (eflip5).
 Rendered at 2x (supersampling), cropped to the content bounding box + margin, downsampled.
   P39_CTX=p55 P39_SCALE=1.0 OPLAY_OBJ_COLLISION=decomp OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=2 \
-    ~/miniconda3/envs/opman/bin/python scripts/v62/stills62.py [--only 1,3]
+    ~/miniconda3/envs/opman/bin/python scripts/v62/stills62.py [--only 1,3]          # method-figure scenes 1-5
+    ... same env ... scripts/v62/stills62.py --set flips [--only 6,17]            # face-flip close-ups 06-25 (FLIPS)
   -> paper/figures/sim_scenes/scene_<k>.png (RGBA, transparent background) and scene_<k>_white.png"""
 import argparse, json, os, sys
 from pathlib import Path

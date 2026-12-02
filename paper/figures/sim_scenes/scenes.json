@@ -786,49 +786,49 @@
  },
  "12": {
   "k": 12,
-  "root": "results/phase_6_1/checks/E31h1_F62t3_ours_L300_s0/ood_tool/042g0_T08/reorient/W61/root_942042.json",
-  "tick": 195,
-  "sim_time_s": 19.5,
+  "root": "results/phase_6_1/checks/E16h1_F62m_s0/ood_object/013g0_X08/repose/W61/root_943008.json",
+  "tick": 33,
+  "sim_time_s": 3.3,
   "phase": "PIVOT",
-  "family": "yawarc",
-  "decision": 5,
+  "family": "tpivot",
+  "decision": 1,
   "agg_J_tool_table_fixture": [
-   14.01,
-   0.0,
-   14.64
+   25.94,
+   16.58,
+   17.68
   ],
   "fixture_center_rendered": [
    [
-    -0.2058,
-    -0.0649,
+    -0.2168,
+    0.1192,
     0.0075
    ]
   ],
   "fixture_center_logged": [
    [
-    -0.20575139357108113,
-    -0.06494737842409125,
+    -0.21681443219505508,
+    0.11919183772704682,
     0.0075
    ]
   ],
-  "object": "Great_Dinos_Triceratops_Toy",
-  "system": "T08",
-  "tool": "ycb:042_adjustable_wrench",
-  "grasp": "042_adjustable_wrench:g61_0",
+  "object": "3D_Dollhouse_Sink",
+  "system": "X08",
+  "tool": "ycb:013_apple",
+  "grasp": "013_apple:g61_0",
   "fixture": "ledge15",
-  "suite": "ood_tool",
-  "task": "reorient",
+  "suite": "ood_object",
+  "task": "repose",
   "success": true,
   "cam": {
    "eye": [
-    0.306,
-    -0.069,
-    0.496
+    0.114,
+    -0.538,
+    0.507
    ],
    "target": [
-    -0.265,
-    0.084,
-    0.034
+    -0.135,
+    -0.002,
+    0.046
    ],
    "fov_rad": 0.85,
    "render": [
@@ -836,18 +836,24 @@
     3900
    ],
    "crop": [
-    1347,
-    769,
-    3703,
-    2536
+    1683,
+    666,
+    4181,
+    2539
    ],
    "out": [
-    1571,
-    1178
+    1665,
+    1249
    ],
    "style": "close",
-   "az_candidates_object_px": null,
-   "az_deg": 75,
+   "az_candidates_object_px": {
+    "0": 312188,
+    "25": 325861,
+    "50": 324707,
+    "75": 279675,
+    "100": 89709
+   },
+   "az_deg": 25,
    "el_deg": 38,
    "dist_m": 0.75
   },
