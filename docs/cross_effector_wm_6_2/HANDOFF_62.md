@@ -1,6 +1,6 @@
 # Phase 6.2 handoff
 
-**Updated 2026-12-02 21:43 CET (laptop).** Coordination with the workstation: STATUS_62.md. Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
+**Updated 2026-12-02 22:13 CET (laptop).** Coordination with the workstation: STATUS_62.md. Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
 Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
 
 ## Current state
@@ -11,7 +11,7 @@ Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
   (results/phase_6_2/cov/control.json). Log results/logs/p62c_orch.log; state results/phase_6_2/cov/state.json; switch log
   results/logs/p62_switch.log.
 - **Latest watchdog (19:48)**: laptop runs the Table IV (E64/E65/E67) selection chain SEL64_SEL_F62m_s0 -> s1 -> s2 on
-  docs/cross_effector_wm_6_2/SEL64_SEL_TRIALS_laptop.json (4050 trials per seed; SEL64_SEL_F62m_s0 done 1689 / 4050 live 18 pending 2349), 18 units. Relaunch:
+  docs/cross_effector_wm_6_2/SEL64_SEL_TRIALS_laptop.json (4050 trials per seed; SEL64_SEL_F62m_s0 done 1950 / 4050 live 18 pending 2092), 18 units. Relaunch:
   `bash scripts/guard/launch.sh p62_sel64_lap 2G --env opman -- bash scripts/v62/lq62_sel64.sh 18` (resumable); rsync the active SEL64_SEL_F62m_s<k> check dir
   to the workstation every 15 min (no deletion). PETS s0-s2 done; DP s2 PAUSED at 247 / 480 (`... p62L_dp ... lq62_dp.sh 9` after sel64).
 - **Laptop GPU lane (rank62)**: Table II Spearman rho / regret / top-1, 15 models. First run OOM-killed 01:28 (all rows in memory, 8 GB cap at 733 / 1 258
