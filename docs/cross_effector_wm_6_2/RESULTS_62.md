@@ -327,7 +327,7 @@ pending user confirmation** (proposed: config-invalid = failure, task-level inva
 | Row | Seed 0 | Seed 1 | Seed 2 |
 |---|---|---|---|
 | **Ours, flow matching (F62m)** | 220 / 360 | 223 / 360 (E16h1_F62m_s1, final 12:26; in_domain 48, unseen 46, heldout 43, ood_tool 45, ood_object 41) | running (E16h1_F62m_s2) |
-| Per-step PETS-style (P62_l1mlp) | 199 / 360 | 211 / 360 (E18h1_P62_l1mlp_s1, laptop, final 12:24; in_domain 44, unseen 38, heldout 46, ood_tool 36, ood_object 47) | pending (laptop) |
+| Per-step PETS-style (P62_l1mlp) | 199 / 360 | 211 / 360 (E18h1_P62_l1mlp_s1, laptop, final 12:24; in_domain 44, unseen 38, heldout 46, ood_tool 36, ood_object 47) | 210 / 360 (E18h1_P62_l1mlp_s2, laptop, synced 18:36; in_domain 42, unseen 41, heldout 41, ood_tool 43, ood_object 43) |
 
 | Diffusion Policy (DP62m, skill-level, model-free) | 70 / 360 | 77 / 360 (E19h1_DP62m_s1, laptop, synced by 12:37; in_domain 16, unseen 14, heldout 15, ood_tool 20, ood_object 12) | pending (laptop) |
 
