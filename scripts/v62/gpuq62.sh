@@ -28,8 +28,10 @@ t3; M3=$(python3 -c 'import json; print(",".join(t for t, s in json.load(open("r
 # 14:56 CUDA OOM: the per-step model needs about 16 GB of GPU memory and other users' jobs held 8 GB -> l1fm() runs only when >= 17 GB are
 # free (same recipe as P62_l1dit, batch unchanged); otherwise it is retried before every later job, which fill the GPU meanwhile.
 gpu_free() { nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits | head -1; }
-l1fm() { done_m P62_l1fm_s0 && return 0; [ "$(gpu_free)" -ge 17000 ] || { log "P62_l1fm_s0 deferred: $(gpu_free) MiB GPU free"; return 0; }
-  gate; bash scripts/guard/launch.sh p62_P62_l1fm_s0 40G --env opman_gpu --wait -- "${E[@]}" python scripts/v62/l1fm62.py train --step-subset $K --family dit --tag P62_l1fm_s0 --seed 0 --steps 80000
+l1fm() { done_m P62_l1fm_s0 && return 0; local host=0
+  # 19:30 user: per-step FM before per-step diffusion -> if the GPU lacks 17 GB, run with the tables in host memory (L1FM_HOST=1, same recipe)
+  if [ "$(gpu_free)" -lt 17000 ]; then { [ "$(gpu_free)" -ge 6000 ] && [ "$(avail_gb)" -ge 32 ]; } || { log "P62_l1fm_s0 deferred: $(gpu_free) MiB GPU, $(avail_gb) GB host free"; return 0; }; host=1; fi
+  [ $host = 1 ] || gate; bash scripts/guard/launch.sh p62_P62_l1fm_s0 40G --env opman_gpu --wait -- "${E[@]}" L1FM_HOST=$host python scripts/v62/l1fm62.py train --step-subset $K --family dit --tag P62_l1fm_s0 --seed 0 --steps 80000
   done_m P62_l1fm_s0 && log "done P62_l1fm_s0" || log "P62_l1fm_s0 not finished (retried later)"; }
 t3; l1fm
 done_m P62_l1fm_s0 && [ ! -f results/phase_6_2/evalood/P62_l1fm_s0.json ] && bash scripts/guard/launch.sh p62_evalood_l1fm 16G --env opman_gpu --wait -- env EVALOOD_OUT=results/phase_6_2/evalood EVALOOD_MODELS=results/phase_6_2/models "${E[@]}" python scripts/v61/evalood61.py --models P62_l1fm_s0
