@@ -333,5 +333,305 @@
    "dist_m": 1.55
   },
   "what": "object tipped over the table edge (edge flip, lift phase)"
+ },
+ "6": {
+  "k": 6,
+  "root": "results/phase_6_1/checks/SEL64_SEL_F62m_s0/s64box@step8/003g2_N09/reorient/W61/root_980039.json",
+  "tick": 74,
+  "sim_time_s": 7.4,
+  "phase": "PIVOT",
+  "family": "tpivot",
+  "decision": 2,
+  "agg_J_tool_table_fixture": [
+   27.49,
+   2.79,
+   27.38
+  ],
+  "fixture_center_rendered": [
+   [
+    0.1,
+    -0.02,
+    0.004
+   ]
+  ],
+  "fixture_center_logged": [
+   [
+    0.1,
+    -0.01999999999999999,
+    0.004
+   ]
+  ],
+  "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+  "system": "N09",
+  "tool": "ycb:003_cracker_box",
+  "grasp": "003_cracker_box:g61_2",
+  "fixture": "step8",
+  "suite": "s64box@step8",
+  "task": "reorient",
+  "success": true,
+  "cam": {
+   "eye": [
+    0.576,
+    0.12,
+    0.546
+   ],
+   "target": [
+    -0.006,
+    0.017,
+    0.084
+   ],
+   "fov_rad": 0.85,
+   "render": [
+    5200,
+    3900
+   ],
+   "crop": [
+    584,
+    0,
+    5200,
+    3462
+   ],
+   "out": [
+    3077,
+    2308
+   ],
+   "style": "close",
+   "az_candidates_object_px": {
+    "0": 381264,
+    "25": 449280,
+    "50": 462317,
+    "75": 444394,
+    "100": 466498
+   },
+   "az_deg": 100,
+   "el_deg": 38,
+   "dist_m": 0.75
+  },
+  "what": "face flip over the 8 mm step (step8)"
+ },
+ "7": {
+  "k": 7,
+  "root": "results/phase_6_1/checks/E31h1_F62t3_ours_L100_s1/unseen_combination/016g0_T06/reorient/W61/root_941012.json",
+  "tick": 284,
+  "sim_time_s": 28.4,
+  "phase": "PIVOT",
+  "family": "tpivot",
+  "decision": 7,
+  "agg_J_tool_table_fixture": [
+   26.95,
+   0.0,
+   12.08
+  ],
+  "fixture_center_rendered": [
+   [
+    -0.1895,
+    0.078,
+    0.0075
+   ]
+  ],
+  "fixture_center_logged": [
+   [
+    -0.18953595163392084,
+    0.07798377585480266,
+    0.0075
+   ]
+  ],
+  "object": "Ecoforms_Plant_Container_QP_Turquoise",
+  "system": "T06",
+  "tool": "ycb:016_pear",
+  "grasp": "016_pear:g61_0",
+  "fixture": "ledge15",
+  "suite": "unseen_combination",
+  "task": "reorient",
+  "success": true,
+  "cam": {
+   "eye": [
+    0.496,
+    0.191,
+    0.512
+   ],
+   "target": [
+    -0.087,
+    0.088,
+    0.05
+   ],
+   "fov_rad": 0.85,
+   "render": [
+    5200,
+    3900
+   ],
+   "crop": [
+    818,
+    244,
+    3960,
+    2600
+   ],
+   "out": [
+    2095,
+    1571
+   ],
+   "style": "close",
+   "az_candidates_object_px": {
+    "0": 80763,
+    "25": 134513,
+    "50": 170694,
+    "75": 204138,
+    "100": 265469
+   },
+   "az_deg": 100,
+   "el_deg": 38,
+   "dist_m": 0.75
+  },
+  "what": "face flip against the 15 mm ledge (ledge15)"
+ },
+ "8": {
+  "k": 8,
+  "root": "results/phase_6_1/checks/SEL62_EXEC_F62m_s0/given@rail15/030g0_N03/reorient/W61/root_978048.json",
+  "tick": 58,
+  "sim_time_s": 5.8,
+  "phase": "PIVOT",
+  "family": "yawarc",
+  "decision": 2,
+  "agg_J_tool_table_fixture": [
+   0.13,
+   0.31,
+   0.12
+  ],
+  "fixture_center_rendered": [
+   [
+    0.0046,
+    0.06,
+    0.0075
+   ]
+  ],
+  "fixture_center_logged": [
+   [
+    0.004640159319082758,
+    0.06003084091878942,
+    0.0075
+   ]
+  ],
+  "object": "3D_Dollhouse_Swing",
+  "system": "N03",
+  "tool": "ycb:030_fork",
+  "grasp": "030_fork:g61_0",
+  "fixture": "rail15",
+  "suite": "given@rail15",
+  "task": "reorient",
+  "success": true,
+  "cam": {
+   "eye": [
+    0.634,
+    0.056,
+    0.492
+   ],
+   "target": [
+    0.052,
+    -0.047,
+    0.03
+   ],
+   "fov_rad": 0.85,
+   "render": [
+    5200,
+    3900
+   ],
+   "crop": [
+    1154,
+    545,
+    3578,
+    2363
+   ],
+   "out": [
+    1616,
+    1212
+   ],
+   "style": "close",
+   "az_candidates_object_px": {
+    "0": 257200,
+    "25": 78555,
+    "50": 94093,
+    "75": 273951,
+    "100": 304185
+   },
+   "az_deg": 100,
+   "el_deg": 38,
+   "dist_m": 0.75
+  },
+  "what": "face flip against the 15 mm rail (rail15)"
+ },
+ "9": {
+  "k": 9,
+  "root": "results/phase_6_1/checks/E16h1_O62_s0/ood_tool/072-cg0_T10/reorient/W61/root_942024.json",
+  "tick": 135,
+  "sim_time_s": 13.5,
+  "phase": "PIVOT",
+  "family": "tpivot",
+  "decision": 3,
+  "agg_J_tool_table_fixture": [
+   218.75,
+   58.65,
+   158.01
+  ],
+  "fixture_center_rendered": [
+   [
+    -0.2709,
+    0.0435,
+    0.005
+   ]
+  ],
+  "fixture_center_logged": [
+   [
+    -0.2709123043371079,
+    0.04350556795838527,
+    0.005
+   ]
+  ],
+  "object": "BlackBlack_Nintendo_3DSXL",
+  "system": "T10",
+  "tool": "ycb:072-c_toy_airplane",
+  "grasp": "072-c_toy_airplane:g61_0",
+  "fixture": "rail10",
+  "suite": "ood_tool",
+  "task": "reorient",
+  "success": true,
+  "cam": {
+   "eye": [
+    0.038,
+    -0.426,
+    0.482
+   ],
+   "target": [
+    -0.212,
+    0.11,
+    0.02
+   ],
+   "fov_rad": 0.85,
+   "render": [
+    5200,
+    3900
+   ],
+   "crop": [
+    1590,
+    887,
+    3980,
+    2679
+   ],
+   "out": [
+    1593,
+    1195
+   ],
+   "style": "close",
+   "az_candidates_object_px": {
+    "0": 503869,
+    "25": 617523,
+    "50": 542613,
+    "75": 446588,
+    "100": 343017
+   },
+   "az_deg": 25,
+   "el_deg": 38,
+   "dist_m": 0.75
+  },
+  "what": "face flip against the 10 mm rail (rail10)"
  }
 }
