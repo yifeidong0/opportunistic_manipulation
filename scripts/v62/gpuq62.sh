@@ -25,15 +25,21 @@ gate() { touch results/phase_6_2/cov/.pause; for i in $(seq 60); do [ "$(avail_g
 t3; M3=$(python3 -c 'import json; print(",".join(t for t, s in json.load(open("results/phase_6_2/tab3/READY.json"))["models"]))' 2>/dev/null)
 [ -n "$M3" ] && { [ -f results/phase_6_2/evalood_tab3/F62t3_ours_L100_s0.json ] || bash scripts/guard/launch.sh p62_evalood_tab3 16G --env opman_gpu --wait -- env EVALOOD_OUT=results/phase_6_2/evalood_tab3 EVALOOD_MODELS=results/phase_6_2/models "${E[@]}" python scripts/v61/evalood61.py --models $M3
   [ -f results/phase_6_2/rank_tab3/F62t3_ours_L100_s0.json ] || bash scripts/guard/launch.sh p62_rank_tab3 16G --env opman_gpu --wait -- "${E[@]}" python scripts/v62/rank62.py --models $M3 --out results/phase_6_2/rank_tab3; }
-t3; done_m P62_l1fm_s0 || { gate; g P62_l1fm_s0 python scripts/v62/l1fm62.py train --step-subset $K --family dit --tag P62_l1fm_s0 --seed 0 --steps 80000; }
-[ -f results/phase_6_2/evalood/P62_l1fm_s0.json ] || bash scripts/guard/launch.sh p62_evalood_l1fm 16G --env opman_gpu --wait -- env EVALOOD_OUT=results/phase_6_2/evalood EVALOOD_MODELS=results/phase_6_2/models "${E[@]}" python scripts/v61/evalood61.py --models P62_l1fm_s0
-[ -f results/phase_6_2/rank_l1fm/P62_l1fm_s0.json ] || bash scripts/guard/launch.sh p62_rank_l1fm 16G --env opman_gpu --wait -- "${E[@]}" python scripts/v62/rank62.py --models P62_l1fm_s0 --out results/phase_6_2/rank_l1fm
-for s in 3 4; do t3; g F62m_s$s python scripts/v62/fm62.py --tag F62m_s$s --seed $s --steps 40000 --step-subset $K --plain; done
-for s in 3 4; do for f in dit mlp; do t3; t=P62_l1${f}_s$s; done_m "$t" && continue
+# 14:56 CUDA OOM: the per-step model needs about 16 GB of GPU memory and other users' jobs held 8 GB -> l1fm() runs only when >= 17 GB are
+# free (same recipe as P62_l1dit, batch unchanged); otherwise it is retried before every later job, which fill the GPU meanwhile.
+gpu_free() { nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits | head -1; }
+l1fm() { done_m P62_l1fm_s0 && return 0; [ "$(gpu_free)" -ge 17000 ] || { log "P62_l1fm_s0 deferred: $(gpu_free) MiB GPU free"; return 0; }
+  gate; bash scripts/guard/launch.sh p62_P62_l1fm_s0 40G --env opman_gpu --wait -- "${E[@]}" python scripts/v62/l1fm62.py train --step-subset $K --family dit --tag P62_l1fm_s0 --seed 0 --steps 80000
+  done_m P62_l1fm_s0 && log "done P62_l1fm_s0" || log "P62_l1fm_s0 not finished (retried later)"; }
+t3; l1fm
+done_m P62_l1fm_s0 && [ ! -f results/phase_6_2/evalood/P62_l1fm_s0.json ] && bash scripts/guard/launch.sh p62_evalood_l1fm 16G --env opman_gpu --wait -- env EVALOOD_OUT=results/phase_6_2/evalood EVALOOD_MODELS=results/phase_6_2/models "${E[@]}" python scripts/v61/evalood61.py --models P62_l1fm_s0
+done_m P62_l1fm_s0 && [ ! -f results/phase_6_2/rank_l1fm/P62_l1fm_s0.json ] && bash scripts/guard/launch.sh p62_rank_l1fm 16G --env opman_gpu --wait -- "${E[@]}" python scripts/v62/rank62.py --models P62_l1fm_s0 --out results/phase_6_2/rank_l1fm
+for s in 3 4; do t3; l1fm; g F62m_s$s python scripts/v62/fm62.py --tag F62m_s$s --seed $s --steps 40000 --step-subset $K --plain; done
+for s in 3 4; do for f in dit mlp; do t3; l1fm; t=P62_l1${f}_s$s; done_m "$t" && continue
   touch results/phase_6_2/cov/.pause; for i in $(seq 60); do [ "$(avail_gb)" -ge 30 ] && break; log "waits for memory: $(avail_gb) GB"; sleep 60; done
   ( sleep 600; rm -f results/phase_6_2/cov/.pause ) &
   g "$t" python scripts/v62/l162.py train --step-subset $K --family $f --tag "$t" --seed $s --steps 80000; done; done
-for s in 3 4; do t3; g O62m_s$s python scripts/v62/train62.py --tag O62m_s$s --seed $s --steps 40000 --step-subset $K --plain; done
+for s in 3 4; do t3; l1fm; g O62m_s$s python scripts/v62/train62.py --tag O62m_s$s --seed $s --steps 40000 --step-subset $K --plain; done
 t3
 M=F62m_s3,F62m_s4,P62_l1dit_s3,P62_l1dit_s4,P62_l1mlp_s3,P62_l1mlp_s4,O62m_s3,O62m_s4
 [ -f results/phase_6_2/evalood/O62m_s4.json ] || bash scripts/guard/launch.sh p62_evalood_s34 16G --env opman_gpu --wait -- env EVALOOD_OUT=results/phase_6_2/evalood EVALOOD_MODELS=results/phase_6_2/models "${E[@]}" python scripts/v61/evalood61.py --models $M
