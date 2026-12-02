@@ -105,3 +105,4 @@ All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, sm
 | 03:29 | review | E3.1 281672 ours-equivalent, smallest 210.9; DP lane E19h1_DP62m_s0 done 219 / 480 live 6 pending 149; no failures, no kills | running |
 | 03:59 | review | E3.1 285656 ours-equivalent, smallest 215.0; DP lane E19h1_DP62m_s0 done 254 / 480 live 6 pending 104; workstation E51 (flow matching closed loop 220 = DDIM 219 / 360, keep DDIM; P22); no failures, no kills | running |
 | 04:29 | review | E3.1 289546 ours-equivalent, smallest 217.8; DP lane E19h1_DP62m_s0 done 286 / 480 live 6 pending 60; workstation rank62 seed 0 final (RESULTS_62 2f, P23); no failures, no kills | running |
+| 04:59 | review | E3.1 293276 ours-equivalent, smallest 220.9; DP lane E19h1_DP62m_s0 done 318 / 480 live 6 pending 20; workstation E52 (H = 2 209 vs 219 / 360, P24), DAgger collecting; no failures, no kills | running |
