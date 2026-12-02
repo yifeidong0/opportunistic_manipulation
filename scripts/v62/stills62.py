@@ -59,7 +59,7 @@ def render(k, rel, tick, az, el, dist, style="wide"):
     else:                                                                        # close-up: centred on the tool-object contact region
         tgt = 0.65 * obj_p + 0.35 * np.asarray(L["tool_p"][tick], float); tgt[2] = max(float(tgt[2]), 0.02)
     eye_of = lambda az_: tgt + dist * np.array([np.sin(np.radians(az_)) * np.cos(np.radians(el)), -np.cos(np.radians(az_)) * np.cos(np.radians(el)), np.sin(np.radians(el))])
-    azs = list(AZ_CANDIDATES) if az is None else [az]; eye = eye_of(azs[0])
+    azs = list(AZ_CANDIDATES) if az is None else (list(az) if isinstance(az, (tuple, list)) else [az]); eye = eye_of(azs[0])
     env = P38.make_rigid_env(C.a.tool, C.T_GT, grasp_width=C.grasp["width"], tool_collision="coacd", object_spec=C.spec, fixtures=fx, render=True, render_size=(W, H),
                              cam=(eye.tolist(), tgt.tolist()), human_render_camera_configs=dict(shader_pack="default"), enable_shadow=True)
     try:
@@ -92,17 +92,22 @@ def render(k, rel, tick, az, el, dist, style="wide"):
                 c_, h_, yw = np.asarray(f_["center"][:2]), np.asarray(f_["half"][:2]), float(f_.get("yaw", 0.0)); Rz = np.array([[np.cos(yw), -np.sin(yw)], [np.sin(yw), np.cos(yw)]])
                 cor = np.array([c_ + Rz @ (h_ * sg_) for sg_ in ([1, 1], [1, -1], [-1, 1], [-1, -1])]); P += [cor.min(0) - 0.03, cor.max(0) + 0.03]
             P = np.array(P); x0, y0 = P.min(0); x1, y1 = P.max(0); y0 = max(y0, edge_y)
-        tab = np.isin(seg, list(ids(u.table))) & (Pw[..., 0] > x0) & (Pw[..., 0] < x1) & (Pw[..., 1] > y0 - 1e-3) & (Pw[..., 1] < y1) & (Pw[..., 2] > -0.025)
         grip = set().union(*[ids(l) for l in u.agent.robot.get_links() if l.name in GRIP])
         focus = np.isin(seg, list(ids(u.tool) | ids(u.cube) | grip))
+        if style == "wide":
+            box = None                                                           # wide: cropped to the masked content below
+        else:                                                                    # crop: gripper + tool + object bounding box widened by 25 % per side, 4:3, inside the frame
+            ys, xs_ = np.where(focus); cx, cy = 0.5 * (xs_.min() + xs_.max()), 0.5 * (ys.min() + ys.max()); w_ = 1.5 * (xs_.max() - xs_.min()); h_ = 1.5 * (ys.max() - ys.min())
+            w_ = max(w_, 4 / 3 * h_, 1800); h_ = 0.75 * w_; w_, h_ = min(w_, W), min(h_, H); bx0 = int(np.clip(cx - w_ / 2, 0, W - w_)); by0 = int(np.clip(cy - h_ / 2, 0, H - h_)); box = (bx0, by0, int(bx0 + w_), int(by0 + h_))
+            basepx = np.isin(seg[box[1]:box[3], box[0]:box[2]], list(set().union(*[ids(l) for l in u.agent.robot.get_links() if l.name in ("link_base", "link1", "link2")])))
+            if basepx.any():                                                     # robot base inside the crop: extend the slab under it so the arm never floats
+                x0 = min(x0, -0.66); y0 = max(min(y0, -0.12), edge_y); y1 = max(y1, 0.12)
+        tab = np.isin(seg, list(ids(u.table))) & (Pw[..., 0] > x0) & (Pw[..., 0] < x1) & (Pw[..., 1] > y0 - 1e-3) & (Pw[..., 1] < y1) & (Pw[..., 2] > -0.025)
         alpha = ((np.isin(seg, list(keep)) | tab) * 255).astype(np.uint8)
     finally:
         env.close()
     if style == "wide":
         ys, xs_ = np.where(alpha > 0); m = 60; box = (max(xs_.min() - m, 0), max(ys.min() - m, 0), min(xs_.max() + m, W), min(ys.max() + m, H))
-    else:                                                                        # crop: gripper + tool + object bounding box, widened 45 % per side, 4:3, inside the frame
-        ys, xs_ = np.where(focus); cx, cy = 0.5 * (xs_.min() + xs_.max()), 0.5 * (ys.min() + ys.max()); w_ = 1.9 * (xs_.max() - xs_.min()); h_ = 1.9 * (ys.max() - ys.min())
-        w_ = max(w_, 4 / 3 * h_, 1800); h_ = 0.75 * w_; w_, h_ = min(w_, W), min(h_, H); bx0 = int(np.clip(cx - w_ / 2, 0, W - w_)); by0 = int(np.clip(cy - h_ / 2, 0, H - h_)); box = (bx0, by0, int(bx0 + w_), int(by0 + h_))
     im = Image.fromarray(np.dstack([rgb, alpha])).crop(box); im = im.resize((round(im.width / SS), round(im.height / SS)), Image.LANCZOS)
     OUT.mkdir(parents=True, exist_ok=True)
     nm = f"scene_{k}" if k < 6 else f"scene_{k:02d}"
