@@ -132,3 +132,4 @@ All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, sm
 | 13:18 | review | laptop DP lane E19h1_DP62m_s2 done 94 / 480 live 9 pending 377; PETS lane E18h1_P62_l1mlp_s2 done 156 / 480 live 9 pending 315; no failures, no kills | running |
 | 13:28-13:31 | laptop | user E59: Table III L300 extension to all five splits started (lq62_t3.sh cov 5 / ours 4; 192 / 480 each copied from the workstation); DP s2 paused at 114 / 480; L100 pair requested from the workstation | running |
 | 14:08 | review | laptop Table III L300: E31h1_F62t3_cov_L300_s0 done 239 / 480 live 9 pending 232; E31h1_F62t3_ours_L300_s0 done 242 / 480 live 9 pending 229; no failures, no kills | running |
+| 14:38 | review | laptop Table III L300: E31h1_F62t3_cov_L300_s0 done 270 / 480 live 9 pending 201; E31h1_F62t3_ours_L300_s0 done 272 / 480 live 9 pending 199; no failures, no kills | running |
