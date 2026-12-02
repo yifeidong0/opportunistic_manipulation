@@ -1,6 +1,6 @@
 # Phase 6.2 handoff
 
-**Updated 2026-12-02 16:03 CET (laptop).** Coordination with the workstation: STATUS_62.md. Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
+**Updated 2026-12-02 17:01 CET (laptop).** Coordination with the workstation: STATUS_62.md. Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
 Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
 
 ## Current state
@@ -10,10 +10,9 @@ Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
   (scripts/v62/orch62.sh -> collect62.py): all 1 206 combinations, layers of 100 up to 500, root base 70000, 18 workers, 4 roots per job
   (results/phase_6_2/cov/control.json). Log results/logs/p62c_orch.log; state results/phase_6_2/cov/state.json; switch log
   results/logs/p62_switch.log.
-- **Latest watchdog (16:03)**: laptop runs only Table III L300 (E59), 9 units each: E31h1_F62t3_cov_L300_s0 done 409 / 480 live 9 pending 62; E31h1_F62t3_ours_L300_s0 done 417 / 480 live 9 pending 54.
-  Relaunch: `bash scripts/guard/launch.sh p62L_t3cov 1G --env opman -- bash scripts/v62/lq62_t3.sh cov 9`, >= 20 s later the same with p62L_t3ours / ours.
-  PAUSED (resume after Table III): PETS s2 at 224 / 480 (lq62_pets.sh 9), DP s2 at 114 / 480 (lq62_dp.sh 9). Table IV seed-0 backup in
-  results/phase_6_2/sel62_backup_ws (E61). Workstation: L100 pair (E59) and Table IV extension (E60) running there.
+- **Latest watchdog (17:01)**: Table III L300 five-split lanes DONE and synced (unofficial cov 216 vs ours 218 / 360). Laptop lanes now:
+  PETS s2 `bash scripts/guard/launch.sh p62L_pets 1G --env opman -- bash scripts/v62/lq62_pets.sh 9` and (>= 20 s apart) DP s2
+  `bash scripts/guard/launch.sh p62L_dp 1G --env opman -- bash scripts/v62/lq62_dp.sh 9` (both resumable). Table IV seed-0 backup in results/phase_6_2/sel62_backup_ws.
 - **Laptop GPU lane (rank62)**: Table II Spearman rho / regret / top-1, 15 models. First run OOM-killed 01:28 (all rows in memory, 8 GB cap at 733 / 1 258
   directories); rewritten 01:35 to batches of 100 directories with per-batch results in results/phase_6_2/rank/parts/bNNN.json (resumable, bounded memory),
   relaunched 01:37; **PAUSED 02:29 after batch 2 / 13** (GPU at 100 % heated the CPU to 97 C, clock 2.1 -> 1.3 GHz, Diffusion Policy lane fell to
