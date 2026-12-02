@@ -7,7 +7,7 @@ the same command resumes. Collection workers are set to --collect while the rout
   python scripts/v61/wscheck61.py --method sim --tag W61_SIM --units 8 --collect 21
   python scripts/v61/wscheck61.py --method sim --tag W61_SIM_D48 --subset W61_SIM --decisions 48     (rerun the failures with a larger budget)
   python scripts/v61/wscheck61.py --method wm --tag W61_L500 --model results/phase_6_1/models/W61_L500 --units 8 --collect 21"""
-import argparse, json, subprocess, sys, time
+import hashlib, argparse, json, subprocess, sys, time
 from pathlib import Path
 
 sys.path.insert(0, "scripts/v61")
@@ -26,7 +26,7 @@ def route(tag, method, model, units, subset=None, decisions=None, trials=None, c
         for u in [u for u in live if not K.unit_active(u)]:
             live.pop(u)
         while pend and len(live) < units:
-            e = pend.pop(0); u = f"p61_t_{tag}_{e['suite'][:4]}_{e['cell']}_{dict(reorient='reori', reposition='repos', repose='rpose')[e['task']]}_{e['root']}".replace(".", "")
+            e = pend.pop(0); u = f"p61_t_{tag}_{e['suite'][:4]}{('_' + hashlib.sha1(e['suite'].encode()).hexdigest()[:6]) if '@' in e['suite'] else ''}_{e['cell']}_{dict(reorient='reori', reposition='repos', repose='rpose')[e['task']]}_{e['root']}".replace(".", "")
             f = out / e["suite"] / e["cell"] / e["task"] / "W61" / f"root_{e['root']:03d}.json"
             if f.exists() or K.unit_active(u):
                 continue
