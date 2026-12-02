@@ -299,6 +299,22 @@ Paired on the same 360 trials: ours-only 29, coverage-only 27, exact McNemar p =
 unofficial 216 vs 218). Summary of Table III seed 0 (closed loop, all five splits): L300 218 vs 216 (p = 0.89), L100 212 vs 200 (p = 0.14).
 Ours is better on ood_object at L300 (47 vs 39) and worse on ood_tool (36 vs 42).
 
+### 4e. Table III L100 offline prediction error over three training seeds (evalood61, results/phase_6_2/evalood_tab3, final 21:00)
+
+Median rotation error (deg) / median rotation error on face-change transitions (deg) / face-change AUROC, mean ± std over seeds 0-2:
+
+| Split | Counterfactual play (ours) | Coverage-driven play |
+|---|---|---|
+| in_domain_v3 | 16.4±0.2 / 28±1 / 0.907±0.001 | 18.2±0.1 / 25±0 / 0.910±0.001 |
+| unseen_combination | 17.9±0.2 / 78±1 / 0.813±0.003 | 19.5±0.1 / 60±3 / 0.850±0.001 |
+| heldout_physics | 17.1±0.6 / 64±3 / 0.832±0.002 | 18.8±0.7 / 57±2 / 0.825±0.007 |
+| ood_tool | 20.1±0.3 / 59±1 / 0.875±0.004 | 21.4±0.1 / 41±0 / 0.894±0.006 |
+| ood_object | 20.3±0.4 / 87±2 / 0.757±0.024 | 22.1±0.4 / 83±2 / 0.752±0.009 |
+
+Same pattern as the L300 seed-0 result (laptop P27): ours has the lower overall rotation error on all five splits (by 1.3-1.8 deg, larger
+than the seed spread), coverage-driven play is better on face-change transitions (lower face-change error on all five splits, higher
+AUROC on 3 of 5). Ranking columns (rank62) for the three L100 seeds are running.
+
 ## 5. Table IV seed 0 -- configuration selection with ours (flow matching F62m_s0), run SEL62_EXEC_F62m_s0 (workstation, final 12:24)
 
 Protocol: scripts/v62/sel62.py (SEL62.json frozen: 84 configurations = 28 tool-grasps x 3 supports; 24 selection + 72 evaluation tasks,
