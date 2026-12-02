@@ -633,5 +633,305 @@
    "dist_m": 0.75
   },
   "what": "face flip against the 10 mm rail (rail10)"
+ },
+ "10": {
+  "k": 10,
+  "root": "results/phase_6_1/checks/E31h1_F62t3_ours_L100_s2/in_domain/043g3_N07/repose/W61/root_940044.json",
+  "tick": 259,
+  "sim_time_s": 25.9,
+  "phase": "PIVOT",
+  "family": "yawarc",
+  "decision": 6,
+  "agg_J_tool_table_fixture": [
+   30.08,
+   0.0,
+   30.48
+  ],
+  "fixture_center_rendered": [
+   [
+    -0.2448,
+    -0.0569,
+    0.0075
+   ]
+  ],
+  "fixture_center_logged": [
+   [
+    -0.2447849789059628,
+    -0.056879654960556,
+    0.0075
+   ]
+  ],
+  "object": "073-e_lego_duplo",
+  "system": "N07",
+  "tool": "ycb:043_phillips_screwdriver",
+  "grasp": "043_phillips_screwdriver:g61_3",
+  "fixture": "rail15",
+  "suite": "in_domain",
+  "task": "repose",
+  "success": true,
+  "cam": {
+   "eye": [
+    0.39,
+    0.007,
+    0.483
+   ],
+   "target": [
+    -0.192,
+    -0.096,
+    0.021
+   ],
+   "fov_rad": 0.85,
+   "render": [
+    5200,
+    3900
+   ],
+   "crop": [
+    1354,
+    903,
+    3359,
+    2407
+   ],
+   "out": [
+    1337,
+    1003
+   ],
+   "style": "close",
+   "az_candidates_object_px": {
+    "0": 28415,
+    "25": 18374,
+    "50": 14534,
+    "75": 82942,
+    "100": 118978
+   },
+   "az_deg": 100,
+   "el_deg": 38,
+   "dist_m": 0.75
+  },
+  "what": "face flip against the 15 mm rail (rail15)"
+ },
+ "11": {
+  "k": 11,
+  "root": "results/phase_6_1/checks/E31h1_F62t3_ours_L100_s1/ood_tool/065-cg0_T03/reorient/W61/root_942006.json",
+  "tick": 262,
+  "sim_time_s": 26.2,
+  "phase": "PIVOT",
+  "family": "yawarc",
+  "decision": 6,
+  "agg_J_tool_table_fixture": [
+   28.47,
+   0.0,
+   29.39
+  ],
+  "fixture_center_rendered": [
+   [
+    0.0657,
+    0.114,
+    0.004
+   ]
+  ],
+  "fixture_center_logged": [
+   [
+    0.06566861198905037,
+    0.11398605618867022,
+    0.004
+   ]
+  ],
+  "object": "073-a_lego_duplo",
+  "system": "T03",
+  "tool": "ycb:065-c_cups",
+  "grasp": "065-c_cups:g61_0",
+  "fixture": "step8",
+  "suite": "ood_tool",
+  "task": "reorient",
+  "success": true,
+  "cam": {
+   "eye": [
+    0.627,
+    0.155,
+    0.5
+   ],
+   "target": [
+    0.045,
+    0.053,
+    0.038
+   ],
+   "fov_rad": 0.85,
+   "render": [
+    5200,
+    3900
+   ],
+   "crop": [
+    1259,
+    632,
+    3741,
+    2493
+   ],
+   "out": [
+    1655,
+    1241
+   ],
+   "style": "close",
+   "az_candidates_object_px": {
+    "0": 10510,
+    "25": 3654,
+    "50": 0,
+    "75": 15491,
+    "100": 32809
+   },
+   "az_deg": 100,
+   "el_deg": 38,
+   "dist_m": 0.75
+  },
+  "what": "face flip over the 8 mm step (step8)"
+ },
+ "12": {
+  "k": 12,
+  "root": "results/phase_6_1/checks/E31h1_F62t3_ours_L300_s0/ood_tool/042g0_T08/reorient/W61/root_942042.json",
+  "tick": 195,
+  "sim_time_s": 19.5,
+  "phase": "PIVOT",
+  "family": "yawarc",
+  "decision": 5,
+  "agg_J_tool_table_fixture": [
+   14.01,
+   0.0,
+   14.64
+  ],
+  "fixture_center_rendered": [
+   [
+    -0.2058,
+    -0.0649,
+    0.0075
+   ]
+  ],
+  "fixture_center_logged": [
+   [
+    -0.20575139357108113,
+    -0.06494737842409125,
+    0.0075
+   ]
+  ],
+  "object": "Great_Dinos_Triceratops_Toy",
+  "system": "T08",
+  "tool": "ycb:042_adjustable_wrench",
+  "grasp": "042_adjustable_wrench:g61_0",
+  "fixture": "ledge15",
+  "suite": "ood_tool",
+  "task": "reorient",
+  "success": true,
+  "cam": {
+   "eye": [
+    -0.265,
+    -0.507,
+    0.496
+   ],
+   "target": [
+    -0.265,
+    0.084,
+    0.034
+   ],
+   "fov_rad": 0.85,
+   "render": [
+    5200,
+    3900
+   ],
+   "crop": [
+    1623,
+    852,
+    3683,
+    2397
+   ],
+   "out": [
+    1373,
+    1030
+   ],
+   "style": "close",
+   "az_candidates_object_px": {
+    "0": 98980,
+    "25": 34375,
+    "50": 8173,
+    "75": 22309,
+    "100": 50048
+   },
+   "az_deg": 0,
+   "el_deg": 38,
+   "dist_m": 0.75
+  },
+  "what": "face flip against the 15 mm ledge (ledge15)"
+ },
+ "13": {
+  "k": 13,
+  "root": "results/phase_6_1/checks/SEL64_SEL_F62m_s0/s64medium@step8/026g0_T09/repose/W61/root_981005.json",
+  "tick": 64,
+  "sim_time_s": 6.4,
+  "phase": "PIVOT",
+  "family": "tpivot",
+  "decision": 2,
+  "agg_J_tool_table_fixture": [
+   7.0,
+   6.75,
+   5.13
+  ],
+  "fixture_center_rendered": [
+   [
+    0.1,
+    -0.02,
+    0.004
+   ]
+  ],
+  "fixture_center_logged": [
+   [
+    0.1,
+    -0.01999999999999999,
+    0.004
+   ]
+  ],
+  "object": "Circo_Fish_Toothbrush_Holder_14995988",
+  "system": "T09",
+  "tool": "ycb:026_sponge",
+  "grasp": "026_sponge:g61_0",
+  "fixture": "step8",
+  "suite": "s64medium@step8",
+  "task": "repose",
+  "success": true,
+  "cam": {
+   "eye": [
+    0.595,
+    -0.001,
+    0.506
+   ],
+   "target": [
+    0.024,
+    0.152,
+    0.045
+   ],
+   "fov_rad": 0.85,
+   "render": [
+    5200,
+    3900
+   ],
+   "crop": [
+    891,
+    554,
+    3687,
+    2651
+   ],
+   "out": [
+    1864,
+    1398
+   ],
+   "style": "close",
+   "az_candidates_object_px": {
+    "0": 53707,
+    "25": 326767,
+    "50": 406420,
+    "75": 414829,
+    "100": 399087
+   },
+   "az_deg": 75,
+   "el_deg": 38,
+   "dist_m": 0.75
+  },
+  "what": "face flip over the 8 mm step (step8)"
  }
 }
