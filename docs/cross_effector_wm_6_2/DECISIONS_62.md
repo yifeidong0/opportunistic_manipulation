@@ -266,3 +266,8 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
 - **E68 (12-02 20:08, user) Table III scope:** L200 and L300 are not extended further (seed 0 results stay as measured); L100 gets three
   training seeds with BOTH offline metrics (evalood61 + rank62, results/phase_6_2/evalood_tab3, rank_tab3_l100) and closed-loop planning on
   all five TEST62 splits; goal-free play only if time remains at the end.
+- **E69 (12-02 20:14, user) Table II at most 3 seeds; GPU jobs queued in advance and allowed to jump ahead when resources allow.** No seed 3 / 4
+  work any more (F62m_s3 / s4 and O62m_s3, already trained, are kept but not reported in the main table). GPU queues: gpuq2_62.sh (Table III
+  L100: the last model + offline metrics of seeds 1-2) and l1fmq62.sh (per-step flow matching s0-s2, polls every minute and starts as soon
+  as GPU >= 17 GB or GPU >= 6 GB + host >= 32 GB are free, in parallel with gpuq2; then its offline metrics). gpuq62.sh retired.
+  P62_l1fm_s0 started 20:13 in host-memory mode.
