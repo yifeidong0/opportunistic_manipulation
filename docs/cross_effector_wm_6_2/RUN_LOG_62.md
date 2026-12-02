@@ -151,3 +151,4 @@ All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, sm
 | 22:13 | review | laptop SEL64 chain SEL64_SEL_F62m_s0 done 1950 / 4050 live 18 pending 2092 (18 units, last sync 22:03); no failures | running |
 | 22:35-22:42 | laptop | SEL64 trials without a valid goal end in seconds and the controller refills only every 60 s (load ~4 with 2 units at 22:33): DP s2 resumed with 6 units; SEL64_SEL_F62m_s0 done 2129 / 4050 live 18 pending 1904; DP E19h1_DP62m_s2 done 261 / 480 live 6 pending 213 | running |
 | 22:48-23:13 | laptop | user: laptop unresponsive at load 31 -> DP paused, SEL64 to 14 units; figs62L image library started 23:01 (local only); SEL64_SEL_F62m_s0 done 2336 / 4050 live 14 pending 1705 | running |
+| 23:38 | review | laptop SEL64 SEL64_SEL_F62m_s0 done 2481 / 4050 live 14 pending 1567; figs62L parts 1, 3, 5 done, part 4 running (part 2 to be re-rendered with a fixed camera); no failures | running |

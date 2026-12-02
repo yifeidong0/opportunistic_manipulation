@@ -1,6 +1,6 @@
 # Phase 6.2 handoff
 
-**Updated 2026-12-02 23:13 CET (laptop).** Coordination with the workstation: STATUS_62.md. Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
+**Updated 2026-12-02 23:38 CET (laptop).** Coordination with the workstation: STATUS_62.md. Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
 Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
 
 ## Current state
@@ -11,7 +11,7 @@ Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
   (results/phase_6_2/cov/control.json). Log results/logs/p62c_orch.log; state results/phase_6_2/cov/state.json; switch log
   results/logs/p62_switch.log.
 - **Latest watchdog (19:48)**: laptop runs the Table IV (E64/E65/E67) selection chain SEL64_SEL_F62m_s0 -> s1 -> s2 on
-  docs/cross_effector_wm_6_2/SEL64_SEL_TRIALS_laptop.json (4050 trials per seed; SEL64_SEL_F62m_s0 done 2336 / 4050 live 14 pending 1705; 14 units), 18 units. Relaunch:
+  docs/cross_effector_wm_6_2/SEL64_SEL_TRIALS_laptop.json (4050 trials per seed; SEL64_SEL_F62m_s0 done 2481 / 4050 live 14 pending 1567; 14 units), 18 units. Relaunch:
   `bash scripts/guard/launch.sh p62_sel64_lap 2G --env opman -- bash scripts/v62/lq62_sel64.sh 14` (resumable); rsync the active SEL64_SEL_F62m_s<k> check dir
   to the workstation every 15 min (no deletion). PETS s0-s2 done; DP s2 PAUSED 22:48 (user: laptop unresponsive); resume `bash scripts/guard/launch.sh p62L_dp 1G --env opman -- bash scripts/v62/lq62_dp.sh 3` only after the SEL64 chain.
   Also running (user, local only): p62L_figs = scripts/v62/figs62L.py all (render-only image library -> ~/Documents/KTH/method_figs_62, provenance.jsonl; resumable, relaunch
