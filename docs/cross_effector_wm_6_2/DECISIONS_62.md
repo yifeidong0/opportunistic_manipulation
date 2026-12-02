@@ -252,3 +252,8 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
 - **E65 (12-02 17:48, user via the laptop) cheaper sel64 selection:** 50 selection tasks per (tool-grasp, category) (67 x 150 = 10 050
   executions); selection runs use a 16-decision cap, K = 4 samples and 5 Euler steps (fmrun62 FM_K / FM_STEPS, set by sel64.run for "s64"
   suites only), same candidate pool, identical for every configuration; evaluation keeps the Table I planner (48 decisions, K = 8, 10 steps).
+- **E66 (12-02 19:28, user) per-step flow matching before per-step diffusion; per-step diffusion last.** Table I seed queue order now
+  F62m_s1, F62m_s2, O62m_s1, O62m_s2, then P62_l1dit_s1 / s2 last; the per-step FM baseline P62_l1fm_s0 trains as soon as either 17 GB GPU
+  memory or (>= 6 GB GPU and >= 32 GB host RAM) is free -- in the latter case with the training tables in host memory (L1FM_HOST=1: same
+  batches and arithmetic, only slower); its closed loop E21h1_P62_l1fm_s0 (TEST62, 10 units) starts automatically when the model exists.
+  GPU queue: per-step Table II seeds (P62_l1dit / l1mlp s3, s4) only after P62_l1fm_s0.
