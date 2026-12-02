@@ -1,0 +1,3845 @@
+{
+"rule_laptop": "laptop count 07:50 (WRONG): TEST62 order, every status except INVALID counted, first 72 per split -> 56; trials with status NO_GOAL / NO_GOAL_RULE / NO_ROOT (no valid goal) were counted as failures. Correct rule (status DONE only) on the same rows -> 17 / 10 / 13 / 14 / 16 = 70 / 360, equal to the workstation scorer.",
+"rows": [
+{
+"suite": "in_domain",
+"cell": "005g1_N01",
+"task": "reorient",
+"root": 940000,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "in_domain",
+"cell": "054g3_N02",
+"task": "reposition",
+"root": 940001,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "037g0_N03",
+"task": "repose",
+"root": 940002,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "073-bg4_N04",
+"task": "reorient",
+"root": 940003,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "025g2_N05",
+"task": "reposition",
+"root": 940004,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "054g3_N06",
+"task": "repose",
+"root": 940005,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "005g0_N07",
+"task": "reorient",
+"root": 940006,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "in_domain",
+"cell": "043g3_N08",
+"task": "reposition",
+"root": 940007,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "016g2_N09",
+"task": "repose",
+"root": 940008,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "016g3_T01",
+"task": "reorient",
+"root": 940009,
+"status": "NO_GOAL",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "043g0_T02",
+"task": "reposition",
+"root": 940010,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "026g3_T03",
+"task": "repose",
+"root": 940011,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "073-bg1_T04",
+"task": "reorient",
+"root": 940012,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "006g2_T05",
+"task": "reposition",
+"root": 940013,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "026g4_T06",
+"task": "repose",
+"root": 940014,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "in_domain",
+"cell": "025g3_T07",
+"task": "reorient",
+"root": 940015,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "043g0_T08",
+"task": "reposition",
+"root": 940016,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "073-bg1_T09",
+"task": "repose",
+"root": 940017,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "026g4_T10",
+"task": "reorient",
+"root": 940018,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "011g2_N01",
+"task": "reposition",
+"root": 940019,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "005g0_N02",
+"task": "repose",
+"root": 940020,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "073-bg0_N03",
+"task": "reorient",
+"root": 940021,
+"status": "NO_GOAL_RULE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "005g1_N04",
+"task": "reposition",
+"root": 940022,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "in_domain",
+"cell": "016g3_N05",
+"task": "repose",
+"root": 940023,
+"status": "NO_GOAL",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "003g1_N06",
+"task": "reorient",
+"root": 940024,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "043g1_N07",
+"task": "reposition",
+"root": 940025,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "026g2_N08",
+"task": "repose",
+"root": 940026,
+"status": "NO_ROOT",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "006g0_N09",
+"task": "reorient",
+"root": 940027,
+"status": "NO_GOAL",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "013g0_T01",
+"task": "reposition",
+"root": 940028,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "011g3_T02",
+"task": "repose",
+"root": 940029,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "026g0_T03",
+"task": "reorient",
+"root": 940030,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "026g4_T04",
+"task": "reposition",
+"root": 940031,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "in_domain",
+"cell": "016g1_T05",
+"task": "repose",
+"root": 940032,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "in_domain",
+"cell": "030g2_T06",
+"task": "reorient",
+"root": 940033,
+"status": "NO_GOAL",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "026g4_T07",
+"task": "reposition",
+"root": 940034,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "in_domain",
+"cell": "025g0_T08",
+"task": "repose",
+"root": 940035,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "026g1_T09",
+"task": "reorient",
+"root": 940036,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "043g4_T10",
+"task": "reposition",
+"root": 940037,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "016g2_N01",
+"task": "repose",
+"root": 940038,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "011g0_N02",
+"task": "reorient",
+"root": 940039,
+"status": "NO_GOAL_RULE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "013g3_N03",
+"task": "reposition",
+"root": 940040,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "056g4_N04",
+"task": "repose",
+"root": 940041,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "016g4_N05",
+"task": "reorient",
+"root": 940042,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "011g2_N06",
+"task": "reposition",
+"root": 940043,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "in_domain",
+"cell": "043g3_N07",
+"task": "repose",
+"root": 940044,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "025g1_N08",
+"task": "reorient",
+"root": 940045,
+"status": "NO_GOAL_RULE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "011g2_N09",
+"task": "reposition",
+"root": 940046,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "in_domain",
+"cell": "043g1_T01",
+"task": "repose",
+"root": 940047,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "037g1_T02",
+"task": "reorient",
+"root": 940048,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "054g4_T03",
+"task": "reposition",
+"root": 940049,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "016g3_T04",
+"task": "repose",
+"root": 940050,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "006g0_T05",
+"task": "reorient",
+"root": 940051,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "003g0_T06",
+"task": "reposition",
+"root": 940052,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "037g2_T07",
+"task": "repose",
+"root": 940053,
+"status": "NO_GOAL",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "016g2_T08",
+"task": "reorient",
+"root": 940054,
+"status": "NO_ROOT",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "043g2_T09",
+"task": "reposition",
+"root": 940055,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "043g1_T10",
+"task": "repose",
+"root": 940056,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "016g4_N01",
+"task": "reorient",
+"root": 940057,
+"status": "NO_GOAL",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "006g3_N02",
+"task": "reposition",
+"root": 940058,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "in_domain",
+"cell": "005g4_N03",
+"task": "repose",
+"root": 940059,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "030g0_N04",
+"task": "reorient",
+"root": 940060,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "011g1_N05",
+"task": "reposition",
+"root": 940061,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "026g2_N06",
+"task": "repose",
+"root": 940062,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "011g2_N07",
+"task": "reorient",
+"root": 940063,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "043g4_N08",
+"task": "reposition",
+"root": 940064,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "in_domain",
+"cell": "030g0_N09",
+"task": "repose",
+"root": 940065,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "011g0_T01",
+"task": "reorient",
+"root": 940066,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "006g4_T02",
+"task": "reposition",
+"root": 940067,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "073-bg0_T03",
+"task": "repose",
+"root": 940068,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "037g3_T04",
+"task": "reorient",
+"root": 940069,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "006g3_T05",
+"task": "reposition",
+"root": 940070,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "006g4_T06",
+"task": "repose",
+"root": 940071,
+"status": "NO_ROOT",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "030g3_T07",
+"task": "reorient",
+"root": 940072,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "005g2_T08",
+"task": "reposition",
+"root": 940073,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "026g4_T09",
+"task": "repose",
+"root": 940074,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "005g2_T10",
+"task": "reorient",
+"root": 940075,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "in_domain",
+"cell": "054g1_N01",
+"task": "reposition",
+"root": 940076,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "006g1_N02",
+"task": "repose",
+"root": 940077,
+"status": "NO_GOAL_RULE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "011g1_N03",
+"task": "reorient",
+"root": 940078,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "in_domain",
+"cell": "003g0_N04",
+"task": "reposition",
+"root": 940079,
+"status": "NO_ROOT",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "037g4_N05",
+"task": "repose",
+"root": 940080,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "006g0_N06",
+"task": "reorient",
+"root": 940081,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "in_domain",
+"cell": "030g4_N07",
+"task": "reposition",
+"root": 940082,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "in_domain",
+"cell": "013g2_N08",
+"task": "repose",
+"root": 940083,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "025g0_N09",
+"task": "reorient",
+"root": 940084,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "in_domain",
+"cell": "056g3_T01",
+"task": "reposition",
+"root": 940085,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "in_domain",
+"cell": "043g3_T02",
+"task": "repose",
+"root": 940086,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "016g2_T03",
+"task": "reorient",
+"root": 940087,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "in_domain",
+"cell": "030g2_T04",
+"task": "reposition",
+"root": 940088,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "006g4_T05",
+"task": "repose",
+"root": 940089,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "003g2_T06",
+"task": "reorient",
+"root": 940090,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "in_domain",
+"cell": "073-bg4_T07",
+"task": "reposition",
+"root": 940091,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "054g3_T08",
+"task": "repose",
+"root": 940092,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "043g4_T09",
+"task": "reorient",
+"root": 940093,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "in_domain",
+"cell": "016g3_T10",
+"task": "reposition",
+"root": 940094,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "in_domain",
+"cell": "054g4_N01",
+"task": "repose",
+"root": 940095,
+"status": "NO_GOAL_RULE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "073-bg0_T05",
+"task": "reorient",
+"root": 941000,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "030g0_T01",
+"task": "reposition",
+"root": 941001,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "006g0_T01",
+"task": "repose",
+"root": 941002,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "054g0_T10",
+"task": "reorient",
+"root": 941003,
+"status": "NO_GOAL_RULE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "026g0_T08",
+"task": "reposition",
+"root": 941004,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "043g0_T04",
+"task": "repose",
+"root": 941005,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "056g0_T07",
+"task": "reorient",
+"root": 941006,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "005g0_T03",
+"task": "reposition",
+"root": 941007,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "025g0_T09",
+"task": "repose",
+"root": 941008,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "037g0_T08",
+"task": "reorient",
+"root": 941009,
+"status": "NO_GOAL_RULE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "013g0_T02",
+"task": "reposition",
+"root": 941010,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "011g0_T05",
+"task": "repose",
+"root": 941011,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "016g0_T06",
+"task": "reorient",
+"root": 941012,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "unseen_combination",
+"cell": "003g0_T02",
+"task": "reposition",
+"root": 941013,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "unseen_combination",
+"cell": "073-bg0_T05",
+"task": "repose",
+"root": 941014,
+"status": "NO_ROOT",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "030g0_T01",
+"task": "reorient",
+"root": 941015,
+"status": "NO_GOAL",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "006g0_T01",
+"task": "reposition",
+"root": 941016,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "054g0_T10",
+"task": "repose",
+"root": 941017,
+"status": "NO_GOAL",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "026g0_T08",
+"task": "reorient",
+"root": 941018,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "043g0_T04",
+"task": "reposition",
+"root": 941019,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "056g0_T07",
+"task": "repose",
+"root": 941020,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "005g0_T03",
+"task": "reorient",
+"root": 941021,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "025g0_T09",
+"task": "reposition",
+"root": 941022,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "037g0_T08",
+"task": "repose",
+"root": 941023,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "013g0_T02",
+"task": "reorient",
+"root": 941024,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "011g0_T05",
+"task": "reposition",
+"root": 941025,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "016g0_T06",
+"task": "repose",
+"root": 941026,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "003g0_T02",
+"task": "reorient",
+"root": 941027,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "073-bg0_T05",
+"task": "reposition",
+"root": 941028,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "030g0_T01",
+"task": "repose",
+"root": 941029,
+"status": "NO_GOAL",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "006g0_T01",
+"task": "reorient",
+"root": 941030,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "054g0_T10",
+"task": "reposition",
+"root": 941031,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "unseen_combination",
+"cell": "026g0_T08",
+"task": "repose",
+"root": 941032,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "043g0_T04",
+"task": "reorient",
+"root": 941033,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "056g0_T07",
+"task": "reposition",
+"root": 941034,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "005g0_T03",
+"task": "repose",
+"root": 941035,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "025g0_T09",
+"task": "reorient",
+"root": 941036,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "037g0_T08",
+"task": "reposition",
+"root": 941037,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "013g0_T02",
+"task": "repose",
+"root": 941038,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "011g0_T05",
+"task": "reorient",
+"root": 941039,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "016g0_T06",
+"task": "reposition",
+"root": 941040,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "003g0_T02",
+"task": "repose",
+"root": 941041,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "073-bg0_T05",
+"task": "reorient",
+"root": 941042,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "030g0_T01",
+"task": "reposition",
+"root": 941043,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "006g0_T01",
+"task": "repose",
+"root": 941044,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "054g0_T10",
+"task": "reorient",
+"root": 941045,
+"status": "NO_GOAL",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "026g0_T08",
+"task": "reposition",
+"root": 941046,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "043g0_T04",
+"task": "repose",
+"root": 941047,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "056g0_T07",
+"task": "reorient",
+"root": 941048,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "unseen_combination",
+"cell": "005g0_T03",
+"task": "reposition",
+"root": 941049,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "025g0_T09",
+"task": "repose",
+"root": 941050,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "037g0_T08",
+"task": "reorient",
+"root": 941051,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "013g0_T02",
+"task": "reposition",
+"root": 941052,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "011g0_T05",
+"task": "repose",
+"root": 941053,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "016g0_T06",
+"task": "reorient",
+"root": 941054,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "unseen_combination",
+"cell": "003g0_T02",
+"task": "reposition",
+"root": 941055,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "unseen_combination",
+"cell": "073-bg0_T05",
+"task": "repose",
+"root": 941056,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "030g0_T01",
+"task": "reorient",
+"root": 941057,
+"status": "NO_GOAL_RULE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "006g0_T01",
+"task": "reposition",
+"root": 941058,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "unseen_combination",
+"cell": "054g0_T10",
+"task": "repose",
+"root": 941059,
+"status": "NO_GOAL",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "026g0_T08",
+"task": "reorient",
+"root": 941060,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "043g0_T04",
+"task": "reposition",
+"root": 941061,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "unseen_combination",
+"cell": "056g0_T07",
+"task": "repose",
+"root": 941062,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "005g0_T03",
+"task": "reorient",
+"root": 941063,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "025g0_T09",
+"task": "reposition",
+"root": 941064,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "037g0_T08",
+"task": "repose",
+"root": 941065,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "013g0_T02",
+"task": "reorient",
+"root": 941066,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "unseen_combination",
+"cell": "011g0_T05",
+"task": "reposition",
+"root": 941067,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "unseen_combination",
+"cell": "016g0_T06",
+"task": "repose",
+"root": 941068,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "003g0_T02",
+"task": "reorient",
+"root": 941069,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "073-bg0_T05",
+"task": "reposition",
+"root": 941070,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "030g0_T01",
+"task": "repose",
+"root": 941071,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "006g0_T01",
+"task": "reorient",
+"root": 941072,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "054g0_T10",
+"task": "reposition",
+"root": 941073,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "026g0_T08",
+"task": "repose",
+"root": 941074,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "043g0_T04",
+"task": "reorient",
+"root": 941075,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "056g0_T07",
+"task": "reposition",
+"root": 941076,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "005g0_T03",
+"task": "repose",
+"root": 941077,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "025g0_T09",
+"task": "reorient",
+"root": 941078,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "037g0_T08",
+"task": "reposition",
+"root": 941079,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "013g0_T02",
+"task": "repose",
+"root": 941080,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "011g0_T05",
+"task": "reorient",
+"root": 941081,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "016g0_T06",
+"task": "reposition",
+"root": 941082,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "003g0_T02",
+"task": "repose",
+"root": 941083,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "073-bg0_T05",
+"task": "reorient",
+"root": 941084,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "unseen_combination",
+"cell": "030g0_T01",
+"task": "reposition",
+"root": 941085,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "006g0_T01",
+"task": "repose",
+"root": 941086,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "054g0_T10",
+"task": "reorient",
+"root": 941087,
+"status": "NO_GOAL",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "026g0_T08",
+"task": "reposition",
+"root": 941088,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "unseen_combination",
+"cell": "043g0_T04",
+"task": "repose",
+"root": 941089,
+"status": "NO_GOAL_RULE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "056g0_T07",
+"task": "reorient",
+"root": 941090,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "005g0_T03",
+"task": "reposition",
+"root": 941091,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "025g0_T09",
+"task": "repose",
+"root": 941092,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "unseen_combination",
+"cell": "037g0_T08",
+"task": "reorient",
+"root": 941093,
+"status": "NO_GOAL_RULE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "013g0_T02",
+"task": "reposition",
+"root": 941094,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "unseen_combination",
+"cell": "011g0_T05",
+"task": "repose",
+"root": 941095,
+"status": "NO_GOAL",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "021g0_T07",
+"task": "reorient",
+"root": 942000,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "065-cg0_T08",
+"task": "reposition",
+"root": 942001,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "044g0_T06",
+"task": "repose",
+"root": 942002,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "055g0_T01",
+"task": "reorient",
+"root": 942003,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "015g0_T04",
+"task": "reposition",
+"root": 942004,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "ood_tool",
+"cell": "007g0_T10",
+"task": "repose",
+"root": 942005,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "065-cg0_T03",
+"task": "reorient",
+"root": 942006,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "ood_tool",
+"cell": "072-cg0_T05",
+"task": "reposition",
+"root": 942007,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "072-cg0_T10",
+"task": "repose",
+"root": 942008,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "055g0_T06",
+"task": "reorient",
+"root": 942009,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "042g0_T08",
+"task": "reposition",
+"root": 942010,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "021g0_T02",
+"task": "repose",
+"root": 942011,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "042g0_T03",
+"task": "reorient",
+"root": 942012,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "ood_tool",
+"cell": "044g0_T01",
+"task": "reposition",
+"root": 942013,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "015g0_T09",
+"task": "repose",
+"root": 942014,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "007g0_T05",
+"task": "reorient",
+"root": 942015,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "021g0_T07",
+"task": "reposition",
+"root": 942016,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "065-cg0_T08",
+"task": "repose",
+"root": 942017,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "044g0_T06",
+"task": "reorient",
+"root": 942018,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "ood_tool",
+"cell": "055g0_T01",
+"task": "reposition",
+"root": 942019,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "015g0_T04",
+"task": "repose",
+"root": 942020,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "007g0_T10",
+"task": "reorient",
+"root": 942021,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "ood_tool",
+"cell": "065-cg0_T03",
+"task": "reposition",
+"root": 942022,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "072-cg0_T05",
+"task": "repose",
+"root": 942023,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "072-cg0_T10",
+"task": "reorient",
+"root": 942024,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "ood_tool",
+"cell": "055g0_T06",
+"task": "reposition",
+"root": 942025,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "042g0_T08",
+"task": "repose",
+"root": 942026,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "021g0_T02",
+"task": "reorient",
+"root": 942027,
+"status": "NO_GOAL_RULE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "042g0_T03",
+"task": "reposition",
+"root": 942028,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "044g0_T01",
+"task": "repose",
+"root": 942029,
+"status": "NO_GOAL",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "015g0_T09",
+"task": "reorient",
+"root": 942030,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "ood_tool",
+"cell": "007g0_T05",
+"task": "reposition",
+"root": 942031,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "021g0_T07",
+"task": "repose",
+"root": 942032,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "065-cg0_T08",
+"task": "reorient",
+"root": 942033,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "044g0_T06",
+"task": "reposition",
+"root": 942034,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "055g0_T01",
+"task": "repose",
+"root": 942035,
+"status": "NO_GOAL",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "015g0_T04",
+"task": "reorient",
+"root": 942036,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "007g0_T10",
+"task": "reposition",
+"root": 942037,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "065-cg0_T03",
+"task": "repose",
+"root": 942038,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "072-cg0_T05",
+"task": "reorient",
+"root": 942039,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "072-cg0_T10",
+"task": "reposition",
+"root": 942040,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "055g0_T06",
+"task": "repose",
+"root": 942041,
+"status": "NO_GOAL",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "042g0_T08",
+"task": "reorient",
+"root": 942042,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "021g0_T02",
+"task": "reposition",
+"root": 942043,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "042g0_T03",
+"task": "repose",
+"root": 942044,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "044g0_T01",
+"task": "reorient",
+"root": 942045,
+"status": "NO_GOAL_RULE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "015g0_T09",
+"task": "reposition",
+"root": 942046,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "007g0_T05",
+"task": "repose",
+"root": 942047,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "021g0_T07",
+"task": "reorient",
+"root": 942048,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "065-cg0_T08",
+"task": "reposition",
+"root": 942049,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "044g0_T06",
+"task": "repose",
+"root": 942050,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "055g0_T01",
+"task": "reorient",
+"root": 942051,
+"status": "NO_GOAL_RULE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "015g0_T04",
+"task": "reposition",
+"root": 942052,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "007g0_T10",
+"task": "repose",
+"root": 942053,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "065-cg0_T03",
+"task": "reorient",
+"root": 942054,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "072-cg0_T05",
+"task": "reposition",
+"root": 942055,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "ood_tool",
+"cell": "072-cg0_T10",
+"task": "repose",
+"root": 942056,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "055g0_T06",
+"task": "reorient",
+"root": 942057,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "042g0_T08",
+"task": "reposition",
+"root": 942058,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "021g0_T02",
+"task": "repose",
+"root": 942059,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "042g0_T03",
+"task": "reorient",
+"root": 942060,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "044g0_T01",
+"task": "reposition",
+"root": 942061,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "015g0_T09",
+"task": "repose",
+"root": 942062,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "007g0_T05",
+"task": "reorient",
+"root": 942063,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "021g0_T07",
+"task": "reposition",
+"root": 942064,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "065-cg0_T08",
+"task": "repose",
+"root": 942065,
+"status": "NO_GOAL_RULE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "044g0_T06",
+"task": "reorient",
+"root": 942066,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "ood_tool",
+"cell": "055g0_T01",
+"task": "reposition",
+"root": 942067,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "ood_tool",
+"cell": "015g0_T04",
+"task": "repose",
+"root": 942068,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "007g0_T10",
+"task": "reorient",
+"root": 942069,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "065-cg0_T03",
+"task": "reposition",
+"root": 942070,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "072-cg0_T05",
+"task": "repose",
+"root": 942071,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "072-cg0_T10",
+"task": "reorient",
+"root": 942072,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "ood_tool",
+"cell": "055g0_T06",
+"task": "reposition",
+"root": 942073,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "ood_tool",
+"cell": "042g0_T08",
+"task": "repose",
+"root": 942074,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "021g0_T02",
+"task": "reorient",
+"root": 942075,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "042g0_T03",
+"task": "reposition",
+"root": 942076,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "044g0_T01",
+"task": "repose",
+"root": 942077,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "015g0_T09",
+"task": "reorient",
+"root": 942078,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "ood_tool",
+"cell": "007g0_T05",
+"task": "reposition",
+"root": 942079,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "021g0_T07",
+"task": "repose",
+"root": 942080,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "065-cg0_T08",
+"task": "reorient",
+"root": 942081,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "044g0_T06",
+"task": "reposition",
+"root": 942082,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "ood_tool",
+"cell": "055g0_T01",
+"task": "repose",
+"root": 942083,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "015g0_T04",
+"task": "reorient",
+"root": 942084,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "007g0_T10",
+"task": "reposition",
+"root": 942085,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "065-cg0_T03",
+"task": "repose",
+"root": 942086,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "072-cg0_T05",
+"task": "reorient",
+"root": 942087,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "072-cg0_T10",
+"task": "reposition",
+"root": 942088,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "055g0_T06",
+"task": "repose",
+"root": 942089,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "042g0_T08",
+"task": "reorient",
+"root": 942090,
+"status": "NO_GOAL_RULE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "021g0_T02",
+"task": "reposition",
+"root": 942091,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "042g0_T03",
+"task": "repose",
+"root": 942092,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "044g0_T01",
+"task": "reorient",
+"root": 942093,
+"status": "NO_GOAL_RULE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "015g0_T09",
+"task": "reposition",
+"root": 942094,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_tool",
+"cell": "007g0_T05",
+"task": "repose",
+"root": 942095,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "056g0_X07",
+"task": "reorient",
+"root": 943000,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "026g0_X07",
+"task": "reposition",
+"root": 943001,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "ood_object",
+"cell": "003g0_X06",
+"task": "repose",
+"root": 943002,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "013g0_X01",
+"task": "reorient",
+"root": 943003,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "ood_object",
+"cell": "043g0_X03",
+"task": "reposition",
+"root": 943004,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "011g0_X05",
+"task": "repose",
+"root": 943005,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "005g0_X01",
+"task": "reorient",
+"root": 943006,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "054g0_X04",
+"task": "reposition",
+"root": 943007,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "013g0_X08",
+"task": "repose",
+"root": 943008,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "030g0_X06",
+"task": "reorient",
+"root": 943009,
+"status": "NO_GOAL",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "073-bg0_X03",
+"task": "reposition",
+"root": 943010,
+"status": "NO_ROOT",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "037g0_X02",
+"task": "repose",
+"root": 943011,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "005g0_X08",
+"task": "reorient",
+"root": 943012,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "ood_object",
+"cell": "006g0_X04",
+"task": "reposition",
+"root": 943013,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "016g0_X05",
+"task": "repose",
+"root": 943014,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "025g0_X02",
+"task": "reorient",
+"root": 943015,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "056g0_X07",
+"task": "reposition",
+"root": 943016,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "026g0_X07",
+"task": "repose",
+"root": 943017,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "003g0_X06",
+"task": "reorient",
+"root": 943018,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "ood_object",
+"cell": "013g0_X01",
+"task": "reposition",
+"root": 943019,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "043g0_X03",
+"task": "repose",
+"root": 943020,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "011g0_X05",
+"task": "reorient",
+"root": 943021,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "005g0_X01",
+"task": "reposition",
+"root": 943022,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "054g0_X04",
+"task": "repose",
+"root": 943023,
+"status": "NO_GOAL",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "013g0_X08",
+"task": "reorient",
+"root": 943024,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "030g0_X06",
+"task": "reposition",
+"root": 943025,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "073-bg0_X03",
+"task": "repose",
+"root": 943026,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "037g0_X02",
+"task": "reorient",
+"root": 943027,
+"status": "NO_GOAL_RULE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "005g0_X08",
+"task": "reposition",
+"root": 943028,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "006g0_X04",
+"task": "repose",
+"root": 943029,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "016g0_X05",
+"task": "reorient",
+"root": 943030,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "025g0_X02",
+"task": "reposition",
+"root": 943031,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "056g0_X07",
+"task": "repose",
+"root": 943032,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "026g0_X07",
+"task": "reorient",
+"root": 943033,
+"status": "NO_GOAL_RULE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "003g0_X06",
+"task": "reposition",
+"root": 943034,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "ood_object",
+"cell": "013g0_X01",
+"task": "repose",
+"root": 943035,
+"status": "NO_GOAL_RULE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "043g0_X03",
+"task": "reorient",
+"root": 943036,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "ood_object",
+"cell": "011g0_X05",
+"task": "reposition",
+"root": 943037,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "005g0_X01",
+"task": "repose",
+"root": 943038,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "054g0_X04",
+"task": "reorient",
+"root": 943039,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "013g0_X08",
+"task": "reposition",
+"root": 943040,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "ood_object",
+"cell": "030g0_X06",
+"task": "repose",
+"root": 943041,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "073-bg0_X03",
+"task": "reorient",
+"root": 943042,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "037g0_X02",
+"task": "reposition",
+"root": 943043,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "005g0_X08",
+"task": "repose",
+"root": 943044,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "006g0_X04",
+"task": "reorient",
+"root": 943045,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "016g0_X05",
+"task": "reposition",
+"root": 943046,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "ood_object",
+"cell": "025g0_X02",
+"task": "repose",
+"root": 943047,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "056g0_X07",
+"task": "reorient",
+"root": 943048,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "ood_object",
+"cell": "026g0_X07",
+"task": "reposition",
+"root": 943049,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "003g0_X06",
+"task": "repose",
+"root": 943050,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "013g0_X01",
+"task": "reorient",
+"root": 943051,
+"status": "NO_GOAL",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "043g0_X03",
+"task": "reposition",
+"root": 943052,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "011g0_X05",
+"task": "repose",
+"root": 943053,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "005g0_X01",
+"task": "reorient",
+"root": 943054,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "ood_object",
+"cell": "054g0_X04",
+"task": "reposition",
+"root": 943055,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "013g0_X08",
+"task": "repose",
+"root": 943056,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "030g0_X06",
+"task": "reorient",
+"root": 943057,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "073-bg0_X03",
+"task": "reposition",
+"root": 943058,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "037g0_X02",
+"task": "repose",
+"root": 943059,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "005g0_X08",
+"task": "reorient",
+"root": 943060,
+"status": "NO_ROOT",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "006g0_X04",
+"task": "reposition",
+"root": 943061,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "016g0_X05",
+"task": "repose",
+"root": 943062,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "025g0_X02",
+"task": "reorient",
+"root": 943063,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "ood_object",
+"cell": "056g0_X07",
+"task": "reposition",
+"root": 943064,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "026g0_X07",
+"task": "repose",
+"root": 943065,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "003g0_X06",
+"task": "reorient",
+"root": 943066,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "013g0_X01",
+"task": "reposition",
+"root": 943067,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "043g0_X03",
+"task": "repose",
+"root": 943068,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "011g0_X05",
+"task": "reorient",
+"root": 943069,
+"status": "NO_GOAL_RULE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "005g0_X01",
+"task": "reposition",
+"root": 943070,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "054g0_X04",
+"task": "repose",
+"root": 943071,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "013g0_X08",
+"task": "reorient",
+"root": 943072,
+"status": "NO_GOAL_RULE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "030g0_X06",
+"task": "reposition",
+"root": 943073,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "073-bg0_X03",
+"task": "repose",
+"root": 943074,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "037g0_X02",
+"task": "reorient",
+"root": 943075,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "ood_object",
+"cell": "005g0_X08",
+"task": "reposition",
+"root": 943076,
+"status": "NO_GOAL_RULE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "006g0_X04",
+"task": "repose",
+"root": 943077,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "016g0_X05",
+"task": "reorient",
+"root": 943078,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "ood_object",
+"cell": "025g0_X02",
+"task": "reposition",
+"root": 943079,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "056g0_X07",
+"task": "repose",
+"root": 943080,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "ood_object",
+"cell": "026g0_X07",
+"task": "reorient",
+"root": 943081,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "003g0_X06",
+"task": "reposition",
+"root": 943082,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "013g0_X01",
+"task": "repose",
+"root": 943083,
+"status": "NO_GOAL_RULE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "043g0_X03",
+"task": "reorient",
+"root": 943084,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "ood_object",
+"cell": "011g0_X05",
+"task": "reposition",
+"root": 943085,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "005g0_X01",
+"task": "repose",
+"root": 943086,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "054g0_X04",
+"task": "reorient",
+"root": 943087,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "013g0_X08",
+"task": "reposition",
+"root": 943088,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "030g0_X06",
+"task": "repose",
+"root": 943089,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "073-bg0_X03",
+"task": "reorient",
+"root": 943090,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "ood_object",
+"cell": "037g0_X02",
+"task": "reposition",
+"root": 943091,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "ood_object",
+"cell": "005g0_X08",
+"task": "repose",
+"root": 943092,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "006g0_X04",
+"task": "reorient",
+"root": 943093,
+"status": "NO_GOAL_RULE",
+"success": false
+},
+{
+"suite": "ood_object",
+"cell": "016g0_X05",
+"task": "reposition",
+"root": 943094,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "ood_object",
+"cell": "025g0_X02",
+"task": "repose",
+"root": 943095,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "005g0_T02",
+"task": "reorient",
+"root": 944000,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "heldout_physics",
+"cell": "011g0_T04",
+"task": "reposition",
+"root": 944001,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "heldout_physics",
+"cell": "006g0_T04",
+"task": "repose",
+"root": 944002,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "003g0_T01",
+"task": "reorient",
+"root": 944003,
+"status": "NO_GOAL_RULE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "016g0_T07",
+"task": "reposition",
+"root": 944004,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "013g0_T06",
+"task": "repose",
+"root": 944005,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "005g0_T02",
+"task": "reorient",
+"root": 944006,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "heldout_physics",
+"cell": "011g0_T04",
+"task": "reposition",
+"root": 944007,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "heldout_physics",
+"cell": "006g0_T04",
+"task": "repose",
+"root": 944008,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "003g0_T01",
+"task": "reorient",
+"root": 944009,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "016g0_T07",
+"task": "reposition",
+"root": 944010,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "013g0_T06",
+"task": "repose",
+"root": 944011,
+"status": "NO_GOAL",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "005g0_T02",
+"task": "reorient",
+"root": 944012,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "011g0_T04",
+"task": "reposition",
+"root": 944013,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "006g0_T04",
+"task": "repose",
+"root": 944014,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "003g0_T01",
+"task": "reorient",
+"root": 944015,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "016g0_T07",
+"task": "reposition",
+"root": 944016,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "013g0_T06",
+"task": "repose",
+"root": 944017,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "005g0_T02",
+"task": "reorient",
+"root": 944018,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "011g0_T04",
+"task": "reposition",
+"root": 944019,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "006g0_T04",
+"task": "repose",
+"root": 944020,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "003g0_T01",
+"task": "reorient",
+"root": 944021,
+"status": "NO_GOAL_RULE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "016g0_T07",
+"task": "reposition",
+"root": 944022,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "heldout_physics",
+"cell": "013g0_T06",
+"task": "repose",
+"root": 944023,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "005g0_T02",
+"task": "reorient",
+"root": 944024,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "heldout_physics",
+"cell": "011g0_T04",
+"task": "reposition",
+"root": 944025,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "006g0_T04",
+"task": "repose",
+"root": 944026,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "heldout_physics",
+"cell": "003g0_T01",
+"task": "reorient",
+"root": 944027,
+"status": "NO_GOAL_RULE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "016g0_T07",
+"task": "reposition",
+"root": 944028,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "013g0_T06",
+"task": "repose",
+"root": 944029,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "005g0_T02",
+"task": "reorient",
+"root": 944030,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "heldout_physics",
+"cell": "011g0_T04",
+"task": "reposition",
+"root": 944031,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "006g0_T04",
+"task": "repose",
+"root": 944032,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "003g0_T01",
+"task": "reorient",
+"root": 944033,
+"status": "NO_GOAL_RULE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "016g0_T07",
+"task": "reposition",
+"root": 944034,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "013g0_T06",
+"task": "repose",
+"root": 944035,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "005g0_T02",
+"task": "reorient",
+"root": 944036,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "011g0_T04",
+"task": "reposition",
+"root": 944037,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "006g0_T04",
+"task": "repose",
+"root": 944038,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "heldout_physics",
+"cell": "003g0_T01",
+"task": "reorient",
+"root": 944039,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "016g0_T07",
+"task": "reposition",
+"root": 944040,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "013g0_T06",
+"task": "repose",
+"root": 944041,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "005g0_T02",
+"task": "reorient",
+"root": 944042,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "011g0_T04",
+"task": "reposition",
+"root": 944043,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "006g0_T04",
+"task": "repose",
+"root": 944044,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "heldout_physics",
+"cell": "003g0_T01",
+"task": "reorient",
+"root": 944045,
+"status": "NO_GOAL",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "016g0_T07",
+"task": "reposition",
+"root": 944046,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "013g0_T06",
+"task": "repose",
+"root": 944047,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "005g0_T02",
+"task": "reorient",
+"root": 944048,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "011g0_T04",
+"task": "reposition",
+"root": 944049,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "006g0_T04",
+"task": "repose",
+"root": 944050,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "003g0_T01",
+"task": "reorient",
+"root": 944051,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "016g0_T07",
+"task": "reposition",
+"root": 944052,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "013g0_T06",
+"task": "repose",
+"root": 944053,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "005g0_T02",
+"task": "reorient",
+"root": 944054,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "heldout_physics",
+"cell": "011g0_T04",
+"task": "reposition",
+"root": 944055,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "006g0_T04",
+"task": "repose",
+"root": 944056,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "003g0_T01",
+"task": "reorient",
+"root": 944057,
+"status": "NO_GOAL_RULE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "016g0_T07",
+"task": "reposition",
+"root": 944058,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "heldout_physics",
+"cell": "013g0_T06",
+"task": "repose",
+"root": 944059,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "005g0_T02",
+"task": "reorient",
+"root": 944060,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "011g0_T04",
+"task": "reposition",
+"root": 944061,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "heldout_physics",
+"cell": "006g0_T04",
+"task": "repose",
+"root": 944062,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "003g0_T01",
+"task": "reorient",
+"root": 944063,
+"status": "NO_GOAL",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "016g0_T07",
+"task": "reposition",
+"root": 944064,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "heldout_physics",
+"cell": "013g0_T06",
+"task": "repose",
+"root": 944065,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "005g0_T02",
+"task": "reorient",
+"root": 944066,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "011g0_T04",
+"task": "reposition",
+"root": 944067,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "006g0_T04",
+"task": "repose",
+"root": 944068,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "003g0_T01",
+"task": "reorient",
+"root": 944069,
+"status": "NO_GOAL",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "016g0_T07",
+"task": "reposition",
+"root": 944070,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "013g0_T06",
+"task": "repose",
+"root": 944071,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "005g0_T02",
+"task": "reorient",
+"root": 944072,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "heldout_physics",
+"cell": "011g0_T04",
+"task": "reposition",
+"root": 944073,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "heldout_physics",
+"cell": "006g0_T04",
+"task": "repose",
+"root": 944074,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "003g0_T01",
+"task": "reorient",
+"root": 944075,
+"status": "NO_GOAL_RULE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "016g0_T07",
+"task": "reposition",
+"root": 944076,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "013g0_T06",
+"task": "repose",
+"root": 944077,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "005g0_T02",
+"task": "reorient",
+"root": 944078,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "011g0_T04",
+"task": "reposition",
+"root": 944079,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "006g0_T04",
+"task": "repose",
+"root": 944080,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "003g0_T01",
+"task": "reorient",
+"root": 944081,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "016g0_T07",
+"task": "reposition",
+"root": 944082,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "013g0_T06",
+"task": "repose",
+"root": 944083,
+"status": "NO_GOAL",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "005g0_T02",
+"task": "reorient",
+"root": 944084,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "heldout_physics",
+"cell": "011g0_T04",
+"task": "reposition",
+"root": 944085,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "006g0_T04",
+"task": "repose",
+"root": 944086,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "003g0_T01",
+"task": "reorient",
+"root": 944087,
+"status": "NO_GOAL_RULE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "016g0_T07",
+"task": "reposition",
+"root": 944088,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "013g0_T06",
+"task": "repose",
+"root": 944089,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "005g0_T02",
+"task": "reorient",
+"root": 944090,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "011g0_T04",
+"task": "reposition",
+"root": 944091,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "006g0_T04",
+"task": "repose",
+"root": 944092,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "003g0_T01",
+"task": "reorient",
+"root": 944093,
+"status": "DONE",
+"success": false
+},
+{
+"suite": "heldout_physics",
+"cell": "016g0_T07",
+"task": "reposition",
+"root": 944094,
+"status": "DONE",
+"success": true
+},
+{
+"suite": "heldout_physics",
+"cell": "013g0_T06",
+"task": "repose",
+"root": 944095,
+"status": "DONE",
+"success": false
+}
+]
+}

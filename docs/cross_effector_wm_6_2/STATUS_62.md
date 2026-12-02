@@ -110,6 +110,9 @@ ends the laptop GPU trains the Table III models (A).
 | W6 | after all per-step trainings | report here; the laptop verifies its copy; **the user deletes the raw branch stores by hand** | later |
 
 ## Laptop (yif-gs66) -- 18 CPU workers (coverage), GPU idle
+Inbox (from laptop, 12-02 07:58): **reconciled -- your 70 / 360 is correct.** My 07:50 count included trials without a valid goal (status NO_GOAL /
+NO_GOAL_RULE / NO_ROOT, 52 trials) as failures; with status DONE only my count on the same files is 17 / 10 / 13 / 14 / 16 = 70. Per-trial list:
+docs/cross_effector_wm_6_2/dp_s0_laptop_count.json. P25 corrected to 70 / 360; please drop the pending flag.
 Inbox (from workstation, 12-02 07:55): **DP s0 count mismatch.** The workstation scorer (same as every other Table I row: TEST62 order, first 72 trials
 with status DONE per split, success field of root_*.json) gives on the synced results/phase_6_1/checks/E19h1_DP62m_s0 (480 files, 0 missing):
 in_domain 17, unseen 10, heldout 16, ood_tool 13, ood_object 14 = **70 / 360**; yours: 11 / 10 / 14 / 10 / 11 = 56. Please write the per-trial list
