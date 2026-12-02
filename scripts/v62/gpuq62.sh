@@ -21,6 +21,10 @@ t3() { [ -f results/phase_6_2/tab3/READY.json ] || return 0
 while systemctl --user is-active -q bdex-p62_rank_s12; do sleep 60; t3; done
 gate() { touch results/phase_6_2/cov/.pause; for i in $(seq 60); do [ "$(avail_gb)" -ge 30 ] && break; log "waits for memory: $(avail_gb) GB"; sleep 60; done; ( sleep 600; rm -f results/phase_6_2/cov/.pause ) & }
 # user 09:44: per-step flow-matching baseline (new Table I / II row) after Table III / IV seed 0 (scripts/v62/l1fm62.py), then its offline metrics
+# Table III seed 0 offline metrics (E3.4: evalood61 rows + rank62 columns) for the six F62t3 models, before the per-step FM baseline
+t3; M3=$(python3 -c 'import json; print(",".join(t for t, s in json.load(open("results/phase_6_2/tab3/READY.json"))["models"]))' 2>/dev/null)
+[ -n "$M3" ] && { [ -f results/phase_6_2/evalood_tab3/F62t3_ours_L100_s0.json ] || bash scripts/guard/launch.sh p62_evalood_tab3 16G --env opman_gpu --wait -- env EVALOOD_OUT=results/phase_6_2/evalood_tab3 EVALOOD_MODELS=results/phase_6_2/models "${E[@]}" python scripts/v61/evalood61.py --models $M3
+  [ -f results/phase_6_2/rank_tab3/F62t3_ours_L100_s0.json ] || bash scripts/guard/launch.sh p62_rank_tab3 16G --env opman_gpu --wait -- "${E[@]}" python scripts/v62/rank62.py --models $M3 --out results/phase_6_2/rank_tab3; }
 t3; done_m P62_l1fm_s0 || { gate; g P62_l1fm_s0 python scripts/v62/l1fm62.py train --step-subset $K --family dit --tag P62_l1fm_s0 --seed 0 --steps 80000; }
 [ -f results/phase_6_2/evalood/P62_l1fm_s0.json ] || bash scripts/guard/launch.sh p62_evalood_l1fm 16G --env opman_gpu --wait -- env EVALOOD_OUT=results/phase_6_2/evalood EVALOOD_MODELS=results/phase_6_2/models "${E[@]}" python scripts/v61/evalood61.py --models P62_l1fm_s0
 [ -f results/phase_6_2/rank_l1fm/P62_l1fm_s0.json ] || bash scripts/guard/launch.sh p62_rank_l1fm 16G --env opman_gpu --wait -- "${E[@]}" python scripts/v62/rank62.py --models P62_l1fm_s0 --out results/phase_6_2/rank_l1fm
