@@ -188,3 +188,8 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
   flow-matching objective (the DDIM model becomes an objective ablation), and the Table II GiC row is redefined closer to the original paper
   after checking it; if equal or worse: keep DDIM and report the offline result as measured. Started 00:04 with 3 units, 10 units after the
   spread run ends.
+- **E51 (12-02 03:48, rule of E50 applied; user asleep) Flow-matching closed loop equals DDIM -> keep DDIM (option 1).** E16h1_F62m_s0 =
+  220 / 360 vs matched OMO-WM (DDIM) 219 / 360, paired 29 vs 28, p = 1.0 (no difference); per split it is better on ood_tool (41 vs 39) and
+  unseen (43 vs 39), worse in-domain (45 vs 50). The offline advantage of flow matching (RESULTS_62 2e) does not translate into closed-loop
+  success at H = 1. Per E50: our method keeps the DDIM objective; Table II reports the GiC-style row's offline advantage as measured (with the
+  closed-loop equality alongside); no redefinition of the GiC row needed. D1 candidates left: default, H = 2 (running), DAgger (07:00).

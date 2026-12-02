@@ -156,5 +156,5 @@ The fair H2a row is the matched OMO-WM O62m_s0 (E41); the all-data row is shown 
 |---|---|---|
 | (1) uncertainty-aware selection, --risk spread (lambda 0.5, predeclared), E16h1spread_O62m_s0, final 01:01 | 202 / 360 (56.1 %): in_domain 45, unseen 40, heldout 43, ood_tool 35, ood_object 39 of 72 | 23 / 40, p = 0.043 (worse) |
 | (2) H = 2 beam, E16h2_O62m_s0 | running | |
-| flow-matching model F62m_s0 at H = 1, E16h1_F62m_s0 (E50) | running | |
+| flow-matching model F62m_s0 (GiC-style, matched data) at H = 1, E16h1_F62m_s0 (E50), final 03:47 | 220 / 360 (61.1 %): in_domain 45, unseen 43, heldout 48, ood_tool 41, ood_object 43 of 72; reorient 70 / 107, reposition 103 / 134, repose 47 / 119 | 29 / 28, p = 1.0 (no difference); vs per-step DiT 39 / 19, p = 0.012; oracle vs flow matching 91 / 4 |
 
