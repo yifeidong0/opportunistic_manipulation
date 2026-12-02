@@ -1,6 +1,6 @@
 # Phase 6.2 handoff
 
-**Updated 2026-12-02 06:59 CET (laptop).** Coordination with the workstation: STATUS_62.md. Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
+**Updated 2026-12-02 07:29 CET (laptop).** Coordination with the workstation: STATUS_62.md. Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
 Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
 
 ## Current state
@@ -10,7 +10,7 @@ Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
   (scripts/v62/orch62.sh -> collect62.py): all 1 206 combinations, layers of 100 up to 500, root base 70000, 18 workers, 4 roots per job
   (results/phase_6_2/cov/control.json). Log results/logs/p62c_orch.log; state results/phase_6_2/cov/state.json; switch log
   results/logs/p62_switch.log.
-- **Latest watchdog (06:59)**: E3.1 budget mode (stop 300), 333711 ours-equivalent (smallest 252.6). **E45 (user 21:50): deadline Fri 12-04
+- **Latest watchdog (07:29)**: E3.1 budget mode (stop 300), 341061 ours-equivalent (smallest 257.9). **E45 (user 21:50): deadline Fri 12-04
   13:00; night 22:00-08:00 fill CPU / GPU, day CPU <= 70 %.** Laptop: coverage workers 18 day and night (**E48: the laptop always uses all it has; no 08:00 drop**); GPU idle (F62m_s0..s2 train on the workstation; laptop F62m_s0 checkpoint would duplicate). Workstation (E44/E45): ours
   ablations first -- uncertainty-aware selection (running), H = 2 (being written there; the laptop does not write it), DAgger round 1 (600
   training-combination trials, queued after PETS MPC); dp62 also on the workstation. Table I seed 0 final: oracle 307, matched OMO-WM 219,
