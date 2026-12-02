@@ -266,6 +266,23 @@ Ours ranks candidates better in 13 of 15 level x split cells (exceptions: heldou
 (rank_tab3/summary.md). Together with the offline errors (laptop P27: ours lower overall rotation error, coverage better on face changes)
 and the tied closed loop at L300, the data schemes trade strengths; no uniform advantage.
 
+### 4c. Table III seed 0, L100 pair on all five TEST62 splits (E59; workstation, final 16:12; same scorer as Table I)
+
+Models F62t3_{cov,ours}_L100_s0 (coverage 130 490 samples / 5.54 M steps, ours 123 941 / 5.50 M steps), H = 1, 48 decisions.
+
+| Split | Coverage-driven play (E31h1_F62t3_cov_L100_s0) | Counterfactual play, ours (E31h1_F62t3_ours_L100_s0) |
+|---|---|---|
+| in_domain | 44 / 72 | 46 / 72 |
+| unseen_combination | 39 / 72 | 43 / 72 |
+| heldout_physics | 40 / 72 | 46 / 72 |
+| ood_tool | 36 / 72 | 37 / 72 |
+| ood_object | 41 / 72 | 40 / 72 |
+| all five | **200 / 360 (55.6 %)** | **212 / 360 (58.9 %)** |
+| by task | reorient 57 / 107, reposition 103 / 134, repose 40 / 119 | reorient 63 / 107, reposition 103 / 134, repose 46 / 119 |
+
+Paired on the same 360 trials: ours-only 34, coverage-only 22, exact McNemar p = 0.14 (not significant; ours ahead on 4 of 5 splits).
+The L300 pair on all five splits is running on the laptop (E59).
+
 ## 5. Table IV seed 0 -- configuration selection with ours (flow matching F62m_s0), run SEL62_EXEC_F62m_s0 (workstation, final 12:24)
 
 Protocol: scripts/v62/sel62.py (SEL62.json frozen: 84 configurations = 28 tool-grasps x 3 supports; 24 selection + 72 evaluation tasks,
