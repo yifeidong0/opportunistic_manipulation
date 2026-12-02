@@ -1305,5 +1305,375 @@
    "dist_m": 0.75
   },
   "what": "face flip over the table edge"
+ },
+ "19": {
+  "k": 19,
+  "root": "results/phase_6_1/checks/E16h1_F62m_s2/ood_tool/044g0_T06/repose/W61/root_942002.json",
+  "tick": 867,
+  "sim_time_s": 86.7,
+  "phase": "NAV",
+  "family": "tpivot",
+  "decision": 20,
+  "agg_J_tool_table_fixture": [
+   0.27,
+   0.45,
+   0.0
+  ],
+  "fixture_center_rendered": [
+   [
+    0.0765,
+    -0.0309,
+    0.005
+   ]
+  ],
+  "fixture_center_logged": [
+   [
+    0.07645107085485826,
+    -0.030947487429911096,
+    0.005
+   ]
+  ],
+  "object": "Ecoforms_Plant_Container_QP_Turquoise",
+  "system": "T06",
+  "tool": "ycb:044_flat_screwdriver",
+  "grasp": "044_flat_screwdriver:g61_0",
+  "fixture": "rail10",
+  "suite": "ood_tool",
+  "task": "repose",
+  "success": true,
+  "cam": {
+   "eye": [
+    0.366,
+    -0.668,
+    0.533
+   ],
+   "target": [
+    -0.014,
+    -0.215,
+    0.071
+   ],
+   "fov_rad": 0.85,
+   "render": [
+    5200,
+    3900
+   ],
+   "crop": [
+    606,
+    224,
+    4412,
+    3078
+   ],
+   "out": [
+    2537,
+    1903
+   ],
+   "style": "close",
+   "az_candidates_object_px": {
+    "0": 292406,
+    "20": 327731,
+    "40": 345920,
+    "60": 342700
+   },
+   "az_deg": 40,
+   "el_deg": 38,
+   "dist_m": 0.75
+  },
+  "what": "face flip over the table edge"
+ },
+ "20": {
+  "k": 20,
+  "root": "results/phase_6_1/checks/E31h1_F62t3_ours_L300_s0/ood_object/006g0_X04/reposition/W61/root_943013.json",
+  "tick": 276,
+  "sim_time_s": 27.6,
+  "phase": "PUSH",
+  "family": "slide",
+  "decision": 7,
+  "agg_J_tool_table_fixture": [
+   39.97,
+   50.39,
+   0.0
+  ],
+  "fixture_center_rendered": [
+   [
+    0.1107,
+    0.0653,
+    0.004
+   ]
+  ],
+  "fixture_center_logged": [
+   [
+    0.11069204907573908,
+    0.06532749228650549,
+    0.004
+   ]
+  ],
+  "object": "Markings_Letter_Holder",
+  "system": "X04",
+  "tool": "ycb:006_mustard_bottle",
+  "grasp": "006_mustard_bottle:g61_0",
+  "fixture": "step8",
+  "suite": "ood_object",
+  "task": "reposition",
+  "success": true,
+  "cam": {
+   "eye": [
+    0.34,
+    -0.475,
+    0.558
+   ],
+   "target": [
+    -0.172,
+    -0.18,
+    0.097
+   ],
+   "fov_rad": 0.85,
+   "render": [
+    5200,
+    3900
+   ],
+   "crop": [
+    898,
+    319,
+    4658,
+    3139
+   ],
+   "out": [
+    2507,
+    1880
+   ],
+   "style": "close",
+   "az_candidates_object_px": {
+    "0": 321440,
+    "20": 309181,
+    "40": 510859,
+    "60": 707852
+   },
+   "az_deg": 60,
+   "el_deg": 38,
+   "dist_m": 0.75
+  },
+  "what": "face flip over the table edge"
+ },
+ "21": {
+  "k": 21,
+  "root": "results/phase_6_1/checks/E31h1_F62t3_ours_L300_s0/unseen_combination/056g0_T07/repose/W61/root_941020.json",
+  "tick": 400,
+  "sim_time_s": 40.0,
+  "phase": "PIVOT",
+  "family": "yawarc",
+  "decision": 12,
+  "agg_J_tool_table_fixture": [
+   0.35,
+   0.53,
+   0.0
+  ],
+  "fixture_center_rendered": [
+   [
+    -0.2193,
+    0.0189,
+    0.005
+   ]
+  ],
+  "fixture_center_logged": [
+   [
+    -0.219330154066526,
+    0.018943157375004516,
+    0.005
+   ]
+  ],
+  "object": "Schleich_African_Black_Rhino",
+  "system": "T07",
+  "tool": "ycb:056_tennis_ball",
+  "grasp": "056_tennis_ball:g61_0",
+  "fixture": "rail10",
+  "suite": "unseen_combination",
+  "task": "repose",
+  "success": true,
+  "cam": {
+   "eye": [
+    0.314,
+    -0.435,
+    0.492
+   ],
+   "target": [
+    -0.198,
+    -0.14,
+    0.031
+   ],
+   "fov_rad": 0.85,
+   "render": [
+    5200,
+    3900
+   ],
+   "crop": [
+    1085,
+    511,
+    3879,
+    2606
+   ],
+   "out": [
+    1863,
+    1397
+   ],
+   "style": "close",
+   "az_candidates_object_px": {
+    "0": 132689,
+    "20": 134367,
+    "40": 137628,
+    "60": 138588
+   },
+   "az_deg": 60,
+   "el_deg": 38,
+   "dist_m": 0.75
+  },
+  "what": "face flip over the table edge"
+ },
+ "22": {
+  "k": 22,
+  "root": "results/phase_6_1/checks/E31h1_F62t3_ours_L300_s0/ood_object/011g0_X05/reorient/W61/root_943021.json",
+  "tick": 526,
+  "sim_time_s": 52.6,
+  "phase": "LIFT_NAV",
+  "family": "eflip5",
+  "decision": 7,
+  "agg_J_tool_table_fixture": [
+   169.1,
+   152.04,
+   0.0
+  ],
+  "fixture_center_rendered": [
+   [
+    0.0028,
+    0.1987,
+    0.005
+   ]
+  ],
+  "fixture_center_logged": [
+   [
+    0.0028011346972324283,
+    0.19867701864275972,
+    0.005
+   ]
+  ],
+  "object": "Vtech_Roll_Learn_Turtle",
+  "system": "X05",
+  "tool": "ycb:011_banana",
+  "grasp": "011_banana:g61_0",
+  "fixture": "rail10",
+  "suite": "ood_object",
+  "task": "reorient",
+  "success": true,
+  "cam": {
+   "eye": [
+    -0.205,
+    -0.715,
+    0.592
+   ],
+   "target": [
+    -0.205,
+    -0.124,
+    0.13
+   ],
+   "fov_rad": 0.85,
+   "render": [
+    5200,
+    3900
+   ],
+   "crop": [
+    18,
+    0,
+    5200,
+    3886
+   ],
+   "out": [
+    3455,
+    2591
+   ],
+   "style": "close",
+   "az_candidates_object_px": {
+    "0": 730371,
+    "20": 687056,
+    "40": 673814,
+    "60": 715635
+   },
+   "az_deg": 0,
+   "el_deg": 38,
+   "dist_m": 0.75
+  },
+  "what": "face flip over the table edge"
+ },
+ "23": {
+  "k": 23,
+  "root": "results/phase_6_1/checks/E31h1_F62t3_ours_L100_s1/ood_tool/072-cg0_T05/reorient/W61/root_942087.json",
+  "tick": 59,
+  "sim_time_s": 5.9,
+  "phase": "PIVOT",
+  "family": "tpivot",
+  "decision": 2,
+  "agg_J_tool_table_fixture": [
+   0.59,
+   1.12,
+   0.0
+  ],
+  "fixture_center_rendered": [
+   [
+    -0.2673,
+    -0.0045,
+    0.0075
+   ]
+  ],
+  "fixture_center_logged": [
+   [
+    -0.2673035155351715,
+    -0.004480584207753678,
+    0.0075
+   ]
+  ],
+  "object": "Thomas_Friends_Woodan_Railway_Henry",
+  "system": "T05",
+  "tool": "ycb:072-c_toy_airplane",
+  "grasp": "072-c_toy_airplane:g61_0",
+  "fixture": "rail15",
+  "suite": "ood_tool",
+  "task": "reorient",
+  "success": false,
+  "cam": {
+   "eye": [
+    0.379,
+    -0.678,
+    0.483
+   ],
+   "target": [
+    -0.001,
+    -0.226,
+    0.021
+   ],
+   "fov_rad": 0.85,
+   "render": [
+    5200,
+    3900
+   ],
+   "crop": [
+    1015,
+    449,
+    4233,
+    2862
+   ],
+   "out": [
+    2145,
+    1609
+   ],
+   "style": "close",
+   "az_candidates_object_px": {
+    "0": 234368,
+    "20": 235144,
+    "40": 245239,
+    "60": 233065
+   },
+   "az_deg": 40,
+   "el_deg": 38,
+   "dist_m": 0.75
+  },
+  "what": "face flip over the table edge"
  }
 }
