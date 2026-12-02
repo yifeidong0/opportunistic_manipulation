@@ -209,6 +209,11 @@ Workstation scorer (same as every Table I row): in_domain 17, unseen_combination
 
 DAgger (E53, final 08:30): E16h1_O62d_s0 = **220 / 360** (in_domain 45, unseen 44, heldout 48, ood_tool 38, ood_object 45 of 72); paired vs matched DDIM 27 / 26, p = 1.0; vs flow matching 29 / 29, p = 1.0. D1 (12-02 08:15, user): our method = flow matching F62m.
 
+DAgger model offline (evalood61, results/phase_6_2/evalood/O62d_s0.json, 08:27), rotation median deg / face-change rotation median deg / face-change AUROC / COM median cm, splits in_domain_v3 | unseen | heldout | ood_tool | ood_object:
+O62d_s0 16.0/30/0.916/2.53 | 17.2/75/0.860/2.82 | 16.6/67/0.843/2.78 | 19.1/57/0.901/2.91 | 17.9/89/0.737/3.16;
+O62m_s0 (DDIM, no DAgger) 15.1/28/0.920/2.35 | 17.1/77/0.850/2.68 | 16.0/69/0.850/2.67 | 17.8/58/0.906/2.67 | 17.3/90/0.748/3.06.
+DAgger rows do not improve offline error either (slightly worse rotation / COM in 4 of 5 splits); consistent with the closed-loop tie.
+
 | Variant | Success | Paired vs default E16h1_O62m_s0 (219 / 360): variant-only / default-only, exact McNemar p |
 |---|---|---|
 | (1) uncertainty-aware selection, --risk spread (lambda 0.5, predeclared), E16h1spread_O62m_s0, final 01:01 | 202 / 360 (56.1 %): in_domain 45, unseen 40, heldout 43, ood_tool 35, ood_object 39 of 72 | 23 / 40, p = 0.043 (worse) |
