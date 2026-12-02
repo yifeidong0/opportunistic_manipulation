@@ -1,6 +1,6 @@
 # Phase 6.2 handoff
 
-**Updated 2026-12-02 11:18 CET (laptop).** Coordination with the workstation: STATUS_62.md. Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
+**Updated 2026-12-02 11:48 CET (laptop).** Coordination with the workstation: STATUS_62.md. Plan with numbered experiments: EXECUTION_62.md (E0-E5, 80-hour schedule from 12-01 00:00).
 Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
 
 ## Current state
@@ -10,8 +10,8 @@ Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
   (scripts/v62/orch62.sh -> collect62.py): all 1 206 combinations, layers of 100 up to 500, root base 70000, 18 workers, 4 roots per job
   (results/phase_6_2/cov/control.json). Log results/logs/p62c_orch.log; state results/phase_6_2/cov/state.json; switch log
   results/logs/p62_switch.log.
-- **Latest watchdog (11:18)**: coverage stopped (E55); Table III data done 09:40; laptop CPU: DP lane E19h1_DP62m_s1 done 347 / 480 live 9 pending 124, PETS lane
-  E18h1_P62_l1mlp_s1 done 322 / 480 live 9 pending 150 (9 units each); laptop GPU idle; no failures, no kills.
+- **Latest watchdog (11:48)**: coverage stopped (E55); Table III data done 09:40 (workstation: coverage L300 closed loop 86 / 144, ours running);
+  laptop CPU: DP lane E19h1_DP62m_s1 done 400 / 480 live 9 pending 71, PETS lane E18h1_P62_l1mlp_s1 done 397 / 480 live 9 pending 74 (9 units each); laptop GPU idle; no failures, no kills.
 - **Laptop GPU lane (rank62)**: Table II Spearman rho / regret / top-1, 15 models. First run OOM-killed 01:28 (all rows in memory, 8 GB cap at 733 / 1 258
   directories); rewritten 01:35 to batches of 100 directories with per-batch results in results/phase_6_2/rank/parts/bNNN.json (resumable, bounded memory),
   relaunched 01:37; **PAUSED 02:29 after batch 2 / 13** (GPU at 100 % heated the CPU to 97 C, clock 2.1 -> 1.3 GHz, Diffusion Policy lane fell to
