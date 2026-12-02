@@ -135,3 +135,4 @@ All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, sm
 | 14:38 | review | laptop Table III L300: E31h1_F62t3_cov_L300_s0 done 270 / 480 live 9 pending 201; E31h1_F62t3_ours_L300_s0 done 272 / 480 live 9 pending 199; no failures, no kills | running |
 | 15:08 | review | laptop Table III L300: E31h1_F62t3_cov_L300_s0 done 312 / 480 live 9 pending 159; E31h1_F62t3_ours_L300_s0 done 321 / 480 live 9 pending 150; no failures, no kills | running |
 | 15:33 | review | laptop Table III L300: E31h1_F62t3_cov_L300_s0 done 353 / 480 live 9 pending 118; E31h1_F62t3_ours_L300_s0 done 363 / 480 live 9 pending 108; unofficial interim (15:14, 4 splits partial): cov 148 / 246 vs ours 149 / 252 scored, ood_tool cov 42 vs ours 36 / 72 | running |
+| 16:03 | review | laptop Table III L300: E31h1_F62t3_cov_L300_s0 done 409 / 480 live 9 pending 62; E31h1_F62t3_ours_L300_s0 done 417 / 480 live 9 pending 54; no failures, no kills | running |
