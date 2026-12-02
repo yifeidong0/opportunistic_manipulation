@@ -441,8 +441,12 @@ def part_scenes(a, cat):
 
 # ------------------------------------------------------------------ part 5: encoder point clouds
 def part_pcs(a):
+    """Two versions per cloud: `enc` = the exact encoder input stored in geom61.npz (256 / 256 / 128 points); `dense` = the SAME sampler
+    (scripts/v58/geom58.py object_cloud / box_cloud, PhysicalToolGeometry for tool + fingers, seed 0) re-run with 2048 points, for
+    illustration only (the model never sees 2048 points). Small markers, shading from the surface normals."""
     import matplotlib
     matplotlib.use("Agg"); import matplotlib.pyplot as plt
+    sys.path.insert(0, "scripts/v58"); import geom58 as GM; import geom61 as G61
     G = np.load("results/phase_6_1/geom61.npz", allow_pickle=True); cnt_o, cnt_t = Counter(), Counter()
     for c, v in CELLS.items():
         if v.get("active") and v["splits"]["tool"] == "train" and v["splits"]["object"] == "train":
@@ -454,19 +458,35 @@ def part_pcs(a):
         if len(tsel) == 5:
             break
     osel = [s for s, _ in cnt_o.most_common() if s in set(G["obj_ids"].tolist())][:5]
+    A = json.loads(Path("docs/cross_effector_wm_6_1/ASSETS_61.json").read_text()); GR = json.loads(Path("docs/cross_effector_wm_6_1/GRASPS_61.json").read_text())
+
+    def dense(kind, nm, n=2048):
+        GM.N_OBJ, GM.N_TOOL, GM.N_FIX = n, n, n
+        try:
+            if kind == "object":
+                return GM.object_cloud(A["systems"][nm]["asset"])[0]
+            if kind == "tool_grasp":
+                g = GR["grasps"][nm]; G61.GM.N_TOOL = n; return G61.tool_cloud61(g["tool"], g["T_GT"])
+            return GM.box_cloud(G61.FIXTURES61[nm])
+        finally:
+            GM.N_OBJ, GM.N_TOOL, GM.N_FIX = 256, 256, 128
+
     jobs = [("object", s, G["obj"][list(G["obj_ids"]).index(s)]) for s in osel] + [("tool_grasp", g, G["tool"][list(G["grasp_ids"]).index(g)]) for g in tsel] + [("support", f, G["fix"][list(G["fix_ids"]).index(f)]) for f in G["fix_ids"]]
-    for kind, nm, P in jobs:
-        path = OUT / "5_pointclouds" / f"pc_{kind}_{nm.replace(':', '_')}.png"
-        if path.exists():
-            continue
-        xyz, nrm = P[:, :3], P[:, 3:6]; shade = 0.55 + 0.45 * np.clip(nrm @ (np.array([0.4, -0.5, 0.75]) / np.linalg.norm([0.4, -0.5, 0.75])), 0, 1) if np.abs(nrm).sum() > 0 else np.ones(len(P))
-        col = np.stack([0.35 * shade, 0.68 * shade, 0.30 * shade], 1).clip(0, 1)
-        fig = plt.figure(figsize=(5, 5), dpi=300); ax = fig.add_subplot(projection="3d"); ax.scatter(xyz[:, 0], xyz[:, 1], xyz[:, 2], c=col, s=22, depthshade=True, edgecolors=(0.15, 0.35, 0.12, 0.6), linewidths=0.3)
-        r_ = np.ptp(xyz, 0).max() / 2; m = xyz.mean(0); ax.set_xlim(m[0] - r_, m[0] + r_); ax.set_ylim(m[1] - r_, m[1] + r_); ax.set_zlim(m[2] - r_, m[2] + r_); ax.view_init(elev=25, azim=-55); ax.set_axis_off()
-        fig.patch.set_alpha(0); ax.patch.set_alpha(0); path.parent.mkdir(parents=True, exist_ok=True); t = path.with_name(path.stem + ".tmp.png"); fig.savefig(t, transparent=True, bbox_inches="tight", pad_inches=0.02); plt.close(fig)
-        im = Image.open(t).convert("RGBA"); bb = im.getchannel("A").getbbox(); im = im.crop((max(bb[0] - 20, 0), max(bb[1] - 20, 0), min(bb[2] + 20, im.width), min(bb[3] + 20, im.height))); im.save(t); os.replace(t, path)
-        prov(dict(image=str(path.relative_to(OUT)), source="results/phase_6_1/geom61.npz", what=f"encoder input point cloud ({kind}: {len(P)} points x 6 = xyz + normal; shading from the stored normals)", name=nm,
-                  rule="5 most frequent objects / tools (one grasp per tool) over active train-train cells of CELLS_61.json; all support fixtures"))
+    for kind, nm, Penc in jobs:
+        for ver in ("enc", "dense"):
+            path = OUT / "5_pointclouds" / f"pc_{kind}_{nm.replace(':', '_')}_{ver}.png"
+            if path.exists():
+                continue
+            P = Penc if ver == "enc" else dense(kind, nm); xyz, nrm = P[:, :3], P[:, 3:6]; L_ = np.array([0.4, -0.5, 0.75]) / np.linalg.norm([0.4, -0.5, 0.75])
+            shade = 0.45 + 0.55 * np.clip(np.abs(nrm @ L_), 0, 1) if np.abs(nrm).sum() > 0 else np.ones(len(P))
+            col = np.stack([0.30 * shade, 0.66 * shade, 0.26 * shade], 1).clip(0, 1); sz = 7 if ver == "enc" else 2.2
+            fig = plt.figure(figsize=(5, 5), dpi=400); ax = fig.add_subplot(projection="3d"); ax.scatter(xyz[:, 0], xyz[:, 1], xyz[:, 2], c=col, s=sz, depthshade=True, linewidths=0)
+            r_ = np.ptp(xyz, 0).max() / 2; m = xyz.mean(0); ax.set_xlim(m[0] - r_, m[0] + r_); ax.set_ylim(m[1] - r_, m[1] + r_); ax.set_zlim(m[2] - r_, m[2] + r_); ax.view_init(elev=25, azim=-55); ax.set_axis_off()
+            fig.patch.set_alpha(0); ax.patch.set_alpha(0); path.parent.mkdir(parents=True, exist_ok=True); t = path.with_name(path.stem + ".tmp.png"); fig.savefig(t, transparent=True, bbox_inches="tight", pad_inches=0.02); plt.close(fig)
+            im = Image.open(t).convert("RGBA"); bb = im.getchannel("A").getbbox(); im = im.crop((max(bb[0] - 20, 0), max(bb[1] - 20, 0), min(bb[2] + 20, im.width), min(bb[3] + 20, im.height))); im.save(t); os.replace(t, path)
+            prov(dict(image=str(path.relative_to(OUT)), source="results/phase_6_1/geom61.npz" if ver == "enc" else "geom58 / geom61 samplers re-run with 2048 points, seed 0",
+                      what=f"{'encoder input' if ver == 'enc' else 'illustration (denser resampling of the same surface; not a model input)'} point cloud ({kind}: {len(P)} points, xyz + normal)", name=nm,
+                      rule="5 most frequent objects / tools (one grasp per tool) over active train-train cells of CELLS_61.json; all support fixtures"))
 
 
 if __name__ == "__main__":
