@@ -15,7 +15,7 @@ Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
   ablations first -- uncertainty-aware selection (running), H = 2 (being written there; the laptop does not write it), DAgger round 1 (600
   training-combination trials, queued after PETS MPC); dp62 also on the workstation. Table I seed 0 final: oracle 307, matched OMO-WM 219,
   all-data 220, per-step DiT 200, PETS-style 199 / 360 (H2a McNemar p = 0.029, single seed; seeds 1-2 running).
-- **Laptop MPC lane (E49, started 23:28)**: Diffusion Policy E19h1_DP62m_s0..s2 on TEST62, unit bdex-p62L_dp; resume `bash scripts/guard/launch.sh
+- **Laptop MPC lane (E49, started 23:28; restarted 05:31 after the geometry-table fix -- results/phase_6_1/geom61.npz is now the workstation table)**: Diffusion Policy E19h1_DP62m_s0..s2 on TEST62, unit bdex-p62L_dp; resume `bash scripts/guard/launch.sh
   p62L_dp 1G --env opman -- bash scripts/v62/lq62_dp.sh 6` (resumable); coverage workers 12 while it runs; rsync results/phase_6_1/checks/E19h1_DP62m_s*
   to the workstation per finished seed.
 - **Laptop GPU lane (rank62)**: Table II Spearman rho / regret / top-1, 15 models. First run OOM-killed 01:28 (all rows in memory, 8 GB cap at 733 / 1 258

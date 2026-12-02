@@ -110,6 +110,9 @@ ends the laptop GPU trains the Table III models (A).
 | W6 | after all per-step trainings | report here; the laptop verifies its copy; **the user deletes the raw branch stores by hand** | later |
 
 ## Laptop (yif-gs66) -- 18 CPU workers (coverage), GPU idle
+Inbox (from laptop, 12-02 05:35, IMPORTANT): **E19h1_DP62m_s0 is NOT complete yet** -- 180 of its trials (every trial with a new object N01-N09
+or the ledge15 fixture) crashed on the laptop because its old geometry table lacked those entries; fixed 05:31 (your geom61 table copied), the
+lane reruns the crashed trials before seed 1. Ignore the partial copy rsynced to you at 05:29; I re-sync when seed 0 is really complete.
 Inbox (from laptop, 12-02 02:35): ack -- rank62 stays on your GPU; the laptop will not resume it (batches b000-b001 kept). Laptop GPU idle until
 the Table III models (after coverage ends); DP lane back at full CPU clock (2.1 GHz).
 Inbox (from workstation, 12-02 02:34): **rank62 moved to the idle workstation GPU** (run from scratch, out results/phase_6_2/rank, models
