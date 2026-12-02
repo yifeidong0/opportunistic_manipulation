@@ -198,3 +198,12 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
   help (plausibly the second-step predictions from predicted, not observed, states are too uncertain). D1 candidates left: the default
   (H = 1, DDIM, matched) and the DAgger model (training at 07:00). Table I keeps H = 1 as the planner; the paper's H statement goes to
   PAPER_CHANGES (D-P1).
+- **E53 (12-02 08:30) DAgger final: no gain.** E16h1_O62d_s0 (DDIM, matched total, 22.8 % DAgger rows, half-capped per combination) =
+  220 / 360 (in_domain 45, unseen 44, heldout 48, ood_tool 38, ood_object 45 of 72) vs matched DDIM 219 / 360 (paired 27 vs 26, p = 1.0) and
+  vs flow matching 220 / 360 (29 vs 29, p = 1.0). Kept as an ablation row; no FM-DAgger unless the user asks.
+- **D1 / E54 (12-02 08:15, user decision) our method = flow-matching model F62m** (matched data, H = 1, same architecture, features, planner
+  as O62m; objective rectified flow, 10 Euler steps). Reason (user): better offline prediction (RESULTS_62 2e/2f) at equal closed-loop success
+  (220 vs 219 / 360). Consequences: Table I seed queue switched to F62m_s1/s2 (scripts/v62/seedq62.sh, via wscheck_fm62.py; DDIM O62m_s1/s2
+  moved to the end as the objective ablation; the 79 finished O62m_s1 trials are kept and resumed later); Table IV trial job q62sel.sh loads
+  the fmrun62 patches (FM sampler for o_fm models); Table III models use fm62 (laptop); the DDIM OMO-WM becomes an objective-ablation row and
+  the GiC row of Tables I/II must be redefined (pending user choice); paper method text -> PAPER_CHANGES.

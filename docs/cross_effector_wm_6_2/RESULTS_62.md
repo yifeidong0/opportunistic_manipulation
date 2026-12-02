@@ -207,6 +207,8 @@ Workstation scorer (same as every Table I row): in_domain 17, unseen_combination
 
 ### 3c. Ours planner variants on TEST62 (matched OMO-WM O62m_s0, same trials; E44)
 
+DAgger (E53, final 08:30): E16h1_O62d_s0 = **220 / 360** (in_domain 45, unseen 44, heldout 48, ood_tool 38, ood_object 45 of 72); paired vs matched DDIM 27 / 26, p = 1.0; vs flow matching 29 / 29, p = 1.0. D1 (12-02 08:15, user): our method = flow matching F62m.
+
 | Variant | Success | Paired vs default E16h1_O62m_s0 (219 / 360): variant-only / default-only, exact McNemar p |
 |---|---|---|
 | (1) uncertainty-aware selection, --risk spread (lambda 0.5, predeclared), E16h1spread_O62m_s0, final 01:01 | 202 / 360 (56.1 %): in_domain 45, unseen 40, heldout 43, ood_tool 35, ood_object 39 of 72 | 23 / 40, p = 0.043 (worse) |
