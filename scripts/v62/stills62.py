@@ -28,6 +28,11 @@ SCENES = [
 ]
 
 
+AZ_CANDIDATES = (0, 25, 50, 75, 100)                                            # close-up views: azimuths tried (deg from -y toward +x), robot base stays left / behind
+GRIP = {"xarm_gripper_base_link", "link_tcp", "left_outer_knuckle", "left_finger", "left_inner_knuckle", "right_outer_knuckle", "right_finger", "right_inner_knuckle"}
+FLIPS = []                                                                       # (k, root json, tick, azimuth or None = automatic, what happens); filled below
+
+
 def _lighting(self, options):
     """Figure lighting (replaces ManiSkill's default two lights for these stills only): soft ambient, one shadow-casting key light from the
     upper left-front, one weak fill light."""
@@ -36,7 +41,7 @@ def _lighting(self, options):
     s.add_directional_light([-0.6, -0.4, -1.0], [0.55, 0.55, 0.55])
 
 
-def render(k, rel, tick, az, el, dist):
+def render(k, rel, tick, az, el, dist, style="wide"):
     import argparse as ap_
     import mpc61 as X
     from mani_skill.utils.structs.pose import Pose
@@ -49,8 +54,12 @@ def render(k, rel, tick, az, el, dist):
     C = P5.Collector5(args, split, grasp, r["system57"]["id"]); X.apply_variant(C, v); M7.P39._cur["phys"] = C.phys5; sc = r["scene"]
     fx = [dict(name=f"fx{q}", center=f_["center"], half=f_["half"], yaw=f_.get("yaw", 0.0), mu=f_.get("mu", 0.6)) for q, f_ in enumerate(sc["fixtures"])]
     obj_p = np.asarray(L["cube_p"][tick], float); base = np.array([-0.56, 0.0, 0.0])
-    tgt = 0.5 * (obj_p + base) + np.array([0.0, 0.0, 0.10]); a, e = np.radians(az), np.radians(el)
-    eye = tgt + dist * np.array([np.sin(a) * np.cos(e), -np.cos(a) * np.cos(e), np.sin(e)])
+    if style == "wide":
+        tgt = 0.5 * (obj_p + base) + np.array([0.0, 0.0, 0.10])
+    else:                                                                        # close-up: centred on the tool-object contact region
+        tgt = 0.65 * obj_p + 0.35 * np.asarray(L["tool_p"][tick], float); tgt[2] = max(float(tgt[2]), 0.02)
+    eye_of = lambda az_: tgt + dist * np.array([np.sin(np.radians(az_)) * np.cos(np.radians(el)), -np.cos(np.radians(az_)) * np.cos(np.radians(el)), np.sin(np.radians(el))])
+    azs = list(AZ_CANDIDATES) if az is None else [az]; eye = eye_of(azs[0])
     env = P38.make_rigid_env(C.a.tool, C.T_GT, grasp_width=C.grasp["width"], tool_collision="coacd", object_spec=C.spec, fixtures=fx, render=True, render_size=(W, H),
                              cam=(eye.tolist(), tgt.tolist()), human_render_camera_configs=dict(shader_pack="default"), enable_shadow=True)
     try:
@@ -59,36 +68,60 @@ def render(k, rel, tick, az, el, dist):
         u.nest_actor.set_pose(Pose.create_from_pq(T([0.5, 0.5, -3.0]), T([1, 0, 0, 0])))   # tool nest (empty after pickup) out of view
         u.agent.robot.set_qpos(T(L["qpos"][tick])); u.cube.set_pose(Pose.create_from_pq(T(L["cube_p"][tick]), T(L["cube_q"][tick]))); u.tool.set_pose(Pose.create_from_pq(T(L["tool_p"][tick]), T(L["tool_q"][tick])))
         fxp = [[round(float(x), 4) for x in np.asarray(f_.pose.p).reshape(-1)] for f_ in u.fixture_actors]
-        u.scene.update_render(update_sensors=False, update_human_render_cameras=True)
-        cam = u.scene.human_render_cameras["render_camera"]; cam.capture()
+        cam = u.scene.human_render_cameras["render_camera"]; ids = lambda a_: {int(i) for i in np.asarray(a_.per_scene_id).reshape(-1)}
+        from mani_skill.utils import sapien_utils
+        def shoot(az_):
+            cam.camera.set_local_pose(sapien_utils.look_at(eye=eye_of(az_).tolist(), target=tgt.tolist()).sp)
+            u.scene.update_render(update_sensors=False, update_human_render_cameras=True); cam.capture()
+        vis = {}
+        if len(azs) > 1:                                                         # automatic view: the candidate azimuth that shows the most object pixels (least occlusion by gripper / tool)
+            for az_ in azs:
+                shoot(az_); sg = cam.camera.get_picture(["Segmentation"])[0][0, ..., 1].cpu().numpy(); vis[az_] = int(np.isin(sg, list(ids(u.cube))).sum())
+            az = max(azs, key=lambda z: (vis[z], -abs(z - 45)))
+        eye = eye_of(az); shoot(az)
         rgb, pos, seg = cam.camera.get_picture(["Color", "Position", "Segmentation"])
         rgb = (rgb[0, ..., :3].clamp(0, 1) * 255).to(torch.uint8).cpu().numpy(); pos = pos[0].cpu().numpy(); seg = seg[0, ..., 1].cpu().numpy().astype(np.int64)
         Mw = cam.camera.get_model_matrix()[0].cpu().numpy(); Pw = pos[..., :3] @ Mw[:3, :3].T + Mw[:3, 3]
-        ids = lambda a_: {int(i) for i in np.asarray(a_.per_scene_id).reshape(-1)}
         keep = set().union(*[ids(l) for l in u.agent.robot.get_links()], ids(u.tool), ids(u.cube), *[ids(f_) for f_ in u.fixture_actors])
         xs = [obj_p[0]] + [f_["center"][0] for f_ in sc["fixtures"]]
-        tab = np.isin(seg, list(ids(u.table))) & (Pw[..., 0] > -0.70) & (Pw[..., 0] < max(xs) + 0.24) & (Pw[..., 1] > edge_y - 1e-3) & (Pw[..., 1] < 0.22) & (Pw[..., 2] > -0.025)
+        if style == "wide":
+            x0, x1, y1 = -0.70, max(xs) + 0.24, 0.22; y0 = edge_y
+        else:                                                                    # small slab around the contact region and the whole fixture
+            P = [obj_p[:2] - 0.16, obj_p[:2] + 0.16]
+            for f_ in sc["fixtures"]:
+                c_, h_, yw = np.asarray(f_["center"][:2]), np.asarray(f_["half"][:2]), float(f_.get("yaw", 0.0)); Rz = np.array([[np.cos(yw), -np.sin(yw)], [np.sin(yw), np.cos(yw)]])
+                cor = np.array([c_ + Rz @ (h_ * sg_) for sg_ in ([1, 1], [1, -1], [-1, 1], [-1, -1])]); P += [cor.min(0) - 0.03, cor.max(0) + 0.03]
+            P = np.array(P); x0, y0 = P.min(0); x1, y1 = P.max(0); y0 = max(y0, edge_y)
+        tab = np.isin(seg, list(ids(u.table))) & (Pw[..., 0] > x0) & (Pw[..., 0] < x1) & (Pw[..., 1] > y0 - 1e-3) & (Pw[..., 1] < y1) & (Pw[..., 2] > -0.025)
+        grip = set().union(*[ids(l) for l in u.agent.robot.get_links() if l.name in GRIP])
+        focus = np.isin(seg, list(ids(u.tool) | ids(u.cube) | grip))
         alpha = ((np.isin(seg, list(keep)) | tab) * 255).astype(np.uint8)
     finally:
         env.close()
-    ys, xs_ = np.where(alpha > 0); m = 60; box = (max(xs_.min() - m, 0), max(ys.min() - m, 0), min(xs_.max() + m, W), min(ys.max() + m, H))
+    if style == "wide":
+        ys, xs_ = np.where(alpha > 0); m = 60; box = (max(xs_.min() - m, 0), max(ys.min() - m, 0), min(xs_.max() + m, W), min(ys.max() + m, H))
+    else:                                                                        # crop: gripper + tool + object bounding box, widened 45 % per side, 4:3, inside the frame
+        ys, xs_ = np.where(focus); cx, cy = 0.5 * (xs_.min() + xs_.max()), 0.5 * (ys.min() + ys.max()); w_ = 1.9 * (xs_.max() - xs_.min()); h_ = 1.9 * (ys.max() - ys.min())
+        w_ = max(w_, 4 / 3 * h_, 1800); h_ = 0.75 * w_; w_, h_ = min(w_, W), min(h_, H); bx0 = int(np.clip(cx - w_ / 2, 0, W - w_)); by0 = int(np.clip(cy - h_ / 2, 0, H - h_)); box = (bx0, by0, int(bx0 + w_), int(by0 + h_))
     im = Image.fromarray(np.dstack([rgb, alpha])).crop(box); im = im.resize((round(im.width / SS), round(im.height / SS)), Image.LANCZOS)
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, img in ((f"scene_{k}.png", im), (f"scene_{k}_white.png", Image.alpha_composite(Image.new("RGBA", im.size, (255, 255, 255, 255)), im).convert("RGB"))):
+    nm = f"scene_{k}" if k < 6 else f"scene_{k:02d}"
+    for name, img in ((f"{nm}.png", im), (f"{nm}_white.png", Image.alpha_composite(Image.new("RGBA", im.size, (255, 255, 255, 255)), im).convert("RGB"))):
         tmp = OUT / (name + ".tmp.png"); img.save(tmp); os.replace(tmp, OUT / name)
     info = dict(k=k, root=CK + rel, tick=tick, sim_time_s=round(tick * 0.1, 1), phase=str(L["phase"][tick]), family=str(L["family"][tick]), decision=int(L["decision"][tick]) + 1, agg_J_tool_table_fixture=[round(float(x), 2) for x in L["agg_J"][tick]],
                 fixture_center_rendered=fxp, fixture_center_logged=[f_["center"] for f_ in sc["fixtures"]], object=sysd["asset"], system=r["system57"]["id"], tool=grasp["tool"], grasp=r["system57"]["grasp_id"], fixture=v["fixture"]["kind"], suite=p.parents[3].name, task=p.parents[1].name, success=bool(r.get("success")),
-                cam=dict(eye=[round(float(x), 3) for x in eye], target=[round(float(x), 3) for x in tgt], fov_rad=0.85, render=[W, H], crop=list(map(int, box)), out=list(im.size), az_deg=az, el_deg=el, dist_m=dist))
+                cam=dict(eye=[round(float(x), 3) for x in eye], target=[round(float(x), 3) for x in tgt], fov_rad=0.85, render=[W, H], crop=list(map(int, box)), out=list(im.size), style=style, az_candidates_object_px=vis or None, az_deg=az, el_deg=el, dist_m=dist))
     print(json.dumps(info), flush=True); return info
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--only", default=None); ap.add_argument("--view", default=None, help="az,el,dist override (exploration)"); a = ap.parse_args(); only = {int(x) for x in a.only.split(",")} if a.only else None
+    ap = argparse.ArgumentParser(); ap.add_argument("--set", default="method", choices=["method", "flips"]); ap.add_argument("--only", default=None); ap.add_argument("--view", default=None, help="az,el,dist override (exploration)"); a = ap.parse_args(); only = {int(x) for x in a.only.split(",")} if a.only else None
     import mpc61 as X
     X.inject_grasps(); meta = OUT / "scenes.json"; M = json.loads(meta.read_text()) if meta.exists() else {}
-    for k, rel, tick, az, el, dist, what in SCENES:
+    jobs = [(k, rel, tick, az, el, dist, what, "wide") for k, rel, tick, az, el, dist, what in SCENES] if a.set == "method" else [(k, rel, tick, az, 38, 0.62, what, "close") for k, rel, tick, az, what in FLIPS]
+    for k, rel, tick, az, el, dist, what, style in jobs:
         if only and k not in only:
             continue
         if a.view:
-            az, el, dist = map(float, a.view.split(","))
-        M[str(k)] = dict(render(k, rel, tick, az, el, dist), what=what); OUT.mkdir(parents=True, exist_ok=True); t = meta.with_suffix(".tmp"); t.write_text(json.dumps(M, indent=1)); os.replace(t, meta)
+            az, el, dist = [None if x == "auto" else float(x) for x in a.view.split(",")]
+        M[str(k)] = dict(render(k, rel, tick, az, el, dist, style), what=what); OUT.mkdir(parents=True, exist_ok=True); t = meta.with_suffix(".tmp"); t.write_text(json.dumps(M, indent=1)); os.replace(t, meta)
