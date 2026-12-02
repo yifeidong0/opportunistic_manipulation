@@ -213,7 +213,8 @@ def run():
         v = dict(v, fixture=fx, sel62=dict(support=support, task_key=f"{system}|{task_}|{r}")); return v
 
     def draw_goal(task_, r, g_rng, com0, R0, obj, bx, edge_y):
-        goal, info, rf = _goal(task_, r, g_rng, com0, R0, obj, [], edge_y)                           # the same goal for every support
+        far = [dict(center=[0.0, 0.60, 0.005], half=list(X.FIXTURES61["rail10"]), yaw=0.0)]           # mpc61's off-table "none" box (12-02 09:20: [] crashed the
+        goal, info, rf = _goal(task_, r, g_rng, com0, R0, obj, far, edge_y)                          # repose tilt-goal branch, mpc52.draw_goal needs bx[0]); same goal for every support
         if goal is not None and not rf and bx:
             ok, why = X.goal_valid(goal, obj, bx, edge_y)
             if not ok:
