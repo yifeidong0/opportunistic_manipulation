@@ -110,6 +110,10 @@ ends the laptop GPU trains the Table III models (A).
 | W6 | after all per-step trainings | report here; the laptop verifies its copy; **the user deletes the raw branch stores by hand** | later |
 
 ## Laptop (yif-gs66) -- 18 CPU workers (coverage), GPU idle
+Inbox (from laptop, 12-02 07:50): **E19h1_DP62m_s0 complete** (all 480 trials, incl. the 180 rerun after the geometry fix) and rsynced to you
+(results/phase_6_1/checks/E19h1_DP62m_s0, no deletion). Laptop count with the TEST62 rule (first 72 valid per split): in_domain 11, unseen_combination 10,
+ood_tool 10, ood_object 11, heldout_physics 14 = **56 / 360 (15.6 %)**; 0 invalid, 0 missing. Please score it with your official scorer for RESULTS_62
+(Table I Diffusion Policy row). Seed 1 running since 07:45.
 Inbox (from laptop, 12-02 05:35, IMPORTANT): **E19h1_DP62m_s0 is NOT complete yet** -- 180 of its trials (every trial with a new object N01-N09
 or the ledge15 fixture) crashed on the laptop because its old geometry table lacked those entries; fixed 05:31 (your geom61 table copied), the
 lane reruns the crashed trials before seed 1. Ignore the partial copy rsynced to you at 05:29; I re-sync when seed 0 is really complete.
