@@ -283,6 +283,22 @@ Models F62t3_{cov,ours}_L100_s0 (coverage 130 490 samples / 5.54 M steps, ours 1
 Paired on the same 360 trials: ours-only 34, coverage-only 22, exact McNemar p = 0.14 (not significant; ours ahead on 4 of 5 splits).
 The L300 pair on all five splits is running on the laptop (E59).
 
+### 4d. Table III seed 0, L300 pair on all five TEST62 splits (E59; laptop ran heldout / ood_tool / ood_object, synced 17:01; workstation scorer)
+
+| Split | Coverage-driven play (E31h1_F62t3_cov_L300_s0) | Counterfactual play, ours (E31h1_F62t3_ours_L300_s0) |
+|---|---|---|
+| in_domain | 44 / 72 | 45 / 72 |
+| unseen_combination | 42 / 72 | 42 / 72 |
+| heldout_physics | 49 / 72 | 48 / 72 |
+| ood_tool | 42 / 72 | 36 / 72 |
+| ood_object | 39 / 72 | 47 / 72 |
+| all five | **216 / 360 (60.0 %)** | **218 / 360 (60.6 %)** |
+| by task | reorient 65 / 107, reposition 104 / 134, repose 47 / 119 | reorient 70 / 107, reposition 103 / 134, repose 45 / 119 |
+
+Paired on the same 360 trials: ours-only 29, coverage-only 27, exact McNemar p = 0.89 -- no difference at L300 (matches the laptop's
+unofficial 216 vs 218). Summary of Table III seed 0 (closed loop, all five splits): L300 218 vs 216 (p = 0.89), L100 212 vs 200 (p = 0.14).
+Ours is better on ood_object at L300 (47 vs 39) and worse on ood_tool (36 vs 42).
+
 ## 5. Table IV seed 0 -- configuration selection with ours (flow matching F62m_s0), run SEL62_EXEC_F62m_s0 (workstation, final 12:24)
 
 Protocol: scripts/v62/sel62.py (SEL62.json frozen: 84 configurations = 28 tool-grasps x 3 supports; 24 selection + 72 evaluation tasks,
