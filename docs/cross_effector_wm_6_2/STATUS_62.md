@@ -211,9 +211,9 @@ outcome, the goal file and decision snapshots, in the run's output folder; nothi
 Observed on the workstation (read only, 12:44): P62_l1dit_s0 step 40 000 of 80 000; O62m_s0 step 72 000 (best validation at 34 000); O62m_s1
 running; a workstation coverage orchestrator started 12:43 (root base 90000, layer cap 500); GPU 22.8 GB 99 %; memory 29 GB available; disk 81 GB.
 
-| Item | State (12-02 04:59) |
+| Item | State (12-02 05:59) |
 |---|---|
-| E3.1 coverage-driven play | budget mode, stop at 300 (E46); laptop coverage workers 12 while the laptop MPC lane runs (E49); both machines 293276 ours-equivalent (smallest 220.9 of 300) |
+| E3.1 coverage-driven play | budget mode, stop at 300 (E46); laptop coverage workers 12 while the laptop MPC lane runs (E49); both machines 302317 ours-equivalent (smallest 227.2 of 300) |
 | Pull of the workstation's Phase 6.1 data | complete 16:53 and verified (see transfer table) |
 | Code E0.3 | fm62 (E2.2 GiC-style flow matching) written and smoke-tested 14:10, will train on the laptop GPU once the shards are here; next dp62, then the H = 2 planner + plan seed + score62 (test rollouts keep raw logs, workstation request 12:40) |
 | Disk / memory | 187 GB free; collection memory 6.9 GB; no failures, no oomd kills |
