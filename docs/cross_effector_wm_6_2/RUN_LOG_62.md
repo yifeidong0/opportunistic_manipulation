@@ -125,3 +125,4 @@ All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, sm
 | 10:48 | review | laptop DP lane E19h1_DP62m_s1 done 294 / 480 live 9 pending 178; PETS lane E18h1_P62_l1mlp_s1 done 259 / 480 live 9 pending 212; no failures, no kills | running |
 | 11:18 | review | laptop DP lane E19h1_DP62m_s1 done 347 / 480 live 9 pending 124; PETS lane E18h1_P62_l1mlp_s1 done 322 / 480 live 9 pending 150; no failures, no kills | running |
 | 11:48 | review | laptop DP lane E19h1_DP62m_s1 done 400 / 480 live 9 pending 71; PETS lane E18h1_P62_l1mlp_s1 done 397 / 480 live 9 pending 74; no failures, no kills | running |
+| 12:18 | review | laptop DP lane E19h1_DP62m_s1 done 458 / 480 live 9 pending 13; PETS lane E18h1_P62_l1mlp_s1 done 474 / 480 live 6 pending 0; Table III L300 seed 0 tie recorded (P26); no failures | running |
