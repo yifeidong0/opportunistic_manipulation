@@ -38,7 +38,7 @@ FLIPS = [                                                                       
     (9, "E16h1_O62_s0/ood_tool/072-cg0_T10/reorient/W61/root_942024.json", 135, None, "face flip against the 10 mm rail (rail10)"),
     (10, "E31h1_F62t3_ours_L100_s2/in_domain/043g3_N07/repose/W61/root_940044.json", 259, None, "face flip against the 15 mm rail (rail15)"),
     (11, "SEL64_SEL_F62m_s0/s64box@step8/006g0_T02/reorient/W61/root_980027.json", 178, None, "face flip over the 8 mm step (step8)"),
-    (12, "E31h1_F62t3_ours_L300_s0/ood_tool/042g0_T08/reorient/W61/root_942042.json", 195, 75, "face flip against the 15 mm ledge (ledge15)"),
+    (12, "E16h1_F62m_s0/ood_object/013g0_X08/repose/W61/root_943008.json", 33, None, "face flip against the 15 mm ledge (ledge15)"),
     (13, "E31h1_F62t3_ours_L100_s0/ood_tool/021g0_T07/repose/W61/root_942080.json", 443, None, "face flip over the 8 mm step (step8)"),
     (14, "E16h1_O62_s0/in_domain/016g4_N05/reorient/W61/root_940042.json", 443, None, "face flip against the 10 mm rail (rail10)"),
     (15, "SEL62_EXEC_F62m_s0/tool_cross@rail15/005g1_N08/reorient/W61/root_975024.json", 31, None, "face flip against the 15 mm rail (rail15)"),
