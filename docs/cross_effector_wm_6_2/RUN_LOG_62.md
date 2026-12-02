@@ -154,3 +154,4 @@ All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, sm
 | 23:38 | review | laptop SEL64 SEL64_SEL_F62m_s0 done 2481 / 4050 live 14 pending 1567; figs62L parts 1, 3, 5 done, part 4 running (part 2 to be re-rendered with a fixed camera); no failures | running |
 | 23:39-23:52 | laptop | figs62L image library complete (~/Documents/KTH/method_figs_62, local only): assets 49 + 4 grids, 5 flips x 10 key frames (fixed camera, re-rendered), 5 counterfactual decisions, 5 pairs x skills, 17 point clouds, 30 scenes; README + provenance.jsonl | done |
 | 00:07 | review | laptop SEL64 SEL64_SEL_F62m_s0 done 2687 / 4050 live 14 pending 1351; DP E19h1_DP62m_s2 done 283 / 480 live 3 pending 194; CPU 96 C at 2.5 GHz (no throttling); no failures | running |
+| 00:37 | review | laptop SEL64 SEL64_SEL_F62m_s0 done 2860 / 4050 live 14 pending 1177; DP E19h1_DP62m_s2 done 308 / 480 live 3 pending 169; CPU 96 C, ~2.2 GHz; no failures | running |
