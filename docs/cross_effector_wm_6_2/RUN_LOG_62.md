@@ -142,3 +142,4 @@ All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, sm
 | 18:22 | review | laptop SEL64 share SEL64_SEL_F62m_s0 done 64 / 4050 live 9 pending 3977; PETS s2 E18h1_P62_l1mlp_s2 done 468 / 480 live 9 pending 4; no failures | running |
 | 18:28-18:34 | laptop | PETS s2 (E18h1_P62_l1mlp_s2) complete, rsynced for official scoring; SEL64 share raised to 18 units | running |
 | 18:52 | review | laptop SEL64 share SEL64_SEL_F62m_s0 done 281 / 4050 live 18 pending 3757 (18 units); no failures | running |
+| 19:22 | review | laptop SEL64 share SEL64_SEL_F62m_s0 done 531 / 4050 live 18 pending 3505 (18 units, about 10 trials / min); no failures | running |
