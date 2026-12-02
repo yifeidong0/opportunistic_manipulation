@@ -121,8 +121,11 @@ def select(a):
         return min(js.values())
 
     def choose(ts):
-        cand = tool_grasps()
-        score = {tg: float(np.mean([best_support(t, *tg) for t in ts])) for tg in cand}
+        cand = tool_grasps(); M = {(id(t), tg): best_support(t, *tg) for t in ts for tg in cand}
+        dropped = [f"{t['system']}|{t['task']}|{t['root']}" for t in ts if not any(np.isfinite(M[(id(t), tg)]) for tg in cand)]
+        ts = [t for t in ts if f"{t['system']}|{t['task']}|{t['root']}" not in dropped]   # 12-02 10:10: a task with no valid goal under ANY configuration
+        res["dropped_no_valid_goal"] = sorted(set(res.get("dropped_no_valid_goal", [])) | set(dropped))            # is configuration-independent
+        score = {tg: float(np.mean([M[(id(t), tg)] for t in ts])) for tg in cand}                                  # (as TEST62: valid goals only)
         best = min(score, key=lambda k: (score[k], k)); return dict(tool=best[0], grasp=best[1], mean_J=score[best], n_candidates=len(cand), scores={f"{k[0]}:{k[1]}": v for k, v in score.items()})
     for c in S["categories"]:
         res["per_category"][c] = choose([t for t in sel if t["category"] == c])

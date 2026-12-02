@@ -1,0 +1,480 @@
+{
+ "model_tag": "SEL62_SCORE_F62m_s0",
+ "per_category": {
+  "box": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": 1,
+   "mean_J": 36.28605157654362,
+   "n_candidates": 28,
+   "scores": {
+    "003_cracker_box:0": 37.638976644033534,
+    "003_cracker_box:1": Infinity,
+    "005_tomato_soup_can:0": 39.773970413463786,
+    "005_tomato_soup_can:1": 36.39934480845324,
+    "006_mustard_bottle:0": 45.874657414106814,
+    "006_mustard_bottle:1": 36.61504467930601,
+    "011_banana:0": 39.898926534258706,
+    "011_banana:1": 36.73144199557904,
+    "013_apple:0": 41.287707513129064,
+    "013_apple:1": 41.45335122935342,
+    "016_pear:0": 41.09079693412965,
+    "016_pear:1": 41.362056128927335,
+    "025_mug:0": 40.89173105455265,
+    "025_mug:1": 42.18278096354445,
+    "026_sponge:0": 38.334993332895166,
+    "026_sponge:1": 37.04243433829086,
+    "030_fork:0": 42.26309905130535,
+    "030_fork:1": 41.30718363336596,
+    "037_scissors:0": 42.83581011758626,
+    "037_scissors:1": 38.10516969679102,
+    "043_phillips_screwdriver:0": 41.93888703763168,
+    "043_phillips_screwdriver:1": 36.28605157654362,
+    "054_softball:0": 42.96747423695739,
+    "054_softball:1": 43.489288305342534,
+    "056_tennis_ball:0": 43.17014204930188,
+    "056_tennis_ball:1": 41.813686236107976,
+    "073-b_lego_duplo:0": 41.20799750978201,
+    "073-b_lego_duplo:1": 39.06573145841688
+   }
+  },
+  "nonbox": {
+   "tool": "037_scissors",
+   "grasp": 0,
+   "mean_J": 42.07581863436016,
+   "n_candidates": 28,
+   "scores": {
+    "003_cracker_box:0": 44.84230411427163,
+    "003_cracker_box:1": 44.0483201349594,
+    "005_tomato_soup_can:0": 46.65870817228188,
+    "005_tomato_soup_can:1": 42.18926780510921,
+    "006_mustard_bottle:0": 48.031429249945965,
+    "006_mustard_bottle:1": 42.9638210487314,
+    "011_banana:0": 42.81842079043237,
+    "011_banana:1": 43.82222826309381,
+    "013_apple:0": 46.03692979003749,
+    "013_apple:1": 46.386342427203616,
+    "016_pear:0": 44.286617412425734,
+    "016_pear:1": 46.20996267575199,
+    "025_mug:0": 45.848877267785596,
+    "025_mug:1": 46.38138190088859,
+    "026_sponge:0": 44.661719641402634,
+    "026_sponge:1": 42.31639631818584,
+    "030_fork:0": 44.627689767048054,
+    "030_fork:1": 44.9401797906412,
+    "037_scissors:0": 42.07581863436016,
+    "037_scissors:1": 43.294800319823885,
+    "043_phillips_screwdriver:0": 44.79838933067222,
+    "043_phillips_screwdriver:1": 44.41537546792844,
+    "054_softball:0": 49.182056611982766,
+    "054_softball:1": 48.425574804136026,
+    "056_tennis_ball:0": 45.13287284496914,
+    "056_tennis_ball:1": 47.44524677166859,
+    "073-b_lego_duplo:0": 44.00317564802006,
+    "073-b_lego_duplo:1": 43.686084155984084
+   }
+  }
+ },
+ "cross_category": {
+  "tool": "005_tomato_soup_can",
+  "grasp": 1,
+  "mean_J": 39.29430630678122,
+  "n_candidates": 28,
+  "scores": {
+   "003_cracker_box:0": 41.24064037915258,
+   "003_cracker_box:1": Infinity,
+   "005_tomato_soup_can:0": 43.21633929287284,
+   "005_tomato_soup_can:1": 39.29430630678122,
+   "006_mustard_bottle:0": 46.9530433320264,
+   "006_mustard_bottle:1": 39.78943286401871,
+   "011_banana:0": 41.35867366234554,
+   "011_banana:1": 40.27683512933641,
+   "013_apple:0": 43.66231865158328,
+   "013_apple:1": 43.91984682827853,
+   "016_pear:0": 42.6887071732777,
+   "016_pear:1": 43.786009402339666,
+   "025_mug:0": 43.37030416116912,
+   "025_mug:1": 44.28208143221653,
+   "026_sponge:0": 41.498356487148904,
+   "026_sponge:1": 39.679415328238356,
+   "030_fork:0": 43.44539440917671,
+   "030_fork:1": 43.12368171200358,
+   "037_scissors:0": 42.45581437597321,
+   "037_scissors:1": 40.69998500830745,
+   "043_phillips_screwdriver:0": 43.368638184151955,
+   "043_phillips_screwdriver:1": 40.35071352223603,
+   "054_softball:0": 46.07476542447008,
+   "054_softball:1": 45.95743155473927,
+   "056_tennis_ball:0": 44.151507447135515,
+   "056_tennis_ball:1": 44.62946650388829,
+   "073-b_lego_duplo:0": 42.60558657890104,
+   "073-b_lego_duplo:1": 41.37590780720048
+  }
+ },
+ "missing": 0,
+ "dropped_no_valid_goal": [
+  "N08|reorient|970003",
+  "T10|repose|971011"
+ ],
+ "given": {
+  "N01|reorient|975000": [
+   "005_tomato_soup_can",
+   1,
+   "rail15"
+  ],
+  "N02|reposition|975001": [
+   "013_apple",
+   1,
+   "rail15"
+  ],
+  "N07|repose|975002": [
+   "026_sponge",
+   0,
+   "step8"
+  ],
+  "N08|reorient|975003": [
+   "056_tennis_ball",
+   0,
+   "rail15"
+  ],
+  "N09|reposition|975004": [
+   "005_tomato_soup_can",
+   0,
+   "none"
+  ],
+  "T01|repose|975005": [
+   "005_tomato_soup_can",
+   1,
+   "rail15"
+  ],
+  "T02|reorient|975006": [
+   "073-b_lego_duplo",
+   1,
+   "none"
+  ],
+  "N01|reposition|975007": [
+   "016_pear",
+   0,
+   "rail15"
+  ],
+  "N02|repose|975008": [
+   "003_cracker_box",
+   1,
+   "rail15"
+  ],
+  "N07|reorient|975009": [
+   "043_phillips_screwdriver",
+   1,
+   "step8"
+  ],
+  "N08|reposition|975010": [
+   "006_mustard_bottle",
+   0,
+   "none"
+  ],
+  "N09|repose|975011": [
+   "056_tennis_ball",
+   0,
+   "step8"
+  ],
+  "T01|reorient|975012": [
+   "016_pear",
+   0,
+   "rail15"
+  ],
+  "T02|reposition|975013": [
+   "005_tomato_soup_can",
+   0,
+   "none"
+  ],
+  "N01|repose|975014": [
+   "026_sponge",
+   0,
+   "rail15"
+  ],
+  "N02|reorient|975015": [
+   "005_tomato_soup_can",
+   1,
+   "step8"
+  ],
+  "N07|reposition|975016": [
+   "056_tennis_ball",
+   1,
+   "rail15"
+  ],
+  "N08|repose|975017": [
+   "054_softball",
+   1,
+   "rail15"
+  ],
+  "N09|reorient|975018": [
+   "054_softball",
+   0,
+   "rail15"
+  ],
+  "T01|reposition|975019": [
+   "006_mustard_bottle",
+   1,
+   "rail15"
+  ],
+  "T02|repose|975020": [
+   "026_sponge",
+   1,
+   "step8"
+  ],
+  "N01|reorient|975021": [
+   "006_mustard_bottle",
+   1,
+   "step8"
+  ],
+  "N02|reposition|975022": [
+   "030_fork",
+   0,
+   "none"
+  ],
+  "N07|repose|975023": [
+   "006_mustard_bottle",
+   1,
+   "step8"
+  ],
+  "N08|reorient|975024": [
+   "011_banana",
+   0,
+   "rail15"
+  ],
+  "N09|reposition|975025": [
+   "030_fork",
+   0,
+   "none"
+  ],
+  "T01|repose|975026": [
+   "054_softball",
+   0,
+   "rail15"
+  ],
+  "T02|reorient|975027": [
+   "056_tennis_ball",
+   0,
+   "rail15"
+  ],
+  "N01|reposition|975028": [
+   "073-b_lego_duplo",
+   1,
+   "none"
+  ],
+  "N02|repose|975029": [
+   "025_mug",
+   0,
+   "none"
+  ],
+  "N07|reorient|975030": [
+   "025_mug",
+   1,
+   "step8"
+  ],
+  "N08|reposition|975031": [
+   "056_tennis_ball",
+   1,
+   "none"
+  ],
+  "N09|repose|975032": [
+   "037_scissors",
+   0,
+   "step8"
+  ],
+  "T01|reorient|975033": [
+   "011_banana",
+   1,
+   "step8"
+  ],
+  "T02|reposition|975034": [
+   "054_softball",
+   1,
+   "rail15"
+  ],
+  "N01|repose|975035": [
+   "013_apple",
+   0,
+   "step8"
+  ],
+  "N03|reorient|976000": [
+   "043_phillips_screwdriver",
+   0,
+   "rail15"
+  ],
+  "N04|reposition|976001": [
+   "043_phillips_screwdriver",
+   0,
+   "rail15"
+  ],
+  "N05|repose|976002": [
+   "003_cracker_box",
+   1,
+   "none"
+  ],
+  "N06|reorient|976003": [
+   "056_tennis_ball",
+   1,
+   "rail15"
+  ],
+  "T03|reposition|976004": [
+   "013_apple",
+   0,
+   "none"
+  ],
+  "T04|repose|976005": [
+   "026_sponge",
+   0,
+   "step8"
+  ],
+  "T05|reorient|976006": [
+   "016_pear",
+   0,
+   "none"
+  ],
+  "T06|reposition|976007": [
+   "025_mug",
+   1,
+   "rail15"
+  ],
+  "T07|repose|976008": [
+   "011_banana",
+   0,
+   "step8"
+  ],
+  "T08|reorient|976009": [
+   "037_scissors",
+   0,
+   "rail15"
+  ],
+  "T09|reposition|976010": [
+   "016_pear",
+   0,
+   "rail15"
+  ],
+  "T10|repose|976011": [
+   "056_tennis_ball",
+   0,
+   "step8"
+  ],
+  "N03|reorient|976012": [
+   "006_mustard_bottle",
+   0,
+   "step8"
+  ],
+  "N04|reposition|976013": [
+   "006_mustard_bottle",
+   1,
+   "step8"
+  ],
+  "N05|repose|976014": [
+   "043_phillips_screwdriver",
+   0,
+   "none"
+  ],
+  "N06|reorient|976015": [
+   "003_cracker_box",
+   0,
+   "step8"
+  ],
+  "T03|reposition|976016": [
+   "054_softball",
+   0,
+   "none"
+  ],
+  "T04|repose|976017": [
+   "016_pear",
+   0,
+   "step8"
+  ],
+  "T05|reorient|976018": [
+   "005_tomato_soup_can",
+   1,
+   "rail15"
+  ],
+  "T06|reposition|976019": [
+   "006_mustard_bottle",
+   1,
+   "step8"
+  ],
+  "T07|repose|976020": [
+   "003_cracker_box",
+   1,
+   "step8"
+  ],
+  "T08|reorient|976021": [
+   "030_fork",
+   0,
+   "step8"
+  ],
+  "T09|reposition|976022": [
+   "054_softball",
+   0,
+   "rail15"
+  ],
+  "T10|repose|976023": [
+   "037_scissors",
+   1,
+   "rail15"
+  ],
+  "N03|reorient|976024": [
+   "011_banana",
+   0,
+   "step8"
+  ],
+  "N04|reposition|976025": [
+   "056_tennis_ball",
+   0,
+   "rail15"
+  ],
+  "N05|repose|976026": [
+   "006_mustard_bottle",
+   1,
+   "step8"
+  ],
+  "N06|reorient|976027": [
+   "005_tomato_soup_can",
+   0,
+   "step8"
+  ],
+  "T03|reposition|976028": [
+   "013_apple",
+   0,
+   "rail15"
+  ],
+  "T04|repose|976029": [
+   "025_mug",
+   0,
+   "none"
+  ],
+  "T05|reorient|976030": [
+   "026_sponge",
+   0,
+   "rail15"
+  ],
+  "T06|reposition|976031": [
+   "054_softball",
+   1,
+   "rail15"
+  ],
+  "T07|repose|976032": [
+   "013_apple",
+   0,
+   "step8"
+  ],
+  "T08|reorient|976033": [
+   "037_scissors",
+   1,
+   "step8"
+  ],
+  "T09|reposition|976034": [
+   "005_tomato_soup_can",
+   0,
+   "step8"
+  ],
+  "T10|repose|976035": [
+   "043_phillips_screwdriver",
+   0,
+   "step8"
+  ]
+ }
+}
