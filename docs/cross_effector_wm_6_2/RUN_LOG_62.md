@@ -103,3 +103,4 @@ All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, sm
 | 02:35 | coordination | workstation took over rank62 on its idle GPU (02:34); laptop does not resume it; laptop CPU clock back to 2.1 GHz with the GPU idle | ok |
 | 02:58 | review | E3.1 277740 ours-equivalent, smallest 207.6; DP lane E19h1_DP62m_s0 done 185 / 480 live 6 pending 186 (about 60 per hour again with the GPU idle, CPU about 2.2 GHz); no failures, no kills | running |
 | 03:29 | review | E3.1 281672 ours-equivalent, smallest 210.9; DP lane E19h1_DP62m_s0 done 219 / 480 live 6 pending 149; no failures, no kills | running |
+| 03:59 | review | E3.1 285656 ours-equivalent, smallest 215.0; DP lane E19h1_DP62m_s0 done 254 / 480 live 6 pending 104; workstation E51 (flow matching closed loop 220 = DDIM 219 / 360, keep DDIM; P22); no failures, no kills | running |
