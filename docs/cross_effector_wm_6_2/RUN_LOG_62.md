@@ -129,3 +129,4 @@ All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, sm
 | 12:24-12:29 | laptop | PETS seed 1 (E18h1_P62_l1mlp_s1) complete, rsynced to the workstation for official scoring; PETS seed 2 started 12:24 | running |
 | 12:31-12:34 | laptop | DP seed 1 (E19h1_DP62m_s1) complete, rsynced to the workstation for official scoring; DP seed 2 started 12:31 | running |
 | 12:48 | review | laptop DP lane E19h1_DP62m_s2 done 28 / 480 live 9 pending 444; PETS lane E18h1_P62_l1mlp_s2 done 75 / 480 live 9 pending 399; no failures, no kills | running |
+| 13:18 | review | laptop DP lane E19h1_DP62m_s2 done 94 / 480 live 9 pending 377; PETS lane E18h1_P62_l1mlp_s2 done 156 / 480 live 9 pending 315; no failures, no kills | running |
