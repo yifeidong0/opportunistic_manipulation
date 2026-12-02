@@ -193,3 +193,8 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
   unseen (43 vs 39), worse in-domain (45 vs 50). The offline advantage of flow matching (RESULTS_62 2e) does not translate into closed-loop
   success at H = 1. Per E50: our method keeps the DDIM objective; Table II reports the GiC-style row's offline advantage as measured (with the
   closed-loop equality alongside); no redefinition of the GiC row needed. D1 candidates left: default, H = 2 (running), DAgger (07:00).
+- **E52 (12-02 04:48) H = 2 gives no gain.** E16h2_O62m_s0 = 209 / 360 vs H = 1 219 / 360 (paired 24 vs 34, p = 0.24), fewer successes also on
+  repose (46 vs 52 of 119), the task H = 2 was expected to help. With the matched OMO-WM, looking one skill ahead on predicted states does not
+  help (plausibly the second-step predictions from predicted, not observed, states are too uncertain). D1 candidates left: the default
+  (H = 1, DDIM, matched) and the DAgger model (training at 07:00). Table I keeps H = 1 as the planner; the paper's H statement goes to
+  PAPER_CHANGES (D-P1).
