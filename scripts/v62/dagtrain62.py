@@ -1,8 +1,8 @@
 """Phase 6.2 DAgger-model training (DECISIONS_62 E48): matched OMO-WM (train62 --step-subset 2500 --plain, i.e. the rows of O62m) with N_dagger
 teacher rows replaced by ALL DAgger rows (results/phase_6_2/dagger/shards, scripts/v62/dagshard62.py), so the total equals the matched total
 (equal data within Table I, E46). The removed teacher rows are spread uniformly over the combinations: every combination loses the same
-quota (N_dagger // n_cells, +1 for a seeded random subset of cells to make the sum exact); a combination with fewer rows than its quota loses
-all of them and the deficit is passed on to the others (reported). Rows within a combination are drawn at random (seed --mix-seed). Model,
+quota (N_dagger // n_cells, +1 for a seeded random subset of cells to make the sum exact); a combination loses at most half of its rows
+(--max-frac 0.5) and the deficit is passed on to the others (reported). Rows within a combination are drawn at random (seed --mix-seed). Model,
 features, --plain weights, validation split (train61: sha256(cell|task|root) % 32 == 7, both sources), best-validation checkpoint as train62.
 Composition -> results/phase_6_2/models/<tag>/dagmix.json.
   OPLAY_DEVICE=cuda P39_CTX=p55 ... PYTHONPATH=src python scripts/v62/dagtrain62.py --tag O62d_s0 --seed 0 --steps 40000 [--mix-seed 0]
@@ -16,22 +16,25 @@ sys.path.insert(0, "scripts/v62"); sys.path.insert(0, "scripts/v61"); sys.path.i
 DSH = Path("results/phase_6_2/dagger/shards")
 
 
-def quotas(n_by_cell, n_remove, seed):
-    """per-cell number of teacher rows to remove: equal shares, exact total, capped by what a cell has (deficit moved on)."""
+def quotas(n_by_cell, n_remove, seed, max_frac=0.5):
+    """per-cell number of teacher rows to remove: equal shares, exact total, capped at max_frac of what a cell has (12-02 06:20: no combination
+    loses all its teacher rows; the first run O62d_s0 emptied 18 combinations), deficit moved on to the other cells."""
     cells = sorted(n_by_cell); rng = np.random.default_rng(seed); q = {c: 0 for c in cells}; left = n_remove
+    cap = {c: int(n_by_cell[c] * max_frac) for c in cells}
     while left > 0:
-        open_ = [c for c in cells if q[c] < n_by_cell[c]]
+        open_ = [c for c in cells if q[c] < cap[c]]
         if not open_:
             raise SystemExit(f"cannot remove {n_remove} rows: only {sum(n_by_cell.values())} teacher rows")
         base, rem = divmod(left, len(open_)); extra = set(rng.choice(open_, size=rem, replace=False)) if rem else set()
         for c in open_:
-            add = min(base + (c in extra), n_by_cell[c] - q[c]); q[c] += add; left -= add
+            add = min(base + (c in extra), cap[c] - q[c]); q[c] += add; left -= add
     return q
 
 
 def selftest():
-    q = quotas({"a": 10, "b": 2, "c": 10}, 9, 0); assert sum(q.values()) == 9 and q["b"] == 2 and abs(q["a"] - q["c"]) <= 1, q
+    q = quotas({"a": 10, "b": 2, "c": 10}, 9, 0); assert sum(q.values()) == 9 and q["b"] == 1 and abs(q["a"] - q["c"]) <= 1, q   # b keeps half
     q = quotas({"a": 5, "b": 5}, 4, 1); assert q == {"a": 2, "b": 2}, q
+    q = quotas({"a": 100, "b": 4}, 50, 2); assert q["b"] == 2 and q["a"] == 48, q
     print("DAGTRAIN62_SELFTEST ok")
 
 
