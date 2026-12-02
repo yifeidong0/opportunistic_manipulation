@@ -147,3 +147,4 @@ All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, sm
 | 20:18 | review | laptop SEL64 chain SEL64_SEL_F62m_s0 done 989 / 4050 live 18 pending 3053 (18 units, synced 20:18); no failures | running |
 | 20:48 | review | laptop SEL64 chain SEL64_SEL_F62m_s0 done 1258 / 4050 live 18 pending 2790 (18 units, synced 20:48); no failures | running |
 | 21:18 | review | laptop SEL64 chain SEL64_SEL_F62m_s0 done 1486 / 4050 live 18 pending 2547 (18 units, synced 21:18); no failures | running |
+| 21:43 | review | laptop SEL64 chain SEL64_SEL_F62m_s0 done 1689 / 4050 live 18 pending 2349 (18 units, last sync 21:33); Figure 2 v2 drawio copied to ~/Downloads for the user; no failures | running |
