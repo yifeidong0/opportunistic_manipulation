@@ -18,8 +18,10 @@ Decisions: DECISIONS_62.md (E1-E26). Smoke tests and runs: RUN_LOG_62.md.
 - **Laptop MPC lane (E49, started 23:28)**: Diffusion Policy E19h1_DP62m_s0..s2 on TEST62, unit bdex-p62L_dp; resume `bash scripts/guard/launch.sh
   p62L_dp 1G --env opman -- bash scripts/v62/lq62_dp.sh 6` (resumable); coverage workers 12 while it runs; rsync results/phase_6_1/checks/E19h1_DP62m_s*
   to the workstation per finished seed.
-- **Laptop GPU lane (00:10)**: rank62 = Table II Spearman rho / regret / top-1 over the evalood61 rows (decision groups of recorded candidates), 15 models;
-  resume (resumable per model, rows cached in results/phase_6_2/rank/rank_rows.pt): .
+- **Laptop GPU lane (rank62)**: Table II Spearman rho / regret / top-1, 15 models. First run OOM-killed 01:28 (all rows in memory, 8 GB cap at 733 / 1 258
+  directories); rewritten 01:35 to batches of 100 directories with per-batch results in results/phase_6_2/rank/parts/bNNN.json (resumable, bounded memory),
+  relaunched 01:37. Resume: `bash scripts/guard/launch.sh p62L_rank 8G --env opman_gpu -- env OPLAY_DEVICE=cuda PYTHONPATH=src OMP_NUM_THREADS=2 python
+  scripts/v62/rank62.py --models O62m_s0,O62m_s1,O62m_s2,F62m_s0,F62m_s1,F62m_s2,P62_l1dit_s0,P62_l1dit_s1,P62_l1dit_s2,P62_l1mlp_s0,P62_l1mlp_s1,P62_l1mlp_s2,O62_s0,O62_s1,O62_s2 --models-dir results/phase_6_2/models_ws --geo results/phase_6_2/geom61_ws.npz --out results/phase_6_2/rank --batch 100`.
   User asleep from 00:10 (keep CPU / GPU busy, resume killed jobs at once); cron watchdog 497ca404 every 5 min.
 - **Data transfer workstation -> laptop running since 10:18** (unit bdex-p61_pull_ws, scripts/v61/pull_ws61.sh, log
   results/logs/p61_pull_ws.log; resume = the same launch command): the workstation's results/phase_6_1/data (92 GB; its collection stopped
