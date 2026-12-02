@@ -1,0 +1,6440 @@
+{
+"kind": "SEL64 Table IV tasks (E64, frozen)",
+"categories": {
+"box": [
+"N01",
+"N02",
+"N07",
+"N08",
+"N09",
+"T01",
+"T02"
+],
+"small": [
+"N06",
+"T03",
+"T04",
+"T05",
+"T07",
+"T08"
+],
+"medium": [
+"N03",
+"N04",
+"N05",
+"T06",
+"T09",
+"T10"
+]
+},
+"middle_extent_threshold_m": 0.081245,
+"step": {
+"kind": "step8",
+"center": [
+0.1,
+-0.01999999999999999,
+0.004
+],
+"half": [
+0.15,
+0.03,
+0.004
+],
+"yaw": 1.5707963267948966
+},
+"tool_grasps": [
+[
+"003_cracker_box",
+"003_cracker_box:g61_0"
+],
+[
+"003_cracker_box",
+"003_cracker_box:g61_1"
+],
+[
+"003_cracker_box",
+"003_cracker_box:g61_2"
+],
+[
+"005_tomato_soup_can",
+"005_tomato_soup_can:g61_0"
+],
+[
+"005_tomato_soup_can",
+"005_tomato_soup_can:g61_1"
+],
+[
+"005_tomato_soup_can",
+"005_tomato_soup_can:g61_2"
+],
+[
+"005_tomato_soup_can",
+"005_tomato_soup_can:g61_3"
+],
+[
+"005_tomato_soup_can",
+"005_tomato_soup_can:g61_4"
+],
+[
+"006_mustard_bottle",
+"006_mustard_bottle:g61_0"
+],
+[
+"006_mustard_bottle",
+"006_mustard_bottle:g61_1"
+],
+[
+"006_mustard_bottle",
+"006_mustard_bottle:g61_2"
+],
+[
+"006_mustard_bottle",
+"006_mustard_bottle:g61_3"
+],
+[
+"006_mustard_bottle",
+"006_mustard_bottle:g61_4"
+],
+[
+"011_banana",
+"011_banana:g61_0"
+],
+[
+"011_banana",
+"011_banana:g61_1"
+],
+[
+"011_banana",
+"011_banana:g61_2"
+],
+[
+"011_banana",
+"011_banana:g61_3"
+],
+[
+"013_apple",
+"013_apple:g61_0"
+],
+[
+"013_apple",
+"013_apple:g61_1"
+],
+[
+"013_apple",
+"013_apple:g61_2"
+],
+[
+"013_apple",
+"013_apple:g61_3"
+],
+[
+"013_apple",
+"013_apple:g61_4"
+],
+[
+"016_pear",
+"016_pear:g61_0"
+],
+[
+"016_pear",
+"016_pear:g61_1"
+],
+[
+"016_pear",
+"016_pear:g61_2"
+],
+[
+"016_pear",
+"016_pear:g61_3"
+],
+[
+"016_pear",
+"016_pear:g61_4"
+],
+[
+"025_mug",
+"025_mug:g61_0"
+],
+[
+"025_mug",
+"025_mug:g61_1"
+],
+[
+"025_mug",
+"025_mug:g61_2"
+],
+[
+"025_mug",
+"025_mug:g61_3"
+],
+[
+"025_mug",
+"025_mug:g61_4"
+],
+[
+"026_sponge",
+"026_sponge:g61_0"
+],
+[
+"026_sponge",
+"026_sponge:g61_1"
+],
+[
+"026_sponge",
+"026_sponge:g61_2"
+],
+[
+"026_sponge",
+"026_sponge:g61_3"
+],
+[
+"026_sponge",
+"026_sponge:g61_4"
+],
+[
+"030_fork",
+"030_fork:g61_0"
+],
+[
+"030_fork",
+"030_fork:g61_1"
+],
+[
+"030_fork",
+"030_fork:g61_2"
+],
+[
+"030_fork",
+"030_fork:g61_3"
+],
+[
+"030_fork",
+"030_fork:g61_4"
+],
+[
+"037_scissors",
+"037_scissors:g61_0"
+],
+[
+"037_scissors",
+"037_scissors:g61_1"
+],
+[
+"037_scissors",
+"037_scissors:g61_2"
+],
+[
+"037_scissors",
+"037_scissors:g61_3"
+],
+[
+"037_scissors",
+"037_scissors:g61_4"
+],
+[
+"043_phillips_screwdriver",
+"043_phillips_screwdriver:g61_0"
+],
+[
+"043_phillips_screwdriver",
+"043_phillips_screwdriver:g61_1"
+],
+[
+"043_phillips_screwdriver",
+"043_phillips_screwdriver:g61_2"
+],
+[
+"043_phillips_screwdriver",
+"043_phillips_screwdriver:g61_3"
+],
+[
+"043_phillips_screwdriver",
+"043_phillips_screwdriver:g61_4"
+],
+[
+"054_softball",
+"054_softball:g61_0"
+],
+[
+"054_softball",
+"054_softball:g61_1"
+],
+[
+"054_softball",
+"054_softball:g61_2"
+],
+[
+"054_softball",
+"054_softball:g61_3"
+],
+[
+"054_softball",
+"054_softball:g61_4"
+],
+[
+"056_tennis_ball",
+"056_tennis_ball:g61_0"
+],
+[
+"056_tennis_ball",
+"056_tennis_ball:g61_1"
+],
+[
+"056_tennis_ball",
+"056_tennis_ball:g61_2"
+],
+[
+"056_tennis_ball",
+"056_tennis_ball:g61_3"
+],
+[
+"056_tennis_ball",
+"056_tennis_ball:g61_4"
+],
+[
+"073-b_lego_duplo",
+"073-b_lego_duplo:g61_0"
+],
+[
+"073-b_lego_duplo",
+"073-b_lego_duplo:g61_1"
+],
+[
+"073-b_lego_duplo",
+"073-b_lego_duplo:g61_2"
+],
+[
+"073-b_lego_duplo",
+"073-b_lego_duplo:g61_3"
+],
+[
+"073-b_lego_duplo",
+"073-b_lego_duplo:g61_4"
+]
+],
+"rule": "Configurations: every active training tool x grasp combination (CELLS_61; 67 = 14 tools, up to 5 grasps). Support is not a variable: one fixed\nstep8 (8 mm high, 30 x 6 cm) for every trial, long axis perpendicular to the table edge (yaw 90 deg), centre x = STEP_X, near end 5 cm inside the\ntable edge (EDGE_Y). Categories (geometry, no names): box = asset family \"box\"; the non-box objects are split at the median of the middle\nhull extent into small / medium (threshold and lists frozen in SEL64.json).",
+"tasks": [
+{
+"category": "box",
+"kind": "selection",
+"system": "N02",
+"task": "reorient",
+"root": 980000,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "N01",
+"task": "reposition",
+"root": 980001,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "N01",
+"task": "repose",
+"root": 980002,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "T02",
+"task": "reorient",
+"root": 980003,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "T02",
+"task": "reposition",
+"root": 980004,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "N01",
+"task": "repose",
+"root": 980005,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "N02",
+"task": "reorient",
+"root": 980006,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "N09",
+"task": "reposition",
+"root": 980007,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "N02",
+"task": "repose",
+"root": 980008,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "N07",
+"task": "reorient",
+"root": 980009,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "N07",
+"task": "reposition",
+"root": 980010,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "N07",
+"task": "repose",
+"root": 980011,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "N09",
+"task": "reorient",
+"root": 980012,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "T02",
+"task": "reposition",
+"root": 980013,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "N09",
+"task": "repose",
+"root": 980014,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "N09",
+"task": "reorient",
+"root": 980015,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "N09",
+"task": "reposition",
+"root": 980016,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "N02",
+"task": "repose",
+"root": 980017,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "N02",
+"task": "reorient",
+"root": 980018,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "T01",
+"task": "reposition",
+"root": 980019,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "T02",
+"task": "repose",
+"root": 980020,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "N08",
+"task": "reorient",
+"root": 980021,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "N08",
+"task": "reposition",
+"root": 980022,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "N08",
+"task": "repose",
+"root": 980023,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "T02",
+"task": "reorient",
+"root": 980024,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "N02",
+"task": "reposition",
+"root": 980025,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "N08",
+"task": "repose",
+"root": 980026,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "T02",
+"task": "reorient",
+"root": 980027,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "T01",
+"task": "reposition",
+"root": 980028,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "selection",
+"system": "N07",
+"task": "repose",
+"root": 980029,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N07",
+"task": "reorient",
+"root": 985000,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T02",
+"task": "reposition",
+"root": 985001,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T01",
+"task": "repose",
+"root": 985002,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T01",
+"task": "reorient",
+"root": 985003,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T02",
+"task": "reposition",
+"root": 985004,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N09",
+"task": "repose",
+"root": 985005,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T02",
+"task": "reorient",
+"root": 985006,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N02",
+"task": "reposition",
+"root": 985007,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N09",
+"task": "repose",
+"root": 985008,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N09",
+"task": "reorient",
+"root": 985009,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T01",
+"task": "reposition",
+"root": 985010,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T02",
+"task": "repose",
+"root": 985011,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T02",
+"task": "reorient",
+"root": 985012,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N09",
+"task": "reposition",
+"root": 985013,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T01",
+"task": "repose",
+"root": 985014,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T02",
+"task": "reorient",
+"root": 985015,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N02",
+"task": "reposition",
+"root": 985016,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N07",
+"task": "repose",
+"root": 985017,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N02",
+"task": "reorient",
+"root": 985018,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T02",
+"task": "reposition",
+"root": 985019,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T01",
+"task": "repose",
+"root": 985020,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N02",
+"task": "reorient",
+"root": 985021,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N07",
+"task": "reposition",
+"root": 985022,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N01",
+"task": "repose",
+"root": 985023,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T01",
+"task": "reorient",
+"root": 985024,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N02",
+"task": "reposition",
+"root": 985025,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T02",
+"task": "repose",
+"root": 985026,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T01",
+"task": "reorient",
+"root": 985027,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N08",
+"task": "reposition",
+"root": 985028,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N09",
+"task": "repose",
+"root": 985029,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N09",
+"task": "reorient",
+"root": 985030,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N09",
+"task": "reposition",
+"root": 985031,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T02",
+"task": "repose",
+"root": 985032,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T02",
+"task": "reorient",
+"root": 985033,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N08",
+"task": "reposition",
+"root": 985034,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T01",
+"task": "repose",
+"root": 985035,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N08",
+"task": "reorient",
+"root": 985036,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T02",
+"task": "reposition",
+"root": 985037,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T02",
+"task": "repose",
+"root": 985038,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N09",
+"task": "reorient",
+"root": 985039,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T02",
+"task": "reposition",
+"root": 985040,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N09",
+"task": "repose",
+"root": 985041,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N07",
+"task": "reorient",
+"root": 985042,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T01",
+"task": "reposition",
+"root": 985043,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N09",
+"task": "repose",
+"root": 985044,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N07",
+"task": "reorient",
+"root": 985045,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N01",
+"task": "reposition",
+"root": 985046,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T02",
+"task": "repose",
+"root": 985047,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "T01",
+"task": "reorient",
+"root": 985048,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N07",
+"task": "reposition",
+"root": 985049,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N08",
+"task": "repose",
+"root": 985050,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N08",
+"task": "reorient",
+"root": 985051,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N09",
+"task": "reposition",
+"root": 985052,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N01",
+"task": "repose",
+"root": 985053,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N01",
+"task": "reorient",
+"root": 985054,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N01",
+"task": "reposition",
+"root": 985055,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N07",
+"task": "repose",
+"root": 985056,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N09",
+"task": "reorient",
+"root": 985057,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N01",
+"task": "reposition",
+"root": 985058,
+"phys": "train"
+},
+{
+"category": "box",
+"kind": "evaluation",
+"system": "N01",
+"task": "repose",
+"root": 985059,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "selection",
+"system": "N05",
+"task": "reorient",
+"root": 981000,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "selection",
+"system": "N03",
+"task": "reposition",
+"root": 981001,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "selection",
+"system": "T10",
+"task": "repose",
+"root": 981002,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "selection",
+"system": "T10",
+"task": "reorient",
+"root": 981003,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "selection",
+"system": "T06",
+"task": "reposition",
+"root": 981004,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "selection",
+"system": "T06",
+"task": "repose",
+"root": 981005,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "selection",
+"system": "N04",
+"task": "reorient",
+"root": 981006,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "selection",
+"system": "N04",
+"task": "reposition",
+"root": 981007,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "selection",
+"system": "T10",
+"task": "repose",
+"root": 981008,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "selection",
+"system": "T10",
+"task": "reorient",
+"root": 981009,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "selection",
+"system": "T06",
+"task": "reposition",
+"root": 981010,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "selection",
+"system": "N04",
+"task": "repose",
+"root": 981011,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "selection",
+"system": "T06",
+"task": "reorient",
+"root": 981012,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "selection",
+"system": "T06",
+"task": "reposition",
+"root": 981013,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "selection",
+"system": "T06",
+"task": "repose",
+"root": 981014,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "selection",
+"system": "N03",
+"task": "reorient",
+"root": 981015,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "selection",
+"system": "T06",
+"task": "reposition",
+"root": 981016,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "selection",
+"system": "N03",
+"task": "repose",
+"root": 981017,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "selection",
+"system": "T06",
+"task": "reorient",
+"root": 981018,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "selection",
+"system": "N05",
+"task": "reposition",
+"root": 981019,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "selection",
+"system": "T09",
+"task": "repose",
+"root": 981020,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "selection",
+"system": "N03",
+"task": "reorient",
+"root": 981021,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "selection",
+"system": "N03",
+"task": "reposition",
+"root": 981022,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "selection",
+"system": "T10",
+"task": "repose",
+"root": 981023,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "selection",
+"system": "N05",
+"task": "reorient",
+"root": 981024,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "selection",
+"system": "T10",
+"task": "reposition",
+"root": 981025,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "selection",
+"system": "N03",
+"task": "repose",
+"root": 981026,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "selection",
+"system": "T10",
+"task": "reorient",
+"root": 981027,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "selection",
+"system": "T09",
+"task": "reposition",
+"root": 981028,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "selection",
+"system": "T10",
+"task": "repose",
+"root": 981029,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "T10",
+"task": "reorient",
+"root": 986000,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "T06",
+"task": "reposition",
+"root": 986001,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "T10",
+"task": "repose",
+"root": 986002,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "N04",
+"task": "reorient",
+"root": 986003,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "T09",
+"task": "reposition",
+"root": 986004,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "N03",
+"task": "repose",
+"root": 986005,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "T10",
+"task": "reorient",
+"root": 986006,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "T10",
+"task": "reposition",
+"root": 986007,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "T10",
+"task": "repose",
+"root": 986008,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "T06",
+"task": "reorient",
+"root": 986009,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "N04",
+"task": "reposition",
+"root": 986010,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "T10",
+"task": "repose",
+"root": 986011,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "N05",
+"task": "reorient",
+"root": 986012,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "N04",
+"task": "reposition",
+"root": 986013,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "T06",
+"task": "repose",
+"root": 986014,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "T10",
+"task": "reorient",
+"root": 986015,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "T09",
+"task": "reposition",
+"root": 986016,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "N04",
+"task": "repose",
+"root": 986017,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "T10",
+"task": "reorient",
+"root": 986018,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "N05",
+"task": "reposition",
+"root": 986019,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "N04",
+"task": "repose",
+"root": 986020,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "T10",
+"task": "reorient",
+"root": 986021,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "N04",
+"task": "reposition",
+"root": 986022,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "N04",
+"task": "repose",
+"root": 986023,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "T06",
+"task": "reorient",
+"root": 986024,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "T06",
+"task": "reposition",
+"root": 986025,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "T06",
+"task": "repose",
+"root": 986026,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "N03",
+"task": "reorient",
+"root": 986027,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "N05",
+"task": "reposition",
+"root": 986028,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "T10",
+"task": "repose",
+"root": 986029,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "T06",
+"task": "reorient",
+"root": 986030,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "N03",
+"task": "reposition",
+"root": 986031,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "T10",
+"task": "repose",
+"root": 986032,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "N04",
+"task": "reorient",
+"root": 986033,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "N03",
+"task": "reposition",
+"root": 986034,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "T10",
+"task": "repose",
+"root": 986035,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "N03",
+"task": "reorient",
+"root": 986036,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "N04",
+"task": "reposition",
+"root": 986037,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "T09",
+"task": "repose",
+"root": 986038,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "N05",
+"task": "reorient",
+"root": 986039,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "N04",
+"task": "reposition",
+"root": 986040,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "N03",
+"task": "repose",
+"root": 986041,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "T09",
+"task": "reorient",
+"root": 986042,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "N04",
+"task": "reposition",
+"root": 986043,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "N03",
+"task": "repose",
+"root": 986044,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "N04",
+"task": "reorient",
+"root": 986045,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "N05",
+"task": "reposition",
+"root": 986046,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "T10",
+"task": "repose",
+"root": 986047,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "N03",
+"task": "reorient",
+"root": 986048,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "T09",
+"task": "reposition",
+"root": 986049,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "T06",
+"task": "repose",
+"root": 986050,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "N04",
+"task": "reorient",
+"root": 986051,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "N05",
+"task": "reposition",
+"root": 986052,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "N04",
+"task": "repose",
+"root": 986053,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "T09",
+"task": "reorient",
+"root": 986054,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "T10",
+"task": "reposition",
+"root": 986055,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "T09",
+"task": "repose",
+"root": 986056,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "T09",
+"task": "reorient",
+"root": 986057,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "T09",
+"task": "reposition",
+"root": 986058,
+"phys": "train"
+},
+{
+"category": "medium",
+"kind": "evaluation",
+"system": "T06",
+"task": "repose",
+"root": 986059,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "selection",
+"system": "N06",
+"task": "reorient",
+"root": 982000,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "selection",
+"system": "N06",
+"task": "reposition",
+"root": 982001,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "selection",
+"system": "N06",
+"task": "repose",
+"root": 982002,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "selection",
+"system": "T07",
+"task": "reorient",
+"root": 982003,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "selection",
+"system": "N06",
+"task": "reposition",
+"root": 982004,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "selection",
+"system": "T07",
+"task": "repose",
+"root": 982005,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "selection",
+"system": "T07",
+"task": "reorient",
+"root": 982006,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "selection",
+"system": "N06",
+"task": "reposition",
+"root": 982007,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "selection",
+"system": "T03",
+"task": "repose",
+"root": 982008,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "selection",
+"system": "T07",
+"task": "reorient",
+"root": 982009,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "selection",
+"system": "T07",
+"task": "reposition",
+"root": 982010,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "selection",
+"system": "T04",
+"task": "repose",
+"root": 982011,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "selection",
+"system": "T08",
+"task": "reorient",
+"root": 982012,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "selection",
+"system": "T04",
+"task": "reposition",
+"root": 982013,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "selection",
+"system": "N06",
+"task": "repose",
+"root": 982014,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "selection",
+"system": "T08",
+"task": "reorient",
+"root": 982015,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "selection",
+"system": "T07",
+"task": "reposition",
+"root": 982016,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "selection",
+"system": "T03",
+"task": "repose",
+"root": 982017,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "selection",
+"system": "N06",
+"task": "reorient",
+"root": 982018,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "selection",
+"system": "N06",
+"task": "reposition",
+"root": 982019,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "selection",
+"system": "T03",
+"task": "repose",
+"root": 982020,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "selection",
+"system": "N06",
+"task": "reorient",
+"root": 982021,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "selection",
+"system": "N06",
+"task": "reposition",
+"root": 982022,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "selection",
+"system": "N06",
+"task": "repose",
+"root": 982023,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "selection",
+"system": "T04",
+"task": "reorient",
+"root": 982024,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "selection",
+"system": "T04",
+"task": "reposition",
+"root": 982025,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "selection",
+"system": "N06",
+"task": "repose",
+"root": 982026,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "selection",
+"system": "T07",
+"task": "reorient",
+"root": 982027,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "selection",
+"system": "T05",
+"task": "reposition",
+"root": 982028,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "selection",
+"system": "T03",
+"task": "repose",
+"root": 982029,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T05",
+"task": "reorient",
+"root": 987000,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T04",
+"task": "reposition",
+"root": 987001,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T04",
+"task": "repose",
+"root": 987002,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T07",
+"task": "reorient",
+"root": 987003,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T05",
+"task": "reposition",
+"root": 987004,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T04",
+"task": "repose",
+"root": 987005,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "N06",
+"task": "reorient",
+"root": 987006,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T04",
+"task": "reposition",
+"root": 987007,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T08",
+"task": "repose",
+"root": 987008,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T04",
+"task": "reorient",
+"root": 987009,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T04",
+"task": "reposition",
+"root": 987010,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T07",
+"task": "repose",
+"root": 987011,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "N06",
+"task": "reorient",
+"root": 987012,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T03",
+"task": "reposition",
+"root": 987013,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T04",
+"task": "repose",
+"root": 987014,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "N06",
+"task": "reorient",
+"root": 987015,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "N06",
+"task": "reposition",
+"root": 987016,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T07",
+"task": "repose",
+"root": 987017,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T04",
+"task": "reorient",
+"root": 987018,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T08",
+"task": "reposition",
+"root": 987019,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T05",
+"task": "repose",
+"root": 987020,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T05",
+"task": "reorient",
+"root": 987021,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T08",
+"task": "reposition",
+"root": 987022,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T07",
+"task": "repose",
+"root": 987023,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T03",
+"task": "reorient",
+"root": 987024,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T05",
+"task": "reposition",
+"root": 987025,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T04",
+"task": "repose",
+"root": 987026,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T08",
+"task": "reorient",
+"root": 987027,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "N06",
+"task": "reposition",
+"root": 987028,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T05",
+"task": "repose",
+"root": 987029,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T07",
+"task": "reorient",
+"root": 987030,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T03",
+"task": "reposition",
+"root": 987031,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T03",
+"task": "repose",
+"root": 987032,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T03",
+"task": "reorient",
+"root": 987033,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T07",
+"task": "reposition",
+"root": 987034,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "N06",
+"task": "repose",
+"root": 987035,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "N06",
+"task": "reorient",
+"root": 987036,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T08",
+"task": "reposition",
+"root": 987037,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T04",
+"task": "repose",
+"root": 987038,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T04",
+"task": "reorient",
+"root": 987039,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T08",
+"task": "reposition",
+"root": 987040,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T07",
+"task": "repose",
+"root": 987041,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T08",
+"task": "reorient",
+"root": 987042,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "N06",
+"task": "reposition",
+"root": 987043,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T07",
+"task": "repose",
+"root": 987044,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T08",
+"task": "reorient",
+"root": 987045,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T03",
+"task": "reposition",
+"root": 987046,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T05",
+"task": "repose",
+"root": 987047,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T04",
+"task": "reorient",
+"root": 987048,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T03",
+"task": "reposition",
+"root": 987049,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T03",
+"task": "repose",
+"root": 987050,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T05",
+"task": "reorient",
+"root": 987051,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T04",
+"task": "reposition",
+"root": 987052,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T08",
+"task": "repose",
+"root": 987053,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "N06",
+"task": "reorient",
+"root": 987054,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T08",
+"task": "reposition",
+"root": 987055,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "N06",
+"task": "repose",
+"root": 987056,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T04",
+"task": "reorient",
+"root": 987057,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T08",
+"task": "reposition",
+"root": 987058,
+"phys": "train"
+},
+{
+"category": "small",
+"kind": "evaluation",
+"system": "T07",
+"task": "repose",
+"root": 987059,
+"phys": "train"
+}
+],
+"eval_draws": {
+"N07|reorient|985000": {
+"random": [
+"030_fork",
+"030_fork:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_1",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_4",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_3",
+"056_tennis_ball": "056_tennis_ball:g61_4",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"T02|reposition|985001": {
+"random": [
+"006_mustard_bottle",
+"006_mustard_bottle:g61_2"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_2",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_0",
+"016_pear": "016_pear:g61_2",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_0",
+"030_fork": "030_fork:g61_4",
+"037_scissors": "037_scissors:g61_1",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_1",
+"054_softball": "054_softball:g61_2",
+"056_tennis_ball": "056_tennis_ball:g61_2",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_2"
+}
+},
+"T01|repose|985002": {
+"random": [
+"016_pear",
+"016_pear:g61_3"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_0",
+"006_mustard_bottle": "006_mustard_bottle:g61_3",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_1",
+"026_sponge": "026_sponge:g61_2",
+"030_fork": "030_fork:g61_4",
+"037_scissors": "037_scissors:g61_4",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_1",
+"054_softball": "054_softball:g61_3",
+"056_tennis_ball": "056_tennis_ball:g61_0",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"T01|reorient|985003": {
+"random": [
+"054_softball",
+"054_softball:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_0",
+"006_mustard_bottle": "006_mustard_bottle:g61_3",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_0",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_0",
+"037_scissors": "037_scissors:g61_3",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_4",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_2"
+}
+},
+"T02|reposition|985004": {
+"random": [
+"025_mug",
+"025_mug:g61_2"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_2",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_1",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_0",
+"030_fork": "030_fork:g61_0",
+"037_scissors": "037_scissors:g61_4",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_4",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"N09|repose|985005": {
+"random": [
+"037_scissors",
+"037_scissors:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_3",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_2",
+"016_pear": "016_pear:g61_4",
+"025_mug": "025_mug:g61_3",
+"026_sponge": "026_sponge:g61_0",
+"030_fork": "030_fork:g61_3",
+"037_scissors": "037_scissors:g61_1",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_3",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_2"
+}
+},
+"T02|reorient|985006": {
+"random": [
+"016_pear",
+"016_pear:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_2",
+"006_mustard_bottle": "006_mustard_bottle:g61_2",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_0",
+"016_pear": "016_pear:g61_1",
+"025_mug": "025_mug:g61_1",
+"026_sponge": "026_sponge:g61_3",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_1",
+"054_softball": "054_softball:g61_0",
+"056_tennis_ball": "056_tennis_ball:g61_4",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_2"
+}
+},
+"N02|reposition|985007": {
+"random": [
+"005_tomato_soup_can",
+"005_tomato_soup_can:g61_2"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_0",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_0",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_3",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_4",
+"054_softball": "054_softball:g61_1",
+"056_tennis_ball": "056_tennis_ball:g61_0",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_2"
+}
+},
+"N09|repose|985008": {
+"random": [
+"016_pear",
+"016_pear:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_4",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_1",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_4",
+"037_scissors": "037_scissors:g61_3",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_4",
+"054_softball": "054_softball:g61_0",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"N09|reorient|985009": {
+"random": [
+"073-b_lego_duplo",
+"073-b_lego_duplo:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_4",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_0",
+"016_pear": "016_pear:g61_2",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_0",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_3",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_1",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_3",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_0"
+}
+},
+"T01|reposition|985010": {
+"random": [
+"013_apple",
+"013_apple:g61_2"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_3",
+"006_mustard_bottle": "006_mustard_bottle:g61_2",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_2",
+"025_mug": "025_mug:g61_1",
+"026_sponge": "026_sponge:g61_3",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_4",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_0",
+"054_softball": "054_softball:g61_2",
+"056_tennis_ball": "056_tennis_ball:g61_4",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_1"
+}
+},
+"T02|repose|985011": {
+"random": [
+"026_sponge",
+"026_sponge:g61_4"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_3",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_4",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_4",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"T02|reorient|985012": {
+"random": [
+"056_tennis_ball",
+"056_tennis_ball:g61_4"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_0",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_2",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_3",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_3",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_2",
+"056_tennis_ball": "056_tennis_ball:g61_0",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_2"
+}
+},
+"N09|reposition|985013": {
+"random": [
+"037_scissors",
+"037_scissors:g61_3"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_3",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_0",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_0",
+"026_sponge": "026_sponge:g61_3",
+"030_fork": "030_fork:g61_4",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_1",
+"054_softball": "054_softball:g61_0",
+"056_tennis_ball": "056_tennis_ball:g61_0",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_2"
+}
+},
+"T01|repose|985014": {
+"random": [
+"016_pear",
+"016_pear:g61_3"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_0",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_3",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_1",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_0",
+"054_softball": "054_softball:g61_0",
+"056_tennis_ball": "056_tennis_ball:g61_2",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_1"
+}
+},
+"T02|reorient|985015": {
+"random": [
+"030_fork",
+"030_fork:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_2",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_0",
+"016_pear": "016_pear:g61_0",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_0",
+"037_scissors": "037_scissors:g61_1",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_1",
+"054_softball": "054_softball:g61_1",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"N02|reposition|985016": {
+"random": [
+"030_fork",
+"030_fork:g61_4"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_2",
+"006_mustard_bottle": "006_mustard_bottle:g61_4",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_2",
+"016_pear": "016_pear:g61_2",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_3",
+"037_scissors": "037_scissors:g61_4",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_2",
+"056_tennis_ball": "056_tennis_ball:g61_2",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_3"
+}
+},
+"N07|repose|985017": {
+"random": [
+"013_apple",
+"013_apple:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_0",
+"016_pear": "016_pear:g61_1",
+"025_mug": "025_mug:g61_3",
+"026_sponge": "026_sponge:g61_2",
+"030_fork": "030_fork:g61_3",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_3",
+"056_tennis_ball": "056_tennis_ball:g61_2",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_0"
+}
+},
+"N02|reorient|985018": {
+"random": [
+"011_banana",
+"011_banana:g61_3"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_4",
+"016_pear": "016_pear:g61_2",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_4",
+"037_scissors": "037_scissors:g61_3",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_0",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"T02|reposition|985019": {
+"random": [
+"073-b_lego_duplo",
+"073-b_lego_duplo:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_3",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_1",
+"025_mug": "025_mug:g61_0",
+"026_sponge": "026_sponge:g61_3",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_0",
+"054_softball": "054_softball:g61_3",
+"056_tennis_ball": "056_tennis_ball:g61_4",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_2"
+}
+},
+"T01|repose|985020": {
+"random": [
+"005_tomato_soup_can",
+"005_tomato_soup_can:g61_3"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_4",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_0",
+"016_pear": "016_pear:g61_2",
+"025_mug": "025_mug:g61_0",
+"026_sponge": "026_sponge:g61_3",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_4",
+"054_softball": "054_softball:g61_2",
+"056_tennis_ball": "056_tennis_ball:g61_4",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_1"
+}
+},
+"N02|reorient|985021": {
+"random": [
+"016_pear",
+"016_pear:g61_4"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_1",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_4",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_3",
+"056_tennis_ball": "056_tennis_ball:g61_2",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_1"
+}
+},
+"N07|reposition|985022": {
+"random": [
+"054_softball",
+"054_softball:g61_2"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_0",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_3",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_0",
+"056_tennis_ball": "056_tennis_ball:g61_3",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_0"
+}
+},
+"N01|repose|985023": {
+"random": [
+"013_apple",
+"013_apple:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_3",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_0",
+"030_fork": "030_fork:g61_0",
+"037_scissors": "037_scissors:g61_3",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_4",
+"054_softball": "054_softball:g61_2",
+"056_tennis_ball": "056_tennis_ball:g61_3",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_2"
+}
+},
+"T01|reorient|985024": {
+"random": [
+"030_fork",
+"030_fork:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_2",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_1",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_1",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_0",
+"054_softball": "054_softball:g61_0",
+"056_tennis_ball": "056_tennis_ball:g61_2",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_3"
+}
+},
+"N02|reposition|985025": {
+"random": [
+"073-b_lego_duplo",
+"073-b_lego_duplo:g61_2"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_0",
+"006_mustard_bottle": "006_mustard_bottle:g61_2",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_4",
+"025_mug": "025_mug:g61_3",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_0",
+"037_scissors": "037_scissors:g61_1",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_1"
+}
+},
+"T02|repose|985026": {
+"random": [
+"016_pear",
+"016_pear:g61_3"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_0",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_2",
+"025_mug": "025_mug:g61_1",
+"026_sponge": "026_sponge:g61_0",
+"030_fork": "030_fork:g61_0",
+"037_scissors": "037_scissors:g61_3",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_0",
+"054_softball": "054_softball:g61_3",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_2"
+}
+},
+"T01|reorient|985027": {
+"random": [
+"030_fork",
+"030_fork:g61_3"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_0",
+"006_mustard_bottle": "006_mustard_bottle:g61_2",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_2",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_4",
+"054_softball": "054_softball:g61_0",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_2"
+}
+},
+"N08|reposition|985028": {
+"random": [
+"026_sponge",
+"026_sponge:g61_3"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_2",
+"006_mustard_bottle": "006_mustard_bottle:g61_2",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_4",
+"016_pear": "016_pear:g61_4",
+"025_mug": "025_mug:g61_1",
+"026_sponge": "026_sponge:g61_2",
+"030_fork": "030_fork:g61_3",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_0",
+"054_softball": "054_softball:g61_0",
+"056_tennis_ball": "056_tennis_ball:g61_4",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_3"
+}
+},
+"N09|repose|985029": {
+"random": [
+"037_scissors",
+"037_scissors:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_2",
+"006_mustard_bottle": "006_mustard_bottle:g61_2",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_4",
+"037_scissors": "037_scissors:g61_1",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_0",
+"054_softball": "054_softball:g61_1",
+"056_tennis_ball": "056_tennis_ball:g61_3",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_0"
+}
+},
+"N09|reorient|985030": {
+"random": [
+"043_phillips_screwdriver",
+"043_phillips_screwdriver:g61_2"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_0",
+"006_mustard_bottle": "006_mustard_bottle:g61_3",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_0",
+"016_pear": "016_pear:g61_2",
+"025_mug": "025_mug:g61_1",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_4",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_1",
+"054_softball": "054_softball:g61_2",
+"056_tennis_ball": "056_tennis_ball:g61_2",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"N09|reposition|985031": {
+"random": [
+"005_tomato_soup_can",
+"005_tomato_soup_can:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_4",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_4",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_3",
+"026_sponge": "026_sponge:g61_3",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_1",
+"054_softball": "054_softball:g61_0",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"T02|repose|985032": {
+"random": [
+"016_pear",
+"016_pear:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_2",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_4",
+"016_pear": "016_pear:g61_0",
+"025_mug": "025_mug:g61_3",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_4",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_0",
+"054_softball": "054_softball:g61_1",
+"056_tennis_ball": "056_tennis_ball:g61_0",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_1"
+}
+},
+"T02|reorient|985033": {
+"random": [
+"043_phillips_screwdriver",
+"043_phillips_screwdriver:g61_3"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_0",
+"016_pear": "016_pear:g61_0",
+"025_mug": "025_mug:g61_3",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_1",
+"054_softball": "054_softball:g61_0",
+"056_tennis_ball": "056_tennis_ball:g61_2",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"N08|reposition|985034": {
+"random": [
+"043_phillips_screwdriver",
+"043_phillips_screwdriver:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_0",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_2",
+"030_fork": "030_fork:g61_3",
+"037_scissors": "037_scissors:g61_4",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_4",
+"054_softball": "054_softball:g61_0",
+"056_tennis_ball": "056_tennis_ball:g61_4",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_3"
+}
+},
+"T01|repose|985035": {
+"random": [
+"043_phillips_screwdriver",
+"043_phillips_screwdriver:g61_3"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_2",
+"025_mug": "025_mug:g61_1",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_4",
+"054_softball": "054_softball:g61_2",
+"056_tennis_ball": "056_tennis_ball:g61_3",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_3"
+}
+},
+"N08|reorient|985036": {
+"random": [
+"016_pear",
+"016_pear:g61_4"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_0",
+"006_mustard_bottle": "006_mustard_bottle:g61_3",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_0",
+"025_mug": "025_mug:g61_3",
+"026_sponge": "026_sponge:g61_2",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_3",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_2",
+"056_tennis_ball": "056_tennis_ball:g61_2",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_3"
+}
+},
+"T02|reposition|985037": {
+"random": [
+"073-b_lego_duplo",
+"073-b_lego_duplo:g61_2"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_0",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_4",
+"016_pear": "016_pear:g61_2",
+"025_mug": "025_mug:g61_3",
+"026_sponge": "026_sponge:g61_3",
+"030_fork": "030_fork:g61_4",
+"037_scissors": "037_scissors:g61_1",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_1",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_4",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_1"
+}
+},
+"T02|repose|985038": {
+"random": [
+"013_apple",
+"013_apple:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_2",
+"006_mustard_bottle": "006_mustard_bottle:g61_3",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_2",
+"016_pear": "016_pear:g61_2",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_3",
+"030_fork": "030_fork:g61_4",
+"037_scissors": "037_scissors:g61_4",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_0",
+"054_softball": "054_softball:g61_0",
+"056_tennis_ball": "056_tennis_ball:g61_2",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_2"
+}
+},
+"N09|reorient|985039": {
+"random": [
+"043_phillips_screwdriver",
+"043_phillips_screwdriver:g61_2"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_3",
+"006_mustard_bottle": "006_mustard_bottle:g61_2",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_2",
+"025_mug": "025_mug:g61_1",
+"026_sponge": "026_sponge:g61_2",
+"030_fork": "030_fork:g61_4",
+"037_scissors": "037_scissors:g61_3",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_3",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_0"
+}
+},
+"T02|reposition|985040": {
+"random": [
+"054_softball",
+"054_softball:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_2",
+"006_mustard_bottle": "006_mustard_bottle:g61_3",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_1",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_0",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_2"
+}
+},
+"N09|repose|985041": {
+"random": [
+"037_scissors",
+"037_scissors:g61_4"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_0",
+"006_mustard_bottle": "006_mustard_bottle:g61_3",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_0",
+"016_pear": "016_pear:g61_2",
+"025_mug": "025_mug:g61_1",
+"026_sponge": "026_sponge:g61_3",
+"030_fork": "030_fork:g61_3",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_4",
+"054_softball": "054_softball:g61_0",
+"056_tennis_ball": "056_tennis_ball:g61_0",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_3"
+}
+},
+"N07|reorient|985042": {
+"random": [
+"030_fork",
+"030_fork:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_3",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_0",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_0",
+"030_fork": "030_fork:g61_0",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_3",
+"056_tennis_ball": "056_tennis_ball:g61_4",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_2"
+}
+},
+"T01|reposition|985043": {
+"random": [
+"006_mustard_bottle",
+"006_mustard_bottle:g61_3"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_3",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_0",
+"037_scissors": "037_scissors:g61_1",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_1",
+"056_tennis_ball": "056_tennis_ball:g61_3",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_2"
+}
+},
+"N09|repose|985044": {
+"random": [
+"005_tomato_soup_can",
+"005_tomato_soup_can:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_3",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_4",
+"025_mug": "025_mug:g61_3",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_1",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_1",
+"054_softball": "054_softball:g61_1",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_1"
+}
+},
+"N07|reorient|985045": {
+"random": [
+"056_tennis_ball",
+"056_tennis_ball:g61_3"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_0",
+"006_mustard_bottle": "006_mustard_bottle:g61_4",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_2",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_0",
+"030_fork": "030_fork:g61_4",
+"037_scissors": "037_scissors:g61_1",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_0",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_3",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"N01|reposition|985046": {
+"random": [
+"073-b_lego_duplo",
+"073-b_lego_duplo:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_3",
+"006_mustard_bottle": "006_mustard_bottle:g61_4",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_4",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_1",
+"056_tennis_ball": "056_tennis_ball:g61_2",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_1"
+}
+},
+"T02|repose|985047": {
+"random": [
+"006_mustard_bottle",
+"006_mustard_bottle:g61_3"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_2",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_3",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_1",
+"054_softball": "054_softball:g61_0",
+"056_tennis_ball": "056_tennis_ball:g61_4",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_2"
+}
+},
+"T01|reorient|985048": {
+"random": [
+"013_apple",
+"013_apple:g61_4"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_3",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_4",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_1",
+"026_sponge": "026_sponge:g61_3",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_0",
+"056_tennis_ball": "056_tennis_ball:g61_0",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_1"
+}
+},
+"N07|reposition|985049": {
+"random": [
+"056_tennis_ball",
+"056_tennis_ball:g61_4"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_2",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_0",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_3",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_2"
+}
+},
+"N08|repose|985050": {
+"random": [
+"005_tomato_soup_can",
+"005_tomato_soup_can:g61_4"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_0",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_2",
+"016_pear": "016_pear:g61_4",
+"025_mug": "025_mug:g61_0",
+"026_sponge": "026_sponge:g61_2",
+"030_fork": "030_fork:g61_4",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_4",
+"054_softball": "054_softball:g61_3",
+"056_tennis_ball": "056_tennis_ball:g61_0",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"N08|reorient|985051": {
+"random": [
+"026_sponge",
+"026_sponge:g61_3"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_0",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_2",
+"016_pear": "016_pear:g61_1",
+"025_mug": "025_mug:g61_1",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_3",
+"037_scissors": "037_scissors:g61_4",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_2",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_1"
+}
+},
+"N09|reposition|985052": {
+"random": [
+"030_fork",
+"030_fork:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_3",
+"006_mustard_bottle": "006_mustard_bottle:g61_2",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_3",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_0",
+"056_tennis_ball": "056_tennis_ball:g61_3",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_0"
+}
+},
+"N01|repose|985053": {
+"random": [
+"043_phillips_screwdriver",
+"043_phillips_screwdriver:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_2",
+"006_mustard_bottle": "006_mustard_bottle:g61_2",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_2",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_1",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_3",
+"037_scissors": "037_scissors:g61_1",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_4",
+"054_softball": "054_softball:g61_2",
+"056_tennis_ball": "056_tennis_ball:g61_3",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_2"
+}
+},
+"N01|reorient|985054": {
+"random": [
+"006_mustard_bottle",
+"006_mustard_bottle:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_2",
+"006_mustard_bottle": "006_mustard_bottle:g61_4",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_4",
+"016_pear": "016_pear:g61_2",
+"025_mug": "025_mug:g61_3",
+"026_sponge": "026_sponge:g61_2",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_1",
+"056_tennis_ball": "056_tennis_ball:g61_0",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"N01|reposition|985055": {
+"random": [
+"056_tennis_ball",
+"056_tennis_ball:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_0",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_4",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_4",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_0"
+}
+},
+"N07|repose|985056": {
+"random": [
+"013_apple",
+"013_apple:g61_3"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_4",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_1",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_1",
+"054_softball": "054_softball:g61_1",
+"056_tennis_ball": "056_tennis_ball:g61_4",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_0"
+}
+},
+"N09|reorient|985057": {
+"random": [
+"026_sponge",
+"026_sponge:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_3",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_2",
+"025_mug": "025_mug:g61_0",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_3",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_3",
+"056_tennis_ball": "056_tennis_ball:g61_4",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_1"
+}
+},
+"N01|reposition|985058": {
+"random": [
+"056_tennis_ball",
+"056_tennis_ball:g61_4"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_4",
+"016_pear": "016_pear:g61_1",
+"025_mug": "025_mug:g61_0",
+"026_sponge": "026_sponge:g61_3",
+"030_fork": "030_fork:g61_3",
+"037_scissors": "037_scissors:g61_3",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_1",
+"056_tennis_ball": "056_tennis_ball:g61_0",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_0"
+}
+},
+"N01|repose|985059": {
+"random": [
+"011_banana",
+"011_banana:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_4",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_0",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_2",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_4",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_4",
+"054_softball": "054_softball:g61_3",
+"056_tennis_ball": "056_tennis_ball:g61_3",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"T10|reorient|986000": {
+"random": [
+"003_cracker_box",
+"003_cracker_box:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_0",
+"006_mustard_bottle": "006_mustard_bottle:g61_4",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_0",
+"026_sponge": "026_sponge:g61_3",
+"030_fork": "030_fork:g61_4",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_0",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"T06|reposition|986001": {
+"random": [
+"073-b_lego_duplo",
+"073-b_lego_duplo:g61_2"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_2",
+"006_mustard_bottle": "006_mustard_bottle:g61_3",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_1",
+"025_mug": "025_mug:g61_3",
+"026_sponge": "026_sponge:g61_3",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_0",
+"056_tennis_ball": "056_tennis_ball:g61_0",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_3"
+}
+},
+"T10|repose|986002": {
+"random": [
+"037_scissors",
+"037_scissors:g61_2"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_0",
+"006_mustard_bottle": "006_mustard_bottle:g61_3",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_0",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_1",
+"026_sponge": "026_sponge:g61_0",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_4",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_3",
+"056_tennis_ball": "056_tennis_ball:g61_4",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_3"
+}
+},
+"N04|reorient|986003": {
+"random": [
+"013_apple",
+"013_apple:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_2",
+"016_pear": "016_pear:g61_0",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_3",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_2",
+"056_tennis_ball": "056_tennis_ball:g61_0",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_1"
+}
+},
+"T09|reposition|986004": {
+"random": [
+"073-b_lego_duplo",
+"073-b_lego_duplo:g61_4"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_2",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_1",
+"025_mug": "025_mug:g61_1",
+"026_sponge": "026_sponge:g61_2",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_4",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_0",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_0"
+}
+},
+"N03|repose|986005": {
+"random": [
+"037_scissors",
+"037_scissors:g61_3"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_3",
+"006_mustard_bottle": "006_mustard_bottle:g61_4",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_2",
+"016_pear": "016_pear:g61_0",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_4",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_0",
+"056_tennis_ball": "056_tennis_ball:g61_4",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"T10|reorient|986006": {
+"random": [
+"005_tomato_soup_can",
+"005_tomato_soup_can:g61_2"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_0",
+"006_mustard_bottle": "006_mustard_bottle:g61_3",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_0",
+"016_pear": "016_pear:g61_0",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_1",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_4",
+"054_softball": "054_softball:g61_2",
+"056_tennis_ball": "056_tennis_ball:g61_3",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_3"
+}
+},
+"T10|reposition|986007": {
+"random": [
+"054_softball",
+"054_softball:g61_3"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_0",
+"006_mustard_bottle": "006_mustard_bottle:g61_4",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_2",
+"025_mug": "025_mug:g61_1",
+"026_sponge": "026_sponge:g61_3",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_1",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_4",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_2",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_1"
+}
+},
+"T10|repose|986008": {
+"random": [
+"025_mug",
+"025_mug:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_4",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_4",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_4",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_1",
+"054_softball": "054_softball:g61_1",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_3"
+}
+},
+"T06|reorient|986009": {
+"random": [
+"073-b_lego_duplo",
+"073-b_lego_duplo:g61_4"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_0",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_0",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_3",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_0",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_4",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_2"
+}
+},
+"N04|reposition|986010": {
+"random": [
+"056_tennis_ball",
+"056_tennis_ball:g61_4"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_2",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_0",
+"016_pear": "016_pear:g61_4",
+"025_mug": "025_mug:g61_1",
+"026_sponge": "026_sponge:g61_2",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_1",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_1",
+"056_tennis_ball": "056_tennis_ball:g61_2",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_0"
+}
+},
+"T10|repose|986011": {
+"random": [
+"006_mustard_bottle",
+"006_mustard_bottle:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_3",
+"006_mustard_bottle": "006_mustard_bottle:g61_4",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_0",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_1",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_4",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_0",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_4",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_3"
+}
+},
+"N05|reorient|986012": {
+"random": [
+"003_cracker_box",
+"003_cracker_box:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_0",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_2",
+"016_pear": "016_pear:g61_0",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_3",
+"030_fork": "030_fork:g61_4",
+"037_scissors": "037_scissors:g61_4",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_4",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_0"
+}
+},
+"N04|reposition|986013": {
+"random": [
+"005_tomato_soup_can",
+"005_tomato_soup_can:g61_2"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_4",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_0",
+"016_pear": "016_pear:g61_4",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_3",
+"037_scissors": "037_scissors:g61_1",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_0",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_1"
+}
+},
+"T06|repose|986014": {
+"random": [
+"013_apple",
+"013_apple:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_2",
+"016_pear": "016_pear:g61_4",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_2",
+"030_fork": "030_fork:g61_3",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_1",
+"056_tennis_ball": "056_tennis_ball:g61_4",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_3"
+}
+},
+"T10|reorient|986015": {
+"random": [
+"073-b_lego_duplo",
+"073-b_lego_duplo:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_3",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_2",
+"016_pear": "016_pear:g61_0",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_0",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_1",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"T09|reposition|986016": {
+"random": [
+"054_softball",
+"054_softball:g61_4"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_4",
+"016_pear": "016_pear:g61_1",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_2",
+"030_fork": "030_fork:g61_0",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_0",
+"054_softball": "054_softball:g61_2",
+"056_tennis_ball": "056_tennis_ball:g61_2",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"N04|repose|986017": {
+"random": [
+"026_sponge",
+"026_sponge:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_3",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_2",
+"016_pear": "016_pear:g61_1",
+"025_mug": "025_mug:g61_3",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_0",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_4",
+"054_softball": "054_softball:g61_3",
+"056_tennis_ball": "056_tennis_ball:g61_4",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"T10|reorient|986018": {
+"random": [
+"013_apple",
+"013_apple:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_2",
+"025_mug": "025_mug:g61_0",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_4",
+"037_scissors": "037_scissors:g61_3",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_3",
+"056_tennis_ball": "056_tennis_ball:g61_2",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"N05|reposition|986019": {
+"random": [
+"005_tomato_soup_can",
+"005_tomato_soup_can:g61_3"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_4",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_0",
+"016_pear": "016_pear:g61_0",
+"025_mug": "025_mug:g61_0",
+"026_sponge": "026_sponge:g61_2",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_1",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_3",
+"056_tennis_ball": "056_tennis_ball:g61_2",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_1"
+}
+},
+"N04|repose|986020": {
+"random": [
+"006_mustard_bottle",
+"006_mustard_bottle:g61_4"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_4",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_1",
+"025_mug": "025_mug:g61_1",
+"026_sponge": "026_sponge:g61_0",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_2",
+"056_tennis_ball": "056_tennis_ball:g61_2",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_0"
+}
+},
+"T10|reorient|986021": {
+"random": [
+"054_softball",
+"054_softball:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_3",
+"006_mustard_bottle": "006_mustard_bottle:g61_3",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_0",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_4",
+"037_scissors": "037_scissors:g61_3",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_0",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_4",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_0"
+}
+},
+"N04|reposition|986022": {
+"random": [
+"026_sponge",
+"026_sponge:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_2",
+"016_pear": "016_pear:g61_0",
+"025_mug": "025_mug:g61_3",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_4",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_3",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_1"
+}
+},
+"N04|repose|986023": {
+"random": [
+"026_sponge",
+"026_sponge:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_2",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_3",
+"026_sponge": "026_sponge:g61_2",
+"030_fork": "030_fork:g61_3",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_3",
+"056_tennis_ball": "056_tennis_ball:g61_3",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_2"
+}
+},
+"T06|reorient|986024": {
+"random": [
+"003_cracker_box",
+"003_cracker_box:g61_2"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_0",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_0",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_1",
+"056_tennis_ball": "056_tennis_ball:g61_2",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_3"
+}
+},
+"T06|reposition|986025": {
+"random": [
+"025_mug",
+"025_mug:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_2",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_3",
+"030_fork": "030_fork:g61_4",
+"037_scissors": "037_scissors:g61_3",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_3",
+"056_tennis_ball": "056_tennis_ball:g61_3",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_3"
+}
+},
+"T06|repose|986026": {
+"random": [
+"026_sponge",
+"026_sponge:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_3",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_0",
+"026_sponge": "026_sponge:g61_2",
+"030_fork": "030_fork:g61_0",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_3",
+"056_tennis_ball": "056_tennis_ball:g61_2",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_0"
+}
+},
+"N03|reorient|986027": {
+"random": [
+"030_fork",
+"030_fork:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_2",
+"006_mustard_bottle": "006_mustard_bottle:g61_2",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_3",
+"030_fork": "030_fork:g61_3",
+"037_scissors": "037_scissors:g61_1",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_0",
+"054_softball": "054_softball:g61_0",
+"056_tennis_ball": "056_tennis_ball:g61_0",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_2"
+}
+},
+"N05|reposition|986028": {
+"random": [
+"016_pear",
+"016_pear:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_2",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_2",
+"016_pear": "016_pear:g61_4",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_3",
+"030_fork": "030_fork:g61_4",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_0",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_2",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_3"
+}
+},
+"T10|repose|986029": {
+"random": [
+"037_scissors",
+"037_scissors:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_3",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_2",
+"016_pear": "016_pear:g61_1",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_4",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_0",
+"054_softball": "054_softball:g61_1",
+"056_tennis_ball": "056_tennis_ball:g61_2",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"T06|reorient|986030": {
+"random": [
+"030_fork",
+"030_fork:g61_2"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_2",
+"006_mustard_bottle": "006_mustard_bottle:g61_4",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_2",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_2",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_3",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_3",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"N03|reposition|986031": {
+"random": [
+"030_fork",
+"030_fork:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_3",
+"006_mustard_bottle": "006_mustard_bottle:g61_3",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_1",
+"025_mug": "025_mug:g61_3",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_0",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_0",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_0",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_2"
+}
+},
+"T10|repose|986032": {
+"random": [
+"054_softball",
+"054_softball:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_2",
+"006_mustard_bottle": "006_mustard_bottle:g61_2",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_0",
+"026_sponge": "026_sponge:g61_2",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_4",
+"054_softball": "054_softball:g61_2",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_1"
+}
+},
+"N04|reorient|986033": {
+"random": [
+"073-b_lego_duplo",
+"073-b_lego_duplo:g61_3"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_3",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_0",
+"016_pear": "016_pear:g61_1",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_3",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_4",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_3"
+}
+},
+"N03|reposition|986034": {
+"random": [
+"016_pear",
+"016_pear:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_2",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_4",
+"016_pear": "016_pear:g61_4",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_3",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_3",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_4",
+"054_softball": "054_softball:g61_2",
+"056_tennis_ball": "056_tennis_ball:g61_2",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"T10|repose|986035": {
+"random": [
+"026_sponge",
+"026_sponge:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_2",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_0",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_4",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_3",
+"056_tennis_ball": "056_tennis_ball:g61_3",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_1"
+}
+},
+"N03|reorient|986036": {
+"random": [
+"030_fork",
+"030_fork:g61_4"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_2",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_0",
+"016_pear": "016_pear:g61_1",
+"025_mug": "025_mug:g61_3",
+"026_sponge": "026_sponge:g61_0",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_3",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_1",
+"054_softball": "054_softball:g61_2",
+"056_tennis_ball": "056_tennis_ball:g61_4",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"N04|reposition|986037": {
+"random": [
+"006_mustard_bottle",
+"006_mustard_bottle:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_2",
+"006_mustard_bottle": "006_mustard_bottle:g61_2",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_4",
+"016_pear": "016_pear:g61_2",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_3",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_4",
+"054_softball": "054_softball:g61_2",
+"056_tennis_ball": "056_tennis_ball:g61_2",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_3"
+}
+},
+"T09|repose|986038": {
+"random": [
+"043_phillips_screwdriver",
+"043_phillips_screwdriver:g61_2"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_2",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_0",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_1",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_4",
+"054_softball": "054_softball:g61_3",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"N05|reorient|986039": {
+"random": [
+"056_tennis_ball",
+"056_tennis_ball:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_3",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_0",
+"016_pear": "016_pear:g61_4",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_3",
+"030_fork": "030_fork:g61_4",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_3",
+"056_tennis_ball": "056_tennis_ball:g61_3",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_0"
+}
+},
+"N04|reposition|986040": {
+"random": [
+"016_pear",
+"016_pear:g61_3"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_4",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_2",
+"016_pear": "016_pear:g61_0",
+"025_mug": "025_mug:g61_1",
+"026_sponge": "026_sponge:g61_2",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_1",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_0",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_3",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_0"
+}
+},
+"N03|repose|986041": {
+"random": [
+"005_tomato_soup_can",
+"005_tomato_soup_can:g61_3"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_2",
+"025_mug": "025_mug:g61_3",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_0",
+"037_scissors": "037_scissors:g61_4",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_1",
+"054_softball": "054_softball:g61_1",
+"056_tennis_ball": "056_tennis_ball:g61_0",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_0"
+}
+},
+"T09|reorient|986042": {
+"random": [
+"006_mustard_bottle",
+"006_mustard_bottle:g61_2"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_3",
+"006_mustard_bottle": "006_mustard_bottle:g61_4",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_2",
+"016_pear": "016_pear:g61_0",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_2",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_4",
+"054_softball": "054_softball:g61_2",
+"056_tennis_ball": "056_tennis_ball:g61_0",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_2"
+}
+},
+"N04|reposition|986043": {
+"random": [
+"056_tennis_ball",
+"056_tennis_ball:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_2",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_0",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_0",
+"037_scissors": "037_scissors:g61_1",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_0",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"N03|repose|986044": {
+"random": [
+"073-b_lego_duplo",
+"073-b_lego_duplo:g61_3"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_2",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_0",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_3",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_0",
+"056_tennis_ball": "056_tennis_ball:g61_3",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"N04|reorient|986045": {
+"random": [
+"005_tomato_soup_can",
+"005_tomato_soup_can:g61_4"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_2",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_4",
+"016_pear": "016_pear:g61_1",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_3",
+"030_fork": "030_fork:g61_4",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_0",
+"056_tennis_ball": "056_tennis_ball:g61_4",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"N05|reposition|986046": {
+"random": [
+"006_mustard_bottle",
+"006_mustard_bottle:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_3",
+"006_mustard_bottle": "006_mustard_bottle:g61_2",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_2",
+"016_pear": "016_pear:g61_1",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_3",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_3",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_2",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"T10|repose|986047": {
+"random": [
+"054_softball",
+"054_softball:g61_4"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_1",
+"025_mug": "025_mug:g61_3",
+"026_sponge": "026_sponge:g61_2",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_4",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_0",
+"054_softball": "054_softball:g61_2",
+"056_tennis_ball": "056_tennis_ball:g61_4",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_2"
+}
+},
+"N03|reorient|986048": {
+"random": [
+"037_scissors",
+"037_scissors:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_1",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_0",
+"037_scissors": "037_scissors:g61_1",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_1",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"T09|reposition|986049": {
+"random": [
+"005_tomato_soup_can",
+"005_tomato_soup_can:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_3",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_2",
+"016_pear": "016_pear:g61_4",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_0",
+"030_fork": "030_fork:g61_0",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_0",
+"056_tennis_ball": "056_tennis_ball:g61_0",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_1"
+}
+},
+"T06|repose|986050": {
+"random": [
+"016_pear",
+"016_pear:g61_2"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_2",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_2",
+"025_mug": "025_mug:g61_3",
+"026_sponge": "026_sponge:g61_2",
+"030_fork": "030_fork:g61_3",
+"037_scissors": "037_scissors:g61_4",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_4",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_3"
+}
+},
+"N04|reorient|986051": {
+"random": [
+"054_softball",
+"054_softball:g61_3"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_2",
+"016_pear": "016_pear:g61_0",
+"025_mug": "025_mug:g61_0",
+"026_sponge": "026_sponge:g61_3",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_1",
+"056_tennis_ball": "056_tennis_ball:g61_4",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"N05|reposition|986052": {
+"random": [
+"005_tomato_soup_can",
+"005_tomato_soup_can:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_4",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_0",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_3",
+"037_scissors": "037_scissors:g61_4",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_0",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"N04|repose|986053": {
+"random": [
+"073-b_lego_duplo",
+"073-b_lego_duplo:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_0",
+"006_mustard_bottle": "006_mustard_bottle:g61_3",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_4",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_2",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_3",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_1",
+"056_tennis_ball": "056_tennis_ball:g61_4",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_3"
+}
+},
+"T09|reorient|986054": {
+"random": [
+"054_softball",
+"054_softball:g61_2"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_3",
+"006_mustard_bottle": "006_mustard_bottle:g61_4",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_1",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_2",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_3",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_0",
+"054_softball": "054_softball:g61_2",
+"056_tennis_ball": "056_tennis_ball:g61_3",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_0"
+}
+},
+"T10|reposition|986055": {
+"random": [
+"006_mustard_bottle",
+"006_mustard_bottle:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_0",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_4",
+"025_mug": "025_mug:g61_1",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_3",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_3",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_1"
+}
+},
+"T09|repose|986056": {
+"random": [
+"006_mustard_bottle",
+"006_mustard_bottle:g61_4"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_2",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_2",
+"016_pear": "016_pear:g61_2",
+"025_mug": "025_mug:g61_3",
+"026_sponge": "026_sponge:g61_3",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_3",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_1",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"T09|reorient|986057": {
+"random": [
+"056_tennis_ball",
+"056_tennis_ball:g61_4"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_0",
+"016_pear": "016_pear:g61_4",
+"025_mug": "025_mug:g61_0",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_3",
+"037_scissors": "037_scissors:g61_3",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_0",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_0"
+}
+},
+"T09|reposition|986058": {
+"random": [
+"030_fork",
+"030_fork:g61_4"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_3",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_2",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_1",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_3",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_4",
+"054_softball": "054_softball:g61_3",
+"056_tennis_ball": "056_tennis_ball:g61_3",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_1"
+}
+},
+"T06|repose|986059": {
+"random": [
+"005_tomato_soup_can",
+"005_tomato_soup_can:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_0",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_2",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_1",
+"026_sponge": "026_sponge:g61_0",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_1",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_1",
+"054_softball": "054_softball:g61_2",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_1"
+}
+},
+"T05|reorient|987000": {
+"random": [
+"013_apple",
+"013_apple:g61_2"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_3",
+"006_mustard_bottle": "006_mustard_bottle:g61_2",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_4",
+"016_pear": "016_pear:g61_0",
+"025_mug": "025_mug:g61_3",
+"026_sponge": "026_sponge:g61_0",
+"030_fork": "030_fork:g61_4",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_2",
+"056_tennis_ball": "056_tennis_ball:g61_2",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_0"
+}
+},
+"T04|reposition|987001": {
+"random": [
+"043_phillips_screwdriver",
+"043_phillips_screwdriver:g61_4"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_4",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_1",
+"025_mug": "025_mug:g61_0",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_1",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_1",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_2"
+}
+},
+"T04|repose|987002": {
+"random": [
+"056_tennis_ball",
+"056_tennis_ball:g61_4"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_2",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_2",
+"025_mug": "025_mug:g61_0",
+"026_sponge": "026_sponge:g61_0",
+"030_fork": "030_fork:g61_3",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_1",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_2"
+}
+},
+"T07|reorient|987003": {
+"random": [
+"011_banana",
+"011_banana:g61_3"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_2",
+"006_mustard_bottle": "006_mustard_bottle:g61_3",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_0",
+"016_pear": "016_pear:g61_1",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_3",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_2",
+"056_tennis_ball": "056_tennis_ball:g61_2",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_3"
+}
+},
+"T05|reposition|987004": {
+"random": [
+"005_tomato_soup_can",
+"005_tomato_soup_can:g61_4"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_0",
+"006_mustard_bottle": "006_mustard_bottle:g61_2",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_4",
+"016_pear": "016_pear:g61_4",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_1",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_0",
+"054_softball": "054_softball:g61_3",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_3"
+}
+},
+"T04|repose|987005": {
+"random": [
+"025_mug",
+"025_mug:g61_4"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_4",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_4",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_1",
+"056_tennis_ball": "056_tennis_ball:g61_2",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_3"
+}
+},
+"N06|reorient|987006": {
+"random": [
+"026_sponge",
+"026_sponge:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_2",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_0",
+"025_mug": "025_mug:g61_3",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_3",
+"037_scissors": "037_scissors:g61_3",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_0",
+"054_softball": "054_softball:g61_0",
+"056_tennis_ball": "056_tennis_ball:g61_2",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_3"
+}
+},
+"T04|reposition|987007": {
+"random": [
+"011_banana",
+"011_banana:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_3",
+"006_mustard_bottle": "006_mustard_bottle:g61_3",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_0",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_1",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_0",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_2"
+}
+},
+"T08|repose|987008": {
+"random": [
+"013_apple",
+"013_apple:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_2",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_4",
+"016_pear": "016_pear:g61_1",
+"025_mug": "025_mug:g61_1",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_4",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_4",
+"054_softball": "054_softball:g61_3",
+"056_tennis_ball": "056_tennis_ball:g61_0",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_2"
+}
+},
+"T04|reorient|987009": {
+"random": [
+"013_apple",
+"013_apple:g61_2"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_0",
+"016_pear": "016_pear:g61_4",
+"025_mug": "025_mug:g61_3",
+"026_sponge": "026_sponge:g61_2",
+"030_fork": "030_fork:g61_0",
+"037_scissors": "037_scissors:g61_3",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_3"
+}
+},
+"T04|reposition|987010": {
+"random": [
+"013_apple",
+"013_apple:g61_4"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_0",
+"016_pear": "016_pear:g61_4",
+"025_mug": "025_mug:g61_3",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_3",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_4",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_0"
+}
+},
+"T07|repose|987011": {
+"random": [
+"056_tennis_ball",
+"056_tennis_ball:g61_4"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_0",
+"006_mustard_bottle": "006_mustard_bottle:g61_3",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_0",
+"016_pear": "016_pear:g61_2",
+"025_mug": "025_mug:g61_3",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_4",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"N06|reorient|987012": {
+"random": [
+"037_scissors",
+"037_scissors:g61_3"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_0",
+"016_pear": "016_pear:g61_4",
+"025_mug": "025_mug:g61_0",
+"026_sponge": "026_sponge:g61_3",
+"030_fork": "030_fork:g61_4",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_1",
+"056_tennis_ball": "056_tennis_ball:g61_3",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"T03|reposition|987013": {
+"random": [
+"030_fork",
+"030_fork:g61_2"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_1",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_4",
+"037_scissors": "037_scissors:g61_3",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_3",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_2"
+}
+},
+"T04|repose|987014": {
+"random": [
+"013_apple",
+"013_apple:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_2",
+"025_mug": "025_mug:g61_0",
+"026_sponge": "026_sponge:g61_0",
+"030_fork": "030_fork:g61_3",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_0",
+"054_softball": "054_softball:g61_0",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_3"
+}
+},
+"N06|reorient|987015": {
+"random": [
+"011_banana",
+"011_banana:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_2",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_1",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_4",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_1",
+"056_tennis_ball": "056_tennis_ball:g61_3",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"N06|reposition|987016": {
+"random": [
+"056_tennis_ball",
+"056_tennis_ball:g61_3"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_2",
+"016_pear": "016_pear:g61_1",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_3",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_4",
+"054_softball": "054_softball:g61_3",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_1"
+}
+},
+"T07|repose|987017": {
+"random": [
+"006_mustard_bottle",
+"006_mustard_bottle:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_2",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_0",
+"026_sponge": "026_sponge:g61_2",
+"030_fork": "030_fork:g61_3",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_0",
+"056_tennis_ball": "056_tennis_ball:g61_0",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_1"
+}
+},
+"T04|reorient|987018": {
+"random": [
+"003_cracker_box",
+"003_cracker_box:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_2",
+"006_mustard_bottle": "006_mustard_bottle:g61_3",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_0",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_0",
+"030_fork": "030_fork:g61_3",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_3",
+"056_tennis_ball": "056_tennis_ball:g61_3",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_1"
+}
+},
+"T08|reposition|987019": {
+"random": [
+"043_phillips_screwdriver",
+"043_phillips_screwdriver:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_2",
+"016_pear": "016_pear:g61_2",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_4",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_4",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_2"
+}
+},
+"T05|repose|987020": {
+"random": [
+"026_sponge",
+"026_sponge:g61_2"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_2",
+"006_mustard_bottle": "006_mustard_bottle:g61_3",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_4",
+"016_pear": "016_pear:g61_2",
+"025_mug": "025_mug:g61_1",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_1",
+"056_tennis_ball": "056_tennis_ball:g61_3",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_0"
+}
+},
+"T05|reorient|987021": {
+"random": [
+"026_sponge",
+"026_sponge:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_3",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_2",
+"030_fork": "030_fork:g61_0",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_0",
+"054_softball": "054_softball:g61_1",
+"056_tennis_ball": "056_tennis_ball:g61_4",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_2"
+}
+},
+"T08|reposition|987022": {
+"random": [
+"025_mug",
+"025_mug:g61_4"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_3",
+"006_mustard_bottle": "006_mustard_bottle:g61_2",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_4",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_3",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_4",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_1",
+"056_tennis_ball": "056_tennis_ball:g61_4",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"T07|repose|987023": {
+"random": [
+"013_apple",
+"013_apple:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_0",
+"006_mustard_bottle": "006_mustard_bottle:g61_2",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_2",
+"016_pear": "016_pear:g61_0",
+"025_mug": "025_mug:g61_0",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_3",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_0",
+"054_softball": "054_softball:g61_1",
+"056_tennis_ball": "056_tennis_ball:g61_2",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_1"
+}
+},
+"T03|reorient|987024": {
+"random": [
+"025_mug",
+"025_mug:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_4",
+"025_mug": "025_mug:g61_1",
+"026_sponge": "026_sponge:g61_3",
+"030_fork": "030_fork:g61_3",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_1",
+"054_softball": "054_softball:g61_3",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_3"
+}
+},
+"T05|reposition|987025": {
+"random": [
+"011_banana",
+"011_banana:g61_2"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_2",
+"025_mug": "025_mug:g61_1",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_4",
+"037_scissors": "037_scissors:g61_1",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_1",
+"054_softball": "054_softball:g61_1",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_3"
+}
+},
+"T04|repose|987026": {
+"random": [
+"025_mug",
+"025_mug:g61_2"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_2",
+"006_mustard_bottle": "006_mustard_bottle:g61_2",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_0",
+"016_pear": "016_pear:g61_4",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_2",
+"030_fork": "030_fork:g61_0",
+"037_scissors": "037_scissors:g61_4",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_0",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_1"
+}
+},
+"T08|reorient|987027": {
+"random": [
+"025_mug",
+"025_mug:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_3",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_4",
+"025_mug": "025_mug:g61_0",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_4",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_0",
+"056_tennis_ball": "056_tennis_ball:g61_3",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_1"
+}
+},
+"N06|reposition|987028": {
+"random": [
+"016_pear",
+"016_pear:g61_2"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_2",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_1",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_1",
+"056_tennis_ball": "056_tennis_ball:g61_2",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_3"
+}
+},
+"T05|repose|987029": {
+"random": [
+"030_fork",
+"030_fork:g61_4"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_3",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_4",
+"016_pear": "016_pear:g61_2",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_3",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_2",
+"056_tennis_ball": "056_tennis_ball:g61_4",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"T07|reorient|987030": {
+"random": [
+"026_sponge",
+"026_sponge:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_4",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_3",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_1",
+"054_softball": "054_softball:g61_1",
+"056_tennis_ball": "056_tennis_ball:g61_2",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_1"
+}
+},
+"T03|reposition|987031": {
+"random": [
+"025_mug",
+"025_mug:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_3",
+"006_mustard_bottle": "006_mustard_bottle:g61_3",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_2",
+"016_pear": "016_pear:g61_2",
+"025_mug": "025_mug:g61_1",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_4",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_1",
+"054_softball": "054_softball:g61_3",
+"056_tennis_ball": "056_tennis_ball:g61_0",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"T03|repose|987032": {
+"random": [
+"016_pear",
+"016_pear:g61_3"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_0",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_0",
+"025_mug": "025_mug:g61_0",
+"026_sponge": "026_sponge:g61_3",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_4",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_1",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_2"
+}
+},
+"T03|reorient|987033": {
+"random": [
+"005_tomato_soup_can",
+"005_tomato_soup_can:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_3",
+"006_mustard_bottle": "006_mustard_bottle:g61_2",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_4",
+"016_pear": "016_pear:g61_1",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_0",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_3",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_1",
+"056_tennis_ball": "056_tennis_ball:g61_4",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_2"
+}
+},
+"T07|reposition|987034": {
+"random": [
+"003_cracker_box",
+"003_cracker_box:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_4",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_1",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_3",
+"037_scissors": "037_scissors:g61_4",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_3",
+"056_tennis_ball": "056_tennis_ball:g61_0",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_2"
+}
+},
+"N06|repose|987035": {
+"random": [
+"016_pear",
+"016_pear:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_0",
+"006_mustard_bottle": "006_mustard_bottle:g61_3",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_4",
+"025_mug": "025_mug:g61_1",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_1",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_0",
+"054_softball": "054_softball:g61_2",
+"056_tennis_ball": "056_tennis_ball:g61_2",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_0"
+}
+},
+"N06|reorient|987036": {
+"random": [
+"054_softball",
+"054_softball:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_2",
+"006_mustard_bottle": "006_mustard_bottle:g61_4",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_0",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_4",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_2",
+"056_tennis_ball": "056_tennis_ball:g61_0",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_1"
+}
+},
+"T08|reposition|987037": {
+"random": [
+"005_tomato_soup_can",
+"005_tomato_soup_can:g61_2"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_4",
+"016_pear": "016_pear:g61_2",
+"025_mug": "025_mug:g61_1",
+"026_sponge": "026_sponge:g61_0",
+"030_fork": "030_fork:g61_4",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_4",
+"054_softball": "054_softball:g61_1",
+"056_tennis_ball": "056_tennis_ball:g61_0",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_3"
+}
+},
+"T04|repose|987038": {
+"random": [
+"026_sponge",
+"026_sponge:g61_3"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_2",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_4",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_4",
+"054_softball": "054_softball:g61_0",
+"056_tennis_ball": "056_tennis_ball:g61_4",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_1"
+}
+},
+"T04|reorient|987039": {
+"random": [
+"056_tennis_ball",
+"056_tennis_ball:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_4",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_1",
+"025_mug": "025_mug:g61_3",
+"026_sponge": "026_sponge:g61_2",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_1",
+"054_softball": "054_softball:g61_0",
+"056_tennis_ball": "056_tennis_ball:g61_4",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"T08|reposition|987040": {
+"random": [
+"056_tennis_ball",
+"056_tennis_ball:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_4",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_0",
+"037_scissors": "037_scissors:g61_1",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_0",
+"056_tennis_ball": "056_tennis_ball:g61_2",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_3"
+}
+},
+"T07|repose|987041": {
+"random": [
+"003_cracker_box",
+"003_cracker_box:g61_2"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_4",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_2",
+"016_pear": "016_pear:g61_1",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_4",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_4",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_3",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_3"
+}
+},
+"T08|reorient|987042": {
+"random": [
+"005_tomato_soup_can",
+"005_tomato_soup_can:g61_4"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_3",
+"006_mustard_bottle": "006_mustard_bottle:g61_4",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_2",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_0",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_0",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_3"
+}
+},
+"N06|reposition|987043": {
+"random": [
+"056_tennis_ball",
+"056_tennis_ball:g61_4"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_2",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_4",
+"025_mug": "025_mug:g61_3",
+"026_sponge": "026_sponge:g61_0",
+"030_fork": "030_fork:g61_4",
+"037_scissors": "037_scissors:g61_3",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_1"
+}
+},
+"T07|repose|987044": {
+"random": [
+"026_sponge",
+"026_sponge:g61_3"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_2",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_2",
+"016_pear": "016_pear:g61_4",
+"025_mug": "025_mug:g61_1",
+"026_sponge": "026_sponge:g61_2",
+"030_fork": "030_fork:g61_3",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_4",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_3",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_1"
+}
+},
+"T08|reorient|987045": {
+"random": [
+"056_tennis_ball",
+"056_tennis_ball:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_0",
+"056_tennis_ball": "056_tennis_ball:g61_0",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_0"
+}
+},
+"T03|reposition|987046": {
+"random": [
+"030_fork",
+"030_fork:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_2",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_4",
+"016_pear": "016_pear:g61_0",
+"025_mug": "025_mug:g61_1",
+"026_sponge": "026_sponge:g61_3",
+"030_fork": "030_fork:g61_3",
+"037_scissors": "037_scissors:g61_1",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_0",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_1"
+}
+},
+"T05|repose|987047": {
+"random": [
+"026_sponge",
+"026_sponge:g61_4"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_3",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_4",
+"016_pear": "016_pear:g61_4",
+"025_mug": "025_mug:g61_1",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_4",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_0",
+"056_tennis_ball": "056_tennis_ball:g61_4",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"T04|reorient|987048": {
+"random": [
+"013_apple",
+"013_apple:g61_3"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_3",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_0",
+"016_pear": "016_pear:g61_4",
+"025_mug": "025_mug:g61_2",
+"026_sponge": "026_sponge:g61_2",
+"030_fork": "030_fork:g61_3",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_1",
+"054_softball": "054_softball:g61_1",
+"056_tennis_ball": "056_tennis_ball:g61_4",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"T03|reposition|987049": {
+"random": [
+"030_fork",
+"030_fork:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_2",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_4",
+"016_pear": "016_pear:g61_1",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_3",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_0",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_1"
+}
+},
+"T03|repose|987050": {
+"random": [
+"003_cracker_box",
+"003_cracker_box:g61_2"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_0",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_2",
+"016_pear": "016_pear:g61_4",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_2",
+"030_fork": "030_fork:g61_4",
+"037_scissors": "037_scissors:g61_3",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_1",
+"056_tennis_ball": "056_tennis_ball:g61_3",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_2"
+}
+},
+"T05|reorient|987051": {
+"random": [
+"005_tomato_soup_can",
+"005_tomato_soup_can:g61_4"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_0",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_0",
+"025_mug": "025_mug:g61_0",
+"026_sponge": "026_sponge:g61_0",
+"030_fork": "030_fork:g61_4",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_4",
+"054_softball": "054_softball:g61_4",
+"056_tennis_ball": "056_tennis_ball:g61_2",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_1"
+}
+},
+"T04|reposition|987052": {
+"random": [
+"026_sponge",
+"026_sponge:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_2",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_0",
+"025_mug": "025_mug:g61_3",
+"026_sponge": "026_sponge:g61_0",
+"030_fork": "030_fork:g61_4",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_1",
+"056_tennis_ball": "056_tennis_ball:g61_4",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_3"
+}
+},
+"T08|repose|987053": {
+"random": [
+"054_softball",
+"054_softball:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_3",
+"011_banana": "011_banana:g61_1",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_1",
+"025_mug": "025_mug:g61_1",
+"026_sponge": "026_sponge:g61_2",
+"030_fork": "030_fork:g61_2",
+"037_scissors": "037_scissors:g61_4",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_0",
+"054_softball": "054_softball:g61_3",
+"056_tennis_ball": "056_tennis_ball:g61_2",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_4"
+}
+},
+"N06|reorient|987054": {
+"random": [
+"006_mustard_bottle",
+"006_mustard_bottle:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_1",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_2",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_1",
+"025_mug": "025_mug:g61_0",
+"026_sponge": "026_sponge:g61_3",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_0",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_3",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_3"
+}
+},
+"T08|reposition|987055": {
+"random": [
+"016_pear",
+"016_pear:g61_0"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_2",
+"006_mustard_bottle": "006_mustard_bottle:g61_1",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_4",
+"025_mug": "025_mug:g61_3",
+"026_sponge": "026_sponge:g61_3",
+"030_fork": "030_fork:g61_0",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_1",
+"056_tennis_ball": "056_tennis_ball:g61_1",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_0"
+}
+},
+"N06|repose|987056": {
+"random": [
+"030_fork",
+"030_fork:g61_2"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_0",
+"006_mustard_bottle": "006_mustard_bottle:g61_4",
+"011_banana": "011_banana:g61_3",
+"013_apple": "013_apple:g61_0",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_3",
+"030_fork": "030_fork:g61_0",
+"037_scissors": "037_scissors:g61_1",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_3",
+"054_softball": "054_softball:g61_3",
+"056_tennis_ball": "056_tennis_ball:g61_3",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_0"
+}
+},
+"T04|reorient|987057": {
+"random": [
+"054_softball",
+"054_softball:g61_4"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_2",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_3",
+"006_mustard_bottle": "006_mustard_bottle:g61_3",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_0",
+"016_pear": "016_pear:g61_3",
+"025_mug": "025_mug:g61_3",
+"026_sponge": "026_sponge:g61_4",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_2",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_1",
+"054_softball": "054_softball:g61_0",
+"056_tennis_ball": "056_tennis_ball:g61_2",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_3"
+}
+},
+"T08|reposition|987058": {
+"random": [
+"006_mustard_bottle",
+"006_mustard_bottle:g61_1"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_0",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_2",
+"006_mustard_bottle": "006_mustard_bottle:g61_0",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_1",
+"016_pear": "016_pear:g61_0",
+"025_mug": "025_mug:g61_4",
+"026_sponge": "026_sponge:g61_0",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_4",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_0",
+"054_softball": "054_softball:g61_2",
+"056_tennis_ball": "056_tennis_ball:g61_3",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_3"
+}
+},
+"T07|repose|987059": {
+"random": [
+"054_softball",
+"054_softball:g61_2"
+],
+"grasp_for_tool": {
+"003_cracker_box": "003_cracker_box:g61_1",
+"005_tomato_soup_can": "005_tomato_soup_can:g61_4",
+"006_mustard_bottle": "006_mustard_bottle:g61_4",
+"011_banana": "011_banana:g61_0",
+"013_apple": "013_apple:g61_3",
+"016_pear": "016_pear:g61_0",
+"025_mug": "025_mug:g61_0",
+"026_sponge": "026_sponge:g61_1",
+"030_fork": "030_fork:g61_1",
+"037_scissors": "037_scissors:g61_3",
+"043_phillips_screwdriver": "043_phillips_screwdriver:g61_2",
+"054_softball": "054_softball:g61_2",
+"056_tennis_ball": "056_tennis_ball:g61_3",
+"073-b_lego_duplo": "073-b_lego_duplo:g61_2"
+}
+}
+}
+}

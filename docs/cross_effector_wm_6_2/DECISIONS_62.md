@@ -243,3 +243,12 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
   F62t3_{cov,ours}_L100 (fm62, same tab3 shards and recipe as seed 0) trained on the workstation GPU ahead of the Table II filler models;
   closed loop E31h1_F62t3_{cov,ours}_L100_s{1,2} on all five TEST62 splits (480 trials each, same scorer), each starting as soon as its
   model exists (6 units each; more after 18:00). Goal-free play (scripts/v62/gf62.py, untested) is the last item.
+- **E64 (12-02 17:33, user) Table IV redesign** (supersedes the E58 / E60 / E63 design; its results stay in RESULTS 5 as measured): all 67
+  training tool-grasps; one fixed step8 for every trial (long axis perpendicular to the table edge, centre x 0.10 m, near end 5 cm inside the
+  edge); selection by success of FULL controller executions, not by predicted cost; 2 x 2 table, rows joint tool + grasp / tool-only (grasp
+  random), columns per-category (box / small / medium; non-box split at the median middle hull extent 8.12 cm) / cross-category; laptop
+  answers 17:40 adopted (evaluation on new seeded tasks, 60 per category, rows + random tool-grasp baseline, paired; tie rule; winner's-curse
+  report). Code scripts/v62/sel64.py, q64sel.sh, wscheck_sel64.py; tasks frozen in docs/cross_effector_wm_6_2/SEL64.json after the step smoke.
+- **E65 (12-02 17:48, user via the laptop) cheaper sel64 selection:** 50 selection tasks per (tool-grasp, category) (67 x 150 = 10 050
+  executions); selection runs use a 16-decision cap, K = 4 samples and 5 Euler steps (fmrun62 FM_K / FM_STEPS, set by sel64.run for "s64"
+  suites only), same candidate pool, identical for every configuration; evaluation keeps the Table I planner (48 decisions, K = 8, 10 steps).

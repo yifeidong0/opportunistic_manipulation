@@ -5,7 +5,7 @@ scripts/v61/mpc61.py unchanged, with two run-time patches in this process only:
     CPU noise seed as DDIM); any other model keeps the DDIM sampler.
 Everything else (features, geometry, p_lost head, decoding, plan_dict, controller, scoring) is the OMO-WM path of pred61.G61Pred.
   python scripts/v62/fmrun62.py <mpc61 args>     (one trial job; used by scripts/v62/q62fm.sh / wscheck_fm62.py)"""
-import runpy, sys
+import os, runpy, sys
 from pathlib import Path
 
 import torch
@@ -25,8 +25,8 @@ def load(path, dev="cpu"):
 
 
 def sample(model, xn, K=8, steps=10, seed=0, clamp=12.0, rows=4096):
-    if FM["on"]:
-        return fm62.fm_sample(model, xn, K=K, steps=10, seed=seed, clamp=clamp, chunk=rows)
+    if FM["on"]:                                                                                   # FM_K / FM_STEPS: E65 cheaper sel64 selection runs only (set by sel64.run)
+        return fm62.fm_sample(model, xn, K=int(os.environ.get("FM_K", K)), steps=int(os.environ.get("FM_STEPS", 10)), seed=seed, clamp=clamp, chunk=rows)
     return _sample(model, xn, K=K, steps=steps, seed=seed, clamp=clamp, rows=rows)
 
 
