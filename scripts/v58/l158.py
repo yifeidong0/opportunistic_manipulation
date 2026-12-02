@@ -147,6 +147,10 @@ class L1DiT(nn.Module):
 
     def sample(self, s, m, a, c, steps=4, gen=None):
         B = s.shape[0]; y = torch.randn(B, DY, device=s.device, generator=gen); ts = torch.linspace(self.T - 1, 0, steps).round().long().tolist()
+        if getattr(self, "fm", False):                                                               # Phase 6.2 per-step flow matching (scripts/v62/l1fm62.py; set by l161.load):
+            for i in range(steps):                                                                   # Euler steps of the velocity field, same network calls as DDIM
+                tt = torch.full((B,), i / steps * (self.T - 1), device=s.device); y = (y + self.x0(s, m, a, c, y, tt) / steps).clamp(-8, 8)
+            return y
         for i, t in enumerate(ts):
             tt = torch.full((B,), t, dtype=torch.long, device=s.device); x0 = self.x0(s, m, a, c, y, tt).clamp(-8, 8)
             if i + 1 < len(ts):

@@ -9,7 +9,8 @@ E=(env P39_CTX=p55 P39_SCALE=1.0 OPLAY_OBJ_COLLISION=decomp OPLAY_SPLIT=docs/cro
 avail_gb() { awk '/MemAvailable/{print int($2/1e6)}' /proc/meminfo; }
 done_m() { [ -f "results/phase_6_2/models/$1/model.pt" ]; }
 g() { local t=$1; shift; done_m "$t" && { log "skip $t"; return 0; }
-  log "train $t $*"; bash scripts/guard/launch.sh "p62_$t" 40G --env opman_gpu --wait -- "${E[@]}" "$@"
+  if systemctl --user is-active -q "bdex-p62_$t"; then log "wait $t (already running)"; while systemctl --user is-active -q "bdex-p62_$t"; do sleep 60; done
+  else log "train $t $*"; bash scripts/guard/launch.sh "p62_$t" 40G --env opman_gpu --wait -- "${E[@]}" "$@"; fi
   done_m "$t" && log "done $t" || { log "FAILED $t"; exit 1; }; }
 # E56 (user 08:55): Table III seed 0 comes first. When the laptop's shards are complete it writes results/phase_6_2/tab3/READY.json
 # {"models": [[tag, shard dir], ...] in training order, "args": "<extra fm62 flags, e.g. --versions>"}; t3() trains every listed model that is
@@ -18,6 +19,11 @@ t3() { [ -f results/phase_6_2/tab3/READY.json ] || return 0
   python3 -c 'import json; d=json.load(open("results/phase_6_2/tab3/READY.json")); [print(t, s, d.get("args", "")) for t, s in d["models"]]' |
   while read -r t sh args; do g "$t" python scripts/v62/fm62.py --tag "$t" --seed 0 --steps 40000 --plain --shards "$sh" $args </dev/null; done; }
 while systemctl --user is-active -q bdex-p62_rank_s12; do sleep 60; t3; done
+gate() { touch results/phase_6_2/cov/.pause; for i in $(seq 60); do [ "$(avail_gb)" -ge 30 ] && break; log "waits for memory: $(avail_gb) GB"; sleep 60; done; ( sleep 600; rm -f results/phase_6_2/cov/.pause ) & }
+# user 09:49: per-step flow-matching baseline (new Table I / II row) after Table III / IV seed 0 (scripts/v62/l1fm62.py), then its offline metrics
+t3; done_m P62_l1fm_s0 || { gate; g P62_l1fm_s0 python scripts/v62/l1fm62.py train --step-subset $K --family dit --tag P62_l1fm_s0 --seed 0 --steps 80000; }
+[ -f results/phase_6_2/evalood/P62_l1fm_s0.json ] || bash scripts/guard/launch.sh p62_evalood_l1fm 16G --env opman_gpu --wait -- env EVALOOD_OUT=results/phase_6_2/evalood EVALOOD_MODELS=results/phase_6_2/models "${E[@]}" python scripts/v61/evalood61.py --models P62_l1fm_s0
+[ -f results/phase_6_2/rank_l1fm/P62_l1fm_s0.json ] || bash scripts/guard/launch.sh p62_rank_l1fm 16G --env opman_gpu --wait -- "${E[@]}" python scripts/v62/rank62.py --models P62_l1fm_s0 --out results/phase_6_2/rank_l1fm
 for s in 3 4; do t3; g F62m_s$s python scripts/v62/fm62.py --tag F62m_s$s --seed $s --steps 40000 --step-subset $K --plain; done
 for s in 3 4; do for f in dit mlp; do t3; t=P62_l1${f}_s$s; done_m "$t" && continue
   touch results/phase_6_2/cov/.pause; for i in $(seq 60); do [ "$(avail_gb)" -ge 30 ] && break; log "waits for memory: $(avail_gb) GB"; sleep 60; done

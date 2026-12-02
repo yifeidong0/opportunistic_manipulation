@@ -188,7 +188,7 @@ def train(a):
 
 
 def load(path, dev="cpu"):
-    B = torch.load(Path(path) / "model.pt", weights_only=False, map_location="cpu"); m = Step61(B["family"], B["stats"]); m.load_state_dict(B["state"]); return m.to(dev).eval(), B
+    B = torch.load(Path(path) / "model.pt", weights_only=False, map_location="cpu"); m = Step61(B["family"], B["stats"]); m.load_state_dict(B["state"]); m.core.fm = bool(B.get("l1fm62")); return m.to(dev).eval(), B
 
 
 if __name__ == "__main__":
