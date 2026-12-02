@@ -67,6 +67,16 @@ videos and writing. Seed 0 of every bold row first; seeds 1-2 only after every e
     an up-to-date "running now / next" list. Git sync stays every 5 minutes on both machines.
 24. (12-02 09:44, E57) New Table I / II baseline row **per-step flow-matching WM** (P62_l1fm, scripts/v62/l1fm62.py), after Tables III / IV
     seed 0; its extra seeds follow U.22 like the other rows of Tables I and II.
+25. (12-02 20:12, user decisions E62-E68; current plan to Fri 13:00, both machines)
+    - Table IV = E64 design (all 67 tool-grasps, fixed step8, selection by full-execution success on 50 tasks per category, 2 x 2 rows x
+      columns + random baseline, evaluation 180 new tasks per row); selection runs at cap 16 / K 4 / 5 steps (E65); seeds 0, 1, 2 have priority
+      among the extra seeds (E67). Split: laptop tools 1-6, workstation the rest; queues scripts/v62/sel64q.sh (W) and lq62_sel64.sh (L).
+    - Table III = L100 only, three training seeds, offline metrics AND closed loop on all five TEST62 splits (E62, E68); L200 / L300 stay at
+      seed 0 as measured.
+    - Table I: oracle one seed (E67); seeds 1-2 for ours, DDIM ablation, per-step flow matching (new row E57, before per-step diffusion E66),
+      PETS (done), Diffusion Policy (laptop), per-step diffusion last.
+    - Table II: five seeds for ours, DDIM ablation, per-step diffusion, PETS; per-step flow matching three seeds (E67).
+    - Last, only if time remains: goal-free play collection (E62, E68).
 
 ## 0. Scope and what each experiment must show
 
