@@ -157,6 +157,17 @@ Decision groups = all simulated candidates of one recorded decision (same rows a
 Pending for Table II: per-step DiT seeds 1-2, GiC flow matching (laptop, after E3.1), Spearman rho and
 regret (rank62, laptop).
 
+### 2g. Table II ranking columns over three training seeds (rank62: seed 0 results/phase_6_2/rank, seeds 1-2 results/phase_6_2/rank_s12, final 12-02 09:30)
+
+Spearman rho mean / regret mean (cost units), mean ± std over seeds 0-2; same decision groups as 2f. DAgger O62d_s0 (one seed) in rank_s12/summary.md.
+
+| Model (3 seeds) | in_domain_v3 | unseen_combination | heldout_physics | ood_tool | ood_object |
+|---|---|---|---|---|---|
+| Ours: flow matching F62m | 0.485±0.001 / 18.3±0.1 | 0.459±0.006 / 23.6±0.4 | 0.526±0.010 / 17.6±1.6 | 0.470±0.006 / 21.0±0.4 | 0.435±0.009 / 28.2±0.8 |
+| Ablation: DDIM objective O62m | 0.445±0.009 / 20.8±0.4 | 0.427±0.008 / 24.1±3.8 | 0.497±0.007 / 20.5±1.0 | 0.435±0.004 / 22.0±0.3 | 0.410±0.007 / 30.2±1.1 |
+| Per-step DiT | 0.370±0.007 / 22.6±0.4 | 0.367±0.015 / 25.6±3.0 | 0.503±0.016 / 20.9±2.7 | 0.392±0.001 / 23.7±1.1 | 0.387±0.008 / 25.4±2.1 |
+| PETS-style | 0.367±0.004 / 20.8±0.5 | 0.363±0.017 / 24.8±0.6 | 0.478±0.011 / 23.9±4.5 | 0.370±0.004 / 25.2±3.0 | 0.356±0.005 / 25.7±2.7 |
+
 ## 3. Table I -- planning success of O62_s0 (OMO-WM, all data) at H = 1 (run E16h1_O62_s0, FINAL 12-01 16:47)
 
 Phase 6.1 Ours controller (scripts/v61/wscheck61.py --method wm, v3 generator --contact3, 48 decisions, hinge selection, pool-mult 2,
