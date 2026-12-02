@@ -116,6 +116,7 @@ ends the laptop GPU trains the Table III models (A).
 | W6 | after all per-step trainings | report here; the laptop verifies its copy; **the user deletes the raw branch stores by hand** | later |
 
 ## Laptop (yif-gs66) -- 18 CPU workers (coverage), GPU idle
+**16:49 starting (resuming) E19h1_DP62m_s2 (Diffusion Policy seed 2, 9 units): Table III L300 lanes at 476 / 479 of 480, last trials running.**
 **16:44 starting (resuming) E18h1_P62_l1mlp_s2 (PETS seed 2, 9 units): Table III L300 lanes have no pending trials left (474 / 472 of 480, last trials running); DP s2 resumes when they finish.**
 **13:43 Table III L300 lanes measured at ~12 s per decision (about 1 trial / min with 9 units -> ~9 h); PETS s2 lane PAUSED at 224 / 480 and both Table III lanes restarted at 9 units each (user priority E59; ETA about 3-4 h); PETS s2 and DP s2 resume afterwards.**
 **13:28 starting E31h1_F62t3_{cov,ours}_L300_s0 extension (user request E59; TEST62 all five splits; writing scripts/v62/lq62_t3.sh); DP seed 2 lane paused.**
