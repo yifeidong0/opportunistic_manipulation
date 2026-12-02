@@ -35,11 +35,14 @@ t3; l1fm
 done_m P62_l1fm_s0 && [ ! -f results/phase_6_2/evalood/P62_l1fm_s0.json ] && bash scripts/guard/launch.sh p62_evalood_l1fm 16G --env opman_gpu --wait -- env EVALOOD_OUT=results/phase_6_2/evalood EVALOOD_MODELS=results/phase_6_2/models "${E[@]}" python scripts/v61/evalood61.py --models P62_l1fm_s0
 done_m P62_l1fm_s0 && [ ! -f results/phase_6_2/rank_l1fm/P62_l1fm_s0.json ] && bash scripts/guard/launch.sh p62_rank_l1fm 16G --env opman_gpu --wait -- "${E[@]}" python scripts/v62/rank62.py --models P62_l1fm_s0 --out results/phase_6_2/rank_l1fm
 for s in 3 4; do t3; l1fm; g F62m_s$s python scripts/v62/fm62.py --tag F62m_s$s --seed $s --steps 40000 --step-subset $K --plain; done
+# 16:38: the small DDIM-ablation models first (fit next to other projects' GPU jobs), then the ~16 GB per-step ones
+for s in 3 4; do t3; l1fm; g O62m_s$s python scripts/v62/train62.py --tag O62m_s$s --seed $s --steps 40000 --step-subset $K --plain; done
 for s in 3 4; do for f in dit mlp; do t3; l1fm; t=P62_l1${f}_s$s; done_m "$t" && continue
+  done_m P62_l1fm_s0 || { log "$t waits: the per-step FM baseline (seed 0 of a new row) goes first"; while ! done_m P62_l1fm_s0; do sleep 300; l1fm; done; }
+  until [ "$(gpu_free)" -ge 17000 ]; do log "$t waits for GPU memory: $(gpu_free) MiB free"; sleep 300; done   # 16:37: per-step models need ~16 GB
   touch results/phase_6_2/cov/.pause; for i in $(seq 60); do [ "$(avail_gb)" -ge 30 ] && break; log "waits for memory: $(avail_gb) GB"; sleep 60; done
   ( sleep 600; rm -f results/phase_6_2/cov/.pause ) &
   g "$t" python scripts/v62/l162.py train --step-subset $K --family $f --tag "$t" --seed $s --steps 80000; done; done
-for s in 3 4; do t3; l1fm; g O62m_s$s python scripts/v62/train62.py --tag O62m_s$s --seed $s --steps 40000 --step-subset $K --plain; done
 t3
 M=F62m_s3,F62m_s4,P62_l1dit_s3,P62_l1dit_s4,P62_l1mlp_s3,P62_l1mlp_s4,O62m_s3,O62m_s4
 [ -f results/phase_6_2/evalood/O62m_s4.json ] || bash scripts/guard/launch.sh p62_evalood_s34 16G --env opman_gpu --wait -- env EVALOOD_OUT=results/phase_6_2/evalood EVALOOD_MODELS=results/phase_6_2/models "${E[@]}" python scripts/v61/evalood61.py --models $M
