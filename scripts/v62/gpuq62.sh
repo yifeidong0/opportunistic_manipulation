@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Phase 6.2 workstation GPU queue for Table II seeds 3-4 (user 12-02 08:40: Table II over 5 seeds; GiC row removed). Same recipes as seeds 0-2
+# (equal data and protocol within Table II): F62m (ours, fm62, 40k, K = 2500 --plain), per-step DiT / PETS-style (l162, 80k, K = 2500, memory
+# gate as perstep62.sh), DDIM objective ablation O62m (train62, 40k, K = 2500 --plain); then evalood61 and rank62 for the new seeds.
+# Resumable: finished models are skipped, trainings resume from train_ckpt.pt, evalood / rank skip finished outputs.
+#   bash scripts/guard/launch.sh p62_gpuq 1G --env opman -- bash scripts/v62/gpuq62.sh
+set -u; cd "$(dirname "$0")/../.."; K=2500; log() { echo "$(date '+%m-%d %H:%M:%S') $*"; }
+E=(env P39_CTX=p55 P39_SCALE=1.0 OPLAY_OBJ_COLLISION=decomp OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=1 OPLAY_DEVICE=cuda)
+avail_gb() { awk '/MemAvailable/{print int($2/1e6)}' /proc/meminfo; }
+done_m() { [ -f "results/phase_6_2/models/$1/model.pt" ]; }
+g() { local t=$1; shift; done_m "$t" && { log "skip $t"; return 0; }
+  log "train $t $*"; bash scripts/guard/launch.sh "p62_$t" 40G --env opman_gpu --wait -- "${E[@]}" "$@"
+  done_m "$t" && log "done $t" || { log "FAILED $t"; exit 1; }; }
+while systemctl --user is-active -q bdex-p62_rank_s12; do sleep 60; done
+for s in 3 4; do g F62m_s$s python scripts/v62/fm62.py --tag F62m_s$s --seed $s --steps 40000 --step-subset $K --plain; done
+for s in 3 4; do for f in dit mlp; do t=P62_l1${f}_s$s; done_m "$t" && continue
+  touch results/phase_6_2/cov/.pause; for i in $(seq 60); do [ "$(avail_gb)" -ge 30 ] && break; log "waits for memory: $(avail_gb) GB"; sleep 60; done
+  ( sleep 600; rm -f results/phase_6_2/cov/.pause ) &
+  g "$t" python scripts/v62/l162.py train --step-subset $K --family $f --tag "$t" --seed $s --steps 80000; done; done
+for s in 3 4; do g O62m_s$s python scripts/v62/train62.py --tag O62m_s$s --seed $s --steps 40000 --step-subset $K --plain; done
+M=F62m_s3,F62m_s4,P62_l1dit_s3,P62_l1dit_s4,P62_l1mlp_s3,P62_l1mlp_s4,O62m_s3,O62m_s4
+[ -f results/phase_6_2/evalood/O62m_s4.json ] || bash scripts/guard/launch.sh p62_evalood_s34 16G --env opman_gpu --wait -- env EVALOOD_OUT=results/phase_6_2/evalood EVALOOD_MODELS=results/phase_6_2/models "${E[@]}" python scripts/v61/evalood61.py --models $M
+[ -f results/phase_6_2/rank_s34/O62m_s4.json ] || bash scripts/guard/launch.sh p62_rank_s34 16G --env opman_gpu --wait -- "${E[@]}" python scripts/v62/rank62.py --models $M --out results/phase_6_2/rank_s34
+log "GPUQ62_DONE"

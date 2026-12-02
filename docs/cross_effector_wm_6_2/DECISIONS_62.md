@@ -207,3 +207,11 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
   moved to the end as the objective ablation; the 79 finished O62m_s1 trials are kept and resumed later); Table IV trial job q62sel.sh loads
   the fmrun62 patches (FM sampler for o_fm models); Table III models use fm62 (laptop); the DDIM OMO-WM becomes an objective-ablation row and
   the GiC row of Tables I/II must be redefined (pending user choice); paper method text -> PAPER_CHANGES.
+- **E55 (12-02 08:40-08:50, user) priorities and table definitions after D1.** (1) Order: Tables III and IV with flow matching first; then Table I
+  seeds 1-2 in the order ours F62m, per-step DiT and PETS, Diffusion Policy, oracle, DDIM ablation; Table II over 5 training seeds (s3, s4
+  trained with the same recipes, scripts/v62/gpuq62.sh); bonus if time: all-data DDIM and DAgger seeds 1-2. The order may be adapted to
+  machine constraints to finish early, but every table stays internally fair (same data amount, test set, test protocol). (2) GiC row removed
+  (option a): ours is described as using the flow-matching objective of Grounded in Contact; the DDIM model is the objective-ablation row.
+  (3) Table I rows "uncertainty-aware selection" and "H = 2 beam" dropped (kept in RESULTS as measured). (4) Coverage need not reach exactly
+  300 per combination: stopped 08:48 (min 275.4, 593 / 1206 combinations at 300); E3.2 uses per combination the budget coverage actually
+  reached (capped at 300) for both schemes, so the comparison stays at equal simulation budget per combination.
