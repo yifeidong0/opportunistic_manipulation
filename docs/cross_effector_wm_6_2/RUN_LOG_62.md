@@ -186,3 +186,4 @@ All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, sm
 | 11:40 | seed end | SEL64_SEL_F62m_s1 laptop share 4050 / 4050 (with the workstation's help from its end), pulled + pushed 11:39, workstation Inbox notified; SEL64_SEL_F62m_s2 started 11:36 (14 units) | running |
 | 11:58 | review | laptop SEL64_SEL_F62m_s2 done 114 / 4050 live 14 pending 3927 (14 units); paper Tables I-IV filled 11:44 (f79b1007); no failures | running |
 | 12:18 | review | laptop SEL64_SEL_F62m_s2 done 255 / 4050 live 14 pending 3782 (14 units, pushed); no failures | running |
+| 12:38 | review | laptop SEL64_SEL_F62m_s2 done 391 / 4050 live 14 pending 3649 (14 units); paper Table I per-step FM row -> 3 seeds (fdc58913); no failures | running |
