@@ -685,8 +685,12 @@ We compare \method{} with
 % tool--grasp--support setting; and
 (i)~\method{} trained with a DDIM diffusion objective
 instead of flow matching (objective ablation); and
-(ii)~a per-step diffusion world model with the same
-backbone and training data, recursively rolled out
+% (ii)~a per-step diffusion world model with the same
+% backbone and training data, recursively rolled out
+% over each skill.
+(ii)~per-step diffusion and flow-matching world models
+and a per-step PETS-style ensemble~\cite{chua2018pets}
+with the same training data, recursively rolled out
 over each skill.
 To assess whether predictions support effective decisions,
 we compare predicted and simulator-evaluated costs on
@@ -715,8 +719,10 @@ PETS~\cite{chua2018pets};
 % Grounded in Contact~\cite{kim2026groundedcontact};
 (v)~\method{} trained with a DDIM diffusion objective
 (objective ablation);
-(vi)~a per-step diffusion world model with matched
-architecture and training data; and
+% (vi)~a per-step diffusion world model with matched
+% architecture and training data; and
+(vi)~per-step diffusion and per-step flow-matching world
+models with matched architecture and training data; and
 (vii)~a 3D world-model planner adapted from
 MoRE~\cite{zhu2026more}.
 
@@ -744,37 +750,45 @@ generalization splits.
 % number of predicted outcomes per candidate $K$.
 
 
+% \caption{H1 planning comparison: task success
+% (\%) across evaluation splits (72 trials per split,
+% 3 seeds). }
 \begin{table}[t]
 \centering
 \caption{H1 planning comparison: task success
-(\%) across evaluation splits (72 trials per split,
-3 seeds). }
+(\%) across evaluation splits (72 trials per split; mean over
+3 training seeds, except Oracle MPC, which uses simulator dynamics, and
+the per-step diffusion and flow-matching world models, which have 1 seed so far). All learned
+models are trained on the same matched data subset. Bold: best learned
+method per column.}
 \label{tab:h1}
 \footnotesize
 \setlength{\tabcolsep}{2.5pt}
 \resizebox{\columnwidth}{!}{%
-\begin{tabular}{lccccc}
+\begin{tabular}{lcccccc}
 \toprule
-Method & In-dom. & Comb. & Tool & Object & Physics \\
+Method & In-dom. & Comb. & Tool & Object & Physics & All \\
 \midrule
 \textbf{Oracle MPC}
- & \tbd & \tbd & \tbd & \tbd & \tbd \\
+ & 87.5 & 79.2 & 86.1 & 86.1 & 87.5 & 85.3 \\
 Specialists
- & \tbd & -- & -- & -- & \tbd \\
+ & \tbd & -- & -- & -- & \tbd & -- \\
 \textbf{Diffusion Policy~\cite{chi2023diffusion}}
- & \tbd & \tbd & \tbd & \tbd & \tbd \\
+ & 21.8 & 15.3 & 22.2 & 20.4 & 20.4 & 20.0 \\
 \textbf{Per-step PETS-style~\cite{chua2018pets}}
- & \tbd & \tbd & \tbd & \tbd & \tbd \\
+ & 61.1 & 53.7 & 52.3 & 59.3 & 60.6 & 57.4 \\
 % Grounded in Contact~\cite{kim2026groundedcontact}
 \method{} w/ DDIM objective
- & \tbd & \tbd & \tbd & \tbd & \tbd \\
+ & \textbf{67.6} & 56.5 & 56.0 & \textbf{61.6} & \textbf{64.4} & \textbf{61.2} \\
 \textbf{Per-step Diffusion WM}
- & \tbd & \tbd & \tbd & \tbd & \tbd \\
+ & 58.3 & 52.8 & 48.6 & 56.9 & 61.1 & 55.6 \\
+Per-step Flow-Matching WM
+ & 63.9 & 47.2 & 56.9 & 56.9 & 59.7 & 56.9 \\
 MoRE-style~\cite{zhu2026more}
- & \tbd & \tbd & \tbd & \tbd & \tbd \\
+ & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
 \midrule
 \method{} (\textbf{ours})
- & \tbd & \tbd & \tbd & \tbd & \tbd \\
+ & 63.0 & \textbf{61.1} & \textbf{57.9} & 58.3 & 62.5 & 60.6 \\
 \bottomrule
 \end{tabular}%
 }
@@ -784,9 +798,15 @@ MoRE-style~\cite{zhu2026more}
 % =====================================================
 % Table II: World Model Prediction Comparison
 % =====================================================
+% \caption{H1: OOD skill-effect prediction and decision quality.}
 \begin{table}[t]
 \centering
-\caption{H1: OOD skill-effect prediction and decision quality.}
+\caption{H1: OOD skill-effect prediction and decision quality,
+averaged over the four held-out splits (unseen combination, tool,
+object, physics) and 3 training seeds. Pos.\ and Rot.: median
+center-of-mass and rotation errors; Contact: accuracy of predicting
+whether the support face changes; Rank and Regret: Spearman's $\rho$ and
+selection regret (goal-cost units) on recorded candidate sets.}
 % Prediction errors and regret are lower-is-better;
 % contact-transition accuracy and rank correlation
 % are higher-is-better. Results are averaged across
@@ -807,12 +827,16 @@ Method
 \midrule
 % \textbf{Grounded in Contact~\cite{kim2026groundedcontact}}
 \textbf{\method{} w/ DDIM objective}
-& \tbd & \tbd & \tbd & \tbd & \tbd \\
+& 2.88 & 17.7 & 86.2 & 0.44 & 24.2 \\
 \textbf{Per-step Diffusion WM}
-& \tbd & \tbd & \tbd & \tbd & \tbd \\
+& 3.36 & 21.4 & 84.2 & 0.41 & 23.9 \\
+Per-step Flow-Matching WM
+& 3.47 & 22.2 & 84.6 & -- & -- \\
+Per-step PETS-style~\cite{chua2018pets}
+& 3.75 & 26.0 & 83.8 & 0.39 & 24.9 \\
 \midrule
 \method{} (\textbf{ours})
-& \tbd & \tbd & \tbd & \tbd & \tbd \\
+& \textbf{2.76} & \textbf{16.6} & \textbf{87.3} & \textbf{0.47} & \textbf{22.6} \\
 \bottomrule
 \end{tabular}%
 }
@@ -843,7 +867,8 @@ With the OMO-WM architecture, training schedule, and planner fixed, we train on 
 (iii) uncertainty-guided play, which selects skills that maximize ensemble disagreement over predicted skill outcomes, inspired by curiosity-driven exploration~\cite{sancaktar2022ceeus};
 (iv) teacher play without counterfactual branches, which records only the executed skill; and
 (v) our simulator-guided counterfactual play.
-Variants (i)--(iv) are collected separately at matched budgets. Each variant is trained at budgets from 1{,}000 to 2{,}000 transitions per combination, and we report face-change AUROC, rotation error on face-change transitions, selection regret on frozen candidate sets, and planning success on in-domain and unseen combinations as functions of the budget (Table~\ref{tab:h2}).
+% Variants (i)--(iv) are collected separately at matched budgets. Each variant is trained at budgets from 1{,}000 to 2{,}000 transitions per combination, and we report face-change AUROC, rotation error on face-change transitions, selection regret on frozen candidate sets, and planning success on in-domain and unseen combinations as functions of the budget (Table~\ref{tab:h2}).
+Variants (i)--(iv) are collected separately at matched budgets, where the budget counts simulated control steps, including those of counterfactual branches that are simulated but not executed. Each variant is trained on data costing the same simulation as 100 transitions of our play per combination (about 5.5\,M simulated steps; 0.12--0.13\,M training transitions per scheme), with 3 training seeds, and we report face-change AUROC, rotation error on face-change transitions, selection regret on frozen candidate sets, and planning success on in-domain and out-of-domain splits (Table~\ref{tab:h2}).
 % TODO: Confirm whether the matched budget counts simulated skill executions (including unrecorded candidates) or retained training transitions, and how the other quantity is controlled/reported.
 % TODO: Confirm whether face-change AUROC uses the fraction of retained-object pose samples predicting a support-face change.
 % H2 predicts that transition-rich data dominate at small budgets and that the gap narrows as all variants grow.
@@ -852,9 +877,16 @@ Variants (i)--(iv) are collected separately at matched budgets. Each variant is 
 % Without new collection, equal-size subsets of our data remove one component at a time: pivot and flip candidates; fixture and table-edge starts; failed and object-loss transitions; and candidates that use surface-sampled tool contacts or inclined object contacts, which leaves the tool's tip and sides as the only contact points.
 
 
+% \caption{Planned H2 comparison of data curation schemes. }
 \begin{table}[t]
 \centering
-\caption{Planned H2 comparison of data curation schemes. }
+\caption{H2 comparison of data curation schemes at a matched
+simulation budget (100 transitions of our play per combination, about
+5.5\,M simulated control steps per scheme; 3 training seeds).
+AUROC, rotation error on face-change transitions (deg), and regret are
+averaged over the four held-out splits; success (\%) is on the
+in-domain split and on the three out-of-domain splits (tool, object,
+physics), 72 trials each. Rows marked \tbd{} have not been collected.}
 % at a matched budget
 % of simulated skill executions. Face-change AUROC and
 % rotation error on face-change transitions measure
@@ -871,14 +903,14 @@ Training data & AUROC $\uparrow$ & Rot. $\downarrow$ & Regret $\downarrow$ & In-
 Goal-free play~\cite{lynch2020play}
  & \tbd & \tbd & \tbd & \tbd & \tbd \\
 \textbf{Coverage-driven play}
- & \tbd & \tbd & \tbd & \tbd & \tbd \\
+ & \textbf{0.830} & \textbf{60.5} & 23.8 & 60.2 & \textbf{57.6} \\
 Uncertainty-guided~\cite{sancaktar2022ceeus}
  & \tbd & \tbd & \tbd & \tbd & \tbd \\
 Executed skills only
  & \tbd & \tbd & \tbd & \tbd & \tbd \\
 % \midrule
 Counterfactual play (\textbf{ours})
- & \tbd & \tbd & \tbd & \tbd & \tbd \\
+ & 0.819 & 71.9 & 23.8 & \textbf{63.4} & 57.4 \\
 % \quad $-$ pivots and flips
 %  & \tbd & \tbd & \tbd & \tbd & \tbd \\
 % \quad $-$ fixture and edge starts
@@ -905,26 +937,36 @@ We compare configurations selected by \method{} with
 % All selectors feed their configuration to the same planner with identical candidate skills, objective, and decision budget, so differences arise from the selected configuration alone. 
 
 % Besides task and face-change success, we report the selection regret $J_{\mathrm{sim}}(\hat{c}) - \min_{c \in \mathcal{C}} J_{\mathrm{sim}}(c)$, where $J_{\mathrm{sim}}(c)$ is the cost reached by the simulator-based planner with configuration $c$, and the selection time.
-We evaluate task success in terms of (i) category-specific selection, which picks one tool and grasp per category of objects, like boxes, across its starts and goals, and (ii) general-purpose selection, which picks one tool and grasp for all categories of objects. 
-The support is still selected per task.
+We evaluate task success in terms of (i) category-specific selection, which picks one tool and grasp per category of objects, like boxes, across its starts and goals, and (ii) general-purpose selection, which picks one tool and grasp for all categories of objects.
+% The support is still selected per task.
+Target objects are grouped into three categories: boxes, and small and medium non-box objects split at the median of their middle bounding-box extent. In this experiment the support is fixed to a step fixture, and a tool--grasp pair is selected by the closed-loop success rate of \method{} with each of the 67 tool--grasp pairs on 50 selection tasks per category (a reduced planner budget of 16 skills per episode and 4 sampled outcomes per candidate); ties are broken by the mean final cost.
+The selected configurations are then evaluated with the full planner on 60 new tasks per category; we report the 158 tasks with a valid goal under every setting.
 % TODO: Confirm the cross-task aggregation criterion (e.g., mean predicted planning cost).
 H3 predicts that both outperform a random configuration, with success decreasing gradually from task-specific to general-purpose selection.
 % (Table~\ref{tab:h3_selection}).
 % For the decision variables of the optimization problem, it can be (i) a fixed configuration drawn at random from $\mathcal{C}$, i.e., Eq.~\eqref{eq:joint_objective} with an already-held tool; (ii) jointly tool category, its grasp pose and environment support; (iii) tool selection only; (iv) environment support only; (v) tool selection and use; or other combinations.
 
-We present initial results with \method{} under three selection settings---a given configuration (no selection), tool selection only, and joint selection---on per-category and cross-category tasks (Table~\ref{tab:h3_initial}). We find that [...].
+% We present initial results with \method{} under three selection settings---a given configuration (no selection), tool selection only, and joint selection---on per-category and cross-category tasks (Table~\ref{tab:h3_initial}). We find that [...].
+We present initial results with \method{} under three selection settings---a random configuration (no selection), tool selection only (random grasp), and joint tool--grasp selection---on per-category and cross-category tasks (Table~\ref{tab:h3_initial}). We find that joint cross-category selection raises success from 65.2\% to 72.2\% over a random configuration (paired exact McNemar test, $p = 0.027$), whereas selecting only the tool does not improve on the random configuration. Contrary to the H3 prediction, per-category selection is not better than cross-category selection: with about 40 valid selection tasks per category, the success rates of the tool--grasp pairs differ by little more than their sampling error, and pooling the three categories gives a more reliable choice.
 
+% \caption{Initial H3 results with \method{}: task success (\%) under each selection setting on per-category and cross-category tasks.}
+% \textbf{Given configuration (no selection)} & --- & --- \\
+% \textbf{Tool selection only} & --- & --- \\
+% \textbf{Joint selection} & --- & --- \\
 \begin{table}[t]
-\caption{Initial H3 results with \method{}: task success (\%) under each selection setting on per-category and cross-category tasks.}
+\caption{Initial H3 results with \method{}: task success (\%) on 158 new
+evaluation tasks under each selection setting, with one tool--grasp
+choice per object category (per-category) or one for all categories
+(cross-category); 1 training seed so far.}
 \label{tab:h3_initial}
 \centering
 \begin{tabular}{lcc}
 \hline
 Selection & Per-category & Cross-category \\
 \hline
-\textbf{Given configuration (no selection)} & --- & --- \\
-\textbf{Tool selection only} & --- & --- \\
-\textbf{Joint selection} & --- & --- \\
+\textbf{Random configuration (no selection)} & \multicolumn{2}{c}{65.2} \\
+\textbf{Tool selection only} & 63.9 & 67.7 \\
+\textbf{Joint selection} & 69.0 & \textbf{72.2} \\
 \hline
 \end{tabular}
 \end{table}
@@ -1015,6 +1057,13 @@ $>700$\,kg/m$^3$ is held out for out-of-domain evaluation.
 The training set comprises 1{,}206 tool--grasp--object
 combinations and approximately 4.5\,M skill transitions
 (3{,}700 per combination on average).
+For the controlled comparisons in Tables~\ref{tab:h1} and~\ref{tab:h1_prediction},
+all learned models are trained on the same subset of about 0.94\,M
+skill transitions (the per-step models on the 29.8\,M control steps of
+the same episodes), with 3 training seeds per model.
+All model-based planners plan one skill ahead ($H = 1$) over the
+full pool of feasible candidate skills, sample $K = 8$ outcomes per
+candidate (10 integration steps), and allow up to 48 skills per episode.
 The teacher evaluates approximately 40 candidate skills
 per decision (median 41), without exploration noise or
 perturbations. Collection episodes terminate after five
