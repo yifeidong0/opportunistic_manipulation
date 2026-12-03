@@ -164,3 +164,4 @@ All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, sm
 | 03:37 | review | laptop SEL64_SEL_F62m_s1 done 75 / 4050 live 14 pending 3962; DP E19h1_DP62m_s2 done 463 / 480 live 3 pending 14; CPU 96 C; no failures | running |
 | 03:51-03:55 | laptop | DP s2 (E19h1_DP62m_s2) complete, rsynced for official scoring -> all laptop Table I lanes done; SEL64 s1 lane to 17 units | running |
 | 04:07 | review | laptop SEL64_SEL_F62m_s1 done 297 / 4050 live 17 pending 3740 (17 units); DP s2 official 69 / 360; CPU 96 C; no failures | running |
+| 04:32 | review | laptop SEL64_SEL_F62m_s1 done 512 / 4050 live 17 pending 3529 (17 units; low load from fast-ending trials); no failures | running |
