@@ -210,3 +210,4 @@ All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, sm
 | 19:10 | start | E71 goal-free play laptop share: bdex-p62g_orch (402 cells, L100, 3 workers, control results/phase_6_2/gf/control.json) | running |
 | 19:19 | review | laptop SEL64_SEL_F62m_s2 done 3067 / 4050 live 14 pending 1497 (14 units) + goal-free p62g_orch 3 workers; no failures | running |
 | 19:35 | review | laptop SEL64_SEL_F62m_s2 done 3159 / 4050 live 14 pending 1404 (14 units, synced both ways) + goal-free 5 workers; no failures | running |
+| 19:54 | review | laptop SEL64_SEL_F62m_s2 done 3536 / 4050 live 14 pending 1270 (14 units) + goal-free 7 workers; no failures | running |
