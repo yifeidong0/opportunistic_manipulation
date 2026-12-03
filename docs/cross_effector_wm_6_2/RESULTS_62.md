@@ -468,3 +468,20 @@ only): joint per category 30 / 18, p = 0.11; joint cross 30 / 19, p = 0.15; tool
 Every selected row is at or above random in both seeds except tool per category at seed 0 (-2); the largest margin is +11 tasks of 158; with the selection scores of the
 leading configurations tied or within one or two successes (5b, 5d), the measured effect of selection is small and not stable across model
 seeds. Seed 2 (model F62m_s2) selection started 14:15.
+
+### 5f. Table IV (E64 design) seed 2 -- evaluation on the same 180 NEW tasks (SEL64_EVAL_F62m_s2, 900 executions, Table I planner, final 12-03 23:08)
+
+**No selection row is above the random configuration at seed 2 either.** Selection SEL64_SEL_F62m_s2 complete 10 050 / 10 050 (0 missing);
+154 of 180 evaluation tasks are valid and finished in every row (paired exact McNemar vs the random row;
+results/phase_6_2/sel64/F62m_s2/table.txt and select.json; model F62m_s2):
+
+| Row | Success / 154 | vs random (row-only / random-only, p) |
+|---|---|---|
+| Joint tool + grasp, per category | 105 (68.2 %) | 13 / 10, p = 0.68 |
+| Joint tool + grasp, cross-category | 105 (68.2 %) | 13 / 10, p = 0.68 |
+| Tool only (random grasp), per category | 105 (68.2 %) | 10 / 7, p = 0.63 |
+| Tool only (random grasp), cross-category | 101 (65.6 %) | 14 / 15, p = 1.0 |
+| Random tool + grasp | 102 (66.2 %) | -- |
+
+Three seeds, joint cross-category vs random: 114 vs 103 of 158 (p = 0.027), 102 vs 102 of 158 (p = 1.0), 105 vs 102 of 154 (p = 0.68).
+The seed-0 gain is not replicated in seeds 1 and 2; H3 (selection beats a random configuration) is not supported by the three-seed evidence.
