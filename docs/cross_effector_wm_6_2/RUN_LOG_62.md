@@ -215,3 +215,4 @@ All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, sm
 | 20:24 | seed end | SEL64_SEL_F62m_s2 laptop share 4050 / 4050 (with the workstation's reverse-end controller), pulled + pushed, workstation Inbox notified; laptop sel64 chain LQ62_SEL64_DONE; goal-free workers 5 -> 15 | running |
 | 20:37 | review | goal-free laptop share 258k / 1825k L100 steps (14.1 %), 15 workers; no failures | running |
 | 20:57 | review | goal-free laptop share 255 jobs, 15 workers; no failures | running |
+| 21:17 | review | goal-free laptop share running (15 workers); status62L.py table added to reviews; no failures | running |
