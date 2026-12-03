@@ -361,3 +361,20 @@ pending user confirmation** (proposed: config-invalid = failure, task-level inva
 | Diffusion Policy (DP62m, skill-level, model-free) | 70 / 360 | 77 / 360 (E19h1_DP62m_s1, laptop, synced by 12:37; in_domain 16, unseen 14, heldout 15, ood_tool 20, ood_object 12) | pending (laptop) |
 
 Seed 1 paired, ours vs PETS-style: 44 / 32 discordant, exact McNemar p = 0.21 (seed 0: 41 / 20, p = 0.010).
+
+### 5b. Table IV (E64 design) seed 0 -- selection phase (SEL64_SEL_F62m_s0, 10 050 executions, complete 03:00)
+
+67 tool-grasps x 50 selection tasks per category (box / small / medium), fixed step8, our controller at cap 16 / K 4 / 5 Euler steps;
+score = success rate over the category's tasks with a valid goal (about 40-46 of 50). results/phase_6_2/sel64/F62m_s0/select.json.
+
+| Choice | Selected | Selection success | Runners-up |
+|---|---|---|---|
+| joint, box | banana, grasp 1 | 30 / 40 (0.75) | tomato-soup can g3 0.72, scissors g2 0.72 |
+| joint, small | tomato-soup can, grasp 3 | 34 / 46 (0.74) | pear g0 0.74, pear g4 0.74 (tie rule) |
+| joint, medium | mug, grasp 1 | 32 / 42 (0.76) | tomato-soup can g3 0.76, sponge g0 0.76 (tie rule) |
+| joint, cross-category | tomato-soup can, grasp 3 | 0.74 | pear 0.71, cracker box 0.70; worst mustard 0.53 |
+| tool only, box / small / medium | cracker box / pear / sponge | 0.68 / 0.70 / 0.72 | |
+| tool only, cross-category | cracker box | 0.68 | tomato-soup can 0.67, sponge 0.67; worst banana / mustard 0.59 |
+
+Configuration success spans about 0.53-0.76; the top few per category are within one or two successes (standard error about 7 pp at
+n = 40-46), so the evaluation on NEW tasks (900 executions, Table I planner) decides; selection scores are reported next to it.
