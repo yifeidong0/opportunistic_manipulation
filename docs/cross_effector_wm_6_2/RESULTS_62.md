@@ -403,3 +403,21 @@ vs ours F62m_s0 30 / 44, p = 0.13 (ours ahead, not significant at seed 0); vs pe
 P62_l1mlp_s0 35 / 28, p = 0.45. In closed loop the per-step FM row sits with the other per-step models (diffusion 200, PETS 199), below the
 skill-level flow-matching model (220), consistent with Table II 2h (the skill-level vs per-step gap dominates the objective gap).
 Seeds 1-2 of this row run after the DDIM-ablation seeds (Table I queue).
+
+### 5c. Table IV (E64 design) seed 0 -- evaluation on 180 NEW tasks (SEL64_EVAL_F62m_s0, 900 executions, Table I planner, final 05:02)
+
+158 of 180 evaluation tasks are valid and finished in every row (same tasks in every row; paired exact McNemar vs the random row):
+
+| Row | Success / 158 | vs random (row-only / random-only, p) |
+|---|---|---|
+| Joint tool + grasp, per category | 109 (69.0 %) | 13 / 7, p = 0.26 |
+| **Joint tool + grasp, cross-category** (tomato-soup can, grasp 3) | **114 (72.2 %)** | **16 / 5, p = 0.027** |
+| Tool only (random grasp), per category | 101 (63.9 %) | 10 / 12, p = 0.83 |
+| Tool only (random grasp), cross-category | 107 (67.7 %) | 15 / 11, p = 0.56 |
+| Random tool + grasp | 103 (65.2 %) | -- |
+
+Winner's-curse check (selection success -> evaluation success of the same choice): box banana g1 0.75 -> 34 / 48 (0.71); small tomato-soup
+can g3 0.74 -> 43 / 58 (0.74); medium mug g1 0.76 -> 32 / 52 (0.62, the per-category choice that did not hold up); cross-category
+tomato-soup can g3 95 / 128 (0.74) -> 114 / 158 (0.72). Reading: selecting the tool AND the grasp by closed-loop success beats a random
+configuration (significant for the cross-category choice, which rests on 3x more selection data); choosing only the tool (grasp random) does
+not -- the grasp matters as much as the tool. Seeds 1 and 2 (models F62m_s1 / s2) are running.

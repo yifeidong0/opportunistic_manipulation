@@ -1,0 +1,6 @@
+evaluation tasks 180; valid and finished in every row 158
+joint_percat  109 / 158 (69.0 %)   vs random: 13 / 7, p = 0.2632
+joint_cross   114 / 158 (72.2 %)   vs random: 16 / 5, p = 0.0266
+tool_percat   101 / 158 (63.9 %)   vs random: 10 / 12, p = 0.8318
+tool_cross    107 / 158 (67.7 %)   vs random: 15 / 11, p = 0.5572
+random        103 / 158 (65.2 %)   vs random: 0 / 0, p = 1.0000
