@@ -394,3 +394,11 @@ score = success rate over the category's tasks with a valid goal (about 40-46 of
 
 Configuration success spans about 0.53-0.76; the top few per category are within one or two successes (standard error about 7 pp at
 n = 40-46), so the evaluation on NEW tasks (900 executions, Table I planner) decides; selection scores are reported next to it.
+
+### 6b. Table I new row: per-step flow-matching WM (E57), seed 0, E21h1_P62_l1fm_s0 (final 04:21, same TEST62 trials and controller)
+
+**205 / 360 (56.9 %)**: in_domain 46, unseen 34, heldout 43, ood_tool 41, ood_object 41 of 72. Paired on the common trials (exact McNemar):
+vs ours F62m_s0 30 / 44, p = 0.13 (ours ahead, not significant at seed 0); vs per-step diffusion P62_l1dit_s0 42 / 36, p = 0.57; vs PETS-style
+P62_l1mlp_s0 35 / 28, p = 0.45. In closed loop the per-step FM row sits with the other per-step models (diffusion 200, PETS 199), below the
+skill-level flow-matching model (220), consistent with Table II 2h (the skill-level vs per-step gap dominates the objective gap).
+Seeds 1-2 of this row run after the DDIM-ablation seeds (Table I queue).
