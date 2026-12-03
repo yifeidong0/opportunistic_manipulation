@@ -441,4 +441,25 @@ steps; 0 missing records; workstation 6000 + laptop 4050). results/phase_6_2/sel
 
 Compared with seed 0 (5b): all four joint choices differ; the tool-only choice is unchanged for box and cross-category (cracker box)
 and differs for small and medium. Several leading configurations are tied or within one or two successes (ties resolved by the tie
-rule of sel64.py), so the selected identity is not stable across model seeds. Evaluation on the 180 new tasks: SEL64_EVAL_F62m_s1 (900 executions, running).
+rule of sel64.py), so the selected identity is not stable across model seeds. Evaluation on the 180 new tasks: 5e.
+
+### 5e. Table IV (E64 design) seed 1 -- evaluation on the same 180 NEW tasks (SEL64_EVAL_F62m_s1, 900 executions, Table I planner, final 12-03 14:15)
+
+**The seed-0 gain of joint cross-category selection does not replicate at seed 1.** 158 of 180 evaluation tasks are valid and finished in every
+row (paired exact McNemar vs the random row; results/phase_6_2/sel64/F62m_s1/table.txt; model F62m_s1, choices of 5d):
+
+| Row | Success / 158 | vs random (row-only / random-only, p) |
+|---|---|---|
+| Joint tool + grasp, per category (apple g2 / sponge g0 / cracker box g2) | 108 (68.4 %) | 17 / 11, p = 0.34 |
+| Joint tool + grasp, cross-category (softball, grasp 3) | 102 (64.6 %) | 14 / 14, p = 1.0 |
+| Tool only (random grasp), per category | 113 (71.5 %) | 21 / 10, p = 0.071 |
+| Tool only (random grasp), cross-category (cracker box) | 108 (68.4 %) | 19 / 13, p = 0.38 |
+| Random tool + grasp | 102 (64.6 %) | -- |
+
+No row differs significantly from the random configuration at seed 1; the row order also changes (tool-only per category is highest here and
+was lowest at seed 0, 5c). Two seeds side by side (success / 158): joint per category 109, 108; joint cross 114, 102; tool per category 101, 113;
+tool cross 107, 108; random 103, 102. Discordant counts summed over the two seeds (the same 158 tasks recur, so these p-values are indicative
+only): joint per category 30 / 18, p = 0.11; joint cross 30 / 19, p = 0.15; tool per category 31 / 22, p = 0.27; tool cross 34 / 24, p = 0.24.
+Every selected row is at or above random in both seeds except tool per category at seed 0 (-2); the largest margin is +11 tasks of 158; with the selection scores of the
+leading configurations tied or within one or two successes (5b, 5d), the measured effect of selection is small and not stable across model
+seeds. Seed 2 (model F62m_s2) selection started 14:15.
