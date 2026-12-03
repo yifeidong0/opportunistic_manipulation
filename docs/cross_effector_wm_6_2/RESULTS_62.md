@@ -403,7 +403,7 @@ n = 40-46), so the evaluation on NEW tasks (900 executions, Table I planner) dec
 vs ours F62m_s0 30 / 44, p = 0.13 (ours ahead, not significant at seed 0); vs per-step diffusion P62_l1dit_s0 42 / 36, p = 0.57; vs PETS-style
 P62_l1mlp_s0 35 / 28, p = 0.45. In closed loop the per-step FM row sits with the other per-step models (diffusion 200, PETS 199), below the
 skill-level flow-matching model (220), consistent with Table II 2h (the skill-level vs per-step gap dominates the objective gap).
-Seeds 1-2 of this row run after the DDIM-ablation seeds (Table I queue).
+**Seed 1 (E21h1_P62_l1fm_s1, final 09:15): 209 / 360** (in_domain 44, unseen 35, heldout 44, ood_tool 42, ood_object 44); paired vs ours F62m_s1 (223) 38 / 24, p = 0.098 (ours ahead, not significant). Seed 2 (E21h1_P62_l1fm_s2) running since 09:15.
 
 ### 5c. Table IV (E64 design) seed 0 -- evaluation on 180 NEW tasks (SEL64_EVAL_F62m_s0, 900 executions, Table I planner, final 05:02)
 
