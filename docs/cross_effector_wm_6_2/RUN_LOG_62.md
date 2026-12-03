@@ -182,3 +182,4 @@ All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, sm
 | 10:04 | resume | user: "resume" -- pulled workstation SEL64_SEL_F62m_s1 trials, relaunched bdex-p62_sel64_lap (17 units), s0 confirmed 4050 / 4050, s1 started; watchdog cron restarted | running |
 | 10:32 | review | laptop SEL64_SEL_F62m_s1 done 2917 / 4050 live 17 pending 1117 (17 units, synced); no failures | running |
 | 10:58 | thermal | CPU 97 C, mean clock 1.2-1.4 GHz under load 10-13 on two reviews (user rule) -> sel64 lane 17 -> 14 units (controller restarted; in-flight s1 trials rerun, finished ones skipped) | running |
+| 11:19 | review | laptop SEL64_SEL_F62m_s1 done 3806 / 4050 live 14 pending 858 (14 units; two-way sync 11:15); CPU cooler after the shed; no failures | running |
