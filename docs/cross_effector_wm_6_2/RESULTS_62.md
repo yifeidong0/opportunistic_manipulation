@@ -371,11 +371,12 @@ pending user confirmation** (proposed: config-invalid = failure, task-level inva
 
 | Row | Seed 0 | Seed 1 | Seed 2 |
 |---|---|---|---|
-| **Ours, flow matching (F62m)** | 220 / 360 | 223 / 360 (E16h1_F62m_s1, final 12:26; in_domain 48, unseen 46, heldout 43, ood_tool 45, ood_object 41) | running (E16h1_F62m_s2) |
+| **Ours, flow matching (F62m)** | 220 / 360 | 223 / 360 (E16h1_F62m_s1, final 12:26; in_domain 48, unseen 46, heldout 43, ood_tool 45, ood_object 41) | 211 / 360 (E16h1_F62m_s2, final; in_domain 43, unseen 43, heldout 44, ood_tool 39, ood_object 42) |
 | Per-step PETS-style (P62_l1mlp) | 199 / 360 | 211 / 360 (E18h1_P62_l1mlp_s1, laptop, final 12:24; in_domain 44, unseen 38, heldout 46, ood_tool 36, ood_object 47) | 210 / 360 (E18h1_P62_l1mlp_s2, laptop, synced 18:36; in_domain 42, unseen 41, heldout 41, ood_tool 43, ood_object 43) |
-
-| Ablation: DDIM objective (O62m) | 219 / 360 | 216 / 360 (E16h1_O62m_s1, final 04:46; in_domain 49, unseen 40, heldout 45, ood_tool 40, ood_object 42) | running (workstation queue) |
+| Ablation: DDIM objective (O62m) | 219 / 360 | 216 / 360 (E16h1_O62m_s1, final 04:46; in_domain 49, unseen 40, heldout 45, ood_tool 40, ood_object 42) | 226 / 360 (E16h1_O62m_s2, final 07:38; in_domain 47, unseen 43, heldout 47, ood_tool 42, ood_object 47) |
 | Diffusion Policy (DP62m, skill-level, model-free) | 70 / 360 | 77 / 360 (E19h1_DP62m_s1, laptop, synced by 12:37; in_domain 16, unseen 14, heldout 15, ood_tool 20, ood_object 12) | 69 / 360 (E19h1_DP62m_s2, laptop, synced 03:56; in_domain 14, unseen 9, heldout 13, ood_tool 15, ood_object 18) |
+
+Three-seed means: ours 218.0 ± 6.2, DDIM ablation 220.3 ± 5.1, PETS-style 206.7 ± 6.7 (sample SD). Ours vs DDIM ablation, paired per seed (discordant ours-only / ablation-only, exact McNemar): s0 29 / 28, p = 1.0; s1 31 / 24, p = 0.42; s2 18 / 33, p = 0.049; pooled 78 / 85, p = 0.64 -- no evidence that the flow-matching objective changes closed-loop success.
 
 Seed 1 paired, ours vs PETS-style: 44 / 32 discordant, exact McNemar p = 0.21 (seed 0: 41 / 20, p = 0.010).
 
