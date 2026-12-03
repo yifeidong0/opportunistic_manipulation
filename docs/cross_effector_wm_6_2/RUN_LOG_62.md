@@ -221,3 +221,4 @@ All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, sm
 | 22:02 | review | goal-free laptop share running (15 workers); no failures | running |
 | 22:24 | review | goal-free laptop share running (15 workers); reviews now every 15 min (user); no failures | running |
 | 22:43 | review | goal-free laptop share 57 % of L100 steps (15 workers); ws Table IV seed-2 eval 787 / 900; no failures | running |
+| 23:24 | review | Table IV seed-2 eval final (pooled 3 seeds in the paper); goal-free laptop share running (15 workers); no failures | running |
