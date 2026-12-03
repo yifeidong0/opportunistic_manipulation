@@ -16,7 +16,8 @@ import hashlib, json, os, random, subprocess, sys, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]; os.chdir(ROOT)
-R61 = Path("results/phase_6_2/cov"); DATA = R61 / "data"; LEDGER = R61 / "ledger.jsonl"; STATE = R61 / "state.json"; CTRL = R61 / "control.json"; SNAP = R61 / "snapshots"
+# goal-free play (gf62): P62_DIR=results/phase_6_2/gf P62_UNIT=p62g_w_ P62_JOB=scripts/v62/q62gf.sh (defaults = coverage play)
+R61 = Path(os.environ.get("P62_DIR", "results/phase_6_2/cov")); UNIT = os.environ.get("P62_UNIT", "p62c_w_"); JOB = os.environ.get("P62_JOB", "scripts/v62/q62.sh"); DATA = R61 / "data"; LEDGER = R61 / "ledger.jsonl"; STATE = R61 / "state.json"; CTRL = R61 / "control.json"; SNAP = R61 / "snapshots"
 MILESTONES = list(range(100, 4001, 100)); ROOTS_PER_JOB = 1; MAX_DEC = int(os.environ.get("P62_MAX_DEC", "10"))
 # Multi-machine collection without communication (DECISIONS_61 D22): every machine runs all cells with a DISJOINT root range
 # (P61_ROOT_BASE: 10000 on the first machine, 50000 on the second, ...) up to P61_MAX_LAYER transitions per cell; datasets are merged afterwards.
@@ -55,7 +56,7 @@ def free_gb():
     s = os.statvfs("."); return s.f_bavail * s.f_frsize / 1e9
 
 
-def running_units(prefix="bdex-p62c_w_"):
+def running_units(prefix="bdex-" + UNIT):
     out = subprocess.run(["systemctl", "--user", "list-units", "--plain", "--no-legend", f"{prefix}*"], capture_output=True, text=True).stdout
     return {l.split()[0][len("bdex-"):].replace(".service", "") for l in out.splitlines() if " running" in l or " activating" in l}
 
@@ -217,9 +218,9 @@ def main():
                 src = rng.choices(list(C["sources"]), weights=list(C["sources"].values()))[0]; r0 = issued.get(c, ROOT_BASE - 1) + 1   # sources: DW1 (v2; size rules in mpc61.draw_variant)
                 face = task != "reposition" and rng.random() < float(C.get("p_face", 0.7))
                 rpj = max(1, int(C.get("roots_per_job", ROOTS_PER_JOB))); roots = [r0 + (r0 % 2 == 0) + 2 * k for k in range(rpj)] if face else list(range(r0, r0 + rpj)); issued[c] = roots[-1]
-                last_jid = max(int(time.time() * 10) % 10 ** 9, last_jid + 1); jid = f"{last_jid}"; jdir = DATA / "br" / c / task / f"j{jid}"; unit = f"p62c_w_{c}_{jid}"   # job id strictly increasing (DW6: several jobs of one cell per loop)
+                last_jid = max(int(time.time() * 10) % 10 ** 9, last_jid + 1); jid = f"{last_jid}"; jdir = DATA / "br" / c / task / f"j{jid}"; unit = f"{UNIT}{c}_{jid}"   # job id strictly increasing (DW6: several jobs of one cell per loop)
                 cov = R61 / "coverage" / f"{c}.json"
-                cmd = ["bash", "scripts/guard/launch.sh", unit, "3G", "--env", "opman", "--", "bash", "scripts/v62/q62.sh", "--cell", c, "--source", src, "--phys", "train", "--splits", json.dumps(cd.get("splits", {})),
+                cmd = ["bash", "scripts/guard/launch.sh", unit, "3G", "--env", "opman", "--", "bash", JOB, "--cell", c, "--source", src, "--phys", "train", "--splits", json.dumps(cd.get("splits", {})),
                        "--coverage", str(cov), "--task", task, "--roots", ",".join(map(str, roots)), "--system", cd["system"], "--assets", ASSETS, "--grasp", cd["grasp"], "--max-decisions", str(MAX_DEC)] + TEACH.split() + \
                       ["--out", str(DATA / "rec" / c), "--branch-out", str(jdir)]
                 r = subprocess.run(cmd, capture_output=True, text=True)

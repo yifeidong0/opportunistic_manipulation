@@ -274,3 +274,13 @@ Each entry: decision, reason, consequence. Plan: EXECUTION_62.md. State: HANDOFF
 - **E70 (12-02 21:12, user) Table IV is more important than the per-step FM seeds:** P62_l1fm_s1 / s2 (training, and therefore their Table I
   closed loops) start only after Table IV seed 1 is evaluated (l1fmq62.sh waits for results/phase_6_2/sel64/F62m_s1/table.txt); P62_l1fm_s0
   continues (step 8000 of 80 000 at 21:07). This keeps host RAM free for the E64 MPC trials.
+- **E71 (12-03 19:05, user) Goal-free play at L100 on spare compute, both machines** (Table III row "goal-free play", not bold; E35 / E37 / E62
+  last item). Collector scripts/v62/gf62.py (coverage play with uniform start and skill choice), same per-combination simulation budget as the
+  L100 coverage / ours subsets (BUDGET62_ours500.json, stop layer 100 = 5.58 M simulated steps over 1 206 combinations). collect62.py / orch62.sh
+  got P62_DIR / P62_UNIT / P62_JOB / P62_ORCH (defaults = coverage play, unchanged); worker scripts/v62/q62gf.sh; data results/phase_6_2/gf.
+  No peer-state sync: the combinations are split by list instead (sorted cell ids, index % 3 != 0 -> workstation, 804 cells,
+  GF62_CELLS_ws.json, root base 110000; index % 3 == 0 -> laptop, 402 cells, GF62_CELLS_laptop.json, root base 130000). Smoke test passed 19:03
+  (005g2_T07, 2 roots, 20 transitions, results/phase_6_2/gf_smoke). Lowest priority: Table IV seed 2 keeps its units; goal-free workers use the rest.
+  Resume after a power loss (state rebuilt from disk): workstation `P62_ORCH=p62g_orch P62_DIR=results/phase_6_2/gf P62_UNIT=p62g_w_ P62_JOB=scripts/v62/q62gf.sh P62_ROOT_BASE=110000 P62_MAX_LAYER=100 P62_CELLS=docs/cross_effector_wm_6_2/GF62_CELLS_ws.json P62_BUDGET=docs/cross_effector_wm_6_2/BUDGET62_ours500.json bash scripts/v62/orch62.sh start`; laptop the same with 130000 / laptop.
+  Still to do after collection: laptop data -> workstation, tab3_62 subsets / shards for a third scheme "gf" at L100, F62t3_gf_L100_s0-s2
+  (same 40k recipe), offline metrics and closed loop on TEST62 (same scorer as RESULTS 4f).
