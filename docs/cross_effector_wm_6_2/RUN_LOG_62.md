@@ -171,3 +171,4 @@ All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, sm
 | 06:02 | review | laptop SEL64_SEL_F62m_s1 done 1237 / 4050 live 17 pending 2802 (17 units, synced); no failures | running |
 | 06:22 | review | laptop SEL64_SEL_F62m_s1 done 1401 / 4050 live 17 pending 2642 (17 units); no failures | running |
 | 06:42 | review | laptop SEL64_SEL_F62m_s1 done 1557 / 4050 live 17 pending 2484 (17 units); no failures | running |
+| 07:02 | review | laptop SEL64_SEL_F62m_s1 done 1714 / 4050 live 17 pending 2328 (17 units, synced); no failures | running |
