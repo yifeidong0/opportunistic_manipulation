@@ -13,7 +13,9 @@ roots each scheme uses at L300, then filtered to the exact transition keys (task
   python scripts/v62/tab3_62.py subsets --part k --parts n     -> results/phase_6_2/tab3/subsets/<cell>.json   (resumable per cell)
   python scripts/v62/tab3_62.py links                          -> results/phase_6_2/tab3/src/{cov,ours}/data/rec/... (symlinks)
   python scripts/v62/tab3_62.py shards --scheme cov|ours --part k --parts n   -> results/phase_6_2/tab3/full/<scheme>/<cell>.pt (shard62)
-  python scripts/v62/tab3_62.py filter                         -> results/phase_6_2/tab3/shards/<scheme>_L<level>/<cell>.pt + summary.json"""
+  python scripts/v62/tab3_62.py filter                         -> results/phase_6_2/tab3/shards/<scheme>_L<level>/<cell>.pt + summary.json
+Goal-free play (E71; L100 only, own files): gf-ready (exit 0 when all budgets are on disk) -> gf-subsets [--part k --parts n] -> gf-links ->
+  shards --scheme gf -> gf-filter (tab3/subsets_gf, src/gf, full/gf, shards/gf_L100, summary_gf.json); TAB3_OUT=<dir> for smoke tests."""
 import argparse, json, os, subprocess, sys, time
 from pathlib import Path
 
@@ -21,7 +23,7 @@ sys.path.insert(0, "scripts/v62")
 import budget62 as BG
 
 COV = [Path("results/phase_6_2/cov/data"), Path("results/phase_6_2/cov_ws/data")]; OURS = Path("results/phase_6_1/data")
-OUT = Path("results/phase_6_2/tab3"); LEVELS = (100, 200, 300)
+OUT = Path(os.environ.get("TAB3_OUT", "results/phase_6_2/tab3")); LEVELS = (100, 200, 300)
 BJ = json.loads(Path("docs/cross_effector_wm_6_2/BUDGET62_ours500.json").read_text()); BUD = BJ["budget"]; BUD_N = int(BJ.get("info", {}).get("n", 500))
 CELLS = sorted(json.loads(Path("docs/cross_effector_wm_6_1/CELLS_61.json").read_text())["cells"])
 
@@ -120,7 +122,70 @@ def filt(a):
     atomic_json(OUT / "summary.json", dict(time=time.strftime("%Y-%m-%d %H:%M"), levels=list(LEVELS), summary=summ)); print("TAB3_FILTER_DONE", flush=True)
 
 
+# ---- goal-free play (E71, user 12-03): third scheme at L100 only; its own files, the cov / ours subsets above are never rewritten ----
+GF = [Path("results/phase_6_2/gf/data"), Path("results/phase_6_2/gf_lap/data")]; GFL = 100       # workstation share, laptop share (rsynced copy)
+
+
+def gf_subsets(a):
+    """results/phase_6_2/tab3/subsets_gf/<cell>.json: collection-time order, longest prefix with steps <= cap(c, 100) (the cov_L100 rule)."""
+    nd = 0
+    for c in CELLS[a.part::a.parts]:
+        f = OUT / "subsets_gf" / f"{c}.json"
+        if f.exists():
+            continue
+        E = entries(GF, c, by_time=True); k, st = prefix(E, GFL / BUD_N * BUD[c])
+        atomic_json(f, dict(cell=c, budget=BUD[c], gf_total_steps=sum(e[5] for e in E), levels={str(GFL): dict(gf_n=len(k), gf_steps=st, gf=[[e[1], e[2], e[3], e[4], e[6]] for e in k])})); nd += 1
+    print("TAB3_GF_SUBSETS_DONE part", a.part, nd, "cells", flush=True)
+
+
+def gf_links(a):
+    n = 0
+    for c in CELLS:
+        f = OUT / "subsets_gf" / f"{c}.json"
+        if not f.exists():
+            continue
+        for task, r, k in {(e[0], e[1], e[4]) for e in json.loads(f.read_text())["levels"][str(GFL)]["gf"]}:
+            src = GF[k] / "rec" / c / task / "T61"; dst = OUT / "src" / "gf" / "data" / "rec" / c / task / "T61"; dst.mkdir(parents=True, exist_ok=True)
+            for p in list(src.glob(f"root_{int(r):03d}*")) + [src / "manifest.json"]:
+                q = dst / p.name
+                if p.exists() and not q.exists():
+                    q.symlink_to(p.resolve()); n += 1
+    print("TAB3_GF_LINKS_DONE", n, flush=True)
+
+
+def gf_filter(a):
+    import torch
+    tot = dict(cells=0, samples=0, keys=0, steps=0, subset_files=0)
+    for c in CELLS:
+        f = OUT / "subsets_gf" / f"{c}.json"
+        if not f.exists():
+            continue
+        S = json.loads(f.read_text())["levels"][str(GFL)]; keys = {(e[0], int(e[1]), int(e[2]), int(e[3])) for e in S["gf"]}
+        tot["subset_files"] += 1; tot["keys"] += len(keys); tot["steps"] += S["gf_steps"]; fs = OUT / "full" / "gf" / f"{c}.pt"
+        if not keys or not fs.exists():
+            continue
+        D = torch.load(fs, weights_only=False); idx = [i for i, y in enumerate(D["Y"]) if (y["task"], int(y["root"]), int(y["d"]), int(y["j"])) in keys]
+        if not idx:
+            continue
+        o = dict(cell=D["cell"], system=D["system"], grasp=D["grasp"], X=D["X"][idx], Y=[D["Y"][i] for i in idx], fix=D["fix"][idx], phys=D["phys"][idx], source=D["source"][idx], n=len(idx), sig=f"tab3_gf_L{GFL}")
+        p = OUT / "shards" / f"gf_L{GFL}" / f"{c}.pt"; p.parent.mkdir(parents=True, exist_ok=True); t = Path(str(p) + ".tmp"); torch.save(o, t); os.replace(t, p)
+        tot["cells"] += 1; tot["samples"] += len(idx)
+    atomic_json(OUT / "summary_gf.json", dict(time=time.strftime("%Y-%m-%d %H:%M"), summary={f"gf_L{GFL}": tot})); print("gf", GFL, tot, "TAB3_GF_FILTER_DONE", flush=True)
+
+
+def gf_ready(a):
+    """Exit 0 when every combination holds its L100 budget on disk (both shares) or is listed in an inactive.json; prints the shortfall."""
+    short = []; ina = set()
+    for d in GF:
+        p = d.parent / "inactive.json"; ina |= set(json.loads(p.read_text())) if p.exists() else set()
+    for c in CELLS:
+        st = sum(s for d in GF for *_, s in BG.cell_entries(d, c))
+        if st < GFL / BUD_N * BUD[c] and c not in ina:
+            short.append(c)
+    print("gf-ready: cells below the L100 budget", len(short), "of", len(CELLS), short[:5], flush=True); sys.exit(1 if short else 0)
+
+
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["subsets", "links", "shards", "filter"]); ap.add_argument("--part", type=int, default=0)
-    ap.add_argument("--parts", type=int, default=1); ap.add_argument("--scheme", choices=["cov", "ours"], default="cov"); a = ap.parse_args()
-    dict(subsets=subsets, links=links, shards=shards, filter=filt)[a.mode](a)
+    ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["subsets", "links", "shards", "filter", "gf-subsets", "gf-links", "gf-filter", "gf-ready"]); ap.add_argument("--part", type=int, default=0)
+    ap.add_argument("--parts", type=int, default=1); ap.add_argument("--scheme", choices=["cov", "ours", "gf"], default="cov"); a = ap.parse_args()
+    {"subsets": subsets, "links": links, "shards": shards, "filter": filt, "gf-subsets": gf_subsets, "gf-links": gf_links, "gf-filter": gf_filter, "gf-ready": gf_ready}[a.mode](a)
