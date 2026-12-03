@@ -243,8 +243,56 @@ def part_pcs(a):
                                 name=dict(object=sysid, tool_with_gripper=gid, fixture_step8=fid)[kind], view=dict(elev=el, azim=az)))
 
 
+def part_pcs_green(a, n_show=650):
+    """User 12-03 16:0x: points only (no outline), dark-to-light green, evenly spaced round dots; object N09, cracker box g61_2 with the
+    gripper fingers (tool cloud of the model), step8 fixture; 3 views each. Points: the same samplers re-run densely (4096), then farthest-point
+    subsampling to an even spacing; colour = surface-normal lighting mixed with height; orthographic projection, far points drawn first."""
+    import matplotlib, trimesh
+    matplotlib.use("Agg"); import matplotlib.pyplot as plt
+    sys.path.insert(0, "scripts/v58"); sys.path.insert(0, "scripts/v61"); import geom58 as GM; import geom61 as G61
+    from opportunistic_play.envs.effectors import EFFECTORS, ensure_registered, FINGER_LO, FINGER_HI
+    from opportunistic_play.envs.physical_tool import PhysicalToolGeometry, tool_assets
+    A = json.loads(Path("docs/cross_effector_wm_6_1/ASSETS_61.json").read_text()); GR = json.loads(Path("docs/cross_effector_wm_6_1/GRASPS_61.json").read_text())
+    g = GR["grasps"]["003_cracker_box:g61_2"]; ensure_registered(g["tool"]); info = tool_assets(EFFECTORS[g["tool"]]["asset"], "hull")
+    GM.N_OBJ, GM.N_TOOL, GM.N_FIX = 4096, 4096, 4096
+    try:
+        obj = GM.object_cloud(A["systems"]["N09"]["asset"])[0]
+        tl = PhysicalToolGeometry(g["tool"], info, np.asarray(g["T_GT"], float), n_surface=4096, seed=0).descriptor()
+        fb = box_mesh(FINGER_LO, FINGER_HI); Q, fi = trimesh.sample.sample_surface(fb, 1200, seed=1); tl = np.concatenate([tl, np.concatenate([Q, fb.face_normals[fi]], 1)], 0)
+        fx = GM.box_cloud(G61.FIXTURES61["step8"])
+    finally:
+        GM.N_OBJ, GM.N_TOOL, GM.N_FIX = 256, 256, 128
+
+    def fps(P, k):
+        k = min(k, len(P)); idx = [0]; d = np.linalg.norm(P - P[0], axis=1)
+        for _ in range(k - 1):
+            i = int(np.argmax(d)); idx.append(i); d = np.minimum(d, np.linalg.norm(P - P[i], axis=1))
+        return np.array(idx)
+    dark, light = np.array([0.11, 0.37, 0.13]), np.array([0.70, 0.88, 0.62])
+    views = [(25, -55), (30, 35), (15, 140)]
+    for kind, P, n in (("object_N09", obj, n_show), ("tool_crackerbox_with_gripper", tl, int(n_show * 1.3)), ("fixture_step8", fx, int(n_show * 0.8))):
+        P = np.asarray(P, float); P = P[fps(P[:, :3], n)]; xyz, nrm = P[:, :3] - P[:, :3].mean(0), P[:, 3:6]
+        for vi, (el, az) in enumerate(views):
+            path = OUT / "4b_pointclouds_green" / f"pc_{kind}_view{vi + 1}.png"
+            if path.exists():
+                continue
+            e, a_ = np.radians(el), np.radians(az); fwd = np.array([np.cos(e) * np.cos(a_), np.cos(e) * np.sin(a_), np.sin(e)])   # camera direction (toward viewer)
+            right = np.cross([0, 0, 1.0], fwd); right /= np.linalg.norm(right); up = np.cross(fwd, right)
+            u2, v2, dep = xyz @ right, xyz @ up, xyz @ fwd
+            lit = np.clip(np.abs(nrm @ (0.6 * fwd + 0.4 * up) / np.linalg.norm(0.6 * fwd + 0.4 * up)), 0, 1); hz = (xyz[:, 2] - xyz[:, 2].min()) / max(np.ptp(xyz[:, 2]), 1e-9)
+            t = np.clip(0.55 * lit + 0.45 * hz, 0, 1); col = dark[None] * (1 - t[:, None]) + light[None] * t[:, None]
+            o = np.argsort(dep); ext = max(np.ptp(u2), np.ptp(v2)); fig = plt.figure(figsize=(4, 4), dpi=400); ax = fig.add_axes([0, 0, 1, 1])
+            from scipy.spatial import cKDTree
+            nn = float(np.median(cKDTree(xyz).query(xyz, k=2)[0][:, 1])); diam_pt = 0.75 * nn / max(ext, 1e-9) * 4 * 72   # dot diameter = 0.75 x median point spacing
+            ax.scatter(u2[o], v2[o], c=col[o], s=diam_pt ** 2, linewidths=0, alpha=0.95)
+            ax.set_aspect("equal"); ax.axis("off"); fig.patch.set_alpha(0); path.parent.mkdir(parents=True, exist_ok=True); tp = path.with_name(path.stem + ".tmp.png")
+            fig.savefig(tp, transparent=True, bbox_inches="tight", pad_inches=0.05); plt.close(fig)
+            im = Image.open(tp).convert("RGBA"); bb = im.getchannel("A").getbbox(); im = im.crop((max(bb[0] - 20, 0), max(bb[1] - 20, 0), min(bb[2] + 20, im.width), min(bb[3] + 20, im.height))); im.save(tp); os.replace(tp, path)
+            F.prov(dict(image=str(path.relative_to(OUT)), what=f"{kind} point cloud, points only ({len(P)} points, farthest-point subsample of the model's sampler re-run with 4096 points; illustration, not the encoder input); dark-to-light green by surface lighting + height", view=dict(elev=el, azim=az)))
+
+
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("part", choices=["views", "cf", "skills", "pcs", "all"]); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("part", choices=["views", "cf", "skills", "pcs", "pcs_green", "all"]); a = ap.parse_args()
     for p in (["views", "pcs", "skills", "cf"] if a.part == "all" else [a.part]):
-        print(time.strftime("%H:%M:%S"), "part", p, flush=True); dict(views=part_views, cf=part_cf, skills=part_skills, pcs=part_pcs)[p](a)
+        print(time.strftime("%H:%M:%S"), "part", p, flush=True); dict(views=part_views, cf=part_cf, skills=part_skills, pcs=part_pcs, pcs_green=part_pcs_green)[p](a)
     print(time.strftime("%H:%M:%S"), "FIGS62M_DONE", flush=True)
