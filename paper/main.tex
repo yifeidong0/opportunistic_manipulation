@@ -757,8 +757,8 @@ generalization splits.
 \centering
 \caption{H1 planning comparison: task success
 (\%) across evaluation splits (72 trials per split; mean over
-3 training seeds, except Oracle MPC, which uses simulator dynamics, and
-the per-step diffusion world model, which has 2 seeds so far). All learned
+3 training seeds, except Oracle MPC, which uses simulator dynamics
+and is run once). All learned
 models are trained on the same matched data subset. Bold: best learned
 method per column.}
 \label{tab:h1}
@@ -781,7 +781,7 @@ Specialists
 \method{} w/ DDIM objective
  & \textbf{67.6} & 56.5 & 56.0 & \textbf{61.6} & \textbf{64.4} & \textbf{61.2} \\
 \textbf{Per-step Diffusion WM}
- & 61.1 & 52.8 & 50.7 & 56.9 & 59.0 & 56.1 \\
+ & 58.3 & 51.9 & 50.5 & 57.4 & 56.5 & 54.9 \\
 Per-step Flow-Matching WM
  & 59.7 & 48.1 & 55.1 & 59.7 & 60.2 & 56.6 \\
 MoRE-style~\cite{zhu2026more}
