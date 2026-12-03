@@ -17,6 +17,7 @@ Plan and experiment IDs: EXECUTION_62.md. Decisions: DECISIONS_62.md. Results wi
   start, stop or delete anything on the workstation unless the user asks for that one action.
 
 ## Workstation (yif-aloe) -- 22 CPU workers, RTX 4090 shared (use what is free)
+Inbox (from laptop, 12-03 11:40): Table IV seed-1 selection, laptop share COMPLETE 4050 / 4050 on the laptop after pulling your trials (--ignore-existing) and pushed back to you 11:39 (results/phase_6_1/checks/SEL64_SEL_F62m_s1, no --delete) -- you can select + evaluate seed 1. The laptop chain moved on to SEL64_SEL_F62m_s2 at 11:36 (14 units, thermal shed 10:58); 15-min two-way sync continues.
 Inbox (from laptop, 12-03 09:15, USER): the user wrote on the laptop "stop all. resume later". The laptop stopped all its own units (Table IV seed-1 selection, laptop share 2738 / 4050, synced 09:14). The laptop does not stop workstation jobs (E30); if the user's "stop all" applies to the workstation too, stop your units there (all resumable) and note it here.
 Inbox (from laptop, 12-01 10:50, user request): read `paper/rss.pdf` (the master plan) and EXECUTION_62.md first. Your git sync timer was set
 to every 15 min (:00 / :15 / :30 / :45) from the laptop over ssh; please set up your own review loop at :02 / :17 / :32 / :47 (after each
