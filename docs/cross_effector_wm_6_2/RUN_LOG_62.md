@@ -192,4 +192,4 @@ All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, sm
 | 13:38 | review | laptop SEL64_SEL_F62m_s2 done 800 / 4050 live 14 pending 3237 (14 units); workstation: SEL64_EVAL_F62m_s1 697 / 900 at 13:35, its seed-2 share not yet started; no failures | running |
 | 13:58 | review | laptop SEL64_SEL_F62m_s2 done 941 / 4050 live 14 pending 3102 (14 units); no failures | running |
 | 14:18 | review | laptop SEL64_SEL_F62m_s2 done 1058 / 4050 live 14 pending 2980 (14 units, pushed); no failures | running |
-| 14:51 | review | laptop SEL64_SEL_F62m_s2 done 1287 / 4050 live 14 pending 2753 (14 units); figs62M (p62M_figs, Intel iGPU; NVIDIA GPU needs a reboot since the 11:10 suspend, Xid 31/154) rendering skills; paper Table IV two seeds (fbe4ff0b, 10138771); no failures | running |
+| 14:48 | review | laptop SEL64_SEL_F62m_s2 done 1287 / 4050 live 14 pending 2753 (14 units); figs62M (p62M_figs, Intel iGPU; NVIDIA GPU needs a reboot since the 11:10 suspend, Xid 31/154) rendering skills; paper Table IV two seeds (fbe4ff0b, 10138771); no failures | running |
