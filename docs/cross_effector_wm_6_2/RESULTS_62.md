@@ -321,9 +321,12 @@ AUROC on 3 of 5). Ranking columns (rank62) for the three L100 seeds are running.
 |---|---|---|---|
 | 0 | 212 / 360 | 200 / 360 | 34 / 22, p = 0.14 |
 | 1 (final 00:12) | 207 / 360 (in_domain 45, unseen 40, heldout 44, ood_tool 36, ood_object 42) | 208 / 360 (40, 41, 46, 39, 42) | 30 / 30, p = 1.0 |
-| 2 | running | running | -- |
+| 2 (final 01:37) | 210 / 360 (in_domain 46, unseen 37, heldout 42, ood_tool 41, ood_object 44) | 217 / 360 (46, 42, 47, 37, 45) | 26 / 32, p = 0.51 |
+| **mean ± std over seeds** | **209.7 ± 2.1 / 360 (58.2 %)** | **208.3 ± 6.9 / 360 (57.9 %)** | pooled 1080 paired trials: 90 / 84, p = 0.71 |
 
-Seeds 0 + 1 pooled (720 paired trials): 64 / 52, p = 0.31 -- no significant difference so far.
+**Table III (L100, three seeds, final): no difference in closed-loop success between counterfactual play and coverage-driven play at an
+equal simulation budget** (209.7 vs 208.3 / 360; ours has the smaller seed spread). Offline (4e): ours lower overall rotation error, coverage
+better on face changes.
 
 ## 5. Table IV seed 0 -- configuration selection with ours (flow matching F62m_s0), run SEL62_EXEC_F62m_s0 (workstation, final 12:24)
 
