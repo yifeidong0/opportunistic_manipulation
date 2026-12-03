@@ -948,7 +948,8 @@ H3 predicts that both outperform a random configuration, with success decreasing
 
 % We present initial results with \method{} under three selection settings---a given configuration (no selection), tool selection only, and joint selection---on per-category and cross-category tasks (Table~\ref{tab:h3_initial}). We find that [...].
 We present initial results with \method{} under three selection settings---a random configuration (no selection), tool selection only (random grasp), and joint tool--grasp selection---on per-category and cross-category tasks (Table~\ref{tab:h3_initial}). % We find that joint cross-category selection raises success from 65.2\% to 72.2\% over a random configuration (paired exact McNemar test, $p = 0.027$), whereas selecting only the tool does not improve on the random configuration. Contrary to the H3 prediction, per-category selection is not better than cross-category selection: with about 40 valid selection tasks per category, the success rates of the tool--grasp pairs differ by little more than their sampling error, and pooling the three categories gives a more reliable choice.
-We find that every selection setting improves on a random configuration by only 3--4 percentage points (64.9\% for random vs.\ 67.7--68.7\% with selection; paired exact McNemar tests pooled over both seeds give $p \ge 0.11$, indicative only because the same tasks recur in both seeds). The gain is not stable across model seeds: with the first model, joint cross-category selection reached 72.2\% vs.\ 65.2\% for random ($p = 0.027$), whereas with the second model it chose a different tool--grasp pair and matched random (64.6\%). Contrary to the H3 prediction, per-category selection is not consistently better than cross-category selection. With about 40 valid selection tasks per category, the success rates of the leading tool--grasp pairs differ by little more than their sampling error, so the selected pair changes between seeds.
+% We find that every selection setting improves on a random configuration by only 3--4 percentage points (64.9\% for random vs.\ 67.7--68.7\% with selection; paired exact McNemar tests pooled over both seeds give $p \ge 0.11$, indicative only because the same tasks recur in both seeds). The gain is not stable across model seeds: with the first model, joint cross-category selection reached 72.2\% vs.\ 65.2\% for random ($p = 0.027$), whereas with the second model it chose a different tool--grasp pair and matched random (64.6\%).
+We find that every selection setting improves on a random configuration by only 2--3 percentage points (65.3\% for random vs.\ 67.2--68.5\% with selection over three seeds; paired exact McNemar tests pooled over the seeds give $p \ge 0.096$, indicative only because the same tasks recur across seeds). The gain is not stable across model seeds: with the first model, joint cross-category selection reached 72.2\% vs.\ 65.2\% for random ($p = 0.027$), whereas with the second and third models it chose different tool--grasp pairs and reached 64.6\% and 68.2\% vs.\ 64.6\% and 66.2\% for random. Contrary to the H3 prediction, per-category selection is not consistently better than cross-category selection. With about 40 valid selection tasks per category, the success rates of the leading tool--grasp pairs differ by little more than their sampling error, so the selected pair changes between seeds.
 
 % \caption{Initial H3 results with \method{}: task success (\%) under each selection setting on per-category and cross-category tasks.}
 % \textbf{Given configuration (no selection)} & --- & --- \\
@@ -962,7 +963,7 @@ We find that every selection setting improves on a random configuration by only 
 \caption{Initial H3 results with \method{}: task success (\%) on 158 new
 evaluation tasks under each selection setting, with one tool--grasp
 choice per object category (per-category) or one for all categories
-(cross-category); mean over 2 training seeds (316 paired trials per setting).}
+(cross-category); pooled over 3 training seeds (470 paired trials per setting).}
 \label{tab:h3_initial}
 \centering
 \begin{tabular}{lcc}
@@ -970,9 +971,10 @@ choice per object category (per-category) or one for all categories
 Selection & Per-category & Cross-category \\
 \hline
 % seed 0 only: random 65.2; tool only 63.9 / 67.7; joint 69.0 / 72.2
-\textbf{Random configuration (no selection)} & \multicolumn{2}{c}{64.9} \\
-\textbf{Tool selection only} & 67.7 & 68.0 \\
-\textbf{Joint selection} & \textbf{68.7} & 68.4 \\
+% two seeds: random 64.9; tool only 67.7 / 68.0; joint 68.7 / 68.4
+\textbf{Random configuration (no selection)} & \multicolumn{2}{c}{65.3} \\
+\textbf{Tool selection only} & 67.9 & 67.2 \\
+\textbf{Joint selection} & \textbf{68.5} & 68.3 \\
 \hline
 \end{tabular}
 \end{table}
