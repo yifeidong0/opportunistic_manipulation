@@ -201,3 +201,4 @@ All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, sm
 | 16:28 | review | laptop SEL64_SEL_F62m_s2 done 1949 / 4050 live 14 pending 2092 (14 units); figure redo flip2 v2 (figs62N, 2463e9e3); no failures | running |
 | 16:47 | review | laptop SEL64_SEL_F62m_s2 done 2056 / 4050 live 14 pending 1982 (14 units, pushed); teaser skill-effect images done (figs62T, f279f5a0, local); no failures | running |
 | 17:04 | review | laptop SEL64_SEL_F62m_s2 done 2138 / 4050 live 14 pending 1898 (14 units, pushed); no failures | running |
+| 17:23 | review | laptop SEL64_SEL_F62m_s2 done 2262 / 4050 live 14 pending 1779 (14 units); no failures | running |
