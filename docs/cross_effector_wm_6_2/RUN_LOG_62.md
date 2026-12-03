@@ -196,3 +196,4 @@ All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, sm
 | 15:08 | review | laptop SEL64_SEL_F62m_s2 done 1413 / 4050 live 14 pending 2627 (14 units); figs62M done 15:05 (260 local images, ~/Documents/KTH/method_figs_62_crackerbox_N09, README); paper Table I per-step diffusion 2 seeds (e14a8dd3); no failures | running |
 | 15:28 | review | laptop SEL64_SEL_F62m_s2 done 1528 / 4050 live 14 pending 2508 (14 units); no failures | running |
 | 15:49 | review | laptop SEL64_SEL_F62m_s2 done 1662 / 4050 live 14 pending 2374 (14 units, pushed); no failures | running |
+| 16:04 | review | laptop SEL64_SEL_F62m_s2 done 1769 / 4050 live 14 pending 2279 (14 units, pushed); no failures | running |
