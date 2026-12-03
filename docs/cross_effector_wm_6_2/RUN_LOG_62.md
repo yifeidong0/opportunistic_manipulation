@@ -216,3 +216,4 @@ All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, sm
 | 20:37 | review | goal-free laptop share 258k / 1825k L100 steps (14.1 %), 15 workers; no failures | running |
 | 20:57 | review | goal-free laptop share 255 jobs, 15 workers; no failures | running |
 | 21:17 | review | goal-free laptop share running (15 workers); status62L.py table added to reviews; no failures | running |
+| 21:32 | review | goal-free laptop share running (15 workers); no failures | running |
