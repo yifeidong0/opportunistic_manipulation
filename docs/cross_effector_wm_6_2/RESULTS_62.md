@@ -168,6 +168,22 @@ Spearman rho mean / regret mean (cost units), mean ± std over seeds 0-2; same d
 | Per-step DiT | 0.370±0.007 / 22.6±0.4 | 0.367±0.015 / 25.6±3.0 | 0.503±0.016 / 20.9±2.7 | 0.392±0.001 / 23.7±1.1 | 0.387±0.008 / 25.4±2.1 |
 | PETS-style | 0.367±0.004 / 20.8±0.5 | 0.363±0.017 / 24.8±0.6 | 0.478±0.011 / 23.9±4.5 | 0.370±0.004 / 25.2±3.0 | 0.356±0.005 / 25.7±2.7 |
 
+### 2h. Table II with the per-step flow-matching row (evalood61, three training seeds each, 03:30)
+
+Median rotation error (deg, mean ± std over seeds) / median rotation error on face changes (deg) / face-change AUROC:
+
+| Model | in_domain_v3 | unseen_combination | heldout_physics | ood_tool | ood_object |
+|---|---|---|---|---|---|
+| Ours: flow matching (skill-level) | 14.1±0.1 / 20 / 0.925 | 16.3±0.1 / 70 / 0.856 | 15.6±0.0 / 66 / 0.848 | 16.7±0.2 / 37 / 0.916 | 18.0±0.1 / 89 / 0.734 |
+| Ablation: DDIM objective (skill-level) | 15.6±0.4 / 32 / 0.915 | 17.4±0.3 / 79 / 0.841 | 16.6±0.4 / 70 / 0.841 | 18.7±0.6 / 61 / 0.894 | 18.3±0.7 / 90 / 0.720 |
+| Per-step flow matching (new row, E57) | 21.4±0.3 / 63 / 0.779 | 20.6±0.2 / 87 / 0.614 | 22.1±0.6 / 81 / 0.679 | 22.7±0.4 / 72 / 0.724 | 23.6±1.1 / 86 / 0.620 |
+| Per-step diffusion DiT | 21.4±0.2 / 67 / 0.739 | 20.3±0.3 / 86 / 0.591 | 20.0±0.2 / 81 / 0.606 | 23.3±0.1 / 76 / 0.649 | 22.1±0.7 / 86 / 0.555 |
+| PETS-style | 24.1±0.1 / 50 / 0.833 | 24.3±0.3 / 81 / 0.684 | 24.5±0.1 / 75 / 0.744 | 26.2±0.1 / 67 / 0.775 | 29.1±0.5 / 79 / 0.666 |
+
+2 x 2 reading: the skill-level vs per-step gap (about 5-7 deg overall rotation error, face-change AUROC 0.92 vs 0.74-0.78 in-domain)
+is much larger than the flow-matching vs diffusion gap; flow matching helps at both levels on face-change prediction (AUROC +0.04-0.08
+per-step, +0.01-0.02 skill-level) but not on per-step overall rotation error. Per-step FM ranking columns (rank62) are running.
+
 ## 3. Table I -- planning success of O62_s0 (OMO-WM, all data) at H = 1 (run E16h1_O62_s0, FINAL 12-01 16:47)
 
 Phase 6.1 Ours controller (scripts/v61/wscheck61.py --method wm, v3 generator --contact3, 48 decisions, hinge selection, pool-mult 2,
