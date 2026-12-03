@@ -159,3 +159,4 @@ All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, sm
 | 01:32 | review | laptop SEL64 SEL64_SEL_F62m_s0 done 3226 / 4050 live 14 pending 813; DP E19h1_DP62m_s2 done 360 / 480 live 3 pending 117; CPU 96 C; no failures | running |
 | 02:02 | review | laptop SEL64 SEL64_SEL_F62m_s0 done 3432 / 4050 live 14 pending 608; DP E19h1_DP62m_s2 done 388 / 480 live 3 pending 90; CPU 96-97 C; no failures | running |
 | 02:32 | review | laptop SEL64 SEL64_SEL_F62m_s0 done 3592 / 4050 live 14 pending 444; DP E19h1_DP62m_s2 done 411 / 480 live 3 pending 66; CPU 96-97 C; no failures | running |
+| 02:52 | review | laptop SEL64 SEL64_SEL_F62m_s0 done 3714 / 4050 live 14 pending 326; DP E19h1_DP62m_s2 done 426 / 480 live 3 pending 51; CPU 96 C; no failures | running |
