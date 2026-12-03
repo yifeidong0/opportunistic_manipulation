@@ -204,3 +204,4 @@ All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, sm
 | 17:23 | review | laptop SEL64_SEL_F62m_s2 done 2262 / 4050 live 14 pending 1779 (14 units); no failures | running |
 | 17:38 | review | laptop SEL64_SEL_F62m_s2 done 2351 / 4050 live 14 pending 1685 (14 units); no failures | running |
 | 17:53 | review | laptop SEL64_SEL_F62m_s2 done 2405 / 4050 live 14 pending 1631 (14 units); no failures | running |
+| 17:54 | pause | user: "pause all on laptop" -- sel64 lane stopped at s2 2405 / 4050 (pushed), watchdog cron cancelled, workstation Inbox notified | paused |
