@@ -179,3 +179,4 @@ All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, sm
 | 08:42 | review | laptop SEL64_SEL_F62m_s1 done 2460 / 4050 live 17 pending 1586 (17 units); no failures | running |
 | 09:02 | review | laptop SEL64_SEL_F62m_s1 done 2625 / 4050 live 17 pending 1411 (17 units, synced); no failures | running |
 | 09:15 | pause | user: "stop all. resume later" -- laptop sel64 lane (s1 2738 / 4050, synced), 17 trial units and p62c_orch stopped; watchdog cron cancelled; workstation untouched | paused |
+| 10:04 | resume | user: "resume" -- pulled workstation SEL64_SEL_F62m_s1 trials, relaunched bdex-p62_sel64_lap (17 units), s0 confirmed 4050 / 4050, s1 started; watchdog cron restarted | running |
