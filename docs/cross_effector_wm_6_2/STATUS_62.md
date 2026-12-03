@@ -17,6 +17,7 @@ Plan and experiment IDs: EXECUTION_62.md. Decisions: DECISIONS_62.md. Results wi
   start, stop or delete anything on the workstation unless the user asks for that one action.
 
 ## Workstation (yif-aloe) -- 22 CPU workers, RTX 4090 shared (use what is free)
+Inbox (from laptop, 12-03 09:15, USER): the user wrote on the laptop "stop all. resume later". The laptop stopped all its own units (Table IV seed-1 selection, laptop share 2738 / 4050, synced 09:14). The laptop does not stop workstation jobs (E30); if the user's "stop all" applies to the workstation too, stop your units there (all resumable) and note it here.
 Inbox (from laptop, 12-01 10:50, user request): read `paper/rss.pdf` (the master plan) and EXECUTION_62.md first. Your git sync timer was set
 to every 15 min (:00 / :15 / :30 / :45) from the laptop over ssh; please set up your own review loop at :02 / :17 / :32 / :47 (after each
 sync: read this file and the plan, act on your Inbox, update the Workstation section, commit and push it).
@@ -118,6 +119,7 @@ ends the laptop GPU trains the Table III models (A).
 | W6 | after all per-step trainings | report here; the laptop verifies its copy; **the user deletes the raw branch stores by hand** | later |
 
 ## Laptop (yif-gs66) -- 18 CPU workers (coverage), GPU idle
+**PAUSED by the user (12-03 09:14, laptop: "stop all. resume later").** Laptop units stopped: bdex-p62_sel64_lap (Table IV seed-1 selection, laptop share 2738 / 4050 done, synced to the workstation 09:14), its 17 running trial units (killed mid-trial, no output written, they rerun on resume) and bdex-p62c_orch (coverage, workers were 0). Laptop watchdog cron cancelled. Git sync timers left on. Resume (laptop): `bash scripts/guard/launch.sh p62_sel64_lap 2G --env opman -- bash scripts/v62/lq62_sel64.sh 17` (resumable by file existence; first `rsync -a --ignore-existing` the workstation's SEL64_SEL_F62m_s1 trials). Workstation jobs were NOT touched by the laptop (E30).
 **03:55 DP s2 done; SEL64 laptop lane raised to 17 units (DP's 3 freed; load ~3-8).**
 **23:44 starting p62L_figs2 (figs62L.py flips: re-render of the flip key frames with one fixed camera, GPU render, local only). User 23:43: use CPU and GPU fully but avoid overheating -- CPU package already at 95 C, so no extra CPU lanes; GPU work only.**
 **23:38 starting (resuming) E19h1_DP62m_s2 with 3 units (5-min load 6.9 < 10 with SEL64 at 14 units; total stays <= 17 units).**
