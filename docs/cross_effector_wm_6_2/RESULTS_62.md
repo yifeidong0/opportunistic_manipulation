@@ -422,3 +422,22 @@ can g3 0.74 -> 43 / 58 (0.74); medium mug g1 0.76 -> 32 / 52 (0.62, the per-cate
 tomato-soup can g3 95 / 128 (0.74) -> 114 / 158 (0.72). Reading: selecting the tool AND the grasp by closed-loop success beats a random
 configuration (significant for the cross-category choice, which rests on 3x more selection data); choosing only the tool (grasp random) does
 not -- the grasp matters as much as the tool. Seeds 1 and 2 (models F62m_s1 / s2) are running.
+
+### 5d. Table IV (E64 design) seed 1 -- selection phase (SEL64_SEL_F62m_s1, 10 050 executions, complete 12-03 11:37)
+
+Same protocol as 5b with model F62m_s1 (67 training tool-grasps x 50 selection tasks per category, fixed step8, cap 16 / K 4 / 5 Euler
+steps; 0 missing records; workstation 6000 + laptop 4050). results/phase_6_2/sel64/F62m_s1/select.json. Grasp index = g61_<k>.
+
+| Choice | Selected | Selection success | Runners-up |
+|---|---|---|---|
+| joint, box | apple g2 | 28 / 40 (0.70) | softball g3 28/40 (0.70), banana g3 28/41 (0.68) |
+| joint, medium | cracker box g2 | 29 / 38 (0.76) | apple g3 32/42 (0.76), softball g3 32/42 (0.76) |
+| joint, small | sponge g0 | 38 / 46 (0.83) | tomato soup can g3 35/46 (0.76), pear g0 34/46 (0.74) |
+| joint, cross-category | softball g3 | 91 / 128 (0.71) | softball g3 91/128 (0.71), banana g3 89/129 (0.69); worst mustard bottle g0 0.50 |
+| tool only, box | cracker box | 79 / 118 (0.67) | tomato soup can 128/202 (0.63), pear 128/206 (0.62) |
+| tool only, medium | cracker box | 83 / 115 (0.72) | apple 149/210 (0.71), fork 148/210 (0.70) |
+| tool only, small | sponge | 167 / 230 (0.73) | pear 157/230 (0.68), softball 154/230 (0.67) |
+| tool only, cross-category | cracker box | 251 / 370 (0.68) | sponge 431/643 (0.67), tomato soup can 422/642 (0.66); worst mustard bottle 0.59 |
+
+The seed-1 choices differ from seed 0 (5b) in most cells; as there, the leading configurations lie within a few successes of each
+other, so the selected identity is not stable across model seeds. Evaluation on the 180 new tasks: SEL64_EVAL_F62m_s1 (900 executions, running).
