@@ -344,6 +344,22 @@ AUROC on 3 of 5). Ranking columns (rank62) for the three L100 seeds are running.
 equal simulation budget** (209.7 vs 208.3 / 360; ours has the smaller seed spread). Offline (4e): ours lower overall rotation error, coverage
 better on face changes.
 
+### 4g. Table III row "goal-free play" at L100 (E71; same budget, recipe, controller and scorer as 4f) -- PARTIAL, seed 0 final, seeds 1-2 running
+
+Data: goal-free play (scripts/v62/gf62.py = coverage play with uniform random start and skill choice), both machines, collected 12-03 19:04 to
+12-04 01:34; subset gf_L100 = time-ordered prefix within each combination's L100 simulation budget: **126 900 samples / 5 534 635 simulated
+steps over 1 206 combinations** (coverage 130 490 / 5 539 518, ours 123 941 / 5 500 130; results/phase_6_2/tab3/summary_gf.json). Models
+F62t3_gf_L100_s0-s2 (fm62, 40k steps, best-validation checkpoint). Closed loop E31h1_F62t3_gf_L100_s<k> on TEST62 (scripts/v62/score_test62.py).
+
+| Seed | Goal-free play | Counterfactual play (ours) | Coverage-driven play | Paired goal-free-only / other-only, exact McNemar p |
+|---|---|---|---|---|
+| 0 (final 12-04 03:49) | 215 / 360 (in_domain 46, unseen 46, heldout 44, ood_tool 40, ood_object 39) | 212 / 360 | 200 / 360 | vs ours 30 / 27, p = 0.79; vs coverage 37 / 22, p = 0.067 |
+| 1 | running (223 / 480 trials at 03:53) | 207 / 360 | 208 / 360 | pending |
+| 2 | running (98 / 480 trials at 03:53) | 210 / 360 | 217 / 360 | pending |
+
+Seed 0 alone: goal-free play is not below either data scheme at the equal L100 budget (no significant difference). Offline metrics:
+results/phase_6_2/evalood_tab3/F62t3_gf_L100_s*.json (done), rank in results/phase_6_2/rank_tab3_gf (running); not yet summarized here.
+
 ## 5. Table IV seed 0 -- configuration selection with ours (flow matching F62m_s0), run SEL62_EXEC_F62m_s0 (workstation, final 12:24)
 
 Protocol: scripts/v62/sel62.py (SEL62.json frozen: 84 configurations = 28 tool-grasps x 3 supports; 24 selection + 72 evaluation tasks,
