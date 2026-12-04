@@ -225,3 +225,4 @@ All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, sm
 | 23:49 | review | goal-free collection running on both machines; Table IV insight analysis committed (TABLE4_INSIGHTS.md, 8a46b950); no failures | running |
 | 12-04 00:09 | review | goal-free laptop 86 %, ws 92 %; paper hypotheses rewritten per user (P40, uncommitted main.tex); no failures | running |
 | 12-04 00:47 | gf pre-sync | laptop gf data (94 %) rsynced to ws gf_lap/data (no delete); ws share 99.8 %; COMPLETE marker pending | running |
+| 12-04 01:31 | gf laptop share | all 402 cells at layer 100 (01:29:47); final rsync + gf_lap/COMPLETE 01:30:25; orchestrator stopped | done |
