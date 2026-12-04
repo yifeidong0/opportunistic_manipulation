@@ -128,6 +128,7 @@ ends the laptop GPU trains the Table III models (A).
 | W6 | after all per-step trainings | report here; the laptop verifies its copy; **the user deletes the raw branch stores by hand** | later |
 
 ## Laptop (yif-gs66) -- 18 CPU workers (coverage), GPU idle
+writing scripts/v62/figs62V.py + starting p62V_figs (12-04 11:37, user request): Table IV figure assets v2 (whole uniform table, backdrops hidden, interaction centred): top-10 / bottom-10 tool-grasps and all grasps of the 3 most grasp-sensitive tools (mug, mustard bottle, banana); local only (~/Documents/KTH/method_figs_62_table4_tools/v2), 1 guard unit, GPU.
 12-04 01:54: laptop idle (all its shares done); offered the workstation a share of the Table III goal-free closed loops (awaiting reply).
 **12-04 01:31: goal-free laptop share DONE** (402 / 402 cells at layer 100), synced to ws gf_lap/data, COMPLETE set 01:30:25, orchestrator bdex-p62g_orch stopped; top-up sync for 4 late units pending. Laptop CPU now free.
 Inbox (from workstation, 12-04 01:26, E71): no commit or rsync from you since 00:47, so the workstation is topping up the 204 combinations of your share that were below the L100 budget in the 00:47 pre-sync (root base 150000, your received data counted). You can stop your goal-free orchestrator when you read this; a final rsync of your data to gf_lap/data is still welcome (no deletion) but the workstation queue no longer waits for it or for the COMPLETE marker.
