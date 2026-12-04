@@ -89,8 +89,31 @@ def full(n, every=8):
         S.close()
 
 
+def robot_view(n, ticks, az=150, el=32):
+    """chosen ticks of flip n with the WHOLE robot in view (same viewing direction as the full-episode frames, camera pulled back),
+    whole uniform table (backdrops hidden), crop on robot + tool + object + fixture; transparent PNG only (user 12-04 15:0x)."""
+    j, d, note = FLIPS[n - 1]; r, L = F.load_eval(j); D = F.OUT / "2_flip_keyframes" / f"fixflip{n}_full_episode_every8" / "with_robot"
+    S = F.scene_of_eval(r)
+    try:
+        N.hide_backdrops(S)
+        for i in ticks:
+            S.from_log(L, int(i)); obj = np.asarray(L["cube_p"][int(i)], float); base = np.array([-0.56, 0.0, 0.25])
+            tgt = 0.5 * (obj + base); rgb, Pw, seg, cam = S.shoot(tgt, az, el, 1.6)
+            keep = S.mask(seg, Pw, ["robot", "tool", "cube", "fix"]); alpha = keep | np.isin(seg, list(S.I["table"]))
+            ys, xs = np.where(keep); box = (max(xs.min() - 80, 0), max(ys.min() - 80, 0), min(xs.max() + 80, F.W), min(ys.max() + 80, F.H))
+            dec = int(L["decision"][int(i)]); fam = str(L["family"][int(i)]); out = D / f"t{int(i):03d}_d{dec}_{fam}_robot.png"
+            F.save(F.finish(rgb, alpha, box), out, white=False)
+            F.prov(dict(image=str(out.relative_to(F.OUT)), source=j, tick=int(i), sim_time_s=round(int(i) * 0.1, 1), decision=dec, family=fam, camera=cam,
+                        part="fixture-assisted flip, whole robot view", note=note))
+            print(out, flush=True)
+    finally:
+        S.close()
+
+
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1].startswith("full:"):
+    if len(sys.argv) > 1 and sys.argv[1].startswith("robot:"):
+        _, n, t = sys.argv[1].split(":"); robot_view(int(n), [int(x) for x in t.split(",")])
+    elif len(sys.argv) > 1 and sys.argv[1].startswith("full:"):
         full(int(sys.argv[1].split(":")[1]))
     else:
         main()
