@@ -47,3 +47,4 @@ docs/**/paper/*.out
 docs/**/paper/*.log
 docs/rss_2027_overleaf/*.out
 docs/rss_2027_overleaf/*.log
+ws_mirror/
