@@ -231,3 +231,4 @@ All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, sm
 | 12-04 02:54 | review | ws: training gf s1, closed loop gf s0 running; laptop idle; no failures | running |
 | 12-04 03:24 | review | ws gf training s2 + closed loops s0/s1 running; laptop idle; no failures | running |
 | 12-04 04:09 | review | gf closed loop s0 final 215 / 360 (P41); s1, s2 running; laptop idle; no failures | running |
+| 12-04 04:39 | review | gf closed loops s1, s2 running; laptop idle; no failures | running |
