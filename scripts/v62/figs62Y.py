@@ -1,0 +1,63 @@
+"""Fixture-assisted flips of small, complex-shaped objects, 10 zoomed key frames each (user 12-04 14:1x; look of
+method_figs_62/4_contact_skills/pair5_X06_030_fork/fixture_flip_slide_t1024: figs62L "zoom" style, object + held tool + gripper fingers large and
+centred, fixture and nearby table slab kept). Render-only replay of logged rollouts; backdrop walls moved away (no shadow band); one fixed camera,
+table slab and crop per flip (union of the per-frame focus boxes). Flips were found on the logs: a decision with tool contact in which the object
+rotates while touching the fixture (fixture contact in >= 40 % of its rotating ticks), its support face changes, it stays on the table, and the
+episode succeeds. Key frames: 10 ticks evenly spaced from 6 ticks before the first tool contact to 8 ticks after the object last rotates faster
+than 0.3 rad/s. Output ~/Documents/KTH/method_figs_62/2_flip_keyframes/fixflip<n>_<cell>_<task>_root<r>_d<decision>/ (+ _white), provenance.jsonl.
+  env P39_CTX=p55 P39_SCALE=1.0 OPLAY_OBJ_COLLISION=decomp OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src python scripts/v62/figs62Y.py"""
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import figs62L as F
+import figs62N as N
+
+CK = "results/phase_6_1/checks/"
+FLIPS = [  # (record, decision, note)
+    (CK + "SEL64_SEL_F62m_s0/s64small@step8/056g2_T07/reorient/W61/root_982012.json", 7, "rhino toy (T07), tennis ball g2, step fixture; ours F62m seed 0 (Table IV selection run); episode success"),
+    (CK + "D61_L300/ood_tool/042g0_T08/reorient/W61/root_900003.json", 3, "triceratops toy (T08), adjustable wrench (unseen tool); Phase 6.1 model D61_L300; episode success"),
+    (CK + "SEL64_SEL_F62m_s0/s64small@step8/037g4_T04/reorient/W61/root_982009.json", 5, "toy boat (T04), scissors g4, step fixture; ours F62m seed 0 (Table IV selection run); episode success"),
+    (CK + "E16h1_F62m_s1/ood_object/030g0_X06/reorient/W61/root_943057.json", 33, "bunny rattle (X06, unseen object), fork g0; ours F62m seed 1 (Table I); episode success"),
+    (CK + "SEL64_SEL_F62m_s1/s64small@step8/073-bg3_N06/repose/W61/root_982023.json", 1, "padlock (N06), toy brick g3, step fixture; ours F62m seed 1 (Table IV selection run); episode success"),
+]
+
+
+def main():
+    for n, (j, d, note) in enumerate(FLIPS, 1):
+        if len(sys.argv) > 1 and str(n) not in sys.argv[1].split(","):
+            continue
+        r, L = F.load_eval(j); dec = np.asarray(L["decision"]).astype(int); t = np.where(dec == d)[0]; J = np.asarray(L["agg_J"], float)
+        con = t[J[t, 0] > 0]; s0 = max(int(t[0]), int(con[0]) - 6) if len(con) else int(t[0])
+        w = np.linalg.norm(np.asarray(L["cube_w"], float)[t], axis=1); mv = t[w > 0.3]
+        e = min(int(t[-1]), int(mv[-1]) + 8) if len(mv) else int(t[-1]); ticks = np.unique(np.linspace(s0, e, 10).round().astype(int))
+        D = F.OUT / "2_flip_keyframes" / f"fixflip{n}_{Path(j).parents[2].name}_{r['task']}_root{r['root']}_d{d}"
+        S = F.scene_of_eval(r)
+        try:
+            N.hide_backdrops(S)
+            S.I["fingers"] = set().union(*[{int(x) for x in np.asarray(l.per_scene_id).reshape(-1)} for l in S.u.agent.robot.get_links() if l.name in ("left_finger", "right_finger")])
+            kt = int(mv[len(mv) // 2]) if len(mv) else int(ticks[len(ticks) // 2])
+            obj = np.asarray(L["cube_p"][kt], float); tl = np.asarray(L["tool_p"][kt], float); tgt = 0.65 * obj + 0.35 * tl; tgt[2] = max(float(tgt[2]), 0.02)
+            S.from_log(L, kt); az = S.best_az(tgt, [0, 25, 50, 75, 100, 125, 150], 32, 0.42)
+            slab = F.slab_around(obj, r["scene"], 0.12, S.edge_y); ub = None
+            for i in ticks:
+                S.from_log(L, int(i)); _, Pw, seg, _ = S.shoot(tgt, az, 32, 0.42); o = np.asarray(L["cube_p"][int(i)], float); near = np.linalg.norm(Pw - o, axis=-1) < 0.12
+                fing = np.isin(seg, list(S.I["fingers"]))                                    # pinch point: the two finger pads
+                b = F.zoom_box(np.isin(seg, list(S.I["cube"])) | fing | (np.isin(seg, list(S.I["tool"])) & near), 1.3, 800)
+                ub = b if ub is None else (min(ub[0], b[0]), min(ub[1], b[1]), max(ub[2], b[2]), max(ub[3], b[3]))
+            w_, h_ = ub[2] - ub[0], ub[3] - ub[1]                                                 # keep 4:3
+            if w_ < 4 / 3 * h_:
+                c = (ub[0] + ub[2]) / 2; w_ = 4 / 3 * h_; ub = (int(max(0, c - w_ / 2)), ub[1], int(min(F.W, c + w_ / 2)), ub[3])
+            fixed = dict(tgt=tgt, slab=slab, box=ub)
+            for m, i in enumerate(ticks, 1):
+                F.render_eval_tick(S, r, L, int(i), D / f"frame{m:02d}_t{int(i)}.png", "zoom", j,
+                                   dict(part="fixture-assisted flip key frames (zoom)", flip=n, frame=m, of=len(ticks), note=note, camera_fixed_over_frames=True), az=az, el=32, dist=0.42, fixed=fixed)
+                print(D.name, m, flush=True)
+        finally:
+            S.close()
+
+
+if __name__ == "__main__":
+    main()
