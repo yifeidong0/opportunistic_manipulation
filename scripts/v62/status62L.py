@@ -36,15 +36,18 @@ def last_progress(log, remote):
 def main():
     rows = []
     for host, remote, cells in (("laptop", False, "laptop"), ("workstation", True, "ws")):
-        if "active" in sh("systemctl --user is-active bdex-p62g_orch", remote):
+        if sh("systemctl --user is-active bdex-p62g_orch", remote).strip() == "active":
             o = sh(GF % cells, remote).split()
             if len(o) == 2:
                 d, t = int(o[0]), int(o[1]); rows.append((host, f"Goal-free play L100 (E71, {cells} cells)", f"{d / 1e3:.0f}k / {t / 1e3:.0f}k sim. steps", 100 * d / max(t, 1)))
     lap = sh("systemctl --user is-active bdex-p62_sel64_lap")
-    if "active" in lap:
+    if lap.strip() == "active":
         lp = last_progress("results/logs/p62_sel64_lap.log", False)
         if lp:
             rows.append(("laptop", f"Table IV selection {lp[0]} (laptop share)", f"{lp[1]} / {lp[2]}", 100 * lp[1] / lp[2]))
+    gq = sh("tail -n 1 results/logs/p62_gfq.log", True).strip()
+    if gq and "DONE" not in gq.split()[-1:]:
+        rows.append(("workstation", "Table III goal-free queue (p62_gfq): " + " ".join(gq.split()[2:])[:60], "see step", float("nan")))
     for log, name in (("results/logs/p62_sel64q.log", "Table IV queue"), ("results/logs/p62_seedq.log", "Table I seed queue")):
         if "DONE" in sh(f"tail -n 1 {log}", True):
             continue
@@ -53,7 +56,7 @@ def main():
             rows.append(("workstation", f"{name}: {lp[0]}", f"{lp[1]} / {lp[2]}", 100 * lp[1] / lp[2]))
     print("| Machine | Running task | Progress | % |\n|---|---|---|---|")
     for h, n, p, f in rows:
-        print(f"| {h} | {n} | {p} | {f:.1f} % |")
+        print(f"| {h} | {n} | {p} | {f:.1f} % |" if f == f else f"| {h} | {n} | {p} | -- |")
 
 
 if __name__ == "__main__":
