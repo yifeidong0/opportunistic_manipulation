@@ -108,9 +108,16 @@ split between machines), `DAGGER62_R1*.json`, `BR_MANIFEST_WS.json` (deleted bra
   against the manifest with `scripts/v62/archive_verify62.py` (tested on the workstation: 986 996 files, 0 missing) and write the outcome here. Until that row says "verified", the workstation disk is the only copy of the
   items above; **do not delete anything under `results/` on the workstation.**
 
-| Directory group | Laptop copy | Verified against the manifest |
+| Directory group | Laptop copy | Verified against the manifest (2026-12-04 15:44, laptop) |
 |---|---|---|
-| all of section 4 | pending (laptop to fill in) | pending |
+| all workstation `results/` except the five rows below (646 439 files, 52 GB incl. videos 13.5 GB, checks 25.9 GB, models, evalood, rank, sel64, dagger, cov, gf, logs) | `ws_mirror/results/` (rsync -a, hard-linked to identical laptop files with --link-dest; unit p62_wsmirror, done 2026-12-04 15:43) | **verified**: `archive_verify62.py` missing 0; size mismatch 2 = `results/logs/p61_gitsync.log`, `p61_stats.log` (live logs that kept growing on the workstation) |
+| `results/phase_6_1/data` (277 442 files, 12.8 GB) | the laptop's own `results/phase_6_1/data` (holds the workstation roots); 3 679 files whose workstation version differs (variants.jsonl appended on both machines, run manifest.json) pulled into `ws_mirror/results/phase_6_1/data/` | **verified**: every manifest file matches either the laptop copy or the ws_mirror copy (0 unmatched) |
+| `results/phase_6_1/shards` (2 412 files, 12.65 GB) | `results/phase_6_2/shards_ws/` | **verified**: 0 missing, 0 mismatch |
+| `results/phase_6_2/gf_lap` (47 421 files, 1.8 GB) | identical to the laptop's own `results/phase_6_2/gf/data/` (the laptop's goal-free share; only the COMPLETE marker is not copied) | **verified** (all data files match by size) |
+| `results/phase_6_2/l1data` (2 files, 6.8 GB; per-step training data, regenerable from phase_6_1 data with scripts/v61/l161.py) | **not on the laptop** (laptop disk: 15 GB free after the mirror) | -- (user decision pending: free space or external disk) |
+| `results/phase_6_2/tab3` (13 269 files, 5.0 GB; Table III shards / subsets, regenerable with scripts/v62/tab3_62.py) | partial: 8 443 of 13 269 files in the laptop's own `results/phase_6_2/tab3` | -- (4 826 files missing; same pending decision) |
+
+Laptop-only data (not on the workstation unless listed above): the laptop's coverage and goal-free shares (`results/phase_6_2/cov`, `results/phase_6_2/gf`), the Phase 6.1 branch stores under `results/phase_6_1/data/br` (raw counterfactual branches), its own closed-loop and selection records under `results/phase_6_1/checks`, and the figure libraries under `~/Documents/KTH/method_figs_62*/` (render-only replays of logged rollouts; code scripts/v62/figs62*.py, provenance.jsonl in each). Paper figures (draw.io sources and PDFs) are in `~/Downloads` on the laptop, not in git.
 
 ## 7. Known caveats for a later reader
 
