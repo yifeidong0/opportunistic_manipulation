@@ -59,5 +59,38 @@ def main():
             S.close()
 
 
+def full(n, every=8):
+    """whole episode of flip n, one frame every `every` ticks, same zoom look; fixed camera, crop = union over all frames."""
+    j, d, note = FLIPS[n - 1]; r, L = F.load_eval(j); T = len(L["decision"]); dec = np.asarray(L["decision"]).astype(int)
+    ticks = sorted(set(range(0, T, every)) | {T - 1}); D = F.OUT / "2_flip_keyframes" / f"fixflip{n}_full_episode_every{every}"
+    S = F.scene_of_eval(r)
+    try:
+        N.hide_backdrops(S)
+        S.I["fingers"] = set().union(*[{int(x) for x in np.asarray(l.per_scene_id).reshape(-1)} for l in S.u.agent.robot.get_links() if l.name in ("left_finger", "right_finger")])
+        P = np.asarray(L["cube_p"], float); obj = 0.5 * (P.min(0) + P.max(0)); tl = np.asarray(L["tool_p"][T // 2], float)
+        tgt = 0.75 * obj + 0.25 * tl; tgt[2] = max(float(tgt[2]), 0.02); dist = 0.42 + float(np.ptp(P[:, :2], 0).max())
+        kt = int(np.where(dec == d)[0][len(np.where(dec == d)[0]) // 2]); S.from_log(L, kt); az = S.best_az(tgt, [0, 25, 50, 75, 100, 125, 150], 32, dist)
+        slab = F.slab_around(obj, r["scene"], 0.12 + float(np.ptp(P[:, :2], 0).max()) / 2, S.edge_y); ub = None
+        for i in ticks:
+            S.from_log(L, int(i)); _, Pw, seg, _ = S.shoot(tgt, az, 32, dist); o = P[int(i)]; near = np.linalg.norm(Pw - o, axis=-1) < 0.12
+            b = F.zoom_box(np.isin(seg, list(S.I["cube"])) | np.isin(seg, list(S.I["fingers"])) | (np.isin(seg, list(S.I["tool"])) & near), 1.3, 800)
+            if b is not None:
+                ub = b if ub is None else (min(ub[0], b[0]), min(ub[1], b[1]), max(ub[2], b[2]), max(ub[3], b[3]))
+        w_, h_ = ub[2] - ub[0], ub[3] - ub[1]
+        if w_ < 4 / 3 * h_:
+            c = (ub[0] + ub[2]) / 2; w_ = 4 / 3 * h_; ub = (int(max(0, c - w_ / 2)), ub[1], int(min(F.W, c + w_ / 2)), ub[3])
+        fixed = dict(tgt=tgt, slab=slab, box=ub)
+        for m, i in enumerate(ticks, 1):
+            fam = str(L["family"][int(i)]); dd = int(dec[int(i)])
+            F.render_eval_tick(S, r, L, int(i), D / f"frame{m:02d}_t{int(i):03d}_d{dd}_{fam}.png", "zoom", j,
+                               dict(part="fixture-assisted flip, whole episode", flip=n, frame=m, of=len(ticks), note=note, camera_fixed_over_frames=True), az=az, el=32, dist=dist, fixed=fixed)
+            print(D.name, m, flush=True)
+    finally:
+        S.close()
+
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1 and sys.argv[1].startswith("full:"):
+        full(int(sys.argv[1].split(":")[1]))
+    else:
+        main()
