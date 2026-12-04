@@ -48,6 +48,11 @@ def main():
     gq = sh("tail -n 1 results/logs/p62_gfq.log", True).strip()
     if gq and "DONE" not in gq.split()[-1:]:
         rows.append(("workstation", "Table III goal-free queue (p62_gfq): " + " ".join(gq.split()[2:])[:60], "see step", float("nan")))
+    for k in range(3):                                                                 # Table III goal-free closed loops (TEST62: 480 trials)
+        t = f"results/phase_6_1/checks/E31h1_F62t3_gf_L100_s{k}"
+        o = sh(f'[ -d {t} ] && [ ! -f {t}/summary.json ] && find {t} -name "root_*.json" ! -name "*goal*" | wc -l', True).strip()
+        if o.isdigit():
+            rows.append(("workstation", f"Table III goal-free closed loop seed {k}", f"{o} / 480 trials", 100 * int(o) / 480))
     for log, name in (("results/logs/p62_sel64q.log", "Table IV queue"), ("results/logs/p62_seedq.log", "Table I seed queue")):
         if "DONE" in sh(f"tail -n 1 {log}", True):
             continue
