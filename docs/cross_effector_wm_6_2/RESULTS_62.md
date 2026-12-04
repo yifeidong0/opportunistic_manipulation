@@ -344,7 +344,7 @@ AUROC on 3 of 5). Ranking columns (rank62) for the three L100 seeds are running.
 equal simulation budget** (209.7 vs 208.3 / 360; ours has the smaller seed spread). Offline (4e): ours lower overall rotation error, coverage
 better on face changes.
 
-### 4g. Table III row "goal-free play" at L100 (E71; same budget, recipe, controller and scorer as 4f) -- PARTIAL, seeds 0-1 final, seed 2 running
+### 4g. Table III row "goal-free play" at L100 (E71; same budget, recipe, controller and scorer as 4f) -- FINAL 12-04 05:17, three seeds
 
 Data: goal-free play (scripts/v62/gf62.py = coverage play with uniform random start and skill choice), both machines, collected 12-03 19:04 to
 12-04 01:34; subset gf_L100 = time-ordered prefix within each combination's L100 simulation budget: **126 900 samples / 5 534 635 simulated
@@ -355,10 +355,28 @@ F62t3_gf_L100_s0-s2 (fm62, 40k steps, best-validation checkpoint). Closed loop E
 |---|---|---|---|---|
 | 0 (final 12-04 03:49) | 215 / 360 (in_domain 46, unseen 46, heldout 44, ood_tool 40, ood_object 39) | 212 / 360 | 200 / 360 | vs ours 30 / 27, p = 0.79; vs coverage 37 / 22, p = 0.067 |
 | 1 (final 12-04 04:50) | 202 / 360 (in_domain 47, unseen 39, heldout 44, ood_tool 36, ood_object 36) | 207 / 360 | 208 / 360 | vs ours 26 / 31, p = 0.60; vs coverage 31 / 36 on 354 common trials, p = 0.63 |
-| 2 | running (348 / 480 trials at 04:52) | 210 / 360 | 217 / 360 | pending |
+| 2 (final 12-04 05:17) | 212 / 360 (in_domain 46, unseen 44, heldout 45, ood_tool 38, ood_object 39) | 210 / 360 | 217 / 360 | vs ours 28 / 27 on 357 common trials, p = 1.0; vs coverage 31 / 37 on 355 common trials, p = 0.55 |
+| **mean ± sample SD over seeds** | **209.7 ± 6.8 / 360 (58.2 %)** | 209.7 ± 2.1 / 360 | 208.3 ± 6.9 / 360 | pooled vs ours 84 / 85, p = 1.0; pooled vs coverage 99 / 95, p = 0.83 (same tasks recur in each seed: indicative only) |
 
-Seed 0 alone: goal-free play is not below either data scheme at the equal L100 budget (no significant difference). Offline metrics:
-results/phase_6_2/evalood_tab3/F62t3_gf_L100_s*.json (done), rank in results/phase_6_2/rank_tab3_gf (running); not yet summarized here.
+**Table III with the goal-free row (L100, three seeds, final): the three data schemes give the same closed-loop success at an equal simulation
+budget** (goal-free 209.7, counterfactual play 209.7, coverage-driven play 208.3 of 360). The seed-to-seed spread of one scheme (up to 13-17
+successes) is larger than any difference between schemes; H2b (counterfactual play gives better data at equal budget) is not supported in
+closed loop at this budget.
+
+Offline prediction error of the goal-free models (same evaluation rows and format as 4e; median rotation error (deg) / median rotation error
+on face-change transitions (deg) / face-change AUROC, mean ± sample SD over seeds 0-2; results/phase_6_2/evalood_tab3/F62t3_gf_L100_s*.json):
+
+| Split | Goal-free play | Counterfactual play (ours, 4e) | Coverage-driven play (4e) |
+|---|---|---|---|
+| in_domain_v3 | 18.4±0.1 / 25±1 / 0.913±0.001 | 16.4±0.2 / 28±1 / 0.907±0.001 | 18.2±0.1 / 25±0 / 0.910±0.001 |
+| unseen_combination | 19.2±0.1 / 62±5 / 0.869±0.006 | 17.9±0.2 / 78±1 / 0.813±0.003 | 19.5±0.1 / 60±3 / 0.850±0.001 |
+| heldout_physics | 19.2±0.5 / 57±7 / 0.830±0.005 | 17.1±0.6 / 64±3 / 0.832±0.002 | 18.8±0.7 / 57±2 / 0.825±0.007 |
+| ood_tool | 21.9±0.2 / 43±3 / 0.891±0.002 | 20.1±0.3 / 59±1 / 0.875±0.004 | 21.4±0.1 / 41±0 / 0.894±0.006 |
+| ood_object | 23.5±1.5 / 76±4 / 0.768±0.021 | 20.3±0.4 / 87±2 / 0.757±0.024 | 22.1±0.4 / 83±2 / 0.752±0.009 |
+
+Goal-free play behaves like coverage-driven play offline: overall rotation error 1.3-3.2 deg above ours on every split, lower error on
+face-change transitions than ours on every split. Ranking columns (Spearman, regret, top-1) of the three goal-free models:
+results/phase_6_2/rank_tab3_gf/summary.md (not tabulated here).
 
 ## 5. Table IV seed 0 -- configuration selection with ours (flow matching F62m_s0), run SEL62_EXEC_F62m_s0 (workstation, final 12:24)
 
