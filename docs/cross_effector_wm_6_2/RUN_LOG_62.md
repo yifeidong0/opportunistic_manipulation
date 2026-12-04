@@ -228,3 +228,4 @@ All times CET, laptop. Smoke outputs were under results/phase_6_2/cov_smoke*, sm
 | 12-04 01:31 | gf laptop share | all 402 cells at layer 100 (01:29:47); final rsync + gf_lap/COMPLETE 01:30:25; orchestrator stopped | done |
 | 12-04 01:54 | review | ws gf filter done (1206 cells, 126 900 samples, 5.53 M steps); training gf s0; laptop idle, closed-loop share offered | running |
 | 12-04 02:24 | review | ws: gf s0 trained (02:11), closed loop E31h1_F62t3_gf_L100_s0 60 / 480, training s1; laptop idle (closed-loop share offer unanswered) | running |
+| 12-04 02:54 | review | ws: training gf s1, closed loop gf s0 running; laptop idle; no failures | running |
